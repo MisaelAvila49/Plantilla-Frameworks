@@ -67,12 +67,16 @@ async function globos(page, tocar) {
       return {x: r.left + r.width * 0.55, y: r.top + r.height * 0.45, id: s.dataset.analisis};
     }, i);
     if (!caja) continue;
+    // Un globo fijado en la sección anterior se queda en su lugar de la página:
+    // se suelta para medir solo el de este toque.
+    await page.keyboard.press("Escape");
     await page.waitForTimeout(250);
     if (tocar) await page.touchscreen.tap(caja.x, caja.y); else await page.mouse.move(caja.x, caja.y);
     await page.waitForTimeout(250);
     const r = await page.evaluate(() => {
-      const t = document.querySelector(".globo-tarjeta");
-      if (!t || t.hidden) return null;
+      // Tras un toque el globo queda FIJO (.globo-fijo) y el de paso se oculta.
+      const t = [...document.querySelectorAll(".globo-tarjeta")].find((x) => !x.hidden);
+      if (!t) return null;
       const b = t.getBoundingClientRect(), vv = window.visualViewport;
       const ox = vv ? vv.offsetLeft : 0, oy = vv ? vv.offsetTop : 0, w = vv ? vv.width : innerWidth, h = vv ? vv.height : innerHeight;
       return {dentro: b.left >= ox - 1 && b.top >= oy - 1 && b.right <= ox + w + 1 && b.bottom <= oy + h + 1, caja: [Math.round(b.left - ox), Math.round(b.top - oy), Math.round(b.width), Math.round(b.height)], vista: [Math.round(w), Math.round(h)]};

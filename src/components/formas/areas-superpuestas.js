@@ -110,7 +110,7 @@ export function areasSuperpuestas(datos, {
       const cerca = d3.least(puntos, (p) => Math.abs(p.x - sx) * 4 + Math.abs(p.y - sy));
       if (!cerca) return;
       aro.setAttribute("cx", cerca.x); aro.setAttribute("cy", cerca.y); aro.setAttribute("visibility", "visible");
-      mostrarGlobo(g.html(cerca.d), e.clientX, e.clientY);
+      mostrarGlobo(g.html(cerca.d), e.clientX, e.clientY, zona.ownerSVGElement);
     });
     zona.addEventListener("pointerleave", () => { aro.setAttribute("visibility", "hidden"); ocultarGlobo(); });
   }

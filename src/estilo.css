@@ -363,6 +363,8 @@ dl.ficha dd { margin: 0; color: var(--tinta); }
   box-shadow: 0 6px 22px rgb(0 0 0 / 0.16); font: 0.82rem/1.35 var(--sans-serif);
 }
 .globo-tarjeta[hidden] { display: none; }
+/* Globo fijo (clic o toque): debajo del de paso, con borde de tinta para distinguirlo. */
+.globo-fijo { z-index: 39; border-color: var(--tinta-2); box-shadow: 0 8px 26px rgb(0 0 0 / 0.2); }
 .gt-grupo { display: flex; align-items: center; gap: 0.35rem; color: var(--tinta-2); font-weight: 600; }
 .gt-muestra { flex: none; width: 0.62rem; height: 0.62rem; border-radius: 50%; }
 .gt-cifra { font: 700 1.5rem/1.15 var(--sans-serif); color: var(--tinta); margin-top: 0.1rem; }

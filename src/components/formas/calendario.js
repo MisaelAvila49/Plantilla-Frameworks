@@ -62,7 +62,7 @@ export function calendario(datos, {ancho, fecha, valor, escala, formato = (v) =>
       ${cuadros}
     </g>`;
     if (g && mayor) {
-      grupo.addEventListener("focus", () => { const c = grupo.getBoundingClientRect(); mostrarGlobo(g.html(mayor), c.left + c.width / 2, c.top + 20); });
+      grupo.addEventListener("focus", () => { if (!grupo.matches(":focus-visible")) return; const c = grupo.getBoundingClientRect(); mostrarGlobo(g.html(mayor), c.left + c.width / 2, c.top + 20, grupo); });
       grupo.addEventListener("blur", ocultarGlobo);
     }
     return grupo;

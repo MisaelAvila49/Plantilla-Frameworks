@@ -67,16 +67,18 @@ export function mosaicoSeries(series, {ancho, tiempo, valor, cortes, dominio, re
     if (g && conDato.length) {
       const abrir = (p, cx, cy) => {
         marca.setAttribute("cx", r1(x(p.t))); marca.setAttribute("cy", r1(y(p.v))); marca.setAttribute("visibility", "visible");
-        mostrarGlobo(g.html(p.d), cx, cy);
+        mostrarGlobo(g.html(p.d), cx, cy, nodo);
       };
       nodo.addEventListener("pointermove", (ev) => {
-        const caja = nodo.getBoundingClientRect();
+        // La caja del FONDO, no la del grupo: la marca que se mueve cambia la
+        // caja del grupo y el año elegido brincaba con el puntero quieto.
+        const caja = nodo.querySelector(".ms-fondo").getBoundingClientRect();
         const escala = caja.width / lado;
         const t = x.invert((ev.clientX - caja.left) / escala);
         abrir(d3.least(conDato, (p) => Math.abs(p.t - t)), ev.clientX, ev.clientY);
       });
       nodo.addEventListener("pointerleave", () => { marca.setAttribute("visibility", "hidden"); ocultarGlobo(); });
-      nodo.addEventListener("focus", () => { const caja = nodo.getBoundingClientRect(); abrir(ultimo, caja.left + caja.width / 2, caja.top + caja.height / 2); });
+      nodo.addEventListener("focus", () => { if (!nodo.matches(":focus-visible")) return; const caja = nodo.getBoundingClientRect(); abrir(ultimo, caja.left + caja.width / 2, caja.top + caja.height / 2); });
       nodo.addEventListener("blur", () => { marca.setAttribute("visibility", "hidden"); ocultarGlobo(); });
       nodo.setAttribute("role", "img");
       nodo.setAttribute("aria-label", `${e.nombre}: ${conDato.map((p) => `${p.t}, ${formato(p.v)}`).join("; ")}`);

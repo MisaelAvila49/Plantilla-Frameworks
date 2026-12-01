@@ -126,7 +126,21 @@ export const textoGlobo = (r) => [r.grupo, r.margen ? `${r.cifra} (margen de err
 // reciba su `pointerleave` (un nodo que se movió en el DOM bajo el puntero, un
 // puntero que sale rápido por el borde de un mapa), al hacer scroll con el
 // puntero, al salir de la ventana, al tocar fuera y con Escape.
+//
+// GLOBO FIJO (noviembre 2026). Un clic (o un toque con el dedo) donde hay un
+// globo lo deja FIJO: una segunda tarjeta, en el mismo lugar, que no se va al
+// mover el puntero. Así se compara: queda uno fijo y el puntero abre otro
+// encima de otra marca. Un clic en otra marca con globo mueve el fijo ahí; un
+// clic en cualquier otro lado, Escape o un cambio de filtro lo quitan. En el
+// celular es la forma de leer un globo: arrastrar el dedo desplaza la página,
+// así que el globo se abre y se fija con un toque. Una marca cuyo clic ya hace
+// otra cosa y detiene el evento (la flecha de un mapa de flujos que se fija en
+// su tarjeta) conserva su comportamiento.
 let tarjeta = null, dueno = null;
+let fija = null, duenoFija = null, vigiaFija = 0;
+// Lo último que mostró el globo: con el dedo, el globo ya se cerró cuando
+// llega el clic (el navegador manda pointerleave antes), y se fija lo último.
+let ultimo = null;
 function laTarjeta() {
   if (tarjeta?.isConnected) return tarjeta;
   tarjeta = document.createElement("div");
@@ -143,8 +157,10 @@ function duenoEn(x, y) {
   let n = document.elementFromPoint?.(x, y);
   if (!n || n === tarjeta) return null;
   let svg = null;
+  const html = n.closest?.("td, th, tr, figure, .analisis") ?? null;
   for (; n && n !== document.body; n = n.parentNode) if (n instanceof SVGSVGElement) svg = n;
-  return svg;
+  // Sin dibujo SVG (la celda de una tabla), el dueño es la celda o la figura.
+  return svg ?? html;
 }
 let vigilando = false;
 function vigilar() {
@@ -161,7 +177,50 @@ function vigilar() {
   // Un globo abierto con el teclado se queda al desplazar (el navegador lleva
   // la marca enfocada a la vista); uno abierto con el puntero se cierra.
   addEventListener("scroll", () => { if (visible() && !(dueno && dueno.contains(document.activeElement) && document.activeElement.matches?.(":focus-visible"))) ocultarGlobo(); }, {passive: true, capture: true});
-  addEventListener("keydown", (e) => { if (e.key === "Escape") ocultarGlobo(); });
+  addEventListener("keydown", (e) => {
+    if (e.key === "Escape") { ocultarGlobo(); soltarGlobo(); return; }
+    // Enter o espacio sobre una marca enfocada con su globo abierto lo fija,
+    // salvo que la marca tenga su propia acción (un botón).
+    if ((e.key === "Enter" || e.key === " ") && visible() && dueno?.contains(document.activeElement) && document.activeElement.getAttribute("role") !== "button") fijarUltimo();
+  });
+  // En fase de burbuja: una marca que hace otra cosa con el clic y lo detiene
+  // no llega aquí.
+  addEventListener("click", (e) => {
+    const t = e.target instanceof Node ? e.target : null;
+    if (t && fija?.contains(t)) return;
+    const reciente = ultimo && (visible() || performance.now() - ultimo.hasta < 800);
+    if (t && reciente && ultimo.de?.isConnected && ultimo.de.contains(t)) fijarUltimo();
+    else soltarGlobo();
+  });
+  // Un cambio de filtro redibuja la figura: el globo fijo hablaría de otra cosa.
+  // Solo los controles de un formulario: Plot también avisa con `input` cada
+  // vez que el puntero cambia de dato.
+  document.addEventListener("input", (e) => { if (e.target instanceof Element && e.target.matches("input, select, textarea")) soltarGlobo(); }, true);
+}
+function fijarUltimo() {
+  if (!ultimo) return;
+  if (!fija?.isConnected) {
+    fija = document.createElement("div");
+    fija.className = "globo-tarjeta globo-fijo";
+    fija.setAttribute("role", "status");
+    document.body.appendChild(fija);
+  }
+  fija.innerHTML = ultimo.html;
+  fija.style.maxWidth = ultimo.ancho;
+  fija.style.left = ultimo.left;
+  fija.style.top = ultimo.top;
+  fija.hidden = false;
+  duenoFija = ultimo.de;
+  // El de paso, si es el mismo, sobra: quedaría una tarjeta sobre otra.
+  ocultarGlobo();
+  // Si la figura se redibuja (cambio de ancho, de filtro, de vista), el fijo se va.
+  clearInterval(vigiaFija);
+  vigiaFija = setInterval(() => { if (!duenoFija?.isConnected) soltarGlobo(); }, 500);
+}
+export function soltarGlobo() {
+  if (fija) fija.hidden = true;
+  duenoFija = null;
+  clearInterval(vigiaFija);
 }
 // ¿El último toque fue con el dedo? Con el dedo el globo va ARRIBA del punto
 // tocado (abajo lo tapa la mano) y centrado en él.
@@ -170,6 +229,8 @@ if (typeof addEventListener === "function") addEventListener("pointerdown", (e) 
 export function mostrarGlobo(contenido, x, y, de = null) {
   const t = laTarjeta();
   dueno = de ?? duenoEn(x, y);
+  // Encima de la marca ya fija, el globo de paso repetiría el mismo.
+  if (fija && !fija.hidden && fija.innerHTML === contenido) { t.hidden = true; ultimo = {html: contenido, de: dueno, hasta: performance.now(), ancho: fija.style.maxWidth, left: fija.style.left, top: fija.style.top}; return; }
   t.innerHTML = contenido;
   t.hidden = false;
   // El área que de verdad se ve: con zoom de pellizco en el celular es solo una
@@ -197,9 +258,11 @@ export function mostrarGlobo(contenido, x, y, de = null) {
   py = Math.min(Math.max(oy + 8, py), oy + vh - h - 8);
   t.style.left = px + scrollX + "px";
   t.style.top = py + scrollY + "px";
+  ultimo = {html: t.innerHTML, de: dueno, hasta: Infinity, ancho: t.style.maxWidth, left: t.style.left, top: t.style.top};
 }
 export function ocultarGlobo() {
   if (tarjeta) tarjeta.hidden = true;
+  if (ultimo && ultimo.hasta === Infinity) ultimo.hasta = performance.now();
   dueno = null;
 }
 
@@ -215,6 +278,16 @@ export function conGlobo(plot, g) {
     mostrarGlobo(g.html(d), pos.x, pos.y, plot);
   };
   plot.addEventListener("pointermove", (e) => { pos = {x: e.clientX, y: e.clientY}; pintar(); });
+  // Con el dedo no hay pointermove si no se arrastra: la posición sale del
+  // primer contacto (pointerenter llega antes de que Plot elija el dato).
+  // Plot pudo elegir el dato antes que este aviso (escucha en el mismo nodo):
+  // se pinta aquí también.
+  plot.addEventListener("pointerenter", (e) => { pos = {x: e.clientX, y: e.clientY}; pintar(); });
+  plot.addEventListener("pointerdown", (e) => { pos = {x: e.clientX, y: e.clientY}; pintar(); });
+  // Plot congela su puntero con un clic del mouse (sticky): el dato dejaba de
+  // seguir al puntero y no se podía comparar. El globo fijo lo hace la tarjeta
+  // de arriba, así que el clic no llega al puntero de Plot.
+  plot.addEventListener("pointerdown", (e) => { if (e.pointerType === "mouse") e.stopImmediatePropagation(); }, true);
   plot.addEventListener("input", pintar);
   plot.addEventListener("pointerleave", () => { pos = null; ocultarGlobo(); });
   return plot;
@@ -235,7 +308,7 @@ export function globoEn(nodo, g, dato, {rol = true} = {}) {
   nodo.addEventListener("pointerenter", (e) => abrir(e.clientX, e.clientY));
   nodo.addEventListener("pointermove", (e) => abrir(e.clientX, e.clientY));
   nodo.addEventListener("pointerleave", ocultarGlobo);
-  nodo.addEventListener("focus", () => { const r = nodo.getBoundingClientRect(); abrir(r.left + r.width / 2, r.top + r.height / 2); });
+  nodo.addEventListener("focus", () => { if (!nodo.matches(":focus-visible")) return; const r = nodo.getBoundingClientRect(); abrir(r.left + r.width / 2, r.top + r.height / 2); });
   nodo.addEventListener("blur", ocultarGlobo);
   return nodo;
 }

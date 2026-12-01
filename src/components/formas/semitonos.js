@@ -180,7 +180,7 @@ export function semitonos(geo, puntos, {
       const h = aLienzo(e);
       if (!h) { anillo.setAttribute("visibility", "hidden"); return ocultarGlobo(); }
       anillo.setAttribute("cx", r1(h.x)); anillo.setAttribute("cy", r1(h.y)); anillo.setAttribute("visibility", "visible");
-      mostrarGlobo(g.html(h), e.clientX, e.clientY);
+      mostrarGlobo(g.html(h), e.clientX, e.clientY, dibujo);
     });
     dibujo.addEventListener("pointerleave", () => { anillo.setAttribute("visibility", "hidden"); ocultarGlobo(); });
   }

@@ -1,0 +1,1 @@
+ruta,programa,edicion,tabla,origen_nombre,origenes_locales,url,miembro_zip,url_empate,bytes_origen,sha256_origen,codificacion,bom,filas,columnas,bytes_parquet,modo,verificado_pyarrow,verificado_duckdb,dialecto,reconstruible_bytes

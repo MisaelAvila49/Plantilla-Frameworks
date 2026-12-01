@@ -64,8 +64,8 @@ export function mosaicoTriangulos(valores, {ancho, a, b, escala, colorA = null, 
     const datoA = {...(d ?? {cve: e.cve, entidad: e.nombre, _sinDato: true}), _lado: "a"}, datoB = {...datoA, _lado: "b"};
     if (g) {
       for (const [n, dato] of [[triA, datoA], [triB, datoB]]) {
-        n.addEventListener("pointerenter", (ev) => mostrarGlobo(g.html(dato), ev.clientX, ev.clientY));
-        n.addEventListener("pointermove", (ev) => mostrarGlobo(g.html(dato), ev.clientX, ev.clientY));
+        n.addEventListener("pointerenter", (ev) => mostrarGlobo(g.html(dato), ev.clientX, ev.clientY, n));
+        n.addEventListener("pointermove", (ev) => mostrarGlobo(g.html(dato), ev.clientX, ev.clientY, n));
         n.addEventListener("pointerleave", ocultarGlobo);
       }
     }
@@ -98,7 +98,7 @@ export function mosaicoTriangulos(valores, {ancho, a, b, escala, colorA = null, 
       const rA = g.renglones(datoA), rB = g.renglones(datoB);
       nodo.setAttribute("role", "img");
       nodo.setAttribute("aria-label", `${e.nombre}: ${nombreA}, ${rA.cifra}; ${nombreB}, ${rB.cifra}${m?.texto ? `; ${m.texto}` : ""}`);
-      nodo.addEventListener("focus", () => { const r = nodo.getBoundingClientRect(); mostrarGlobo(g.html(datoB), r.right - 6, r.bottom - 6); });
+      nodo.addEventListener("focus", () => { if (!nodo.matches(":focus-visible")) return; const r = nodo.getBoundingClientRect(); mostrarGlobo(g.html(datoB), r.right - 6, r.bottom - 6, nodo); });
       nodo.addEventListener("blur", ocultarGlobo);
     }
     return nodo;

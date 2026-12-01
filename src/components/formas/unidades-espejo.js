@@ -138,11 +138,11 @@ export function unidadesEspejo(datos, {ancho, categoria, lado, valor, lados, cat
       const r = g.renglones(dato);
       nodo.setAttribute("role", "img");
       nodo.setAttribute("aria-label", textoGlobo(r));
-      const abrir = (x, y) => mostrarGlobo(g.html(dato), x, y);
+      const abrir = (x, y) => mostrarGlobo(g.html(dato), x, y, nodo);
       nodo.addEventListener("pointerenter", (e) => abrir(e.clientX, e.clientY));
       nodo.addEventListener("pointermove", (e) => abrir(e.clientX, e.clientY));
       nodo.addEventListener("pointerleave", ocultarGlobo);
-      nodo.addEventListener("focus", () => { const c = nodo.getBoundingClientRect(); abrir(c.left + c.width / 2, c.top + c.height / 2); });
+      nodo.addEventListener("focus", () => { if (!nodo.matches(":focus-visible")) return; const c = nodo.getBoundingClientRect(); abrir(c.left + c.width / 2, c.top + c.height / 2); });
       nodo.addEventListener("blur", ocultarGlobo);
     }
     return nodo;

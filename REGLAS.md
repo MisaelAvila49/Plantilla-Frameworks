@@ -599,6 +599,15 @@ Incorrecto, y por qué:
 
 **R156. Un superlativo temporal se comprueba con la serie completa y su ventana de comparabilidad,** y la diferencia tiene que superar el error de medición. De lo contrario, lo correcto es “empata con”.
 
+**R189. Las bases crudas viven en `Datos-INEGI`, nunca en el repositorio.** Los microdatos (CSV o DBF del INEGI y de otras fuentes) están una sola vez en la carpeta compartida `D:\IMPORTANTE\SocialDataIbero\Datos-INEGI`, convertidos a parquet sin pérdida y verificados celda por celda (su `README.md` explica cómo). Un proyecto no copia bases a `data-raw/`, `src/data/raw/` ni a ninguna carpeta propia: sus scripts de datos las leen con el kit `scripts/datos_inegi/`, que devuelve exactamente lo mismo que leer el archivo original:
+
+- `di.leer_csv(tabla, **opciones)` en lugar de `pd.read_csv(<csv>, **opciones)`;
+- `di.duck(tabla)` en lugar de `read_csv('<csv>', all_varchar=true, header=true)` en DuckDB;
+- `di.leer_dbf(tabla)` en lugar de `DBF(<dbf>, encoding="latin-1")`;
+- `di.csv_original(tabla)` para lectores que necesitan el archivo tal cual (R, `read_csv_auto`).
+
+Cada tabla que use el proyecto se agrega a su manifiesto con `python D:\IMPORTANTE\SocialDataIbero\Datos-INEGI\_herramientas\instalar_kit.py <proyecto> <programa/edición>`; si la base todavía no está en `Datos-INEGI`, primero se convierte allá con `_herramientas/convertir.py` y se registra en el manifiesto general. Quien clone el repositorio regenera las bases con `python scripts/datos_inegi/obtener_datos.py`, que baja el zip oficial y exige el mismo SHA-256 con que se hizo el análisis. El build de GitHub Pages no corre loaders sobre bases crudas: lee los resultados versionados en `src/data/` (R154). Al cambiar una lectura existente al kit se prueba con `_herramientas/equivalencia.py` que devuelve lo mismo que antes. *Por qué:* cada proyecto guardaba su propia copia de ENIGH, ENADIS o el Censo; en diciembre de 2026 había 27 GB de bases repetidas en el disco, que en parquet ocupan 2.2 GB, y un CSV dañado de 5.37 GB había pasado meses sin que nadie lo notara.
+
 ---
 
 ## 11. Descargas

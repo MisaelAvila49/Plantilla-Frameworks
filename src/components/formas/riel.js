@@ -152,7 +152,7 @@ export function riel(datos, {ancho, unidad, corte, valor, cortes = null, dominio
     if (g) {
       fila.setAttribute("role", "img");
       fila.setAttribute("aria-label", `${String(r.unidad)}: ${r.filas.map((d) => `${nombreCorte(corte(d))}, ${formato(valor(d))}`).join("; ")}`);
-      fila.addEventListener("focus", () => { const c = fila.getBoundingClientRect(); mostrarGlobo(g.html({...r.ultimo, _resumen: r}), c.left + Math.min(c.width - 40, punta.x), c.top + (punta.y - top)); });
+      fila.addEventListener("focus", () => { if (!fila.matches(":focus-visible")) return; const c = fila.getBoundingClientRect(); mostrarGlobo(g.html({...r.ultimo, _resumen: r}), c.left + Math.min(c.width - 40, punta.x), c.top + (punta.y - top), fila); });
       fila.addEventListener("blur", ocultarGlobo);
     }
     return fila;

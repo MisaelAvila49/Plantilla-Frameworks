@@ -18,12 +18,12 @@ import {P} from "../paleta.js";
 // al salir, al perder el foco o con Escape.
 export function globoCelda(nodo, g, dato) {
   if (!g) return nodo;
-  const abrir = (x, y) => mostrarGlobo(g.html(dato), x, y);
+  const abrir = (x, y) => mostrarGlobo(g.html(dato), x, y, nodo);
   nodo.classList.add("marca-viva");
   nodo.addEventListener("pointerenter", (e) => abrir(e.clientX, e.clientY));
   nodo.addEventListener("pointermove", (e) => abrir(e.clientX, e.clientY));
   nodo.addEventListener("pointerleave", ocultarGlobo);
-  nodo.addEventListener("focus", () => {
+  nodo.addEventListener("focus", () => { if (!nodo.matches(":focus-visible")) return; 
     const r = nodo.getBoundingClientRect();
     abrir(r.left + Math.min(r.width / 2, 180), r.top + r.height / 2);
   });

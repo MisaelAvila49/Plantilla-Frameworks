@@ -21,7 +21,7 @@ de 2026 y dice dónde está el detalle. Se lee completo antes de escribir códig
 
 ## 2. Qué leer, en este orden
 
-1. `REGLAS.md`: todas las reglas numeradas (R1 a R185 y la tabla «Reglas que cambiaron»). Manda sobre
+1. `REGLAS.md`: todas las reglas numeradas (R1 a R189 y la tabla «Reglas que cambiaron»). Manda sobre
    cualquier costumbre de otro proyecto.
 2. `README.md`: cómo correr, verificar, empezar un libro, dónde está cada cosa.
 3. `docs/datos.md`: contrato de datos (esquema largo num/den/casos/ee, error por linearización de
@@ -33,6 +33,12 @@ de 2026 y dice dónde está el detalle. Se lee completo antes de escribir códig
    `CLAUDE.md` del usuario: el porqué de cada regla.
 
 ## 3. Decisiones que más se olvidan
+
+- **Bases crudas**: nunca dentro del repositorio. Viven en `D:\IMPORTANTE\SocialDataIbero\Datos-INEGI`
+  (parquet verificado) y se leen con el kit `scripts/datos_inegi/` (`leer_csv`, `duck`, `leer_dbf`),
+  que devuelve lo mismo que el archivo original. Las tablas del proyecto se registran con
+  `Datos-INEGI\_herramientas\instalar_kit.py` y quien clone el repo las baja con
+  `scripts/datos_inegi/obtener_datos.py` (R189).
 
 - **Portada**: hero con texto a la izquierda y libro claro en perspectiva a la derecha; la tapa lleva
   una ILUSTRACIÓN del tema con licencia (opción `imagen` de `portada()`), nunca un dibujo de datos
