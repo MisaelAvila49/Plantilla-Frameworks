@@ -1,0 +1,56 @@
+/* ==========================================================================
+   Estilos de las formas adaptadas de visualizadores de referencia que agrega
+   el agente N: hilos en espejo (Federica Fragapane), carriles (Marco
+   Hernández) y árbol con grosor (Fernando Baptista), en
+   src/components/formas/hilos-espejo.js, carriles.js y arbol-grosor.js.
+
+   Como src/estilo.css, esta hoja no escribe ningún color: usa las variables
+   que genera src/components/paleta.js. Las formas se dibujan completas sin
+   ella; aquí van el acomodo de las leyendas, el realce al pasar o enfocar y
+   la entrada (UNA vez y solo de opacidad; quieta con movimiento reducido).
+
+   Se enlaza desde la página que usa estas formas con
+     <link rel="stylesheet" href="../formas-autores-n.css">
+   ========================================================================== */
+
+/* ------------------------------------------------------ leyendas comunes */
+:is(.he-leyendas, .ca-leyendas, .ag-leyendas) {
+  display: flex; flex-wrap: wrap; align-items: center; gap: 0.5rem 1.6rem;
+  max-width: 100%; margin-bottom: 0.6rem; font: 0.84rem/1.35 var(--sans-serif); color: var(--tinta-2);
+}
+:is(.he-clave, .ca-clave, .ag-clave) { display: inline-flex; align-items: center; gap: 0.55rem; }
+:is(.he-clave, .ca-clave, .ag-clave) svg { overflow: visible; flex: none; }
+/* En un teléfono el texto de la clave baja bajo su muestra en vez de
+   quedar en una columna de una palabra. */
+:is(.he-clave, .ag-clave) { flex-wrap: wrap; }
+:is(.he-clave, .ag-clave) > span { flex: 1 1 12rem; min-width: 0; }
+.ca-leyendas .leyenda-items { margin: 0; }
+
+/* ------------------------------------------------------ hilos en espejo */
+.he-leyendas b { font-weight: 700; color: var(--tinta); }
+.he-leyendas b::before { content: ""; display: inline-block; width: 0.7em; height: 0.18em; margin: 0 0.35em 0.2em 0; vertical-align: middle; background: var(--c); }
+svg.hilos-espejo { display: block; overflow: visible; }
+svg.hilos-espejo .marca-viva { outline: none; }
+svg.hilos-espejo .he-haz:is(:hover, :focus-visible) .he-zona { stroke: var(--tinta); stroke-width: 1px; stroke-dasharray: 3 2; }
+svg.hilos-espejo .he-saldo:is(:hover, :focus-visible) circle:first-child { stroke: var(--tinta); stroke-width: 1.4px; }
+
+/* ------------------------------------------------------------- carriles */
+svg.carriles { display: block; overflow: visible; }
+svg.carriles .marca-viva { outline: none; }
+svg.carriles .ca-punto:is(:hover, :focus-visible) circle { r: 5px; stroke-width: 2.4px; }
+svg.carriles .ca-punto:focus-visible rect { stroke: var(--tinta); stroke-width: 1px; }
+
+/* ------------------------------------------------------- árbol con grosor */
+svg.arbol-grosor { display: block; overflow: visible; }
+svg.arbol-grosor .marca-viva { outline: none; }
+svg.arbol-grosor .ag-rama:is(:hover, :focus-visible) .ag-hueco { stroke: var(--tinta); stroke-width: 1px; stroke-dasharray: 3 2; }
+
+/* ----------------------------------------------------------- la entrada */
+@keyframes an-aparecer { from { opacity: 0; } to { opacity: 1; } }
+.seccion-cuerpo.en-vista:not(.animada) :is(.he-glifo, .ag-rama) {
+  animation: an-aparecer 0.45s ease both; animation-delay: calc(0.05s + var(--i, 0) * 25ms);
+}
+.seccion-cuerpo.en-vista:not(.animada) svg.carriles { animation: an-aparecer 0.5s ease both; }
+@media (prefers-reduced-motion: reduce) {
+  .seccion-cuerpo.en-vista:not(.animada) :is(.he-glifo, .ag-rama, svg.carriles) { animation: none; }
+}

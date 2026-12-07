@@ -27,6 +27,7 @@ toc: true
 
 <ol class="referencias">
   <li id="muestra-2026">Social Data IBERO. (2026). <em>Datos de muestra de la Plantilla de libro de datos</em> [Conjunto de datos sintéticos generado con semilla fija]. Universidad Iberoamericana. Archivo <code>scripts/generar_muestra.mjs</code>.</li>
+  <li id="world-atlas">Bostock, M. (2020). <em>world-atlas</em> (versión 2.0.2) [Geometrías TopoJSON de los países del mundo a escala 1:110 millones, derivadas de Natural Earth; licencia ISC]. https://github.com/topojson/world-atlas</li>
 </ol>
 
 ## Créditos

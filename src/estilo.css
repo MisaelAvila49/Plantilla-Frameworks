@@ -110,6 +110,19 @@ body {
 .boton-tema-icono svg { display: block; width: 1rem; height: 1rem; }
 
 #observablehq-footer { max-width: none; color: var(--tinta-2); }
+/* El índice de la derecha es fijo: el pie le deja el mismo hueco que Framework le deja a main,
+   con sus mismos cortes, o la raya y los textos del pie le pasan por debajo. */
+@media (min-width: calc(640px + 5rem + 192px)) {
+  #observablehq-toc ~ #observablehq-footer { padding-right: calc(192px + 1rem); }
+}
+@media (min-width: calc(640px + 6rem + 272px)) {
+  #observablehq-sidebar-toggle:checked ~ #observablehq-center #observablehq-toc ~ #observablehq-footer,
+  #observablehq-sidebar-toggle:indeterminate ~ #observablehq-center #observablehq-toc ~ #observablehq-footer { padding-right: 0; }
+}
+@media (min-width: calc(640px + 7rem + 272px + 192px)) {
+  #observablehq-sidebar-toggle:checked ~ #observablehq-center #observablehq-toc ~ #observablehq-footer,
+  #observablehq-sidebar-toggle:indeterminate ~ #observablehq-center #observablehq-toc ~ #observablehq-footer { padding-right: calc(192px + 1rem); }
+}
 /* Framework escribe estos rótulos en inglés desde su hoja. */
 #observablehq-footer nav a[rel="prev"]::before { content: "Página anterior"; }
 #observablehq-footer nav a[rel="next"]::before { content: "Página siguiente"; }

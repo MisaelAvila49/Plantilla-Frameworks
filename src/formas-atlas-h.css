@@ -1,0 +1,39 @@
+/* ==========================================================================
+   Estilos de las formas adaptadas del Atlante geopolitico dell'acqua que
+   agrega el agente H: globo terráqueo y árbol de abanicos
+   (src/components/formas/globo-terraqueo.js y arbol-abanicos.js).
+
+   Como src/estilo.css, esta hoja no escribe ningún color: usa las variables
+   que genera src/components/paleta.js. Las formas se dibujan completas sin
+   ella; aquí van el acomodo de las leyendas, el realce al pasar o enfocar y
+   la entrada (UNA vez y solo de opacidad; quieta con movimiento reducido).
+
+   Se enlaza desde la página que usa estas formas con
+     <link rel="stylesheet" href="../formas-atlas-h.css">
+   ========================================================================== */
+
+/* ---------------------------------------------------------- el globo */
+.gt-leyendas { display: flex; flex-wrap: wrap; align-items: center; gap: 0.5rem 1.6rem; max-width: 100%; margin-bottom: 0.5rem; }
+.gt-leyendas .leyenda-continua { margin: 0; }
+.gt-claves { gap: 0.3rem 1rem; }
+svg.globo-terraqueo { display: block; }
+svg.globo-terraqueo .marca-viva { cursor: default; outline: none; }
+svg.globo-terraqueo .gt-realce { pointer-events: none; }
+
+/* ------------------------------------------------- el árbol de abanicos */
+.aa-leyendas { display: flex; flex-wrap: wrap; align-items: center; gap: 0.5rem 1.6rem; margin-bottom: 0.5rem; font: 0.84rem var(--sans-serif); color: var(--tinta-2); }
+.aa-clave { display: inline-flex; align-items: center; gap: 0.5rem; }
+.aa-clave svg { overflow: visible; flex: none; }
+svg.arbol-abanicos { display: block; overflow: visible; }
+svg.arbol-abanicos .marca-viva { outline: none; }
+svg.arbol-abanicos .aa-abanico.marca-viva:is(:hover, :focus-visible) .aa-silueta { stroke: var(--tinta); stroke-width: 1.4px; stroke-dasharray: 3 2; }
+svg.arbol-abanicos .aa-abanico.marca-viva:focus-visible .aa-hueco { stroke: var(--tinta); stroke-width: 1px; }
+
+/* ---------------------------------------------------------- la entrada */
+@keyframes ah-aparecer { from { opacity: 0; } to { opacity: 1; } }
+.seccion-cuerpo.en-vista:not(.animada) :is(svg.globo-terraqueo, .aa-abanico) {
+  animation: ah-aparecer 0.45s ease both; animation-delay: calc(0.05s + var(--i, 0) * 40ms);
+}
+@media (prefers-reduced-motion: reduce) {
+  .seccion-cuerpo.en-vista:not(.animada) :is(svg.globo-terraqueo, .aa-abanico) { animation: none; }
+}

@@ -1,0 +1,48 @@
+/* ==========================================================================
+   Estilos de las formas adaptadas del Atlante geopolitico dell'acqua que
+   agrega el agente G: ficha con glifo de cuatro canales y rayos desde un
+   círculo (src/components/formas/ficha-glifo.js y rayos-circulo.js).
+
+   Como src/estilo.css, esta hoja no escribe ningún color: usa las variables
+   que genera src/components/paleta.js. Las formas se dibujan completas sin
+   ella; aquí van la rejilla de fichas, el acomodo de las leyendas, el realce
+   al pasar o enfocar y la entrada (UNA vez y solo de opacidad, R167).
+
+   Se enlaza desde la página que usa estas formas con
+     <link rel="stylesheet" href="../formas-atlas-g.css">
+   ========================================================================== */
+
+/* ------------------------------------------------------- ficha con glifo */
+.fg-leyenda { display: flex; flex-wrap: wrap; align-items: center; gap: 0.4rem 1.6rem; margin-bottom: 0.8rem; }
+.fg-leyenda .fg-ejemplo { flex: 0 0 auto; }
+.fg-claves { flex: 1 1 18rem; max-width: 38rem; margin: 0; padding-left: 1.4rem; font: 0.86rem/1.4 var(--sans-serif); color: var(--tinta-2); }
+.fg-claves li { margin: 0.15rem 0; }
+.fg-claves li::marker { font-weight: 700; color: var(--tinta); }
+.fg-claves .fg-extra { list-style: none; margin-left: -1.4rem; font-size: 0.82rem; }
+.fg-claves .fg-extra strong { color: var(--tinta); }
+.fg-rejilla { display: grid; grid-template-columns: repeat(var(--fg-columnas), var(--fg-ancho)); gap: 0.4rem 12px; justify-content: start; }
+.fg-celda { line-height: 0; }
+
+/* El contorno va en la pieza de fondo del canal enfocado. */
+g.fg-canal.marca-viva:is(:hover, :focus-visible) .fg-fondo { stroke: var(--tinta); stroke-width: 2px; }
+g.fg-canal.marca-viva[data-canal="rayos"]:is(:hover, :focus-visible) line { stroke-width: 2px; }
+
+/* --------------------------------------------------- rayos desde un círculo */
+.rc-leyenda { display: flex; flex-wrap: wrap; align-items: flex-end; gap: 0.5rem 1.6rem; margin-bottom: 0.4rem; font: 0.86rem/1.35 var(--sans-serif); color: var(--tinta-2); }
+.rc-leyenda svg { overflow: visible; flex: 0 0 auto; }
+.rc-leyenda p { margin: 0; max-width: 30rem; }
+.rc-leyenda strong { color: var(--tinta); }
+.rc-svg { display: block; max-width: 100%; height: auto; overflow: visible; }
+g.rc-marca.marca-viva:is(:hover, :focus-visible) .rc-circulo { stroke: var(--tinta); stroke-width: 2px; }
+g.rc-marca.marca-viva:is(:hover, :focus-visible) .rc-rayo { stroke-width: 4px; }
+g.rc-marca.marca-viva:is(:hover, :focus-visible) .rc-nombre { text-decoration: underline; }
+.rc-svg:has(.rc-marca:is(:hover, :focus-visible)) .rc-marca:not(:hover, :focus-visible) { opacity: 0.45; }
+
+/* ---------------------------------------------------------- la entrada */
+@keyframes fg-aparecer { from { opacity: 0; } to { opacity: 1; } }
+.seccion-cuerpo.en-vista:not(.animada) :is(.fg-celda, .rc-marca) { animation: fg-aparecer 0.4s ease both; }
+@media (prefers-reduced-motion: reduce) {
+  .seccion-cuerpo.en-vista:not(.animada) :is(.fg-celda, .rc-marca) { animation: none; }
+  .rc-svg .rc-marca { transition: none; }
+}
+.rc-svg .rc-marca { transition: opacity 0.15s ease; }

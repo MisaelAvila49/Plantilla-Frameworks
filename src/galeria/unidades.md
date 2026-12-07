@@ -508,3 +508,227 @@ import {margen} from "../components/formato.js";
   }));
 }
 ```
+
+---
+
+<link rel="stylesheet" href="../formas-atlas-f.css">
+
+```js
+import {abanicoLineas} from "../components/formas/abanico-lineas.js";
+// Proporciones por entidad y sexo de la muestra del agente F
+// (scripts/muestra_atlas_f.mjs): población de 6 años o más que usa internet y
+// población de 5 años o más con discapacidad (el total, de atlas_c_entidades.csv).
+const proporcionesF = (await FileAttachment("../data/muestra/atlas_f_proporciones.csv").csv()).map((r) => ({
+  tipo: r.tipo, cve: String(r.cve_ent).padStart(2, "0"), entidad: r.entidad, region: r.region, indicador: r.indicador, sexo: r.sexo,
+  num: +r.num, den: +r.den, pct: r.pct === "" ? null : +r.pct, ee: r.ee === "" ? null : +r.ee, casos: +r.casos,
+}));
+```
+
+<h2 id="abanico-lineas" class="toc-anchor">Cuántos de cada 100, entidad por entidad</h2>
+
+```js
+{
+  // Escala FIJA de cada medida: cuánto vale una línea y qué llena el cuarto
+  // de círculo. El uso de internet va de 56 a 92 % por entidad: una línea
+  // cada 5 puntos y el cuarto es 100 %. La discapacidad va de 3.6 a 7.4 %:
+  // cada línea vale 0.5 puntos y el cuarto completo es 10 %. Más líneas se
+  // funden en una mancha a este tamaño.
+  const MEDIDAS_L = {
+    internet: {texto: "Usa internet", universo: "Población de 6 años o más", anio: 2024, paso: 5, tope: 100, referencias: [25, 50, 75], textoPaso: "5 puntos porcentuales"},
+    discapacidad: {texto: "Tiene alguna discapacidad", universo: "Población de 5 años o más", anio: 2020, paso: 0.5, tope: 10, referencias: [2.5, 5, 7.5], textoPaso: "0.5 puntos porcentuales"},
+  };
+  const colorSexoL = categorias(["Mujeres", "Hombres"]);
+  const filtros = panel({grupos: [
+    {leyenda: "Qué se mide", campos: [campo({id: "indicador", rotulo: "Medida", inicial: "internet", opciones: Object.entries(MEDIDAS_L).map(([valor, m]) => ({valor, texto: m.texto}))})]},
+    {leyenda: "Dónde", campos: [campo({id: "region", rotulo: "Región", inicial: "todas", opciones: [{valor: "todas", texto: "Todas las regiones"}, ...REGIONES]})]},
+    {leyenda: "Entre quiénes", campos: [campo({id: "comparar", rotulo: "Mujeres y hombres", inicial: "no", opciones: [{valor: "no", texto: "Juntos"}, {valor: "si", texto: "Comparar, uno de cada lado"}]})]},
+  ]});
+  display(analisis({
+    id: "abanico-lineas", numero: 9, titulo: "Cuántos de cada 100, entidad por entidad", panel: filtros, metodo: "m-indicador", verifica: VERIFICA_MUESTRA, alto: reservar([3516, 1980, 1370]),
+    entrada: "Forma experimental (P8): el abanico se abre más donde la proporción es mayor, una línea por cada tramo fijo de la escala.",
+    explica: ["Cada abanico es una entidad, con el país primero y las demás de la proporción más alta a la más baja. El cuarto de círculo punteado es el 100 % y el abanico rojo se abre hasta la proporción de la entidad: si 80 de cada 100 personas usan internet, cubre cuatro quintas partes del cuarto. Las marquitas sobre el arco señalan 25, 50 y 75 %.",
+      "Las líneas son una regla dentro del abanico: cada una suma 5 puntos porcentuales (0.5 en discapacidad), así que 80 % son 16 líneas. El borde grueso marca la cifra exacta, que va escrita junto a él; el margen de error está en el globo y en la tabla. El largo de las líneas no mide nada: todas miden lo mismo.",
+      "Al comparar mujeres y hombres, los dos abanicos comparten el punto de salida: el de las mujeres se abre hacia la izquierda y el de los hombres hacia la derecha."],
+    dibujar: ({v, ancho}) => {
+      const m = MEDIDAS_L[v.indicador], comparar = v.comparar === "si";
+      const enRegionL = (r) => r.tipo === "pais" || v.region === "todas" || r.region === v.region;
+      const filas = proporcionesF.filter((r) => r.indicador === v.indicador && enRegionL(r) && (comparar ? r.sexo !== "Total" : r.sexo === "Total"));
+      const totales = proporcionesF.filter((r) => r.indicador === v.indicador && enRegionL(r) && r.sexo === "Total");
+      const orden = ["00", ...d3.sort(totales.filter((r) => r.tipo !== "pais"), (r) => -(r.pct ?? -1)).map((r) => r.cve)];
+      const g = globo({
+        marca: (d) => d._nombre, grupo: (d) => d._grupo ?? "Mujeres y hombres", color: (d) => (d._grupo ? colorSexoL(d._grupo) : P.tonoTexto),
+        valor: (d) => d._valor, formato: "pct", ee: (d) => d.ee,
+        personas: (d) => d.num, universo: (d) => d.den, unidad: (d) => (d._grupo ? d._grupo.toLowerCase() : "habitantes"),
+        precision: (d) => ({valor: d.pct, ee: d.ee, casos: d.casos}),
+      });
+      const porLugar = d3.group(filas, (r) => r.cve);
+      return {
+        figura: {
+          titulo: `${m.universo} que ${v.indicador === "internet" ? "usa internet" : "tiene alguna discapacidad"}, por entidad`,
+          subtitulo: `${m.universo} · ${v.region === "todas" ? "todas las entidades" : `región ${v.region}`} · ${comparar ? "mujeres a la izquierda y hombres a la derecha" : "mujeres y hombres juntos"} · cada línea, ${m.textoPaso} · ${m.anio} · de mayor a menor`,
+          sello: MUESTRA,
+          pie: `Datos de muestra de la Plantilla · cada abanico es una entidad y cada línea, ${m.textoPaso}; el cuarto de círculo gris completo es ${m.tope} %.`,
+          cuerpo: abanicoLineas(filas, {ancho, unidad: (d) => d.cve, nombre: (d) => d.entidad, valor: (d) => d.pct, orden, paso: m.paso, tope: m.tope, referencias: m.referencias,
+            formato: (x) => pct(x), formatoReferencia: (x) => `${x} %`, textoPaso: m.textoPaso,
+            espejo: comparar ? {grupo: (d) => d.sexo, grupos: ["Mujeres", "Hombres"], color: colorSexoL} : null, globo: g}),
+        },
+        tabla: {filas: orden.flatMap((cve) => d3.sort(porLugar.get(cve) ?? [], (r) => r.sexo)), columnas: [
+          {titulo: "Lugar", valor: (d) => d.entidad, texto: true},
+          ...(comparar ? [{titulo: "Sexo", valor: (d) => d.sexo, texto: true}] : []),
+          {titulo: "Porcentaje", valor: (d) => d.pct, formato: "pct"},
+          {titulo: "Margen (95 %)", valor: (d) => d.ee, formato: (x) => margen(x)},
+          {titulo: "Líneas dibujadas", valor: (d) => Math.min(Math.round(m.tope / m.paso), Math.round(d.pct / m.paso)), formato: "conteo"},
+          {titulo: "Personas que cumplen", valor: (d) => d.num, formato: "conteo"},
+          {titulo: m.universo, valor: (d) => d.den, formato: "conteo"},
+          {titulo: "Casos en la muestra", valor: (d) => d.casos, formato: "conteo"},
+        ]},
+      };
+    },
+  }));
+}
+```
+
+---
+
+```js
+import {ruedaIsotipos, repartir} from "../components/formas/rueda-isotipos.js";
+// Tres categorías que suman cien, de la muestra del agente F
+// (scripts/muestra_atlas_f.mjs): hogares según si disponen de internet y
+// mujeres de 15 años o más según si vivieron algún tipo de violencia, por
+// edición, grupo y región.
+const ruedaF = (await FileAttachment("../data/muestra/atlas_f_rueda.csv").csv()).map((r) => ({
+  indicador: r.indicador, edicion: +r.edicion, grupo: r.grupo, region: r.region, categoria: r.categoria, orden: +r.orden,
+  num: +r.num, den: +r.den, pct: r.pct === "" ? null : +r.pct, ee: r.ee === "" ? null : +r.ee, casos: +r.casos,
+}));
+```
+
+<h2 id="rueda-isotipos" class="toc-anchor">De cada 100, en una rueda</h2>
+
+```js
+{
+  // Cada medida declara su figura, su universo y sus dos categorías con
+  // color (en el orden de los tonos de identidad de paleta.js); la tercera,
+  // «No especificado», va en gris.
+  const MEDIDAS_R = {
+    internet: {texto: "Internet en el hogar", figura: "casa", unidad: "hogares", deLos: "de los hogares", universo: "Hogares", categorias: ["Con internet", "Sin internet"]},
+    violencia: {texto: "Violencia contra las mujeres", figura: "persona", unidad: "mujeres", deLos: "de las mujeres", universo: "Mujeres de 15 años o más", categorias: ["Vivió algún tipo de violencia", "No vivió violencia"]},
+  };
+  const deMedida = (v) => ruedaF.filter((r) => r.indicador === v.indicador);
+  const filtros = panel({grupos: [
+    {leyenda: "Qué se mide", campos: [campo({id: "indicador", rotulo: "Medida", inicial: "internet", opciones: Object.entries(MEDIDAS_R).map(([valor, m]) => ({valor, texto: m.texto}))})]},
+    {leyenda: "Cuándo", campos: [campo({id: "edicion", rotulo: "Edición", inicial: 2024, opciones: (v) => [...new Set(deMedida(v).map((r) => r.edicion))].sort((a, b) => b - a)})]},
+    {leyenda: "Dónde", campos: [campo({id: "region", rotulo: "Región", inicial: "Todo el país", opciones: ["Todo el país", ...REGIONES]})]},
+    {leyenda: "Entre quiénes", campos: [campo({id: "grupo", rotulo: "Grupo", inicial: "Todos los hogares", opciones: (v) => [...new Set(deMedida(v).map((r) => r.grupo))]})]},
+  ]});
+  display(analisis({
+    id: "rueda-isotipos", numero: 10, titulo: "De cada 100, en una rueda", panel: filtros, metodo: "m-unidades", verifica: VERIFICA_MUESTRA, alto: reservar([1493, 1190, 1065]),
+    entrada: "Forma experimental (P8): cien figuras, una por cada 1 %, acomodadas en anillos alrededor de un centro.",
+    explica: ["La rueda tiene cien figuras y cada una vale 1 %. Las figuras de una misma categoría van juntas, desde el anillo de adentro hacia afuera y en el sentido de las manecillas del reloj desde arriba. Si 72 de cada 100 hogares tienen internet, hay 72 casas del primer color: llenan los dos anillos de adentro y parte del tercero. Las de «No especificado» quedan al final, en gris.",
+      "Los anillos y el ángulo solo acomodan las figuras: lo que mide es cuántas hay de cada color. Las figuras se redondean para que siempre sumen cien; la cifra exacta de cada categoría está en la leyenda, en el globo y en la tabla."],
+    dibujar: ({v, ancho}) => {
+      const m = MEDIDAS_R[v.indicador];
+      const filas = d3.sort(ruedaF.filter((r) => r.indicador === v.indicador && r.edicion === v.edicion && r.grupo === v.grupo && r.region === v.region), (r) => r.orden);
+      const color = categorias(m.categorias);
+      // Las mismas figuras que dibuja la rueda (mayor residuo: suman 100).
+      const figuras = repartir(filas.map((r) => r.pct));
+      const g = globo({
+        grupo: (d) => d._categoria, color: (d) => d._color,
+        valor: (d) => d.pct, formato: "pct", ee: (d) => d.ee,
+        personas: (d) => d.num, universo: (d) => d.den, unidad: m.unidad,
+        precision: (d) => ({valor: d.pct, ee: d.ee, casos: d.casos}),
+      });
+      return {
+        figura: {
+          titulo: `${m.universo} según ${v.indicador === "internet" ? "si disponen de internet" : "si vivieron algún tipo de violencia a lo largo de su vida"}, de cada 100`,
+          subtitulo: `${v.grupo} · ${v.region === "Todo el país" ? "todo el país" : `región ${v.region}`} · ${v.edicion}`,
+          sello: MUESTRA,
+          pie: `Datos de muestra de la Plantilla · cada figura es 1 % ${m.deLos}; las de cada categoría van juntas desde el centro y las no especificadas, en gris.`,
+          cuerpo: ruedaIsotipos(filas, {ancho, categoria: (d) => d.categoria, valor: (d) => d.pct, color, figura: m.figura, textoFigura: `1 % ${m.deLos}`, globo: g}),
+        },
+        tabla: {filas, columnas: [
+          {titulo: "Categoría", valor: (d) => d.categoria, texto: true},
+          {titulo: "Figuras de cada 100", valor: (d) => figuras[filas.indexOf(d)], formato: "conteo"},
+          {titulo: "Porcentaje", valor: (d) => d.pct, formato: "pct"},
+          {titulo: "Margen (95 %)", valor: (d) => d.ee, formato: (x) => margen(x)},
+          {titulo: `${m.unidad.replace(/^./, (c) => c.toUpperCase())} en la categoría`, valor: (d) => d.num, formato: "conteo"},
+          {titulo: `Total de ${m.unidad}`, valor: (d) => d.den, formato: "conteo"},
+          {titulo: "Casos en la muestra", valor: (d) => d.casos, formato: "conteo"},
+        ]},
+      };
+    },
+  }));
+}
+```
+
+---
+
+<link rel="stylesheet" href="../formas-autores-p.css">
+
+```js
+import {textoUnidades} from "../components/formas/texto-unidades.js";
+import {numero} from "../components/formato.js";
+// Hablantes de 68 agrupaciones lingüísticas por región y en el país, y
+// cuántos hablan también español (scripts/muestra_atlas_b.mjs).
+const lenguasP = (await FileAttachment("../data/muestra/atlas_b_lenguas.csv").csv()).map((r) => ({
+  region: r.region, lengua: r.lengua, familia: r.familia, hablantes: +r.hablantes, espanol: +r.espanol,
+}));
+```
+
+<h2 id="texto-unidades" class="toc-anchor">Cuántas personas hablan cada lengua indígena</h2>
+
+```js
+{
+  // Una figura = 10,000 hablantes: el náhuatl, la lengua más grande, cabe en
+  // unas 165 figuras y las 68 lenguas del país en unas 730.
+  const POR_T = 10000;
+  // La parte que interesa (solo la lengua indígena) va en el tono de tema y
+  // primero en cada palabra; la otra, en el gris de comparación.
+  const PARTES_T = ["Solo habla la lengua indígena", "Habla también español"];
+  const deRegion = (r) => d3.sort(lenguasP.filter((d) => d.region === r && d.hablantes > 0), (d) => -d.hablantes);
+  const filtros = panel({grupos: [
+    {leyenda: "Dónde y qué se resalta", campos: [
+      campo({id: "region", rotulo: "Región", inicial: "Todo el país", opciones: ["Todo el país", ...REGIONES]}),
+      campo({id: "lengua", rotulo: "Lengua resaltada", inicial: "Náhuatl", opciones: (v) => deRegion(v.region ?? "Todo el país").map((d) => d.lengua)}),
+    ]},
+  ]});
+  display(analisis({
+    id: "texto-unidades", numero: 11, titulo: "Cuántas personas hablan cada lengua indígena", panel: filtros, metodo: "m-unidades", verifica: VERIFICA_MUESTRA, alto: reservar([1309, 724, 539]),
+    entrada: "Forma experimental: cada lengua es una palabra hecha de figuras que se lee como un texto, de la lengua con más hablantes a la que tiene menos.",
+    explica: ["Cada lengua es una «palabra»: su nombre en negritas y, detrás, sus figuras. Cada figura vale 10,000 hablantes, así que una lengua con 50,000 hablantes tiene cinco figuras. Las lenguas van de la que tiene más hablantes a la que tiene menos y fluyen en renglones, como un texto: una lengua grande sigue en el renglón de abajo.",
+      "El color dice qué parte de los hablantes solo habla la lengua indígena (en color, primero en cada palabra) y qué parte habla también español (en gris, después). Lo que no llega a una figura completa se pinta como una parte de la figura sobre su silueta gris, y una lengua con menos de 10,000 hablantes queda como una silueta casi vacía: se dibuja y se nombra aunque no complete una figura. La lengua resaltada lleva una banda detrás.",
+      "El renglón y el lugar en el renglón solo acomodan las palabras: no miden nada. La cifra exacta va junto al nombre de las lenguas con 100,000 hablantes o más, y la de todas, en el globo de cada parte y en la tabla."],
+    dibujar: ({v, ancho}) => {
+      const filas = deRegion(v.region);
+      const partes = [
+        {id: "solo", texto: PARTES_T[0], valor: (d) => Math.max(0, d.hablantes - d.espanol), color: () => P.serie},
+        {id: "espanol", texto: PARTES_T[1], valor: (d) => d.espanol, color: () => P.comparacion},
+      ];
+      const g = globo({
+        marca: (d) => d.lengua, grupo: (d) => d._parte.texto, color: (d) => d._color,
+        valor: (d) => (d._total ? (100 * d._valor) / d._total : null), formato: "pct",
+        personas: (d) => d._valor, universo: (d) => d._total, unidad: "hablantes",
+      });
+      const lugar = v.region === "Todo el país" ? "Todo el país" : `Región ${v.region}`;
+      return {
+        figura: {
+          titulo: "Personas de 3 años o más que hablan cada lengua indígena y cuántas hablan también español",
+          subtitulo: `${lugar} · ${filas.length} lenguas, de la que tiene más hablantes a la que tiene menos · resaltada: ${v.lengua} · Censo 2020`,
+          sello: MUESTRA,
+          pie: "Datos de muestra de la Plantilla · cada palabra es una lengua y cada figura, 10,000 hablantes; en color quienes solo hablan la lengua indígena y en gris quienes hablan también español.",
+          cuerpo: textoUnidades(filas, {ancho: Math.min(ancho, 980), clave: (d) => d.lengua, nombre: (d) => d.lengua, partes, por: POR_T, destacado: v.lengua,
+            textoFigura: "10,000 hablantes", globo: g}),
+        },
+        tabla: {filas, columnas: [
+          {titulo: "Lengua", valor: (d) => d.lengua, texto: true},
+          {titulo: "Familia", valor: (d) => d.familia, texto: true},
+          {titulo: "Hablantes", valor: (d) => d.hablantes, formato: "conteo"},
+          {titulo: "Figuras", valor: (d) => d.hablantes / POR_T, formato: (x) => numero(x, 1)},
+          {titulo: "Hablan también español", valor: (d) => d.espanol, formato: "conteo"},
+          {titulo: "Solo hablan la lengua indígena", valor: (d) => d.hablantes - d.espanol, formato: "conteo"},
+          {titulo: "Parte que solo habla la lengua indígena", valor: (d) => (100 * (d.hablantes - d.espanol)) / d.hablantes, formato: "pct"},
+        ]},
+      };
+    },
+  }));
+}
+```

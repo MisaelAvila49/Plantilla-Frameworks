@@ -1,0 +1,256 @@
+sexo,edad,condicion,tipo,personas,base,ee,casos
+Total,Todas las edades,Con discapacidad,,6164281,125764312,0.014,246571
+Total,Todas las edades,Con limitación,,13615266,125764312,0.021,544611
+Total,Todas las edades,Sin discapacidad ni limitación,,105563426,125764312,0.024,4222537
+Total,Todas las edades,Sin dato,,421339,125764312,0.004,16854
+Total,Todas las edades,Con discapacidad,Caminar o moverse,3035028,6164281,0.149,121401
+Total,Todas las edades,Con limitación,Caminar o moverse,3678714,13615266,0.089,147149
+Total,Todas las edades,Con discapacidad,Ver,2386137,6164281,0.145,95445
+Total,Todas las edades,Con limitación,Ver,7504141,13615266,0.1,300166
+Total,Todas las edades,Con discapacidad,Oír,1358150,6164281,0.124,54326
+Total,Todas las edades,Con limitación,Oír,1849968,13615266,0.069,73999
+Total,Todas las edades,Con discapacidad,Recordar o concentrarse,1142779,6164281,0.116,45711
+Total,Todas las edades,Con limitación,Recordar o concentrarse,2044347,13615266,0.072,81774
+Total,Todas las edades,Con discapacidad,"Bañarse, vestirse o comer",996406,6164281,0.11,39856
+Total,Todas las edades,Con limitación,"Bañarse, vestirse o comer",420616,13615266,0.035,16825
+Total,Todas las edades,Con discapacidad,Hablar o comunicarse,663239,6164281,0.093,26530
+Total,Todas las edades,Con limitación,Hablar o comunicarse,306411,13615266,0.03,12256
+Total,Todas las edades,Con discapacidad,Condición mental,818723,6164281,0.101,32749
+Total,0 a 14 años,Con discapacidad,,466756,31921619,0.016,18670
+Total,0 a 14 años,Con limitación,,1359571,31921619,0.027,54383
+Total,0 a 14 años,Sin discapacidad ni limitación,,29997016,31921619,0.031,1199881
+Total,0 a 14 años,Sin dato,,98276,31921619,0.007,3931
+Total,0 a 14 años,Con discapacidad,Caminar o moverse,82477,466756,0.414,3299
+Total,0 a 14 años,Con limitación,Caminar o moverse,111701,1359571,0.175,4468
+Total,0 a 14 años,Con discapacidad,Ver,97014,466756,0.44,3881
+Total,0 a 14 años,Con limitación,Ver,612187,1359571,0.316,24487
+Total,0 a 14 años,Con discapacidad,Oír,56360,466756,0.354,2254
+Total,0 a 14 años,Con limitación,Oír,82477,1359571,0.152,3299
+Total,0 a 14 años,Con discapacidad,Recordar o concentrarse,115644,466756,0.469,4626
+Total,0 a 14 años,Con limitación,Recordar o concentrarse,213361,1359571,0.231,8534
+Total,0 a 14 años,Con discapacidad,"Bañarse, vestirse o comer",96387,466756,0.439,3855
+Total,0 a 14 años,Con limitación,"Bañarse, vestirse o comer",16512,1359571,0.07,660
+Total,0 a 14 años,Con discapacidad,Hablar o comunicarse,140189,466756,0.498,5608
+Total,0 a 14 años,Con limitación,Hablar o comunicarse,45973,1359571,0.115,1839
+Total,0 a 14 años,Con discapacidad,Condición mental,105474,466756,0.454,4219
+Total,15 a 29 años,Con discapacidad,,655337,31666723,0.019,26213
+Total,15 a 29 años,Con limitación,,1922635,31666723,0.031,76905
+Total,15 a 29 años,Sin discapacidad ni limitación,,28989343,31666723,0.037,1159574
+Total,15 a 29 años,Sin dato,,99408,31666723,0.007,3976
+Total,15 a 29 años,Con discapacidad,Caminar o moverse,139513,655337,0.375,5581
+Total,15 a 29 años,Con limitación,Caminar o moverse,212938,1922635,0.168,8518
+Total,15 a 29 años,Con discapacidad,Ver,188227,655337,0.415,7529
+Total,15 a 29 años,Con limitación,Ver,1054422,1922635,0.266,42177
+Total,15 a 29 años,Con discapacidad,Oír,73523,655337,0.289,2941
+Total,15 a 29 años,Con limitación,Oír,110834,1922635,0.125,4433
+Total,15 a 29 años,Con discapacidad,Recordar o concentrarse,143945,655337,0.379,5758
+Total,15 a 29 años,Con limitación,Recordar o concentrarse,268195,1922635,0.185,10728
+Total,15 a 29 años,Con discapacidad,"Bañarse, vestirse o comer",79265,655337,0.299,3171
+Total,15 a 29 años,Con limitación,"Bañarse, vestirse o comer",30522,1922635,0.067,1221
+Total,15 a 29 años,Con discapacidad,Hablar o comunicarse,121658,655337,0.356,4866
+Total,15 a 29 años,Con limitación,Hablar o comunicarse,58978,1922635,0.092,2359
+Total,15 a 29 años,Con discapacidad,Condición mental,189544,655337,0.415,7582
+Total,30 a 59 años,Con discapacidad,,1969783,47007421,0.022,78791
+Total,30 a 59 años,Con limitación,,5674153,47007421,0.035,226966
+Total,30 a 59 años,Sin discapacidad ni limitación,,39196062,47007421,0.04,1567842
+Total,30 a 59 años,Sin dato,,167423,47007421,0.006,6697
+Total,30 a 59 años,Con discapacidad,Caminar o moverse,866002,1969783,0.262,34640
+Total,30 a 59 años,Con limitación,Caminar o moverse,1235238,5674153,0.128,49410
+Total,30 a 59 años,Con discapacidad,Ver,804168,1969783,0.26,32167
+Total,30 a 59 años,Con limitación,Ver,3532957,5674153,0.151,141318
+Total,30 a 59 años,Con discapacidad,Oír,300480,1969783,0.19,12019
+Total,30 a 59 años,Con limitación,Oír,542078,5674153,0.092,21683
+Total,30 a 59 años,Con discapacidad,Recordar o concentrarse,287240,1969783,0.186,11490
+Total,30 a 59 años,Con limitación,Recordar o concentrarse,692228,5674153,0.102,27689
+Total,30 a 59 años,Con discapacidad,"Bañarse, vestirse o comer",181551,1969783,0.153,7262
+Total,30 a 59 años,Con limitación,"Bañarse, vestirse o comer",115593,5674153,0.044,4624
+Total,30 a 59 años,Con discapacidad,Hablar o comunicarse,160062,1969783,0.144,6402
+Total,30 a 59 años,Con limitación,Hablar o comunicarse,134552,5674153,0.047,5382
+Total,30 a 59 años,Con discapacidad,Condición mental,322194,1969783,0.195,12888
+Total,60 años o más,Con discapacidad,,3072405,15168549,0.077,122896
+Total,60 años o más,Con limitación,,4658907,15168549,0.088,186356
+Total,60 años o más,Sin discapacidad ni limitación,,7381005,15168549,0.095,295240
+Total,60 años o más,Sin dato,,56232,15168549,0.012,2249
+Total,60 años o más,Con discapacidad,Caminar o moverse,1947036,3072405,0.204,77881
+Total,60 años o más,Con limitación,Caminar o moverse,2118837,4658907,0.171,84753
+Total,60 años o más,Con discapacidad,Ver,1296728,3072405,0.209,51869
+Total,60 años o más,Con limitación,Ver,2304575,4658907,0.172,92183
+Total,60 años o más,Con discapacidad,Oír,927787,3072405,0.194,37111
+Total,60 años o más,Con limitación,Oír,1114579,4658907,0.147,44583
+Total,60 años o más,Con discapacidad,Recordar o concentrarse,595950,3072405,0.167,23838
+Total,60 años o más,Con limitación,Recordar o concentrarse,870563,4658907,0.134,34823
+Total,60 años o más,Con discapacidad,"Bañarse, vestirse o comer",639203,3072405,0.172,25568
+Total,60 años o más,Con limitación,"Bañarse, vestirse o comer",257989,4658907,0.079,10320
+Total,60 años o más,Con discapacidad,Hablar o comunicarse,241330,3072405,0.114,9653
+Total,60 años o más,Con limitación,Hablar o comunicarse,66908,4658907,0.041,2676
+Total,60 años o más,Con discapacidad,Condición mental,201511,3072405,0.105,8060
+Mujeres,Todas las edades,Con discapacidad,,3424238,64382311,0.021,136970
+Mujeres,Todas las edades,Con limitación,,7179238,64382311,0.029,287170
+Mujeres,Todas las edades,Sin discapacidad ni limitación,,53554114,64382311,0.035,2142165
+Mujeres,Todas las edades,Sin dato,,224721,64382311,0.005,8989
+Mujeres,Todas las edades,Con discapacidad,Caminar o moverse,1769876,3424238,0.2,70795
+Mujeres,Todas las edades,Con limitación,Caminar o moverse,2038439,7179238,0.125,81538
+Mujeres,Todas las edades,Con discapacidad,Ver,1360992,3424238,0.196,54440
+Mujeres,Todas las edades,Con limitación,Ver,3987234,7179238,0.138,159489
+Mujeres,Todas las edades,Con discapacidad,Oír,723948,3424238,0.164,28958
+Mujeres,Todas las edades,Con limitación,Oír,916108,7179238,0.092,36644
+Mujeres,Todas las edades,Con discapacidad,Recordar o concentrarse,643081,3424238,0.157,25723
+Mujeres,Todas las edades,Con limitación,Recordar o concentrarse,1092010,7179238,0.099,43680
+Mujeres,Todas las edades,Con discapacidad,"Bañarse, vestirse o comer",555963,3424238,0.148,22239
+Mujeres,Todas las edades,Con limitación,"Bañarse, vestirse o comer",210142,7179238,0.047,8406
+Mujeres,Todas las edades,Con discapacidad,Hablar o comunicarse,314233,3424238,0.116,12569
+Mujeres,Todas las edades,Con limitación,Hablar o comunicarse,73695,7179238,0.028,2948
+Mujeres,Todas las edades,Con discapacidad,Condición mental,385584,3424238,0.127,15423
+Mujeres,0 a 14 años,Con discapacidad,,238811,15772076,0.023,9552
+Mujeres,0 a 14 años,Con limitación,,692753,15772076,0.038,27710
+Mujeres,0 a 14 años,Sin discapacidad ni limitación,,14787308,15772076,0.045,591492
+Mujeres,0 a 14 años,Sin dato,,53204,15772076,0.011,2128
+Mujeres,0 a 14 años,Con discapacidad,Caminar o moverse,49527,238811,0.615,1981
+Mujeres,0 a 14 años,Con limitación,Caminar o moverse,65526,692753,0.261,2621
+Mujeres,0 a 14 años,Con discapacidad,Ver,51501,238811,0.624,2060
+Mujeres,0 a 14 años,Con limitación,Ver,306544,692753,0.443,12262
+Mujeres,0 a 14 años,Con discapacidad,Oír,23433,238811,0.451,937
+Mujeres,0 a 14 años,Con limitación,Oír,30926,692753,0.184,1237
+Mujeres,0 a 14 años,Con discapacidad,Recordar o concentrarse,60177,238811,0.659,2407
+Mujeres,0 a 14 años,Con limitación,Recordar o concentrarse,106140,692753,0.321,4246
+Mujeres,0 a 14 años,Con discapacidad,"Bañarse, vestirse o comer",48932,238811,0.613,1957
+Mujeres,0 a 14 años,Con limitación,"Bañarse, vestirse o comer",13178,692753,0.122,527
+Mujeres,0 a 14 años,Con discapacidad,Hablar o comunicarse,67685,238811,0.684,2707
+Mujeres,0 a 14 años,Con limitación,Hablar o comunicarse,11488,692753,0.114,460
+Mujeres,0 a 14 años,Con discapacidad,Condición mental,51005,238811,0.622,2040
+Mujeres,15 a 29 años,Con discapacidad,,339923,16017627,0.027,13597
+Mujeres,15 a 29 años,Con limitación,,986569,16017627,0.045,39463
+Mujeres,15 a 29 años,Sin discapacidad ni limitación,,14641080,16017627,0.052,585643
+Mujeres,15 a 29 años,Sin dato,,50055,16017627,0.01,2002
+Mujeres,15 a 29 años,Con discapacidad,Caminar o moverse,78321,339923,0.536,3133
+Mujeres,15 a 29 años,Con limitación,Caminar o moverse,113215,986569,0.238,4529
+Mujeres,15 a 29 años,Con discapacidad,Ver,104299,339923,0.587,4172
+Mujeres,15 a 29 años,Con limitación,Ver,544826,986569,0.371,21793
+Mujeres,15 a 29 años,Con discapacidad,Oír,31255,339923,0.368,1250
+Mujeres,15 a 29 años,Con limitación,Oír,45108,986569,0.156,1804
+Mujeres,15 a 29 años,Con discapacidad,Recordar o concentrarse,75733,339923,0.529,3029
+Mujeres,15 a 29 años,Con limitación,Recordar o concentrarse,131106,986569,0.253,5244
+Mujeres,15 a 29 años,Con discapacidad,"Bañarse, vestirse o comer",39377,339923,0.407,1575
+Mujeres,15 a 29 años,Con limitación,"Bañarse, vestirse o comer",25503,986569,0.118,1020
+Mujeres,15 a 29 años,Con discapacidad,Hablar o comunicarse,59558,339923,0.484,2382
+Mujeres,15 a 29 años,Con limitación,Hablar o comunicarse,20632,986569,0.107,825
+Mujeres,15 a 29 años,Con discapacidad,Condición mental,89284,339923,0.56,3571
+Mujeres,30 a 59 años,Con discapacidad,,1078060,24472285,0.031,43122
+Mujeres,30 a 59 años,Con limitación,,2982920,24472285,0.049,119317
+Mujeres,30 a 59 años,Sin discapacidad ni limitación,,20318411,24472285,0.056,812736
+Mujeres,30 a 59 años,Sin dato,,92894,24472285,0.009,3716
+Mujeres,30 a 59 años,Con discapacidad,Caminar o moverse,492989,1078060,0.356,19720
+Mujeres,30 a 59 años,Con limitación,Caminar o moverse,700238,2982920,0.182,28010
+Mujeres,30 a 59 años,Con discapacidad,Ver,443802,1078060,0.352,17752
+Mujeres,30 a 59 años,Con limitación,Ver,1888137,2982920,0.207,75525
+Mujeres,30 a 59 años,Con discapacidad,Oír,153823,1078060,0.25,6153
+Mujeres,30 a 59 años,Con limitación,Oír,264367,2982920,0.122,10575
+Mujeres,30 a 59 años,Con discapacidad,Recordar o concentrarse,164520,1078060,0.257,6581
+Mujeres,30 a 59 años,Con limitación,Recordar o concentrarse,375546,2982920,0.142,15022
+Mujeres,30 a 59 años,Con discapacidad,"Bañarse, vestirse o comer",111795,1078060,0.218,4472
+Mujeres,30 a 59 años,Con limitación,"Bañarse, vestirse o comer",38175,2982920,0.048,1527
+Mujeres,30 a 59 años,Con discapacidad,Hablar o comunicarse,69826,1078060,0.176,2793
+Mujeres,30 a 59 años,Con limitación,Hablar o comunicarse,28990,2982920,0.042,1160
+Mujeres,30 a 59 años,Con discapacidad,Condición mental,158931,1078060,0.253,6357
+Mujeres,60 años o más,Con discapacidad,,1767444,8120323,0.107,70698
+Mujeres,60 años o más,Con limitación,,2516996,8120323,0.12,100680
+Mujeres,60 años o más,Sin discapacidad ni limitación,,3807315,8120323,0.13,152293
+Mujeres,60 años o más,Sin dato,,28568,8120323,0.015,1143
+Mujeres,60 años o más,Con discapacidad,Caminar o moverse,1149039,1767444,0.266,45962
+Mujeres,60 años o más,Con limitación,Caminar o moverse,1159460,2516996,0.233,46378
+Mujeres,60 años o más,Con discapacidad,Ver,761390,1767444,0.276,30456
+Mujeres,60 años o más,Con limitación,Ver,1247727,2516996,0.234,49909
+Mujeres,60 años o más,Con discapacidad,Oír,515437,1767444,0.254,20617
+Mujeres,60 años o más,Con limitación,Oír,575707,2516996,0.196,23028
+Mujeres,60 años o más,Con discapacidad,Recordar o concentrarse,342651,1767444,0.221,13706
+Mujeres,60 años o más,Con limitación,Recordar o concentrarse,479218,2516996,0.184,19169
+Mujeres,60 años o más,Con discapacidad,"Bañarse, vestirse o comer",355859,1767444,0.224,14234
+Mujeres,60 años o más,Con limitación,"Bañarse, vestirse o comer",133286,2516996,0.105,5331
+Mujeres,60 años o más,Con discapacidad,Hablar o comunicarse,117164,1767444,0.139,4687
+Mujeres,60 años o más,Con limitación,Hablar o comunicarse,12585,2516996,0.033,503
+Mujeres,60 años o más,Con discapacidad,Condición mental,86364,1767444,0.12,3455
+Hombres,Todas las edades,Con discapacidad,,2740043,61382001,0.02,109602
+Hombres,Todas las edades,Con limitación,,6436028,61382001,0.029,257441
+Hombres,Todas las edades,Sin discapacidad ni limitación,,52009312,61382001,0.034,2080372
+Hombres,Todas las edades,Sin dato,,196618,61382001,0.005,7865
+Hombres,Todas las edades,Con discapacidad,Caminar o moverse,1265152,2740043,0.223,50606
+Hombres,Todas las edades,Con limitación,Caminar o moverse,1640275,6436028,0.127,65611
+Hombres,Todas las edades,Con discapacidad,Ver,1025145,2740043,0.217,41006
+Hombres,Todas las edades,Con limitación,Ver,3516907,6436028,0.146,140676
+Hombres,Todas las edades,Con discapacidad,Oír,634202,2740043,0.189,25368
+Hombres,Todas las edades,Con limitación,Oír,933860,6436028,0.103,37354
+Hombres,Todas las edades,Con discapacidad,Recordar o concentrarse,499698,2740043,0.173,19988
+Hombres,Todas las edades,Con limitación,Recordar o concentrarse,952337,6436028,0.104,38093
+Hombres,Todas las edades,Con discapacidad,"Bañarse, vestirse o comer",440443,2740043,0.165,17618
+Hombres,Todas las edades,Con limitación,"Bañarse, vestirse o comer",210474,6436028,0.052,8419
+Hombres,Todas las edades,Con discapacidad,Hablar o comunicarse,349006,2740043,0.149,13960
+Hombres,Todas las edades,Con limitación,Hablar o comunicarse,232716,6436028,0.055,9309
+Hombres,Todas las edades,Con discapacidad,Condición mental,433139,2740043,0.163,17326
+Hombres,0 a 14 años,Con discapacidad,,227945,16149543,0.022,9118
+Hombres,0 a 14 años,Con limitación,,666818,16149543,0.037,26673
+Hombres,0 a 14 años,Sin discapacidad ni limitación,,15209708,16149543,0.043,608388
+Hombres,0 a 14 años,Sin dato,,45072,16149543,0.01,1803
+Hombres,0 a 14 años,Con discapacidad,Caminar o moverse,32950,227945,0.546,1318
+Hombres,0 a 14 años,Con limitación,Caminar o moverse,46175,666818,0.231,1847
+Hombres,0 a 14 años,Con discapacidad,Ver,45513,227945,0.621,1821
+Hombres,0 a 14 años,Con limitación,Ver,305643,666818,0.453,12226
+Hombres,0 a 14 años,Con discapacidad,Oír,32927,227945,0.546,1317
+Hombres,0 a 14 años,Con limitación,Oír,51551,666818,0.243,2062
+Hombres,0 a 14 años,Con discapacidad,Recordar o concentrarse,55467,227945,0.667,2219
+Hombres,0 a 14 años,Con limitación,Recordar o concentrarse,107221,666818,0.334,4289
+Hombres,0 a 14 años,Con discapacidad,"Bañarse, vestirse o comer",47455,227945,0.631,1898
+Hombres,0 a 14 años,Con limitación,"Bañarse, vestirse o comer",3334,666818,0.064,133
+Hombres,0 a 14 años,Con discapacidad,Hablar o comunicarse,72504,227945,0.723,2900
+Hombres,0 a 14 años,Con limitación,Hablar o comunicarse,34485,666818,0.201,1379
+Hombres,0 a 14 años,Con discapacidad,Condición mental,54469,227945,0.662,2179
+Hombres,15 a 29 años,Con discapacidad,,315414,15649096,0.026,12617
+Hombres,15 a 29 años,Con limitación,,936066,15649096,0.044,37443
+Hombres,15 a 29 años,Sin discapacidad ni limitación,,14348263,15649096,0.052,573931
+Hombres,15 a 29 años,Sin dato,,49353,15649096,0.011,1974
+Hombres,15 a 29 años,Con discapacidad,Caminar o moverse,61192,315414,0.522,2448
+Hombres,15 a 29 años,Con limitación,Caminar o moverse,99723,936066,0.236,3989
+Hombres,15 a 29 años,Con discapacidad,Ver,83928,315414,0.584,3357
+Hombres,15 a 29 años,Con limitación,Ver,509596,936066,0.382,20384
+Hombres,15 a 29 años,Con discapacidad,Oír,42268,315414,0.45,1691
+Hombres,15 a 29 años,Con limitación,Oír,65726,936066,0.196,2629
+Hombres,15 a 29 años,Con discapacidad,Recordar o concentrarse,68212,315414,0.544,2728
+Hombres,15 a 29 años,Con limitación,Recordar o concentrarse,137089,936066,0.271,5484
+Hombres,15 a 29 años,Con discapacidad,"Bañarse, vestirse o comer",39888,315414,0.439,1596
+Hombres,15 a 29 años,Con limitación,"Bañarse, vestirse o comer",5019,936066,0.056,201
+Hombres,15 a 29 años,Con discapacidad,Hablar o comunicarse,62100,315414,0.525,2484
+Hombres,15 a 29 años,Con limitación,Hablar o comunicarse,38346,936066,0.152,1534
+Hombres,15 a 29 años,Con discapacidad,Condición mental,100260,315414,0.615,4010
+Hombres,30 a 59 años,Con discapacidad,,891723,22535136,0.03,35669
+Hombres,30 a 59 años,Con limitación,,2691233,22535136,0.051,107649
+Hombres,30 a 59 años,Sin discapacidad ni limitación,,18877651,22535136,0.058,755106
+Hombres,30 a 59 años,Sin dato,,74529,22535136,0.009,2981
+Hombres,30 a 59 años,Con discapacidad,Caminar o moverse,373013,891723,0.387,14921
+Hombres,30 a 59 años,Con limitación,Caminar o moverse,535000,2691233,0.18,21400
+Hombres,30 a 59 años,Con discapacidad,Ver,360366,891723,0.385,14415
+Hombres,30 a 59 años,Con limitación,Ver,1644820,2691233,0.22,65793
+Hombres,30 a 59 años,Con discapacidad,Oír,146657,891723,0.291,5866
+Hombres,30 a 59 años,Con limitación,Oír,277711,2691233,0.138,11108
+Hombres,30 a 59 años,Con discapacidad,Recordar o concentrarse,122720,891723,0.271,4909
+Hombres,30 a 59 años,Con limitación,Recordar o concentrarse,316682,2691233,0.146,12667
+Hombres,30 a 59 años,Con discapacidad,"Bañarse, vestirse o comer",69756,891723,0.211,2790
+Hombres,30 a 59 años,Con limitación,"Bañarse, vestirse o comer",77418,2691233,0.076,3097
+Hombres,30 a 59 años,Con discapacidad,Hablar o comunicarse,90236,891723,0.237,3609
+Hombres,30 a 59 años,Con limitación,Hablar o comunicarse,105562,2691233,0.088,4222
+Hombres,30 a 59 años,Con discapacidad,Condición mental,163263,891723,0.304,6531
+Hombres,60 años o más,Con discapacidad,,1304961,7048226,0.109,52198
+Hombres,60 años o más,Con limitación,,2141911,7048226,0.128,85676
+Hombres,60 años o más,Sin discapacidad ni limitación,,3573690,7048226,0.14,142948
+Hombres,60 años o más,Sin dato,,27664,7048226,0.017,1107
+Hombres,60 años o más,Con discapacidad,Caminar o moverse,797997,1304961,0.316,31920
+Hombres,60 años o más,Con limitación,Caminar o moverse,959377,2141911,0.252,38375
+Hombres,60 años o más,Con discapacidad,Ver,535338,1304961,0.319,21414
+Hombres,60 años o más,Con limitación,Ver,1056848,2141911,0.253,42274
+Hombres,60 años o más,Con discapacidad,Oír,412350,1304961,0.302,16494
+Hombres,60 años o más,Con limitación,Oír,538872,2141911,0.22,21555
+Hombres,60 años o más,Con discapacidad,Recordar o concentrarse,253299,1304961,0.257,10132
+Hombres,60 años o más,Con limitación,Recordar o concentrarse,391345,2141911,0.196,15654
+Hombres,60 años o más,Con discapacidad,"Bañarse, vestirse o comer",283344,1304961,0.268,11334
+Hombres,60 años o más,Con limitación,"Bañarse, vestirse o comer",124703,2141911,0.119,4988
+Hombres,60 años o más,Con discapacidad,Hablar o comunicarse,124166,1304961,0.19,4967
+Hombres,60 años o más,Con limitación,Hablar o comunicarse,54323,2141911,0.08,2173
+Hombres,60 años o más,Con discapacidad,Condición mental,115147,1304961,0.184,4606

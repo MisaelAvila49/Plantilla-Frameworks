@@ -1,0 +1,199 @@
+tipo,cve_ent,entidad,region,indicador,sexo,num,den,pct,ee,casos
+pais,00,Todo el país,,internet,Total,91656289,115369467,79.446,0.076,626209
+pais,00,Todo el país,,internet,Mujeres,46775887,59415276,78.727,0.107,322497
+pais,00,Todo el país,,internet,Hombres,44880404,55954191,80.209,0.107,303712
+pais,00,Todo el país,,discapacidad,Total,6018532,117126360,5.138,0.041,626209
+pais,00,Todo el país,,discapacidad,Mujeres,3305999,60320077,5.481,0.059,322497
+pais,00,Todo el país,,discapacidad,Hombres,2712533,56806283,4.775,0.057,303712
+entidad,01,Aguascalientes,Centro-Occidente,internet,Total,1137706,1301382,87.423,0.574,7340
+entidad,01,Aguascalientes,Centro-Occidente,internet,Mujeres,581727,670212,86.797,0.817,3780
+entidad,01,Aguascalientes,Centro-Occidente,internet,Hombres,555979,631170,88.087,0.805,3560
+entidad,01,Aguascalientes,Centro-Occidente,discapacidad,Total,59137,1321200,4.476,0.358,7340
+entidad,01,Aguascalientes,Centro-Occidente,discapacidad,Mujeres,32375,680418,4.758,0.514,3780
+entidad,01,Aguascalientes,Centro-Occidente,discapacidad,Hombres,26762,640782,4.176,0.497,3560
+entidad,02,Baja California,Norte,internet,Total,3080525,3458631,89.068,0.331,19507
+entidad,02,Baja California,Norte,internet,Mujeres,1578662,1781195,88.629,0.47,10046
+entidad,02,Baja California,Norte,internet,Hombres,1501863,1677436,89.533,0.467,9461
+entidad,02,Baja California,Norte,discapacidad,Total,155830,3511300,4.438,0.219,19507
+entidad,02,Baja California,Norte,discapacidad,Mujeres,85396,1808320,4.722,0.314,10046
+entidad,02,Baja California,Norte,discapacidad,Hombres,70434,1702980,4.136,0.304,9461
+entidad,03,Baja California Sur,Norte,internet,Total,674752,762961,88.439,0.723,4303
+entidad,03,Baja California Sur,Norte,internet,Mujeres,346383,392925,88.155,1.018,2216
+entidad,03,Baja California Sur,Norte,internet,Hombres,328369,370036,88.74,1.026,2087
+entidad,03,Baja California Sur,Norte,discapacidad,Total,36179,774580,4.671,0.477,4303
+entidad,03,Baja California Sur,Norte,discapacidad,Mujeres,19837,398909,4.973,0.685,2216
+entidad,03,Baja California Sur,Norte,discapacidad,Hombres,16342,375671,4.35,0.662,2087
+entidad,04,Campeche,Sur-Sureste,internet,Total,623977,822436,75.869,0.932,4639
+entidad,04,Campeche,Sur-Sureste,internet,Mujeres,318398,423555,75.173,1.311,2389
+entidad,04,Campeche,Sur-Sureste,internet,Hombres,305579,398881,76.609,1.324,2250
+entidad,04,Campeche,Sur-Sureste,discapacidad,Total,45524,834960,5.452,0.494,4639
+entidad,04,Campeche,Sur-Sureste,discapacidad,Mujeres,24915,430004,5.794,0.709,2389
+entidad,04,Campeche,Sur-Sureste,discapacidad,Hombres,20609,404956,5.089,0.687,2250
+entidad,05,Coahuila,Norte,internet,Total,2457567,2945426,83.437,0.428,16613
+entidad,05,Coahuila,Norte,internet,Mujeres,1254743,1516894,82.718,0.606,8556
+entidad,05,Coahuila,Norte,internet,Hombres,1202824,1428532,84.2,0.603,8057
+entidad,05,Coahuila,Norte,discapacidad,Total,136330,2990280,4.559,0.24,16613
+entidad,05,Coahuila,Norte,discapacidad,Mujeres,76385,1539994,4.96,0.348,8556
+entidad,05,Coahuila,Norte,discapacidad,Hombres,59945,1450286,4.133,0.329,8057
+entidad,06,Colima,Centro-Occidente,internet,Total,579102,672854,86.067,0.834,3795
+entidad,06,Colima,Centro-Occidente,internet,Mujeres,294976,346520,85.125,1.194,1954
+entidad,06,Colima,Centro-Occidente,internet,Hombres,284126,326334,87.066,1.16,1841
+entidad,06,Colima,Centro-Occidente,discapacidad,Total,42577,683100,6.233,0.582,3795
+entidad,06,Colima,Centro-Occidente,discapacidad,Mujeres,23245,351797,6.608,0.834,1954
+entidad,06,Colima,Centro-Occidente,discapacidad,Hombres,19332,331303,5.835,0.81,1841
+entidad,07,Chiapas,Sur-Sureste,internet,Total,3080278,5317788,57.924,0.423,29993
+entidad,07,Chiapas,Sur-Sureste,internet,Mujeres,1551936,2738661,56.668,0.591,15446
+entidad,07,Chiapas,Sur-Sureste,internet,Hombres,1528342,2579127,59.258,0.604,14547
+entidad,07,Chiapas,Sur-Sureste,discapacidad,Total,230035,5398770,4.261,0.173,29993
+entidad,07,Chiapas,Sur-Sureste,discapacidad,Mujeres,126648,2780367,4.555,0.249,15446
+entidad,07,Chiapas,Sur-Sureste,discapacidad,Hombres,103387,2618403,3.948,0.239,14547
+entidad,08,Chihuahua,Norte,internet,Total,3026053,3630769,83.345,0.386,20478
+entidad,08,Chihuahua,Norte,internet,Mujeres,1544741,1869846,82.613,0.547,10546
+entidad,08,Chihuahua,Norte,internet,Hombres,1481312,1760923,84.121,0.544,9932
+entidad,08,Chihuahua,Norte,discapacidad,Total,201264,3686060,5.46,0.235,20478
+entidad,08,Chihuahua,Norte,discapacidad,Mujeres,110069,1898321,5.798,0.338,10546
+entidad,08,Chihuahua,Norte,discapacidad,Hombres,91195,1787739,5.101,0.327,9932
+entidad,09,Ciudad de México,Centro,internet,Total,7713753,8531834,90.411,0.199,48121
+entidad,09,Ciudad de México,Centro,internet,Mujeres,3957808,4393895,90.075,0.282,24782
+entidad,09,Ciudad de México,Centro,internet,Hombres,3755945,4137939,90.768,0.281,23339
+entidad,09,Ciudad de México,Centro,discapacidad,Total,456681,8661760,5.272,0.151,48121
+entidad,09,Ciudad de México,Centro,discapacidad,Mujeres,246065,4460806,5.516,0.215,24782
+entidad,09,Ciudad de México,Centro,discapacidad,Hombres,210616,4200954,5.014,0.212,23339
+entidad,10,Durango,Norte,internet,Total,1342540,1669555,80.413,0.607,9417
+entidad,10,Durango,Norte,internet,Mujeres,684872,859821,79.653,0.857,4850
+entidad,10,Durango,Norte,internet,Hombres,657668,809734,81.22,0.857,4567
+entidad,10,Durango,Norte,discapacidad,Total,105853,1694980,6.245,0.37,9417
+entidad,10,Durango,Norte,discapacidad,Mujeres,58586,872915,6.712,0.533,4850
+entidad,10,Durango,Norte,discapacidad,Hombres,47267,822065,5.75,0.511,4567
+entidad,11,Guanajuato,Centro-Occidente,internet,Total,4310265,5411235,79.654,0.342,30520
+entidad,11,Guanajuato,Centro-Occidente,internet,Mujeres,2209700,2786786,79.292,0.479,15718
+entidad,11,Guanajuato,Centro-Occidente,internet,Hombres,2100565,2624449,80.038,0.487,14802
+entidad,11,Guanajuato,Centro-Occidente,discapacidad,Total,281557,5493640,5.125,0.187,30520
+entidad,11,Guanajuato,Centro-Occidente,discapacidad,Mujeres,155892,2829225,5.51,0.27,15718
+entidad,11,Guanajuato,Centro-Occidente,discapacidad,Hombres,125665,2664415,4.716,0.258,14802
+entidad,12,Guerrero,Sur-Sureste,internet,Total,2146820,3328148,64.505,0.518,18771
+entidad,12,Guerrero,Sur-Sureste,internet,Mujeres,1084754,1713996,63.288,0.727,9667
+entidad,12,Guerrero,Sur-Sureste,internet,Hombres,1062066,1614152,65.797,0.737,9104
+entidad,12,Guerrero,Sur-Sureste,discapacidad,Total,194901,3378830,5.768,0.252,18771
+entidad,12,Guerrero,Sur-Sureste,discapacidad,Mujeres,109214,1740097,6.276,0.366,9667
+entidad,12,Guerrero,Sur-Sureste,discapacidad,Hombres,85687,1638733,5.229,0.346,9104
+entidad,13,Hidalgo,Centro,internet,Total,2100110,2828615,74.245,0.513,15954
+entidad,13,Hidalgo,Centro,internet,Mujeres,1073834,1456737,73.715,0.72,8216
+entidad,13,Hidalgo,Centro,internet,Hombres,1026276,1371878,74.808,0.732,7738
+entidad,13,Hidalgo,Centro,discapacidad,Total,157911,2871690,5.499,0.268,15954
+entidad,13,Hidalgo,Centro,discapacidad,Mujeres,85029,1478920,5.749,0.381,8216
+entidad,13,Hidalgo,Centro,discapacidad,Hombres,72882,1392770,5.233,0.375,7738
+entidad,14,Jalisco,Centro-Occidente,internet,Total,6471780,7620127,84.93,0.256,42979
+entidad,14,Jalisco,Centro-Occidente,internet,Mujeres,3314771,3924365,84.466,0.361,22134
+entidad,14,Jalisco,Centro-Occidente,internet,Hombres,3157010,3695762,85.422,0.363,20845
+entidad,14,Jalisco,Centro-Occidente,discapacidad,Total,368652,7736170,4.765,0.152,42979
+entidad,14,Jalisco,Centro-Occidente,discapacidad,Mujeres,200716,3984128,5.038,0.218,22134
+entidad,14,Jalisco,Centro-Occidente,discapacidad,Hombres,167936,3752042,4.476,0.212,20845
+entidad,15,Estado de México,Centro,internet,Total,12223413,14980767,81.594,0.235,60000
+entidad,15,Estado de México,Centro,internet,Mujeres,6224968,7715095,80.686,0.333,30900
+entidad,15,Estado de México,Centro,internet,Hombres,5998445,7265672,82.559,0.33,29100
+entidad,15,Estado de México,Centro,discapacidad,Total,656904,15208900,4.319,0.123,60000
+entidad,15,Estado de México,Centro,discapacidad,Mujeres,364336,7832584,4.652,0.178,30900
+entidad,15,Estado de México,Centro,discapacidad,Hombres,292568,7376316,3.966,0.17,29100
+entidad,16,Michoacán,Centro-Occidente,internet,Total,3283233,4449442,73.79,0.412,25096
+entidad,16,Michoacán,Centro-Occidente,internet,Mujeres,1677358,2291463,73.2,0.578,12924
+entidad,16,Michoacán,Centro-Occidente,internet,Hombres,1605875,2157979,74.416,0.587,12172
+entidad,16,Michoacán,Centro-Occidente,discapacidad,Total,294998,4517200,6.531,0.231,25096
+entidad,16,Michoacán,Centro-Occidente,discapacidad,Mujeres,161093,2326358,6.925,0.331,12924
+entidad,16,Michoacán,Centro-Occidente,discapacidad,Hombres,133905,2190842,6.112,0.322,12172
+entidad,17,Morelos,Centro,internet,Total,1473874,1829184,80.575,0.578,10317
+entidad,17,Morelos,Centro,internet,Mujeres,748765,942030,79.484,0.822,5313
+entidad,17,Morelos,Centro,internet,Hombres,725109,887154,81.734,0.81,5004
+entidad,17,Morelos,Centro,discapacidad,Total,99181,1857040,5.341,0.328,10317
+entidad,17,Morelos,Centro,discapacidad,Mujeres,52747,956376,5.515,0.465,5313
+entidad,17,Morelos,Centro,discapacidad,Hombres,46434,900664,5.156,0.464,5004
+entidad,18,Nayarit,Centro-Occidente,internet,Total,893101,1119866,79.751,0.75,6316
+entidad,18,Nayarit,Centro-Occidente,internet,Mujeres,457433,576731,79.315,1.053,3253
+entidad,18,Nayarit,Centro-Occidente,internet,Hombres,435668,543135,80.214,1.068,3063
+entidad,18,Nayarit,Centro-Occidente,discapacidad,Total,75312,1136920,6.624,0.464,6316
+entidad,18,Nayarit,Centro-Occidente,discapacidad,Mujeres,40844,585514,6.976,0.662,3253
+entidad,18,Nayarit,Centro-Occidente,discapacidad,Hombres,34468,551406,6.251,0.649,3063
+entidad,19,Nuevo León,Norte,internet,Total,4773308,5292228,90.195,0.255,29849
+entidad,19,Nuevo León,Norte,internet,Mujeres,2454674,2725497,90.063,0.358,15372
+entidad,19,Nuevo León,Norte,internet,Hombres,2318634,2566731,90.334,0.364,14477
+entidad,19,Nuevo León,Norte,discapacidad,Total,224579,5372820,4.18,0.172,29849
+entidad,19,Nuevo León,Norte,discapacidad,Mujeres,125094,2767002,4.521,0.249,15372
+entidad,19,Nuevo León,Norte,discapacidad,Hombres,99485,2605818,3.818,0.236,14477
+entidad,20,Oaxaca,Sur-Sureste,internet,Total,2216518,3666791,60.448,0.504,20681
+entidad,20,Oaxaca,Sur-Sureste,internet,Mujeres,1112955,1888397,58.936,0.707,10651
+entidad,20,Oaxaca,Sur-Sureste,internet,Hombres,1103563,1778394,62.054,0.719,10030
+entidad,20,Oaxaca,Sur-Sureste,discapacidad,Total,245137,3722630,6.585,0.256,20681
+entidad,20,Oaxaca,Sur-Sureste,discapacidad,Mujeres,132957,1917154,6.935,0.365,10651
+entidad,20,Oaxaca,Sur-Sureste,discapacidad,Hombres,112180,1805476,6.213,0.358,10030
+entidad,21,Puebla,Centro,internet,Total,4703467,6089960,77.233,0.336,34348
+entidad,21,Puebla,Centro,internet,Mujeres,2408411,3136329,76.791,0.471,17689
+entidad,21,Puebla,Centro,internet,Hombres,2295056,2953631,77.703,0.478,16659
+entidad,21,Puebla,Centro,discapacidad,Total,342641,6182700,5.542,0.183,34348
+entidad,21,Puebla,Centro,discapacidad,Mujeres,186285,3184091,5.85,0.262,17689
+entidad,21,Puebla,Centro,discapacidad,Hombres,156356,2998609,5.214,0.255,16659
+entidad,22,Querétaro,Centro,internet,Total,1810894,2137233,84.731,0.486,12054
+entidad,22,Querétaro,Centro,internet,Mujeres,927861,1100675,84.299,0.685,6208
+entidad,22,Querétaro,Centro,internet,Hombres,883033,1036558,85.189,0.689,5846
+entidad,22,Querétaro,Centro,discapacidad,Total,106025,2169780,4.886,0.291,12054
+entidad,22,Querétaro,Centro,discapacidad,Mujeres,60600,1117437,5.423,0.426,6208
+entidad,22,Querétaro,Centro,discapacidad,Hombres,45425,1052343,4.317,0.394,5846
+entidad,23,Quintana Roo,Sur-Sureste,internet,Total,1509513,1738239,86.842,0.506,9804
+entidad,23,Quintana Roo,Sur-Sureste,internet,Mujeres,772930,895193,86.342,0.717,5049
+entidad,23,Quintana Roo,Sur-Sureste,internet,Hombres,736583,843046,87.372,0.714,4755
+entidad,23,Quintana Roo,Sur-Sureste,discapacidad,Total,67977,1764710,3.852,0.288,9804
+entidad,23,Quintana Roo,Sur-Sureste,discapacidad,Mujeres,37546,908826,4.131,0.415,5049
+entidad,23,Quintana Roo,Sur-Sureste,discapacidad,Hombres,30431,855884,3.556,0.398,4755
+entidad,24,San Luis Potosí,Centro-Occidente,internet,Total,2055723,2671143,76.96,0.509,15066
+entidad,24,San Luis Potosí,Centro-Occidente,internet,Mujeres,1048849,1375639,76.244,0.717,7759
+entidad,24,San Luis Potosí,Centro-Occidente,internet,Hombres,1006874,1295504,77.721,0.722,7307
+entidad,24,San Luis Potosí,Centro-Occidente,discapacidad,Total,157701,2711820,5.815,0.283,15066
+entidad,24,San Luis Potosí,Centro-Occidente,discapacidad,Mujeres,85547,1396587,6.125,0.404,7759
+entidad,24,San Luis Potosí,Centro-Occidente,discapacidad,Hombres,72154,1315233,5.486,0.395,7307
+entidad,25,Sinaloa,Norte,internet,Total,2367297,2739236,86.422,0.409,15450
+entidad,25,Sinaloa,Norte,internet,Mujeres,1214206,1410707,86.071,0.576,7957
+entidad,25,Sinaloa,Norte,internet,Hombres,1153091,1328529,86.795,0.58,7493
+entidad,25,Sinaloa,Norte,discapacidad,Total,137568,2780950,4.947,0.259,15450
+entidad,25,Sinaloa,Norte,discapacidad,Mujeres,72895,1432189,5.09,0.365,7957
+entidad,25,Sinaloa,Norte,discapacidad,Hombres,64673,1348761,4.795,0.366,7493
+entidad,26,Sonora,Norte,internet,Total,2290758,2612486,87.685,0.402,14735
+entidad,26,Sonora,Norte,internet,Mujeres,1170553,1345430,87.002,0.573,7589
+entidad,26,Sonora,Norte,internet,Hombres,1120206,1267056,88.41,0.562,7146
+entidad,26,Sonora,Norte,discapacidad,Total,130705,2652270,4.928,0.264,14735
+entidad,26,Sonora,Norte,discapacidad,Mujeres,73563,1365919,5.386,0.384,7589
+entidad,26,Sonora,Norte,discapacidad,Hombres,57142,1286351,4.442,0.362,7146
+entidad,27,Tabasco,Sur-Sureste,internet,Total,1724851,2240511,76.985,0.555,12637
+entidad,27,Tabasco,Sur-Sureste,internet,Mujeres,877083,1153863,76.013,0.785,6508
+entidad,27,Tabasco,Sur-Sureste,internet,Hombres,847769,1086648,78.017,0.785,6129
+entidad,27,Tabasco,Sur-Sureste,discapacidad,Total,134464,2274630,5.911,0.311,12637
+entidad,27,Tabasco,Sur-Sureste,discapacidad,Mujeres,73073,1171434,6.238,0.445,6508
+entidad,27,Tabasco,Sur-Sureste,discapacidad,Hombres,61391,1103196,5.565,0.434,6129
+entidad,28,Tamaulipas,Norte,internet,Total,2654311,3252263,81.614,0.424,18343
+entidad,28,Tamaulipas,Norte,internet,Mujeres,1356816,1674915,81.008,0.599,9447
+entidad,28,Tamaulipas,Norte,internet,Hombres,1297494,1577348,82.258,0.601,8896
+entidad,28,Tamaulipas,Norte,discapacidad,Total,168466,3301790,5.102,0.241,18343
+entidad,28,Tamaulipas,Norte,discapacidad,Mujeres,92565,1700422,5.444,0.346,9447
+entidad,28,Tamaulipas,Norte,discapacidad,Hombres,75901,1601368,4.74,0.334,8896
+entidad,29,Tlaxcala,Centro,internet,Total,1000376,1292980,77.37,0.727,7293
+entidad,29,Tlaxcala,Centro,internet,Mujeres,511101,665885,76.755,1.022,3756
+entidad,29,Tlaxcala,Centro,internet,Hombres,489275,627095,78.022,1.033,3537
+entidad,29,Tlaxcala,Centro,discapacidad,Total,63501,1312670,4.838,0.373,7293
+entidad,29,Tlaxcala,Centro,discapacidad,Mujeres,34544,676025,5.11,0.533,3756
+entidad,29,Tlaxcala,Centro,discapacidad,Hombres,28957,636645,4.548,0.52,3537
+entidad,30,Veracruz,Sur-Sureste,internet,Total,5110585,7312581,69.888,0.335,41244
+entidad,30,Veracruz,Sur-Sureste,internet,Mujeres,2580046,3765979,68.509,0.473,21241
+entidad,30,Veracruz,Sur-Sureste,internet,Hombres,2530539,3546602,71.351,0.474,20003
+entidad,30,Veracruz,Sur-Sureste,discapacidad,Total,406609,7423940,5.477,0.166,41244
+entidad,30,Veracruz,Sur-Sureste,discapacidad,Mujeres,229164,3823329,5.994,0.242,21241
+entidad,30,Veracruz,Sur-Sureste,discapacidad,Hombres,177445,3600611,4.928,0.227,20003
+entidad,31,Yucatán,Sur-Sureste,internet,Total,1732122,2178840,79.497,0.54,12289
+entidad,31,Yucatán,Sur-Sureste,internet,Mujeres,882440,1122103,78.642,0.764,6329
+entidad,31,Yucatán,Sur-Sureste,internet,Hombres,849682,1056737,80.406,0.763,5960
+entidad,31,Yucatán,Sur-Sureste,discapacidad,Total,129288,2212020,5.845,0.314,12289
+entidad,31,Yucatán,Sur-Sureste,discapacidad,Mujeres,70811,1139190,6.216,0.45,6329
+entidad,31,Yucatán,Sur-Sureste,discapacidad,Hombres,58477,1072830,5.451,0.436,5960
+entidad,32,Zacatecas,Centro-Occidente,internet,Total,1087717,1463956,74.3,0.713,8257
+entidad,32,Zacatecas,Centro-Occidente,internet,Mujeres,552133,753937,73.233,1.007,4252
+entidad,32,Zacatecas,Centro-Occidente,internet,Hombres,535584,710019,75.432,1.009,4005
+entidad,32,Zacatecas,Centro-Occidente,discapacidad,Total,105045,1486250,7.068,0.418,8257
+entidad,32,Zacatecas,Centro-Occidente,discapacidad,Mujeres,57963,765419,7.573,0.602,4252
+entidad,32,Zacatecas,Centro-Occidente,discapacidad,Hombres,47082,720831,6.532,0.579,4005

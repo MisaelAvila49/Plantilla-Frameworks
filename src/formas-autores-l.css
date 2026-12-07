@@ -1,0 +1,55 @@
+/* ==========================================================================
+   Estilos de la flor paramétrica, las frondas y la espiral de ranking
+   (src/components/formas/flor-parametrica.js, frondas.js y
+   espiral-ranking.js), técnicas adaptadas de Shirley Wu («Film Flowers») y
+   de Federica Fragapane («Map of Tourism and Costs» y «Visual analysis of
+   Fabrizio De André's vocabulary»).
+
+   Como src/estilo.css, esta hoja no escribe ningún color: usa las variables
+   que genera src/components/paleta.js. Las formas se dibujan completas sin
+   ella; aquí solo van el acomodo de las leyendas, el contorno al pasar el
+   puntero o al enfocar y la entrada, que cambia SOLO la opacidad, una vez.
+
+   Se enlaza desde cada página que usa estas formas con
+     <link rel="stylesheet" href="../formas-autores-l.css">
+   ========================================================================== */
+
+/* Leyendas dibujadas: bloques en fila que bajan de renglón si no caben. */
+.fp-leyenda { display: flex; flex-wrap: wrap; align-items: flex-start; gap: 0.6rem 1.6rem; margin-bottom: 0.6rem; font: 0.84rem var(--sans-serif); color: var(--tinta-2); }
+.fp-bloque { display: flex; flex-direction: column; gap: 0.2rem; max-width: 100%; }
+.fp-bloque svg { display: block; max-width: 100%; height: auto; overflow: visible; }
+.fp-bloque-titulo { margin: 0; max-width: 16rem; font-weight: 600; color: var(--tinta-2); line-height: 1.25; }
+.fp-claves { display: flex; flex-direction: column; gap: 0.25rem; }
+.fd-leyenda { display: flex; flex-wrap: wrap; align-items: center; gap: 0.4rem 1.6rem; margin-bottom: 0.6rem; font: 0.84rem var(--sans-serif); color: var(--tinta-2); }
+.fd-ejemplo svg { display: block; }
+.fd-claves { display: flex; flex-direction: column; gap: 0.3rem; max-width: 34rem; }
+.fd-claves p { margin: 0; max-width: none; line-height: 1.3; }
+.fd-claves strong { color: var(--tinta); font-weight: 600; }
+.er-leyenda { display: flex; flex-wrap: wrap; align-items: center; gap: 0.35rem 1.4rem; margin-bottom: 0.4rem; font: 0.84rem var(--sans-serif); color: var(--tinta-2); }
+.er-leyenda .leyenda-item svg { flex: none; }
+.er-leyenda .leyenda-item { display: inline-flex; align-items: center; gap: 0.4rem; max-width: 30rem; }
+
+.fp-svg, .fd-svg, .er-svg { display: block; }
+
+/* Contorno al pasar el puntero o al enfocar: en la forma, no en el texto. */
+.fp-flor, .fp-hoja, .fd-fronda, .fd-total, .er-rayo { outline: none; }
+.fp-flor:is(:hover, :focus-visible) .fp-petalos path { stroke: var(--tinta); stroke-width: 1.8px; }
+.fp-flor:focus-visible .fp-centro { r: 5px; }
+.fp-hoja:is(:hover, :focus-visible) path { stroke: var(--tinta); stroke-width: 1.6px; }
+.fd-fronda:is(:hover, :focus-visible) .fd-forma line { stroke-width: 3.4px; }
+.fd-fronda:is(:hover, :focus-visible) .fd-forma path { stroke-width: 2.4px; }
+.fd-total:is(:hover, :focus-visible) circle { stroke: var(--tinta); stroke-width: 2px; }
+.er-rayo:is(:hover, :focus-visible) .er-linea { stroke: var(--tinta); stroke-width: 3px; }
+
+/* Entrada: UNA vez, al dibujarse la sección por primera vez, con el mismo
+   interruptor de src/estilo.css (`.en-vista` y todavía no `.animada`).
+   Solo opacidad: nada de transform ni de posición. */
+@keyframes autores-l-aparecer { from { opacity: 0; } to { opacity: 1; } }
+.seccion-cuerpo.en-vista:not(.animada) .fp-flor,
+.seccion-cuerpo.en-vista:not(.animada) .fd-fronda,
+.seccion-cuerpo.en-vista:not(.animada) .er-principal .er-rayo { animation: autores-l-aparecer 0.45s ease both; animation-delay: calc(0.05s + var(--i, 0) * 12ms); }
+@media (prefers-reduced-motion: reduce) {
+  .seccion-cuerpo.en-vista:not(.animada) .fp-flor,
+  .seccion-cuerpo.en-vista:not(.animada) .fd-fronda,
+  .seccion-cuerpo.en-vista:not(.animada) .er-principal .er-rayo { animation: none; }
+}

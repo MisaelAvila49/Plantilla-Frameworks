@@ -1,0 +1,361 @@
+grupo,anio,decil,componente,monto,ee,total,hogares,casos
+Todos los hogares,2020,1,Alimentos,7034,73,13191,3539842,8737
+Todos los hogares,2020,1,Vivienda,1654,37,13191,3539842,8737
+Todos los hogares,2020,1,Transporte,1379,33,13191,3539842,8737
+Todos los hogares,2020,1,Resto,3124,62,13191,3539842,8737
+Todos los hogares,2020,2,Alimentos,9753,106,19661,3563392,9011
+Todos los hogares,2020,2,Vivienda,2150,54,19661,3563392,9011
+Todos los hogares,2020,2,Transporte,2461,52,19661,3563392,9011
+Todos los hogares,2020,2,Resto,5297,76,19661,3563392,9011
+Todos los hogares,2020,3,Alimentos,11439,144,23944,3598831,8554
+Todos los hogares,2020,3,Vivienda,2591,68,23944,3598831,8554
+Todos los hogares,2020,3,Transporte,3101,76,23944,3598831,8554
+Todos los hogares,2020,3,Resto,6813,112,23944,3598831,8554
+Todos los hogares,2020,4,Alimentos,12232,189,27859,3563843,8599
+Todos los hogares,2020,4,Vivienda,2863,78,27859,3563843,8599
+Todos los hogares,2020,4,Transporte,3751,85,27859,3563843,8599
+Todos los hogares,2020,4,Resto,9013,140,27859,3563843,8599
+Todos los hogares,2020,5,Alimentos,13676,164,31583,3556979,8418
+Todos los hogares,2020,5,Vivienda,3160,79,31583,3556979,8418
+Todos los hogares,2020,5,Transporte,4683,128,31583,3556979,8418
+Todos los hogares,2020,5,Resto,10064,140,31583,3556979,8418
+Todos los hogares,2020,6,Alimentos,14814,188,37539,3567498,8341
+Todos los hogares,2020,6,Vivienda,3816,98,37539,3567498,8341
+Todos los hogares,2020,6,Transporte,6141,130,37539,3567498,8341
+Todos los hogares,2020,6,Resto,12768,199,37539,3567498,8341
+Todos los hogares,2020,7,Alimentos,17271,258,43712,3669450,8618
+Todos los hogares,2020,7,Vivienda,4040,110,43712,3669450,8618
+Todos los hogares,2020,7,Transporte,7298,142,43712,3669450,8618
+Todos los hogares,2020,7,Resto,15103,202,43712,3669450,8618
+Todos los hogares,2020,8,Alimentos,16685,263,51348,3555633,8622
+Todos los hogares,2020,8,Vivienda,4539,119,51348,3555633,8622
+Todos los hogares,2020,8,Transporte,9172,201,51348,3555633,8622
+Todos los hogares,2020,8,Resto,20952,271,51348,3555633,8622
+Todos los hogares,2020,9,Alimentos,20240,325,64843,3547999,8592
+Todos los hogares,2020,9,Vivienda,5364,162,64843,3547999,8592
+Todos los hogares,2020,9,Transporte,12179,258,64843,3547999,8592
+Todos los hogares,2020,9,Resto,27060,374,64843,3547999,8592
+Todos los hogares,2020,10,Alimentos,25439,392,106571,3549838,8761
+Todos los hogares,2020,10,Vivienda,8601,264,106571,3549838,8761
+Todos los hogares,2020,10,Transporte,20476,393,106571,3549838,8761
+Todos los hogares,2020,10,Resto,52055,599,106571,3549838,8761
+Todos los hogares,2022,1,Alimentos,7512,90,14368,3520834,8806
+Todos los hogares,2022,1,Vivienda,1682,39,14368,3520834,8806
+Todos los hogares,2022,1,Transporte,1655,48,14368,3520834,8806
+Todos los hogares,2022,1,Resto,3519,67,14368,3520834,8806
+Todos los hogares,2022,2,Alimentos,9466,123,20281,3522456,8831
+Todos los hogares,2022,2,Vivienda,2254,66,20281,3522456,8831
+Todos los hogares,2022,2,Transporte,2832,69,20281,3522456,8831
+Todos los hogares,2022,2,Resto,5729,96,20281,3522456,8831
+Todos los hogares,2022,3,Alimentos,11570,165,25032,3540017,8843
+Todos los hogares,2022,3,Vivienda,2626,63,25032,3540017,8843
+Todos los hogares,2022,3,Transporte,3683,88,25032,3540017,8843
+Todos los hogares,2022,3,Resto,7153,103,25032,3540017,8843
+Todos los hogares,2022,4,Alimentos,12810,162,30317,3507326,8345
+Todos los hogares,2022,4,Vivienda,2987,101,30317,3507326,8345
+Todos los hogares,2022,4,Transporte,4870,98,30317,3507326,8345
+Todos los hogares,2022,4,Resto,9650,156,30317,3507326,8345
+Todos los hogares,2022,5,Alimentos,14798,196,34500,3640008,8466
+Todos los hogares,2022,5,Vivienda,3048,88,34500,3640008,8466
+Todos los hogares,2022,5,Transporte,6296,138,34500,3640008,8466
+Todos los hogares,2022,5,Resto,10358,157,34500,3640008,8466
+Todos los hogares,2022,6,Alimentos,14550,215,39058,3564976,8890
+Todos los hogares,2022,6,Vivienda,3621,99,39058,3564976,8890
+Todos los hogares,2022,6,Transporte,7201,138,39058,3564976,8890
+Todos los hogares,2022,6,Resto,13686,203,39058,3564976,8890
+Todos los hogares,2022,7,Alimentos,15292,225,44980,3545441,8499
+Todos los hogares,2022,7,Vivienda,4088,113,44980,3545441,8499
+Todos los hogares,2022,7,Transporte,9013,204,44980,3545441,8499
+Todos los hogares,2022,7,Resto,16587,231,44980,3545441,8499
+Todos los hogares,2022,8,Alimentos,17452,241,54476,3566420,8552
+Todos los hogares,2022,8,Vivienda,4916,132,54476,3566420,8552
+Todos los hogares,2022,8,Transporte,10574,218,54476,3566420,8552
+Todos los hogares,2022,8,Resto,21534,309,54476,3566420,8552
+Todos los hogares,2022,9,Alimentos,19111,299,67908,3574332,8731
+Todos los hogares,2022,9,Vivienda,5702,167,67908,3574332,8731
+Todos los hogares,2022,9,Transporte,14139,280,67908,3574332,8731
+Todos los hogares,2022,9,Resto,28956,433,67908,3574332,8731
+Todos los hogares,2022,10,Alimentos,28102,530,115409,3569575,8524
+Todos los hogares,2022,10,Vivienda,9298,268,115409,3569575,8524
+Todos los hogares,2022,10,Transporte,25741,511,115409,3569575,8524
+Todos los hogares,2022,10,Resto,52268,632,115409,3569575,8524
+Todos los hogares,2024,1,Alimentos,7892,90,15129,3616750,8927
+Todos los hogares,2024,1,Vivienda,1797,40,15129,3616750,8927
+Todos los hogares,2024,1,Transporte,1774,42,15129,3616750,8927
+Todos los hogares,2024,1,Resto,3666,63,15129,3616750,8927
+Todos los hogares,2024,2,Alimentos,10396,123,21924,3547757,8729
+Todos los hogares,2024,2,Vivienda,2553,66,21924,3547757,8729
+Todos los hogares,2024,2,Transporte,2888,68,21924,3547757,8729
+Todos los hogares,2024,2,Resto,6087,100,21924,3547757,8729
+Todos los hogares,2024,3,Alimentos,12150,161,26062,3545410,9017
+Todos los hogares,2024,3,Vivienda,2829,72,26062,3545410,9017
+Todos los hogares,2024,3,Transporte,4218,93,26062,3545410,9017
+Todos los hogares,2024,3,Resto,6865,110,26062,3545410,9017
+Todos los hogares,2024,4,Alimentos,13119,164,30335,3604071,8582
+Todos los hogares,2024,4,Vivienda,3039,79,30335,3604071,8582
+Todos los hogares,2024,4,Transporte,4795,106,30335,3604071,8582
+Todos los hogares,2024,4,Resto,9382,131,30335,3604071,8582
+Todos los hogares,2024,5,Alimentos,14985,206,36170,3591671,8828
+Todos los hogares,2024,5,Vivienda,3400,86,36170,3591671,8828
+Todos los hogares,2024,5,Transporte,6114,120,36170,3591671,8828
+Todos los hogares,2024,5,Resto,11671,169,36170,3591671,8828
+Todos los hogares,2024,6,Alimentos,15266,209,41206,3552034,8787
+Todos los hogares,2024,6,Vivienda,4041,108,41206,3552034,8787
+Todos los hogares,2024,6,Transporte,7607,138,41206,3552034,8787
+Todos los hogares,2024,6,Resto,14292,183,41206,3552034,8787
+Todos los hogares,2024,7,Alimentos,16200,225,45969,3517584,8728
+Todos los hogares,2024,7,Vivienda,4346,133,45969,3517584,8728
+Todos los hogares,2024,7,Transporte,8928,158,45969,3517584,8728
+Todos los hogares,2024,7,Resto,16495,230,45969,3517584,8728
+Todos los hogares,2024,8,Alimentos,18662,286,57233,3556475,8615
+Todos los hogares,2024,8,Vivienda,5167,148,57233,3556475,8615
+Todos los hogares,2024,8,Transporte,12462,216,57233,3556475,8615
+Todos los hogares,2024,8,Resto,20942,267,57233,3556475,8615
+Todos los hogares,2024,9,Alimentos,21043,381,71578,3543724,8663
+Todos los hogares,2024,9,Vivienda,5823,162,71578,3543724,8663
+Todos los hogares,2024,9,Transporte,15485,272,71578,3543724,8663
+Todos los hogares,2024,9,Resto,29227,373,71578,3543724,8663
+Todos los hogares,2024,10,Alimentos,27480,484,118370,3601155,8809
+Todos los hogares,2024,10,Vivienda,10339,270,118370,3601155,8809
+Todos los hogares,2024,10,Transporte,26179,420,118370,3601155,8809
+Todos los hogares,2024,10,Resto,54372,729,118370,3601155,8809
+Con personas con discapacidad,2020,1,Alimentos,7366,168,12937,807561,2066
+Con personas con discapacidad,2020,1,Vivienda,1738,83,12937,807561,2066
+Con personas con discapacidad,2020,1,Transporte,1210,82,12937,807561,2066
+Con personas con discapacidad,2020,1,Resto,2623,105,12937,807561,2066
+Con personas con discapacidad,2020,2,Alimentos,9797,262,18429,747101,1887
+Con personas con discapacidad,2020,2,Vivienda,1957,105,18429,747101,1887
+Con personas con discapacidad,2020,2,Transporte,2024,120,18429,747101,1887
+Con personas con discapacidad,2020,2,Resto,4651,186,18429,747101,1887
+Con personas con discapacidad,2020,3,Alimentos,11024,286,23075,722235,1848
+Con personas con discapacidad,2020,3,Vivienda,2610,164,23075,722235,1848
+Con personas con discapacidad,2020,3,Transporte,2772,140,23075,722235,1848
+Con personas con discapacidad,2020,3,Resto,6669,242,23075,722235,1848
+Con personas con discapacidad,2020,4,Alimentos,12359,310,26578,679768,1723
+Con personas con discapacidad,2020,4,Vivienda,3040,162,26578,679768,1723
+Con personas con discapacidad,2020,4,Transporte,3157,176,26578,679768,1723
+Con personas con discapacidad,2020,4,Resto,8022,260,26578,679768,1723
+Con personas con discapacidad,2020,5,Alimentos,13413,418,30895,657797,1714
+Con personas con discapacidad,2020,5,Vivienda,3317,204,30895,657797,1714
+Con personas con discapacidad,2020,5,Transporte,4204,241,30895,657797,1714
+Con personas con discapacidad,2020,5,Resto,9961,324,30895,657797,1714
+Con personas con discapacidad,2020,6,Alimentos,16539,475,37594,642739,1606
+Con personas con discapacidad,2020,6,Vivienda,3629,286,37594,642739,1606
+Con personas con discapacidad,2020,6,Transporte,5745,293,37594,642739,1606
+Con personas con discapacidad,2020,6,Resto,11681,399,37594,642739,1606
+Con personas con discapacidad,2020,7,Alimentos,16358,536,41577,624900,1586
+Con personas con discapacidad,2020,7,Vivienda,3915,277,41577,624900,1586
+Con personas con discapacidad,2020,7,Transporte,6321,311,41577,624900,1586
+Con personas con discapacidad,2020,7,Resto,14983,601,41577,624900,1586
+Con personas con discapacidad,2020,8,Alimentos,17401,577,49806,598621,1535
+Con personas con discapacidad,2020,8,Vivienda,4887,295,49806,598621,1535
+Con personas con discapacidad,2020,8,Transporte,8206,437,49806,598621,1535
+Con personas con discapacidad,2020,8,Resto,19312,576,49806,598621,1535
+Con personas con discapacidad,2020,9,Alimentos,20742,933,61563,582034,1534
+Con personas con discapacidad,2020,9,Vivienda,5546,362,61563,582034,1534
+Con personas con discapacidad,2020,9,Transporte,10675,522,61563,582034,1534
+Con personas con discapacidad,2020,9,Resto,24600,729,61563,582034,1534
+Con personas con discapacidad,2020,10,Alimentos,29941,1116,106379,553896,1393
+Con personas con discapacidad,2020,10,Vivienda,8960,644,106379,553896,1393
+Con personas con discapacidad,2020,10,Transporte,19099,864,106379,553896,1393
+Con personas con discapacidad,2020,10,Resto,48379,1367,106379,553896,1393
+Con personas con discapacidad,2022,1,Alimentos,7361,154,13565,789608,2116
+Con personas con discapacidad,2022,1,Vivienda,1622,81,13565,789608,2116
+Con personas con discapacidad,2022,1,Transporte,1400,80,13565,789608,2116
+Con personas con discapacidad,2022,1,Resto,3182,105,13565,789608,2116
+Con personas con discapacidad,2022,2,Alimentos,9673,238,19033,749593,1951
+Con personas con discapacidad,2022,2,Vivienda,2202,106,19033,749593,1951
+Con personas con discapacidad,2022,2,Transporte,2527,137,19033,749593,1951
+Con personas con discapacidad,2022,2,Resto,4631,165,19033,749593,1951
+Con personas con discapacidad,2022,3,Alimentos,11275,287,24137,703598,1941
+Con personas con discapacidad,2022,3,Vivienda,2833,142,24137,703598,1941
+Con personas con discapacidad,2022,3,Transporte,3233,142,24137,703598,1941
+Con personas con discapacidad,2022,3,Resto,6796,275,24137,703598,1941
+Con personas con discapacidad,2022,4,Alimentos,12278,326,27697,675466,1718
+Con personas con discapacidad,2022,4,Vivienda,2828,163,27697,675466,1718
+Con personas con discapacidad,2022,4,Transporte,3994,198,27697,675466,1718
+Con personas con discapacidad,2022,4,Resto,8597,297,27697,675466,1718
+Con personas con discapacidad,2022,5,Alimentos,13051,408,32989,667239,1716
+Con personas con discapacidad,2022,5,Vivienda,3224,202,32989,667239,1716
+Con personas con discapacidad,2022,5,Transporte,5156,240,32989,667239,1716
+Con personas con discapacidad,2022,5,Resto,11558,354,32989,667239,1716
+Con personas con discapacidad,2022,6,Alimentos,16516,461,40285,641436,1676
+Con personas con discapacidad,2022,6,Vivienda,3835,244,40285,641436,1676
+Con personas con discapacidad,2022,6,Transporte,7006,292,40285,641436,1676
+Con personas con discapacidad,2022,6,Resto,12928,448,40285,641436,1676
+Con personas con discapacidad,2022,7,Alimentos,16655,471,42996,619552,1602
+Con personas con discapacidad,2022,7,Vivienda,4054,242,42996,619552,1602
+Con personas con discapacidad,2022,7,Transporte,7353,358,42996,619552,1602
+Con personas con discapacidad,2022,7,Resto,14934,469,42996,619552,1602
+Con personas con discapacidad,2022,8,Alimentos,18191,568,52426,605576,1533
+Con personas con discapacidad,2022,8,Vivienda,4949,333,52426,605576,1533
+Con personas con discapacidad,2022,8,Transporte,9529,453,52426,605576,1533
+Con personas con discapacidad,2022,8,Resto,19757,592,52426,605576,1533
+Con personas con discapacidad,2022,9,Alimentos,21413,745,65902,577838,1564
+Con personas con discapacidad,2022,9,Vivienda,6054,474,65902,577838,1564
+Con personas con discapacidad,2022,9,Transporte,12737,560,65902,577838,1564
+Con personas con discapacidad,2022,9,Resto,25698,762,65902,577838,1564
+Con personas con discapacidad,2022,10,Alimentos,27521,1052,106470,544467,1480
+Con personas con discapacidad,2022,10,Vivienda,9126,643,106470,544467,1480
+Con personas con discapacidad,2022,10,Transporte,23344,919,106470,544467,1480
+Con personas con discapacidad,2022,10,Resto,46479,1371,106470,544467,1480
+Con personas con discapacidad,2024,1,Alimentos,7717,177,14488,785748,2114
+Con personas con discapacidad,2024,1,Vivienda,1848,90,14488,785748,2114
+Con personas con discapacidad,2024,1,Transporte,1584,74,14488,785748,2114
+Con personas con discapacidad,2024,1,Resto,3339,107,14488,785748,2114
+Con personas con discapacidad,2024,2,Alimentos,10543,278,20582,764566,2043
+Con personas con discapacidad,2024,2,Vivienda,2320,134,20582,764566,2043
+Con personas con discapacidad,2024,2,Transporte,2715,125,20582,764566,2043
+Con personas con discapacidad,2024,2,Resto,5004,218,20582,764566,2043
+Con personas con discapacidad,2024,3,Alimentos,12439,362,25278,711670,1861
+Con personas con discapacidad,2024,3,Vivienda,2767,144,25278,711670,1861
+Con personas con discapacidad,2024,3,Transporte,3547,155,25278,711670,1861
+Con personas con discapacidad,2024,3,Resto,6525,212,25278,711670,1861
+Con personas con discapacidad,2024,4,Alimentos,13727,339,29915,673599,1787
+Con personas con discapacidad,2024,4,Vivienda,3219,166,29915,673599,1787
+Con personas con discapacidad,2024,4,Transporte,4410,231,29915,673599,1787
+Con personas con discapacidad,2024,4,Resto,8559,314,29915,673599,1787
+Con personas con discapacidad,2024,5,Alimentos,14094,399,33472,658933,1781
+Con personas con discapacidad,2024,5,Vivienda,3515,190,33472,658933,1781
+Con personas con discapacidad,2024,5,Transporte,5122,226,33472,658933,1781
+Con personas con discapacidad,2024,5,Resto,10741,428,33472,658933,1781
+Con personas con discapacidad,2024,6,Alimentos,15435,446,40047,641015,1623
+Con personas con discapacidad,2024,6,Vivienda,4147,274,40047,641015,1623
+Con personas con discapacidad,2024,6,Transporte,6834,304,40047,641015,1623
+Con personas con discapacidad,2024,6,Resto,13631,436,40047,641015,1623
+Con personas con discapacidad,2024,7,Alimentos,16929,527,46150,610190,1601
+Con personas con discapacidad,2024,7,Vivienda,4441,257,46150,610190,1601
+Con personas con discapacidad,2024,7,Transporte,8024,361,46150,610190,1601
+Con personas con discapacidad,2024,7,Resto,16756,572,46150,610190,1601
+Con personas con discapacidad,2024,8,Alimentos,18653,626,53641,612315,1582
+Con personas con discapacidad,2024,8,Vivienda,4960,320,53641,612315,1582
+Con personas con discapacidad,2024,8,Transporte,10382,482,53641,612315,1582
+Con personas con discapacidad,2024,8,Resto,19646,584,53641,612315,1582
+Con personas con discapacidad,2024,9,Alimentos,21439,871,67467,581562,1534
+Con personas con discapacidad,2024,9,Vivienda,5908,361,67467,581562,1534
+Con personas con discapacidad,2024,9,Transporte,13023,609,67467,581562,1534
+Con personas con discapacidad,2024,9,Resto,27097,896,67467,581562,1534
+Con personas con discapacidad,2024,10,Alimentos,31015,1116,112180,542820,1414
+Con personas con discapacidad,2024,10,Vivienda,9931,832,112180,542820,1414
+Con personas con discapacidad,2024,10,Transporte,22798,1009,112180,542820,1414
+Con personas con discapacidad,2024,10,Resto,48436,1564,112180,542820,1414
+Con hablantes de lengua indígena,2020,1,Alimentos,7953,182,13078,607658,1636
+Con hablantes de lengua indígena,2020,1,Vivienda,1439,99,13078,607658,1636
+Con hablantes de lengua indígena,2020,1,Transporte,1069,71,13078,607658,1636
+Con hablantes de lengua indígena,2020,1,Resto,2617,107,13078,607658,1636
+Con hablantes de lengua indígena,2020,2,Alimentos,10106,307,18281,467652,1240
+Con hablantes de lengua indígena,2020,2,Vivienda,1900,122,18281,467652,1240
+Con hablantes de lengua indígena,2020,2,Transporte,1872,133,18281,467652,1240
+Con hablantes de lengua indígena,2020,2,Resto,4403,195,18281,467652,1240
+Con hablantes de lengua indígena,2020,3,Alimentos,12287,390,22376,381437,1019
+Con hablantes de lengua indígena,2020,3,Vivienda,2100,169,22376,381437,1019
+Con hablantes de lengua indígena,2020,3,Transporte,2518,188,22376,381437,1019
+Con hablantes de lengua indígena,2020,3,Resto,5471,311,22376,381437,1019
+Con hablantes de lengua indígena,2020,4,Alimentos,13219,533,25366,325048,864
+Con hablantes de lengua indígena,2020,4,Vivienda,2288,226,25366,325048,864
+Con hablantes de lengua indígena,2020,4,Transporte,3001,214,25366,325048,864
+Con hablantes de lengua indígena,2020,4,Resto,6858,360,25366,325048,864
+Con hablantes de lengua indígena,2020,5,Alimentos,14696,555,30616,272149,748
+Con hablantes de lengua indígena,2020,5,Vivienda,2717,283,30616,272149,748
+Con hablantes de lengua indígena,2020,5,Transporte,3885,283,30616,272149,748
+Con hablantes de lengua indígena,2020,5,Resto,9318,453,30616,272149,748
+Con hablantes de lengua indígena,2020,6,Alimentos,15397,662,34764,237284,630
+Con hablantes de lengua indígena,2020,6,Vivienda,3128,385,34764,237284,630
+Con hablantes de lengua indígena,2020,6,Transporte,4687,384,34764,237284,630
+Con hablantes de lengua indígena,2020,6,Resto,11552,769,34764,237284,630
+Con hablantes de lengua indígena,2020,7,Alimentos,15583,774,37517,198866,532
+Con hablantes de lengua indígena,2020,7,Vivienda,3022,357,37517,198866,532
+Con hablantes de lengua indígena,2020,7,Transporte,5606,541,37517,198866,532
+Con hablantes de lengua indígena,2020,7,Resto,13306,831,37517,198866,532
+Con hablantes de lengua indígena,2020,8,Alimentos,17150,950,45855,164553,433
+Con hablantes de lengua indígena,2020,8,Vivienda,3728,446,45855,164553,433
+Con hablantes de lengua indígena,2020,8,Transporte,6953,647,45855,164553,433
+Con hablantes de lengua indígena,2020,8,Resto,18024,1064,45855,164553,433
+Con hablantes de lengua indígena,2020,9,Alimentos,19621,1285,56221,135799,368
+Con hablantes de lengua indígena,2020,9,Vivienda,4279,603,56221,135799,368
+Con hablantes de lengua indígena,2020,9,Transporte,9892,959,56221,135799,368
+Con hablantes de lengua indígena,2020,9,Resto,22429,1762,56221,135799,368
+Con hablantes de lengua indígena,2020,10,Alimentos,27458,3043,89814,93276,256
+Con hablantes de lengua indígena,2020,10,Vivienda,,,89814,93276,256
+Con hablantes de lengua indígena,2020,10,Transporte,15363,1675,89814,93276,256
+Con hablantes de lengua indígena,2020,10,Resto,40836,2867,89814,93276,256
+Con hablantes de lengua indígena,2022,1,Alimentos,8282,201,14417,610572,1687
+Con hablantes de lengua indígena,2022,1,Vivienda,1567,91,14417,610572,1687
+Con hablantes de lengua indígena,2022,1,Transporte,1489,95,14417,610572,1687
+Con hablantes de lengua indígena,2022,1,Resto,3079,116,14417,610572,1687
+Con hablantes de lengua indígena,2022,2,Alimentos,10166,330,20191,477486,1271
+Con hablantes de lengua indígena,2022,2,Vivienda,1993,143,20191,477486,1271
+Con hablantes de lengua indígena,2022,2,Transporte,2571,167,20191,477486,1271
+Con hablantes de lengua indígena,2022,2,Resto,5461,245,20191,477486,1271
+Con hablantes de lengua indígena,2022,3,Alimentos,11932,421,24298,382487,1035
+Con hablantes de lengua indígena,2022,3,Vivienda,2464,170,24298,382487,1035
+Con hablantes de lengua indígena,2022,3,Transporte,3161,227,24298,382487,1035
+Con hablantes de lengua indígena,2022,3,Resto,6741,350,24298,382487,1035
+Con hablantes de lengua indígena,2022,4,Alimentos,13810,545,28097,327806,895
+Con hablantes de lengua indígena,2022,4,Vivienda,2586,233,28097,327806,895
+Con hablantes de lengua indígena,2022,4,Transporte,3796,295,28097,327806,895
+Con hablantes de lengua indígena,2022,4,Resto,7905,390,28097,327806,895
+Con hablantes de lengua indígena,2022,5,Alimentos,13762,618,29712,271597,748
+Con hablantes de lengua indígena,2022,5,Vivienda,2510,327,29712,271597,748
+Con hablantes de lengua indígena,2022,5,Transporte,4528,383,29712,271597,748
+Con hablantes de lengua indígena,2022,5,Resto,8912,428,29712,271597,748
+Con hablantes de lengua indígena,2022,6,Alimentos,15617,833,35937,237566,641
+Con hablantes de lengua indígena,2022,6,Vivienda,3035,341,35937,237566,641
+Con hablantes de lengua indígena,2022,6,Transporte,5882,443,35937,237566,641
+Con hablantes de lengua indígena,2022,6,Resto,11403,683,35937,237566,641
+Con hablantes de lengua indígena,2022,7,Alimentos,15416,1003,38949,200002,538
+Con hablantes de lengua indígena,2022,7,Vivienda,3044,347,38949,200002,538
+Con hablantes de lengua indígena,2022,7,Transporte,6749,561,38949,200002,538
+Con hablantes de lengua indígena,2022,7,Resto,13740,756,38949,200002,538
+Con hablantes de lengua indígena,2022,8,Alimentos,18051,1067,47767,160974,432
+Con hablantes de lengua indígena,2022,8,Vivienda,3802,571,47767,160974,432
+Con hablantes de lengua indígena,2022,8,Transporte,8826,825,47767,160974,432
+Con hablantes de lengua indígena,2022,8,Resto,17088,1195,47767,160974,432
+Con hablantes de lengua indígena,2022,9,Alimentos,21406,1460,60849,137635,353
+Con hablantes de lengua indígena,2022,9,Vivienda,4511,657,60849,137635,353
+Con hablantes de lengua indígena,2022,9,Transporte,11587,1085,60849,137635,353
+Con hablantes de lengua indígena,2022,9,Resto,23345,1592,60849,137635,353
+Con hablantes de lengua indígena,2022,10,Alimentos,30047,2892,100067,94659,252
+Con hablantes de lengua indígena,2022,10,Vivienda,7054,1255,100067,94659,252
+Con hablantes de lengua indígena,2022,10,Transporte,20667,2197,100067,94659,252
+Con hablantes de lengua indígena,2022,10,Resto,42299,2949,100067,94659,252
+Con hablantes de lengua indígena,2024,1,Alimentos,8046,183,14632,610675,1764
+Con hablantes de lengua indígena,2024,1,Vivienda,1613,86,14632,610675,1764
+Con hablantes de lengua indígena,2024,1,Transporte,1481,80,14632,610675,1764
+Con hablantes de lengua indígena,2024,1,Resto,3492,148,14632,610675,1764
+Con hablantes de lengua indígena,2024,2,Alimentos,10626,341,20623,476524,1276
+Con hablantes de lengua indígena,2024,2,Vivienda,2146,137,20623,476524,1276
+Con hablantes de lengua indígena,2024,2,Transporte,2348,167,20623,476524,1276
+Con hablantes de lengua indígena,2024,2,Resto,5503,227,20623,476524,1276
+Con hablantes de lengua indígena,2024,3,Alimentos,12184,440,24974,380581,1034
+Con hablantes de lengua indígena,2024,3,Vivienda,2419,183,24974,380581,1034
+Con hablantes de lengua indígena,2024,3,Transporte,3227,199,24974,380581,1034
+Con hablantes de lengua indígena,2024,3,Resto,7144,327,24974,380581,1034
+Con hablantes de lengua indígena,2024,4,Alimentos,13357,458,28248,327585,923
+Con hablantes de lengua indígena,2024,4,Vivienda,2565,259,28248,327585,923
+Con hablantes de lengua indígena,2024,4,Transporte,4018,270,28248,327585,923
+Con hablantes de lengua indígena,2024,4,Resto,8308,398,28248,327585,923
+Con hablantes de lengua indígena,2024,5,Alimentos,15916,751,33724,272521,752
+Con hablantes de lengua indígena,2024,5,Vivienda,2905,268,33724,272521,752
+Con hablantes de lengua indígena,2024,5,Transporte,5459,382,33724,272521,752
+Con hablantes de lengua indígena,2024,5,Resto,9444,542,33724,272521,752
+Con hablantes de lengua indígena,2024,6,Alimentos,15281,741,36693,242306,647
+Con hablantes de lengua indígena,2024,6,Vivienda,3182,304,36693,242306,647
+Con hablantes de lengua indígena,2024,6,Transporte,6278,481,36693,242306,647
+Con hablantes de lengua indígena,2024,6,Resto,11952,698,36693,242306,647
+Con hablantes de lengua indígena,2024,7,Alimentos,16630,940,42825,198824,536
+Con hablantes de lengua indígena,2024,7,Vivienda,3271,395,42825,198824,536
+Con hablantes de lengua indígena,2024,7,Transporte,7493,564,42825,198824,536
+Con hablantes de lengua indígena,2024,7,Resto,15431,931,42825,198824,536
+Con hablantes de lengua indígena,2024,8,Alimentos,18114,1046,49951,162000,429
+Con hablantes de lengua indígena,2024,8,Vivienda,4180,585,49951,162000,429
+Con hablantes de lengua indígena,2024,8,Transporte,9180,847,49951,162000,429
+Con hablantes de lengua indígena,2024,8,Resto,18477,1038,49951,162000,429
+Con hablantes de lengua indígena,2024,9,Alimentos,21512,1479,62934,138802,374
+Con hablantes de lengua indígena,2024,9,Vivienda,4880,751,62934,138802,374
+Con hablantes de lengua indígena,2024,9,Transporte,12243,1032,62934,138802,374
+Con hablantes de lengua indígena,2024,9,Resto,24299,1474,62934,138802,374
+Con hablantes de lengua indígena,2024,10,Alimentos,28925,2477,101802,94849,263
+Con hablantes de lengua indígena,2024,10,Vivienda,7083,1305,101802,94849,263
+Con hablantes de lengua indígena,2024,10,Transporte,21309,2195,101802,94849,263
+Con hablantes de lengua indígena,2024,10,Resto,44485,3032,101802,94849,263

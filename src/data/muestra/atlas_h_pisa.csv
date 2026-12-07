@@ -1,0 +1,83 @@
+iso3,pais,continente,ocde,latam,puntaje_2012,ee_2012,puntaje_2022,ee_2022
+AUS,Australia,Oceanía,1,0,505,2,487,3.2
+AUT,Austria,Europa,1,0,504,2.8,492,3.1
+BEL,Bélgica,Europa,1,0,512,1.9,488,2.8
+CAN,Canadá,América,1,0,517,3.3,499,2.5
+CHL,Chile,América,1,1,422,3.1,413,3.2
+COL,Colombia,América,1,1,373,2.5,385,2.1
+CRI,Costa Rica,América,1,1,405,2.6,389,2.6
+CZE,Chequia,Europa,1,0,495,2,486,3
+DNK,Dinamarca,Europa,1,0,505,2.7,485,2.5
+EST,Estonia,Europa,1,0,523,3.1,509,2.1
+FIN,Finlandia,Europa,1,0,520,2.7,489,2
+FRA,Francia,Europa,1,0,499,2.4,472,2.3
+DEU,Alemania,Europa,1,0,511,3.1,473,2.2
+GRC,Grecia,Europa,1,0,454,2.6,432,3.4
+HUN,Hungría,Europa,1,0,479,3.3,471,2
+ISL,Islandia,Europa,1,0,487,3,457,2.3
+IRL,Irlanda,Europa,1,0,499,2.9,491,2.1
+ISR,Israel,Asia,1,0,466,3.3,456,2.2
+ITA,Italia,Europa,1,0,484,2.6,469,2.8
+JPN,Japón,Asia,1,0,535,2.2,537,3.1
+KOR,Corea del Sur,Asia,1,0,557,3.1,532,2.5
+LVA,Letonia,Europa,1,0,492,2.7,481,2.3
+LTU,Lituania,Europa,1,0,479,2.5,480,2.8
+LUX,Luxemburgo,Europa,1,0,490,3,476,2.5
+MEX,México,América,1,1,419,2.1,397,2.1
+NLD,Países Bajos,Europa,1,0,525,2.7,486,3.2
+NZL,Nueva Zelanda,Oceanía,1,0,502,2.7,483,2.4
+NOR,Noruega,Europa,1,0,488,2.7,467,2.3
+POL,Polonia,Europa,1,0,514,2.8,490,2.6
+PRT,Portugal,Europa,1,0,488,2.1,477,2.3
+SVK,Eslovaquia,Europa,1,0,485,3.3,464,2.4
+SVN,Eslovenia,Europa,1,0,500,2.1,486,2.5
+ESP,España,Europa,1,0,482,2.1,471,3.1
+SWE,Suecia,Europa,1,0,480,2.3,485,3.2
+CHE,Suiza,Europa,1,0,532,2.2,508,2.1
+TUR,Turquía,Asia,1,0,448,2.9,450,3.2
+GBR,Reino Unido,Europa,1,0,495,2.7,485,3.4
+USA,Estados Unidos,América,1,0,486,2.4,468,2.7
+ALB,Albania,Europa,0,0,395,3,364,4.3
+ARG,Argentina,América,0,1,386,2.6,382,2.6
+BRA,Brasil,América,0,1,392,4.6,382,2.3
+BRN,Brunéi,Asia,0,0,,,442,2.4
+BGR,Bulgaria,Europa,0,0,444,3,415,2.7
+KHM,Camboya,Asia,0,0,,,335,3
+HRV,Croacia,Europa,0,0,474,3.5,463,2.8
+CYP,Chipre,Europa,0,0,439,4.7,414,2.5
+DOM,República Dominicana,América,0,1,,,336,2.2
+SLV,El Salvador,América,0,1,,,345,2.7
+GEO,Georgia,Asia,0,0,,,386,2.7
+GTM,Guatemala,América,0,1,,,349,3.2
+HKG,Hong Kong,Asia,0,0,562,4.6,542,4.3
+IDN,Indonesia,Asia,0,0,371,3.2,366,2.5
+JAM,Jamaica,América,0,1,,,378,3.2
+JOR,Jordania,Asia,0,0,385,3.1,360,4.5
+KAZ,Kazajistán,Asia,0,0,433,3.3,425,4.6
+KSV,Kosovo,Europa,0,0,,,354,3.4
+MAC,Macao,Asia,0,0,538,2.3,553,4.4
+MYS,Malasia,Asia,0,0,419,4.2,413,4.1
+MLT,Malta,Europa,0,0,,,460,3.3
+MDA,Moldavia,Europa,0,0,,,411,4
+MNG,Mongolia,Asia,0,0,,,422,4.7
+MNE,Montenegro,Europa,0,0,404,4.2,406,3.4
+MAR,Marruecos,África,0,0,,,364,2.7
+MKD,Macedonia del Norte,Europa,0,0,,,392,2.9
+PAN,Panamá,América,0,1,,,352,2.9
+PRY,Paraguay,América,0,1,,,339,2.7
+PER,Perú,América,0,1,369,3.6,387,3
+PHL,Filipinas,Asia,0,0,,,354,4
+QAT,Catar,Asia,0,0,377,3.2,411,3.5
+ROU,Rumania,Europa,0,0,443,2.6,430,2.9
+SAU,Arabia Saudita,Asia,0,0,,,390,3.7
+SRB,Serbia,Europa,0,0,448,3.1,443,3.7
+SGP,Singapur,Asia,0,0,569,2.8,572,3.5
+TAP,Taiwán,Asia,0,0,560,2.6,547,3.2
+THA,Tailandia,Asia,0,0,431,4.7,394,4
+ARE,Emiratos Árabes Unidos,Asia,0,0,433,4.1,429,2.3
+URY,Uruguay,América,0,1,408,3,413,4.2
+UZB,Uzbekistán,Asia,0,0,,,366,3.7
+VNM,Vietnam,Asia,0,0,514,3.8,468,4.4
+PSE,Palestina,Asia,0,0,,,370,2.6
+RUS,Rusia,Europa,0,0,486,4.6,,
+TUN,Túnez,África,0,0,389,3.7,,

@@ -1,0 +1,41 @@
+/* ==========================================================================
+   Estilos de las campanas y del acercamiento (src/components/formas/
+   campanas.js y acercamiento.js), dos técnicas adaptadas del «Atlante
+   geopolitico dell'acqua».
+
+   Como src/estilo.css, esta hoja no escribe ningún color: usa las variables
+   que genera src/components/paleta.js. Las formas se dibujan completas sin
+   ella; aquí solo van el acomodo de la leyenda, el contorno al pasar el
+   puntero o al enfocar, y la entrada, que cambia SOLO la opacidad (R167).
+
+   Se enlaza desde cada página que usa estas formas con
+     <link rel="stylesheet" href="../formas-atlas-a.css">
+   ========================================================================== */
+
+/* Leyenda de las campanas: qué mide la altura y, con dos grupos, sus colores. */
+.cp-leyendas { display: flex; flex-wrap: wrap; gap: 0.35rem 1.8rem; align-items: center; max-width: 100%; font: 0.84rem var(--sans-serif); color: var(--tinta-2); }
+.cp-leyendas .leyenda-item svg { overflow: visible; }
+
+/* Campana: el contorno va en la forma, no en las líneas de textura. */
+.cp-campana.marca-viva:hover > .cp-forma,
+.cp-campana.marca-viva:focus-visible > .cp-forma { stroke: var(--tinta); stroke-width: 1.8px; }
+.cp-campana.marca-viva:focus-visible > .cp-forma { stroke-width: 2.4px; }
+
+/* Acercamiento: el contorno va en el tramo; el que se puede abrir avisa con
+   el puntero de mano. */
+.ac-tramo.marca-viva:hover > rect:first-child,
+.ac-tramo.marca-viva:focus-visible > rect:first-child { stroke: var(--tinta); stroke-width: 2px; }
+.ac-tramo.ac-abrible { cursor: pointer; }
+.ac-texto, .ac-fuera { pointer-events: none; }
+
+/* Entrada: UNA vez, al dibujarse la sección por primera vez, con el mismo
+   interruptor de src/estilo.css (`.en-vista` y todavía no `.animada`).
+   Solo opacidad: nada de transform ni de posición. */
+@keyframes atlas-a-aparecer { from { opacity: 0; } to { opacity: 1; } }
+.seccion-cuerpo.en-vista:not(.animada) .cp-campana,
+.seccion-cuerpo.en-vista:not(.animada) .ac-tramo { animation: atlas-a-aparecer 0.45s ease both; animation-delay: calc(0.05s + var(--i, 0) * 35ms); }
+
+@media (prefers-reduced-motion: reduce) {
+  .seccion-cuerpo.en-vista:not(.animada) .cp-campana,
+  .seccion-cuerpo.en-vista:not(.animada) .ac-tramo { animation: none; }
+}

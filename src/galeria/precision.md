@@ -6,10 +6,11 @@ toc: true
 <header class="capitulo-cabecera">
   <span class="capitulo-antetitulo">Galería de formas</span>
   <h1>Formas para la <span class="clave">precisión</span></h1>
-  <p class="capitulo-entradilla">Cuánto vale cada estimación y con qué margen se conoce: tabla de precisión, intervalos, resultados igual de probables, diferencias contra una referencia, series con banda y rangos. Todas las cifras son datos de muestra.</p>
+  <p class="capitulo-entradilla">Cuánto vale cada estimación y con qué margen se conoce: tabla de precisión, intervalos, resultados igual de probables, diferencias contra una referencia, series con banda, rangos y cuadrados de intervalo en el mosaico del país. Todas las cifras son datos de muestra.</p>
 </header>
 
 <link rel="stylesheet" href="../formas-gB.css">
+<link rel="stylesheet" href="../formas-atlas-d.css">
 
 ```js
 import * as d3 from "npm:d3";
@@ -350,6 +351,170 @@ const reservar = ([angosto, medio, ancho]) => (window.innerWidth < 640 ? angosto
           {titulo: "Municipios", valor: (d) => d.municipios, formato: "conteo"},
           {titulo: "Población que asiste", valor: (d) => d.num, formato: "conteo"},
           {titulo: `Población de ${v.edad} años`, valor: (d) => d.den, formato: "conteo"},
+        ]},
+      };
+    },
+  }));
+}
+```
+
+---
+
+<h2 id="cuadrados-intervalo" class="toc-anchor">Qué tan precisa es la cifra en cada entidad</h2>
+
+```js
+import {cuadradosIntervalo, limites as limitesCI} from "../components/formas/cuadrados-intervalo.js";
+import {rampaTema} from "../components/paleta.js";
+const precisionGrupos = (await FileAttachment("../data/muestra/atlas_d_precision.csv").csv()).map((r) => ({
+  cve: r.cve_ent.padStart(2, "0"), entidad: r.entidad, region: r.region, indicador: r.indicador, grupo: r.grupo,
+  num: r.num === "" ? null : +r.num, den: r.den === "" ? null : +r.den, pct: r.pct === "" ? null : +r.pct, ee: r.ee === "" ? null : +r.ee, casos: +r.casos,
+}));
+```
+
+```js
+{
+  // Dos indicadores de encuesta y tres grupos: los grupos chicos tienen menos
+  // casos en la muestra y, por eso, intervalos más anchos.
+  const INDICADORES_CI = {
+    violencia: {texto: "Violencia en el último año", titulo: "Mujeres de 15 años o más que vivieron violencia en los últimos 12 meses",
+      grupos: {todas: {texto: "Todas las mujeres", unidad: "mujeres"}, discapacidad: {texto: "Mujeres con discapacidad", unidad: "mujeres con discapacidad"}, hablantes: {texto: "Mujeres hablantes de lengua indígena", unidad: "mujeres hablantes"}}},
+    participacion: {texto: "Participación laboral", titulo: "Población de 15 años o más que participa en el mercado laboral",
+      grupos: {todas: {texto: "Toda la población", unidad: "personas"}, discapacidad: {texto: "Personas con discapacidad", unidad: "personas con discapacidad"}, hablantes: {texto: "Hablantes de lengua indígena", unidad: "hablantes"}}},
+  };
+  // Dominio FIJO del fondo, medido sobre toda la muestra: las estimaciones van
+  // de 19.2 % a 77.3 % en los dos indicadores y los tres grupos.
+  const DOMINIO_FONDO_CI = [15, 80];
+  const nivelPrecision = (d) => (d.pct == null ? "Sin dato" : pocoPrecisa({valor: d.pct, ee: d.ee, casos: d.casos}) ? "Baja" : d.ee / d.pct > 0.15 ? "Moderada" : "Alta");
+  const filtros = panel({grupos: [
+    {leyenda: "Qué se mide", campos: [campo({id: "indicador", rotulo: "Indicador", inicial: "violencia", opciones: Object.entries(INDICADORES_CI).map(([valor, i]) => ({valor, texto: i.texto}))})]},
+    {leyenda: "Entre quiénes", campos: [campo({id: "grupo", rotulo: "Grupo", inicial: "todas", opciones: [{valor: "todas", texto: "Toda la población"}, {valor: "discapacidad", texto: "Con discapacidad"}, {valor: "hablantes", texto: "Hablantes de lengua indígena"}]})]},
+    {leyenda: "Mapa", campos: [campo({id: "fondo", rotulo: "Fondo de la casilla", inicial: "tono", opciones: [{valor: "tono", texto: "Tono por la estimación"}, {valor: "no", texto: "Sin tono"}]})]},
+  ]});
+  display(analisis({
+    id: "cuadrados-intervalo", numero: 7, titulo: "Qué tan precisa es la cifra en cada entidad", panel: filtros, metodo: "m-precision", verifica: VERIFICA_MUESTRA, alto: reservar([1217, 986, 975]),
+    explica: "Cada casilla es una entidad y vale 100 %. El cuadrado macizo es la estimación: su lado, no su área, crece con la cifra. Alrededor, el contorno exterior es el límite superior del intervalo de 95 % y el contorno punteado dentro del macizo es el límite inferior: el valor real está entre los dos con alta probabilidad. Si los tres cuadrados casi se tocan, la cifra se conoce bien; si el contorno exterior forma un marco grueso, la cifra puede estar bastante más arriba o más abajo. Por ejemplo, 40 % con margen de 2 puntos deja un marco delgado; 40 % con margen de 15 puntos, uno ancho. Los grupos chicos, como las personas con discapacidad o las hablantes de una lengua indígena donde son pocas, tienen menos casos en la muestra y por eso intervalos más anchos. La cifra escrita bajo la casilla es la estimación; el tono del fondo repite la estimación y no dice nada de su precisión. La trama con asterisco marca una estimación poco precisa (su error pasa de 30 % de la cifra o tiene menos de 30 casos), y el círculo punteado, una entidad cuya muestra no alcanza para publicar la cifra. La posición de cada casilla imita el mapa y no mide nada.",
+    dibujar: ({v, ancho}) => {
+      const ind = INDICADORES_CI[v.indicador], grp = ind.grupos[v.grupo];
+      const sel = precisionGrupos.filter((d) => d.indicador === v.indicador && d.grupo === v.grupo);
+      const ent = sel.filter((d) => d.cve !== "00"), nac = sel.find((d) => d.cve === "00") ?? null;
+      const g = globo({
+        marca: (d) => d.nombre, grupo: grp.texto, color: () => P.tinta,
+        valor: (d) => d.pct, formato: "pct", ee: (d) => d.ee,
+        personas: (d) => d.num, universo: (d) => d.den, unidad: grp.unidad,
+        precision: (d) => (d.pct == null ? null : {valor: d.pct, ee: d.ee, casos: d.casos}),
+      });
+      const filasTabla = [...(nac ? [nac] : []), ...d3.sort(ent, (d) => (d.pct == null ? Infinity : -d.pct))];
+      return {
+        figura: {
+          titulo: `${ind.titulo}, con su intervalo de 95 %`,
+          subtitulo: `${grp.texto} · Las 32 entidades y todo el país${v.fondo === "tono" ? " · fondo con tono por la estimación" : ""}`,
+          sello: MUESTRA,
+          pie: "Datos de muestra de la Plantilla · el cuadrado macizo es la estimación de cada entidad; el contorno exterior y el punteado son los límites de su intervalo de 95 %.",
+          cuerpo: cuadradosIntervalo(new Map(ent.map((d) => [d.cve, d])), {ancho: Math.min(ancho, 980), valor: (d) => d.pct, ee: (d) => d.ee, casos: (d) => d.casos,
+            referencia: nac, fondo: v.fondo === "tono" ? rampaTema(DOMINIO_FONDO_CI) : null, rotuloFondo: "Fondo: estimación (%)", globo: g}),
+        },
+        tabla: {filas: filasTabla, columnas: [
+          {titulo: "Entidad", valor: (d) => d.entidad, texto: true},
+          {titulo: "Estimación", valor: (d) => d.pct, formato: "pct"},
+          {titulo: "Margen (95 %)", valor: (d) => d.ee, formato: (x) => margen(x)},
+          {titulo: "Límite inferior", valor: (d) => limitesCI(d.pct, d.ee).inf, formato: "pct"},
+          {titulo: "Límite superior", valor: (d) => limitesCI(d.pct, d.ee).sup, formato: "pct"},
+          {titulo: "Coef. de variación", valor: (d) => (d.pct == null ? null : (100 * d.ee) / d.pct), formato: (x) => (x == null ? "Sin dato" : `${numero(x, 1)} %`)},
+          {titulo: "Precisión", valor: nivelPrecision, texto: true},
+          {titulo: "Población que cumple", valor: (d) => d.num, formato: "conteo"},
+          {titulo: "Población del grupo", valor: (d) => d.den, formato: "conteo"},
+          {titulo: "Casos en la muestra", valor: (d) => d.casos, formato: "conteo"},
+        ]},
+      };
+    },
+  }));
+}
+```
+
+---
+
+<link rel="stylesheet" href="../formas-autores-p.css">
+
+```js
+import {florIntervalo, limites as limitesFlor} from "../components/formas/flor-intervalo.js";
+// Cinco servicios de la vivienda por entidad, con su error estándar de diseño
+// (scripts/muestra_autores_p.mjs): todas las viviendas y las viviendas con al
+// menos una persona hablante de lengua indígena.
+const viviendasP = (await FileAttachment("../data/muestra/autores_p_viviendas.csv").csv()).map((r) => ({
+  cve: r.cve_ent.padStart(2, "0"), entidad: r.entidad, region: r.region, servicio: r.servicio, grupo: r.grupo,
+  num: r.num === "" ? null : +r.num, den: +r.den, pct: r.pct === "" ? null : +r.pct, ee: r.ee === "" ? null : +r.ee, casos: +r.casos,
+}));
+```
+
+<h2 id="flor-intervalo" class="toc-anchor">Cinco servicios de la vivienda, cada uno con su intervalo</h2>
+
+```js
+{
+  // Los cinco servicios en el orden en que van alrededor de cada flor: el
+  // primero arriba y los demás en el sentido de las manecillas del reloj.
+  const SERVICIOS_F = [
+    {id: "Agua entubada", texto: "Agua entubada", corto: "Agua"},
+    {id: "Drenaje", texto: "Drenaje", corto: "Drenaje"},
+    {id: "Electricidad", texto: "Electricidad", corto: "Electricidad"},
+    {id: "Internet", texto: "Internet", corto: "Internet"},
+    {id: "Refrigerador", texto: "Refrigerador", corto: "Refrigerador"},
+  ];
+  const GRUPOS_F = {
+    todas: {texto: "Todas las viviendas", unidad: "viviendas"},
+    hablantes: {texto: "Viviendas con hablantes de lengua indígena", unidad: "viviendas con hablantes"},
+  };
+  const ORDENES_F = [{valor: "promedio", texto: "Promedio de los cinco servicios"}, ...SERVICIOS_F.map((s) => ({valor: s.id, texto: s.texto}))];
+  const filtros = panel({grupos: [
+    {leyenda: "Entre quiénes y en qué orden", campos: [
+      campo({id: "grupo", rotulo: "Viviendas", inicial: "hablantes", opciones: Object.entries(GRUPOS_F).map(([valor, x]) => ({valor, texto: x.texto}))}),
+      campo({id: "orden", rotulo: "Ordenar por", inicial: "promedio", opciones: ORDENES_F}),
+    ]},
+  ]});
+  display(analisis({
+    id: "flor-intervalo", numero: 8, titulo: "Cinco servicios de la vivienda, cada uno con su intervalo", panel: filtros, metodo: "m-precision", verifica: VERIFICA_MUESTRA, alto: reservar([2437, 1505, 1078]),
+    entrada: "Forma experimental: una flor por entidad, con un círculo por servicio y el intervalo de 95 % como círculo macizo y anillo claro.",
+    explica: ["Cada flor es una entidad y cada uno de sus cinco círculos, un servicio de la vivienda. El servicio siempre ocupa el mismo lugar: agua arriba y luego, en el sentido de las manecillas del reloj, drenaje, electricidad, internet y refrigerador, como en la flor de la leyenda. El círculo gris de atrás es el 100 %: si todas las viviendas tuvieran el servicio, el círculo de color lo llenaría.",
+      "El tamaño del círculo es el porcentaje de viviendas con el servicio: crece su área, no su radio, porque el ojo compara círculos por su superficie. El color repite la misma cifra, más intenso cuanto más alta, para distinguir las flores de un vistazo. Como la cifra sale de una muestra, cada círculo tiene dos capas. El círculo macizo llega al límite inferior del intervalo de 95 % y el anillo claro, al límite superior: el valor real está entre los dos con alta probabilidad. Un anillo que casi no se ve dice que la cifra se conoce bien; uno grueso, que puede estar bastante más arriba o más abajo. Las viviendas con hablantes de lengua indígena son pocas en varias entidades, así que sus anillos son más gruesos, y donde la muestra no alcanza el círculo queda punteado y dice «Sin dato».",
+      "El lugar del círculo en la flor y el radio fino que lo une con el centro solo identifican el servicio: no miden nada. Las flores van ordenadas de mayor a menor por el servicio elegido o por el promedio simple de los cinco porcentajes, que sirve solo para ordenar y no es un indicador. La cifra exacta de cada círculo está en su globo y en la tabla."],
+    dibujar: ({v, ancho}) => {
+      const grp = GRUPOS_F[v.grupo];
+      const sel = viviendasP.filter((d) => d.grupo === v.grupo);
+      const ent = sel.filter((d) => d.cve !== "00"), pais = sel.filter((d) => d.cve === "00");
+      const porCve = d3.group(ent, (d) => d.cve);
+      const clave = (cve) => {
+        const filas = porCve.get(cve) ?? [];
+        const x = v.orden === "promedio" ? d3.mean(filas, (d) => d.pct) : filas.find((d) => d.servicio === v.orden)?.pct;
+        return x == null ? Infinity : -x;
+      };
+      const orden = d3.sort([...porCve.keys()], clave, (cve) => porCve.get(cve)[0].entidad);
+      const textoOrden = ORDENES_F.find((o) => o.valor === v.orden).texto;
+      const g = globo({
+        marca: (d) => d._nombre, grupo: (d) => d._variable, color: () => P.serie,
+        valor: (d) => (d._sinDato ? null : d.pct), formato: "pct", ee: (d) => d.ee,
+        personas: (d) => d.num, universo: (d) => d.den, unidad: grp.unidad,
+        precision: (d) => (d._sinDato ? null : {valor: d.pct, ee: d.ee, casos: d.casos}),
+      });
+      const filasTabla = [...d3.sort(pais, (d) => SERVICIOS_F.findIndex((s) => s.id === d.servicio)),
+        ...orden.flatMap((cve) => d3.sort(porCve.get(cve), (d) => SERVICIOS_F.findIndex((s) => s.id === d.servicio)))];
+      return {
+        figura: {
+          titulo: `${grp.texto} que disponen de cada servicio, con su intervalo de 95 %`,
+          subtitulo: `${grp.texto} · Las 32 entidades, ordenadas por ${textoOrden.toLowerCase()} de mayor a menor · Censo 2020`,
+          sello: MUESTRA,
+          pie: "Datos de muestra de la Plantilla · cada flor es una entidad y cada círculo, un servicio: el macizo es el límite inferior del intervalo de 95 % y el anillo claro, el superior.",
+          cuerpo: florIntervalo(ent, {ancho: Math.min(ancho, 980), unidad: (d) => d.cve, nombre: (d) => d.entidad, variable: (d) => d.servicio, valor: (d) => d.pct, ee: (d) => d.ee,
+            variables: SERVICIOS_F, orden, referencia: pais, textoReferencia: "todo el país", globo: g}),
+        },
+        tabla: {filas: filasTabla, columnas: [
+          {titulo: "Entidad", valor: (d) => d.entidad, texto: true},
+          {titulo: "Servicio", valor: (d) => d.servicio, texto: true},
+          {titulo: "Porcentaje", valor: (d) => d.pct, formato: "pct"},
+          {titulo: "Margen (95 %)", valor: (d) => d.ee, formato: (x) => margen(x)},
+          {titulo: "Límite inferior", valor: (d) => limitesFlor(d.pct, d.ee).inf, formato: "pct"},
+          {titulo: "Límite superior", valor: (d) => limitesFlor(d.pct, d.ee).sup, formato: "pct"},
+          {titulo: "Viviendas con el servicio", valor: (d) => d.num, formato: "conteo"},
+          {titulo: grp.texto, valor: (d) => d.den, formato: "conteo"},
+          {titulo: "Casos en la muestra", valor: (d) => d.casos, formato: "conteo"},
         ]},
       };
     },

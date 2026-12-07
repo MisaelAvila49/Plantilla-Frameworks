@@ -1,0 +1,297 @@
+nivel,clave,nombre,region,servicio,grupo,texto,num,den,pct,ee,casos
+entidad,01,Aguascalientes,Centro-Occidente,Agua entubada,con,Con hablantes,,1071,,,27
+entidad,01,Aguascalientes,Centro-Occidente,Agua entubada,sin,Sin hablantes,373649,383204,97.507,0.236,9580
+entidad,02,Baja California,Norte,Agua entubada,con,Con hablantes,16017,18955,84.5,2.466,474
+entidad,02,Baja California,Norte,Agua entubada,sin,Sin hablantes,1099431,1127796,97.485,0.138,28195
+entidad,03,Baja California Sur,Norte,Agua entubada,con,Con hablantes,7104,8020,88.579,3.328,201
+entidad,03,Baja California Sur,Norte,Agua entubada,sin,Sin hablantes,223039,226872,98.311,0.254,5672
+entidad,04,Campeche,Sur-Sureste,Agua entubada,con,Con hablantes,25639,32259,79.479,2.11,806
+entidad,04,Campeche,Sur-Sureste,Agua entubada,sin,Sin hablantes,216937,229611,94.48,0.447,5740
+entidad,05,Coahuila,Norte,Agua entubada,con,Con hablantes,2629,2935,89.574,5.305,73
+entidad,05,Coahuila,Norte,Agua entubada,sin,Sin hablantes,898678,914412,98.279,0.128,22860
+entidad,06,Colima,Centro-Occidente,Agua entubada,con,Con hablantes,1960,2271,86.306,6.754,57
+entidad,06,Colima,Centro-Occidente,Agua entubada,sin,Sin hablantes,227266,233024,97.529,0.302,5826
+entidad,07,Chiapas,Sur-Sureste,Agua entubada,con,Con hablantes,355017,431460,82.283,0.545,10787
+entidad,07,Chiapas,Sur-Sureste,Agua entubada,sin,Sin hablantes,914880,961304,95.171,0.205,24033
+entidad,08,Chihuahua,Norte,Agua entubada,con,Con hablantes,27678,33583,82.417,1.948,840
+entidad,08,Chihuahua,Norte,Agua entubada,sin,Sin hablantes,1084824,1115664,97.236,0.146,27892
+entidad,09,Ciudad de México,Centro,Agua entubada,con,Con hablantes,48066,56426,85.184,1.403,1411
+entidad,09,Ciudad de México,Centro,Agua entubada,sin,Sin hablantes,2595092,2665485,97.359,0.092,66637
+entidad,10,Durango,Norte,Agua entubada,con,Con hablantes,12573,14662,85.752,2.706,367
+entidad,10,Durango,Norte,Agua entubada,sin,Sin hablantes,484209,495622,97.697,0.2,12391
+entidad,11,Guanajuato,Centro-Occidente,Agua entubada,con,Con hablantes,5145,6010,85.607,4.251,150
+entidad,11,Guanajuato,Centro-Occidente,Agua entubada,sin,Sin hablantes,1572183,1619736,97.064,0.124,40493
+entidad,12,Guerrero,Sur-Sureste,Agua entubada,con,Con hablantes,118680,148790,79.763,0.977,3720
+entidad,12,Guerrero,Sur-Sureste,Agua entubada,sin,Sin hablantes,795683,840383,94.681,0.23,21010
+entidad,13,Hidalgo,Centro,Agua entubada,con,Con hablantes,112415,127288,88.315,0.845,3182
+entidad,13,Hidalgo,Centro,Agua entubada,sin,Sin hablantes,696001,712997,97.616,0.169,17825
+entidad,14,Jalisco,Centro-Occidente,Agua entubada,con,Con hablantes,22424,26087,85.959,2.018,652
+entidad,14,Jalisco,Centro-Occidente,Agua entubada,sin,Sin hablantes,2177879,2238000,97.314,0.101,55950
+entidad,15,Estado de México,Centro,Agua entubada,con,Con hablantes,134568,156475,86,0.823,3912
+entidad,15,Estado de México,Centro,Agua entubada,sin,Sin hablantes,4408157,4517097,97.588,0.068,112927
+entidad,16,Michoacán,Centro-Occidente,Agua entubada,con,Con hablantes,40980,50630,80.94,1.637,1266
+entidad,16,Michoacán,Centro-Occidente,Agua entubada,sin,Sin hablantes,1160332,1199635,96.724,0.152,29991
+entidad,17,Morelos,Centro,Agua entubada,con,Con hablantes,13417,14561,92.143,2.092,364
+entidad,17,Morelos,Centro,Agua entubada,sin,Sin hablantes,547888,556903,98.381,0.159,13923
+entidad,18,Nayarit,Centro-Occidente,Agua entubada,con,Con hablantes,17197,19676,87.401,2.219,492
+entidad,18,Nayarit,Centro-Occidente,Agua entubada,sin,Sin hablantes,345275,353823,97.584,0.242,8846
+entidad,19,Nuevo León,Norte,Agua entubada,con,Con hablantes,24865,29196,85.166,1.951,730
+entidad,19,Nuevo León,Norte,Agua entubada,sin,Sin hablantes,1560363,1597554,97.672,0.112,39939
+entidad,20,Oaxaca,Sur-Sureste,Agua entubada,con,Con hablantes,351509,431287,81.502,0.555,10782
+entidad,20,Oaxaca,Sur-Sureste,Agua entubada,sin,Sin hablantes,687716,722231,95.221,0.235,18056
+entidad,21,Puebla,Centro,Agua entubada,con,Con hablantes,168188,205448,81.864,0.797,5136
+entidad,21,Puebla,Centro,Agua entubada,sin,Sin hablantes,1464940,1511777,96.902,0.132,37794
+entidad,22,Querétaro,Centro,Agua entubada,con,Con hablantes,8852,10706,82.683,3.428,268
+entidad,22,Querétaro,Centro,Agua entubada,sin,Sin hablantes,626451,647740,96.713,0.208,16194
+entidad,23,Quintana Roo,Sur-Sureste,Agua entubada,con,Con hablantes,61861,76502,80.862,1.334,1913
+entidad,23,Quintana Roo,Sur-Sureste,Agua entubada,sin,Sin hablantes,455869,480338,94.906,0.298,12008
+entidad,24,San Luis Potosí,Centro-Occidente,Agua entubada,con,Con hablantes,69451,77113,90.064,1.011,1928
+entidad,24,San Luis Potosí,Centro-Occidente,Agua entubada,sin,Sin hablantes,678992,692142,98.1,0.154,17304
+entidad,25,Sinaloa,Norte,Agua entubada,con,Con hablantes,12070,12998,92.86,2.118,325
+entidad,25,Sinaloa,Norte,Agua entubada,sin,Sin hablantes,857697,867602,98.858,0.107,21690
+entidad,26,Sonora,Norte,Agua entubada,con,Con hablantes,20083,22297,90.07,1.879,557
+entidad,26,Sonora,Norte,Agua entubada,sin,Sin hablantes,880885,895823,98.332,0.127,22396
+entidad,27,Tabasco,Sur-Sureste,Agua entubada,con,Con hablantes,27200,32644,83.323,1.936,816
+entidad,27,Tabasco,Sur-Sureste,Agua entubada,sin,Sin hablantes,635254,668949,94.963,0.251,16724
+entidad,28,Tamaulipas,Norte,Agua entubada,con,Con hablantes,8787,9947,88.338,3.017,249
+entidad,28,Tamaulipas,Norte,Agua entubada,sin,Sin hablantes,1033202,1054972,97.936,0.13,26374
+entidad,29,Tlaxcala,Centro,Agua entubada,con,Con hablantes,9061,9778,92.667,2.475,244
+entidad,29,Tlaxcala,Centro,Agua entubada,sin,Sin hablantes,335251,340289,98.519,0.194,8507
+entidad,30,Veracruz,Sur-Sureste,Agua entubada,con,Con hablantes,200910,236883,84.814,0.692,5922
+entidad,30,Veracruz,Sur-Sureste,Agua entubada,sin,Sin hablantes,2047459,2146632,95.38,0.134,53666
+entidad,31,Yucatán,Sur-Sureste,Agua entubada,con,Con hablantes,159316,212567,74.949,0.882,5314
+entidad,31,Yucatán,Sur-Sureste,Agua entubada,sin,Sin hablantes,431228,458159,94.122,0.326,11454
+entidad,32,Zacatecas,Centro-Occidente,Agua entubada,con,Con hablantes,,1030,,,26
+entidad,32,Zacatecas,Centro-Occidente,Agua entubada,sin,Sin hablantes,443326,454372,97.569,0.214,11359
+region,Norte,Norte,Norte,Agua entubada,con,Con hablantes,131806,152593,86.377,0.824,3816
+region,Norte,Norte,Norte,Agua entubada,sin,Sin hablantes,8122328,8296317,97.903,0.047,207409
+region,Centro-Occidente,Centro-Occidente,Centro-Occidente,Agua entubada,con,Con hablantes,158993,183888,86.462,0.748,4598
+region,Centro-Occidente,Centro-Occidente,Centro-Occidente,Agua entubada,sin,Sin hablantes,6978902,7173936,97.281,0.057,179349
+region,Centro,Centro,Centro,Agua entubada,con,Con hablantes,494567,580682,85.17,0.438,14517
+region,Centro,Centro,Centro,Agua entubada,sin,Sin hablantes,10673780,10952288,97.457,0.045,273807
+region,Sur-Sureste,Sur-Sureste,Sur-Sureste,Agua entubada,con,Con hablantes,1300132,1602392,81.137,0.29,40060
+region,Sur-Sureste,Sur-Sureste,Sur-Sureste,Agua entubada,sin,Sin hablantes,6185026,6507607,95.043,0.08,162691
+pais,00,Todo el país,,Agua entubada,con,Con hablantes,2085498,2519555,82.772,0.223,62991
+pais,00,Todo el país,,Agua entubada,sin,Sin hablantes,31960036,32930148,97.054,0.028,823256
+entidad,01,Aguascalientes,Centro-Occidente,Drenaje,con,Con hablantes,,1095,,,27
+entidad,01,Aguascalientes,Centro-Occidente,Drenaje,sin,Sin hablantes,367053,379773,96.651,0.274,9494
+entidad,02,Baja California,Norte,Drenaje,con,Con hablantes,15018,18610,80.699,2.715,465
+entidad,02,Baja California,Norte,Drenaje,sin,Sin hablantes,1118306,1154146,96.895,0.151,28854
+entidad,03,Baja California Sur,Norte,Drenaje,con,Con hablantes,6692,7842,85.335,3.748,196
+entidad,03,Baja California Sur,Norte,Drenaje,sin,Sin hablantes,230474,236735,97.355,0.309,5918
+entidad,04,Campeche,Sur-Sureste,Drenaje,con,Con hablantes,23083,31735,72.737,2.346,793
+entidad,04,Campeche,Sur-Sureste,Drenaje,sin,Sin hablantes,218500,232265,94.074,0.46,5807
+entidad,05,Coahuila,Norte,Drenaje,con,Con hablantes,2580,2975,86.723,5.851,74
+entidad,05,Coahuila,Norte,Drenaje,sin,Sin hablantes,893522,912689,97.9,0.141,22817
+entidad,06,Colima,Centro-Occidente,Drenaje,con,Con hablantes,1876,2268,82.716,7.428,57
+entidad,06,Colima,Centro-Occidente,Drenaje,sin,Sin hablantes,222355,230354,96.528,0.358,5759
+entidad,07,Chiapas,Sur-Sureste,Drenaje,con,Con hablantes,309260,408116,75.777,0.629,10203
+entidad,07,Chiapas,Sur-Sureste,Drenaje,sin,Sin hablantes,874972,922112,94.888,0.215,23053
+entidad,08,Chihuahua,Norte,Drenaje,con,Con hablantes,25527,33282,76.699,2.174,832
+entidad,08,Chihuahua,Norte,Drenaje,sin,Sin hablantes,1057805,1095892,96.525,0.164,27397
+entidad,09,Ciudad de México,Centro,Drenaje,con,Con hablantes,45565,55571,81.994,1.529,1389
+entidad,09,Ciudad de México,Centro,Drenaje,sin,Sin hablantes,2663991,2743984,97.085,0.095,68600
+entidad,10,Durango,Norte,Drenaje,con,Con hablantes,11836,14785,80.054,3.081,370
+entidad,10,Durango,Norte,Drenaje,sin,Sin hablantes,480662,494202,97.26,0.218,12355
+entidad,11,Guanajuato,Centro-Occidente,Drenaje,con,Con hablantes,4664,5821,80.124,4.899,146
+entidad,11,Guanajuato,Centro-Occidente,Drenaje,sin,Sin hablantes,1574197,1637844,96.114,0.142,40946
+entidad,12,Guerrero,Sur-Sureste,Drenaje,con,Con hablantes,113465,153868,73.742,1.052,3847
+entidad,12,Guerrero,Sur-Sureste,Drenaje,sin,Sin hablantes,756243,802423,94.245,0.244,20061
+entidad,13,Hidalgo,Centro,Drenaje,con,Con hablantes,114142,131842,86.575,0.881,3296
+entidad,13,Hidalgo,Centro,Drenaje,sin,Sin hablantes,693411,711445,97.465,0.175,17786
+entidad,14,Jalisco,Centro-Occidente,Drenaje,con,Con hablantes,20613,26025,79.205,2.359,651
+entidad,14,Jalisco,Centro-Occidente,Drenaje,sin,Sin hablantes,2220168,2306303,96.265,0.117,57658
+entidad,15,Estado de México,Centro,Drenaje,con,Con hablantes,129990,155237,83.736,0.879,3881
+entidad,15,Estado de México,Centro,Drenaje,sin,Sin hablantes,4241671,4347154,97.574,0.069,108679
+entidad,16,Michoacán,Centro-Occidente,Drenaje,con,Con hablantes,39504,53015,74.515,1.776,1325
+entidad,16,Michoacán,Centro-Occidente,Drenaje,sin,Sin hablantes,1199255,1255837,95.494,0.174,31396
+entidad,17,Morelos,Centro,Drenaje,con,Con hablantes,13674,14946,91.489,2.14,374
+entidad,17,Morelos,Centro,Drenaje,sin,Sin hablantes,544154,553995,98.224,0.166,13850
+entidad,18,Nayarit,Centro-Occidente,Drenaje,con,Con hablantes,16650,20449,81.422,2.552,511
+entidad,18,Nayarit,Centro-Occidente,Drenaje,sin,Sin hablantes,337753,350712,96.305,0.299,8768
+entidad,19,Nuevo León,Norte,Drenaje,con,Con hablantes,24230,29508,82.113,2.092,738
+entidad,19,Nuevo León,Norte,Drenaje,sin,Sin hablantes,1606004,1656174,96.971,0.125,41404
+entidad,20,Oaxaca,Sur-Sureste,Drenaje,con,Con hablantes,321237,419340,76.605,0.613,10484
+entidad,20,Oaxaca,Sur-Sureste,Drenaje,sin,Sin hablantes,671532,707701,94.889,0.246,17693
+entidad,21,Puebla,Centro,Drenaje,con,Con hablantes,166886,213513,78.162,0.839,5338
+entidad,21,Puebla,Centro,Drenaje,sin,Sin hablantes,1428889,1477453,96.713,0.138,36936
+entidad,22,Querétaro,Centro,Drenaje,con,Con hablantes,8830,11264,78.391,3.635,282
+entidad,22,Querétaro,Centro,Drenaje,sin,Sin hablantes,649600,674191,96.353,0.214,16855
+entidad,23,Quintana Roo,Sur-Sureste,Drenaje,con,Con hablantes,56984,75688,75.288,1.471,1892
+entidad,23,Quintana Roo,Sur-Sureste,Drenaje,sin,Sin hablantes,475281,502992,94.491,0.302,12575
+entidad,24,San Luis Potosí,Centro-Occidente,Drenaje,con,Con hablantes,64670,75517,85.636,1.197,1888
+entidad,24,San Luis Potosí,Centro-Occidente,Drenaje,sin,Sin hablantes,678838,701282,96.8,0.197,17532
+entidad,25,Sinaloa,Norte,Drenaje,con,Con hablantes,11703,12869,90.939,2.373,322
+entidad,25,Sinaloa,Norte,Drenaje,sin,Sin hablantes,861513,878114,98.109,0.136,21953
+entidad,26,Sonora,Norte,Drenaje,con,Con hablantes,19695,22291,88.354,2.016,557
+entidad,26,Sonora,Norte,Drenaje,sin,Sin hablantes,856856,872592,98.197,0.134,21815
+entidad,27,Tabasco,Sur-Sureste,Drenaje,con,Con hablantes,25181,32316,77.921,2.164,808
+entidad,27,Tabasco,Sur-Sureste,Drenaje,sin,Sin hablantes,644574,679891,94.805,0.252,16997
+entidad,28,Tamaulipas,Norte,Drenaje,con,Con hablantes,8408,10080,83.413,3.475,252
+entidad,28,Tamaulipas,Norte,Drenaje,sin,Sin hablantes,996967,1024576,97.305,0.15,25614
+entidad,29,Tlaxcala,Centro,Drenaje,con,Con hablantes,8772,9791,89.592,2.894,245
+entidad,29,Tlaxcala,Centro,Drenaje,sin,Sin hablantes,334686,341702,97.947,0.228,8543
+entidad,30,Veracruz,Sur-Sureste,Drenaje,con,Con hablantes,181401,228550,79.37,0.794,5714
+entidad,30,Veracruz,Sur-Sureste,Drenaje,sin,Sin hablantes,2084500,2196611,94.896,0.139,54915
+entidad,31,Yucatán,Sur-Sureste,Drenaje,con,Con hablantes,143142,209163,68.436,0.953,5229
+entidad,31,Yucatán,Sur-Sureste,Drenaje,sin,Sin hablantes,412971,442244,93.381,0.351,11056
+entidad,32,Zacatecas,Centro-Occidente,Drenaje,con,Con hablantes,,1023,,,26
+entidad,32,Zacatecas,Centro-Occidente,Drenaje,sin,Sin hablantes,449111,464584,96.669,0.247,11615
+region,Norte,Norte,Norte,Drenaje,con,Con hablantes,125689,152242,82.559,0.912,3806
+region,Norte,Norte,Norte,Drenaje,sin,Sin hablantes,8102109,8325120,97.321,0.052,208127
+region,Centro-Occidente,Centro-Occidente,Centro-Occidente,Drenaje,con,Con hablantes,149724,185213,80.839,0.858,4631
+region,Centro-Occidente,Centro-Occidente,Centro-Occidente,Drenaje,sin,Sin hablantes,7048730,7326689,96.206,0.066,183168
+region,Centro,Centro,Centro,Drenaje,con,Con hablantes,487859,592164,82.386,0.464,14805
+region,Centro,Centro,Centro,Drenaje,sin,Sin hablantes,10556402,10849924,97.295,0.046,271249
+region,Sur-Sureste,Sur-Sureste,Sur-Sureste,Drenaje,con,Con hablantes,1173753,1558776,75.3,0.324,38970
+region,Sur-Sureste,Sur-Sureste,Sur-Sureste,Drenaje,sin,Sin hablantes,6138573,6486239,94.64,0.083,162157
+pais,00,Todo el país,,Drenaje,con,Con hablantes,1937025,2488395,77.842,0.247,62212
+pais,00,Todo el país,,Drenaje,sin,Sin hablantes,31845814,32987972,96.538,0.03,824701
+entidad,01,Aguascalientes,Centro-Occidente,Electricidad,con,Con hablantes,,1129,,,28
+entidad,01,Aguascalientes,Centro-Occidente,Electricidad,sin,Sin hablantes,376003,378143,99.434,0.114,9454
+entidad,02,Baja California,Norte,Electricidad,con,Con hablantes,17941,19100,93.932,1.62,478
+entidad,02,Baja California,Norte,Electricidad,sin,Sin hablantes,1115302,1122036,99.4,0.068,28051
+entidad,03,Baja California Sur,Norte,Electricidad,con,Con hablantes,7398,7807,94.761,2.367,195
+entidad,03,Baja California Sur,Norte,Electricidad,sin,Sin hablantes,227140,228301,99.491,0.14,5708
+entidad,04,Campeche,Sur-Sureste,Electricidad,con,Con hablantes,31007,32541,95.286,1.102,814
+entidad,04,Campeche,Sur-Sureste,Electricidad,sin,Sin hablantes,226996,229470,98.922,0.202,5737
+entidad,05,Coahuila,Norte,Electricidad,con,Con hablantes,2940,3078,95.517,3.498,77
+entidad,05,Coahuila,Norte,Electricidad,sin,Sin hablantes,905730,909053,99.634,0.059,22726
+entidad,06,Colima,Centro-Occidente,Electricidad,con,Con hablantes,2207,2271,97.182,3.251,57
+entidad,06,Colima,Centro-Occidente,Electricidad,sin,Sin hablantes,219781,221011,99.443,0.148,5525
+entidad,07,Chiapas,Sur-Sureste,Electricidad,con,Con hablantes,413839,429332,96.391,0.267,10733
+entidad,07,Chiapas,Sur-Sureste,Electricidad,sin,Sin hablantes,944595,954351,98.978,0.097,23859
+entidad,08,Chihuahua,Norte,Electricidad,con,Con hablantes,30614,32718,93.569,1.272,818
+entidad,08,Chihuahua,Norte,Electricidad,sin,Sin hablantes,1129537,1137194,99.327,0.072,28430
+entidad,09,Ciudad de México,Centro,Electricidad,con,Con hablantes,53422,55024,97.089,0.672,1376
+entidad,09,Ciudad de México,Centro,Electricidad,sin,Sin hablantes,2669044,2682319,99.505,0.04,67058
+entidad,10,Durango,Norte,Electricidad,con,Con hablantes,14310,15176,94.294,1.767,379
+entidad,10,Durango,Norte,Electricidad,sin,Sin hablantes,483461,486145,99.448,0.1,12154
+entidad,11,Guanajuato,Centro-Occidente,Electricidad,con,Con hablantes,5841,6047,96.593,2.19,151
+entidad,11,Guanajuato,Centro-Occidente,Electricidad,sin,Sin hablantes,1663177,1673322,99.394,0.056,41833
+entidad,12,Guerrero,Sur-Sureste,Electricidad,con,Con hablantes,144453,150452,96.013,0.473,3761
+entidad,12,Guerrero,Sur-Sureste,Electricidad,sin,Sin hablantes,832190,840835,98.972,0.103,21021
+entidad,13,Hidalgo,Centro,Electricidad,con,Con hablantes,125646,128675,97.646,0.396,3217
+entidad,13,Hidalgo,Centro,Electricidad,sin,Sin hablantes,715390,718165,99.614,0.069,17954
+entidad,14,Jalisco,Centro-Occidente,Electricidad,con,Con hablantes,25683,26615,96.498,1.057,665
+entidad,14,Jalisco,Centro-Occidente,Electricidad,sin,Sin hablantes,2327112,2341281,99.395,0.048,58532
+entidad,15,Estado de México,Centro,Electricidad,con,Con hablantes,157913,162300,97.297,0.378,4058
+entidad,15,Estado de México,Centro,Electricidad,sin,Sin hablantes,4298497,4317279,99.565,0.03,107932
+entidad,16,Michoacán,Centro-Occidente,Electricidad,con,Con hablantes,50853,53247,95.504,0.842,1331
+entidad,16,Michoacán,Centro-Occidente,Electricidad,sin,Sin hablantes,1218506,1228256,99.206,0.075,30706
+entidad,17,Morelos,Centro,Electricidad,con,Con hablantes,15094,15339,98.403,0.95,383
+entidad,17,Morelos,Centro,Electricidad,sin,Sin hablantes,542725,543510,99.856,0.048,13588
+entidad,18,Nayarit,Centro-Occidente,Electricidad,con,Con hablantes,18996,19604,96.899,1.162,490
+entidad,18,Nayarit,Centro-Occidente,Electricidad,sin,Sin hablantes,334827,336775,99.422,0.123,8419
+entidad,19,Nuevo León,Norte,Electricidad,con,Con hablantes,28572,30315,94.25,1.254,758
+entidad,19,Nuevo León,Norte,Electricidad,sin,Sin hablantes,1660198,1669047,99.47,0.053,41726
+entidad,20,Oaxaca,Sur-Sureste,Electricidad,con,Con hablantes,414726,430986,96.227,0.272,10775
+entidad,20,Oaxaca,Sur-Sureste,Electricidad,sin,Sin hablantes,697837,705022,98.981,0.112,17626
+entidad,21,Puebla,Centro,Electricidad,con,Con hablantes,207309,214323,96.727,0.361,5358
+entidad,21,Puebla,Centro,Electricidad,sin,Sin hablantes,1545737,1553946,99.472,0.055,38849
+entidad,22,Querétaro,Centro,Electricidad,con,Con hablantes,10379,10788,96.209,1.724,270
+entidad,22,Querétaro,Centro,Electricidad,sin,Sin hablantes,663573,667734,99.377,0.09,16693
+entidad,23,Quintana Roo,Sur-Sureste,Electricidad,con,Con hablantes,71141,74326,95.715,0.697,1858
+entidad,23,Quintana Roo,Sur-Sureste,Electricidad,sin,Sin hablantes,482930,488278,98.905,0.14,12207
+entidad,24,San Luis Potosí,Centro-Occidente,Electricidad,con,Con hablantes,71168,73112,97.341,0.558,1828
+entidad,24,San Luis Potosí,Centro-Occidente,Electricidad,sin,Sin hablantes,684405,687942,99.486,0.081,17199
+entidad,25,Sinaloa,Norte,Electricidad,con,Con hablantes,12459,12970,96.06,1.603,324
+entidad,25,Sinaloa,Norte,Electricidad,sin,Sin hablantes,835652,838765,99.629,0.062,20969
+entidad,26,Sonora,Norte,Electricidad,con,Con hablantes,21579,22601,95.478,1.297,565
+entidad,26,Sonora,Norte,Electricidad,sin,Sin hablantes,882411,884942,99.714,0.053,22124
+entidad,27,Tabasco,Sur-Sureste,Electricidad,con,Con hablantes,32752,33937,96.508,0.935,848
+entidad,27,Tabasco,Sur-Sureste,Electricidad,sin,Sin hablantes,660437,666694,99.061,0.111,16667
+entidad,28,Tamaulipas,Norte,Electricidad,con,Con hablantes,9597,10167,94.394,2.141,254
+entidad,28,Tamaulipas,Norte,Electricidad,sin,Sin hablantes,1063348,1069073,99.464,0.066,26727
+entidad,29,Tlaxcala,Centro,Electricidad,con,Con hablantes,10041,10204,98.403,1.165,255
+entidad,29,Tlaxcala,Centro,Electricidad,sin,Sin hablantes,344016,344701,99.801,0.071,8618
+entidad,30,Veracruz,Sur-Sureste,Electricidad,con,Con hablantes,218878,225631,97.007,0.336,5641
+entidad,30,Veracruz,Sur-Sureste,Electricidad,sin,Sin hablantes,2112076,2131196,99.103,0.061,53280
+entidad,31,Yucatán,Sur-Sureste,Electricidad,con,Con hablantes,199591,211442,94.395,0.469,5286
+entidad,31,Yucatán,Sur-Sureste,Electricidad,sin,Sin hablantes,434593,440463,98.667,0.162,11012
+entidad,32,Zacatecas,Centro-Occidente,Electricidad,con,Con hablantes,,1077,,,27
+entidad,32,Zacatecas,Centro-Occidente,Electricidad,sin,Sin hablantes,470697,473043,99.504,0.096,11826
+region,Norte,Norte,Norte,Electricidad,con,Con hablantes,145410,153932,94.464,0.547,3848
+region,Norte,Norte,Norte,Electricidad,sin,Sin hablantes,8302779,8344556,99.499,0.023,208615
+region,Centro-Occidente,Centro-Occidente,Centro-Occidente,Electricidad,con,Con hablantes,176884,183102,96.604,0.397,4577
+region,Centro-Occidente,Centro-Occidente,Centro-Occidente,Electricidad,sin,Sin hablantes,7294508,7339773,99.383,0.027,183494
+region,Centro,Centro,Centro,Electricidad,con,Con hablantes,579804,596653,97.176,0.201,14917
+region,Centro,Centro,Centro,Electricidad,sin,Sin hablantes,10778982,10827654,99.55,0.019,270692
+region,Sur-Sureste,Sur-Sureste,Sur-Sureste,Electricidad,con,Con hablantes,1526387,1588647,96.081,0.144,39716
+region,Sur-Sureste,Sur-Sureste,Sur-Sureste,Electricidad,sin,Sin hablantes,6391654,6456309,98.999,0.037,161409
+pais,00,Todo el país,,Electricidad,con,Con hablantes,2428485,2522334,96.279,0.112,63058
+pais,00,Todo el país,,Electricidad,sin,Sin hablantes,32767923,32968292,99.392,0.013,824210
+entidad,01,Aguascalientes,Centro-Occidente,Internet,con,Con hablantes,,1073,,,27
+entidad,01,Aguascalientes,Centro-Occidente,Internet,sin,Sin hablantes,218902,375487,58.298,0.755,9387
+entidad,02,Baja California,Norte,Internet,con,Con hablantes,4531,19262,23.523,2.865,482
+entidad,02,Baja California,Norte,Internet,sin,Sin hablantes,634525,1108424,57.246,0.441,27711
+entidad,03,Baja California Sur,Norte,Internet,con,Con hablantes,2741,8018,34.186,4.975,200
+entidad,03,Baja California Sur,Norte,Internet,sin,Sin hablantes,144325,230760,62.543,0.945,5769
+entidad,04,Campeche,Sur-Sureste,Internet,con,Con hablantes,2952,32322,9.133,1.503,808
+entidad,04,Campeche,Sur-Sureste,Internet,sin,Sin hablantes,105564,236824,44.575,0.958,5921
+entidad,05,Coahuila,Norte,Internet,con,Con hablantes,1207,2977,40.544,8.466,74
+entidad,05,Coahuila,Norte,Internet,sin,Sin hablantes,604971,904865,66.858,0.464,22622
+entidad,06,Colima,Centro-Occidente,Internet,con,Con hablantes,674,2366,28.487,8.716,59
+entidad,06,Colima,Centro-Occidente,Internet,sin,Sin hablantes,120578,220476,54.69,0.995,5512
+entidad,07,Chiapas,Sur-Sureste,Internet,con,Con hablantes,88638,427533,20.732,0.582,10688
+entidad,07,Chiapas,Sur-Sureste,Internet,sin,Sin hablantes,504734,949162,53.177,0.48,23729
+entidad,08,Chihuahua,Norte,Internet,con,Con hablantes,5810,32117,18.09,2.015,803
+entidad,08,Chihuahua,Norte,Internet,sin,Sin hablantes,547747,1104245,49.604,0.446,27606
+entidad,09,Ciudad de México,Centro,Internet,con,Con hablantes,11118,53372,20.831,1.649,1334
+entidad,09,Ciudad de México,Centro,Internet,sin,Sin hablantes,1513137,2708169,55.873,0.283,67704
+entidad,10,Durango,Norte,Internet,con,Con hablantes,3945,14918,26.445,3.387,373
+entidad,10,Durango,Norte,Internet,sin,Sin hablantes,287521,488763,58.826,0.66,12219
+entidad,11,Guanajuato,Centro-Occidente,Internet,con,Con hablantes,1463,5862,24.957,5.294,147
+entidad,11,Guanajuato,Centro-Occidente,Internet,sin,Sin hablantes,791493,1624092,48.734,0.368,40602
+entidad,12,Guerrero,Sur-Sureste,Internet,con,Con hablantes,26330,147890,17.804,0.933,3697
+entidad,12,Guerrero,Sur-Sureste,Internet,sin,Sin hablantes,392457,838297,46.816,0.511,20957
+entidad,13,Hidalgo,Centro,Internet,con,Con hablantes,42388,133867,31.664,1.193,3347
+entidad,13,Hidalgo,Centro,Internet,sin,Sin hablantes,427162,734772,58.135,0.54,18369
+entidad,14,Jalisco,Centro-Occidente,Internet,con,Con hablantes,6665,26745,24.921,2.48,669
+entidad,14,Jalisco,Centro-Occidente,Internet,sin,Sin hablantes,1241054,2254078,55.058,0.311,56352
+entidad,15,Estado de México,Centro,Internet,con,Con hablantes,38172,157622,24.217,1.012,3941
+entidad,15,Estado de México,Centro,Internet,sin,Sin hablantes,2551462,4395651,58.045,0.221,109891
+entidad,16,Michoacán,Centro-Occidente,Internet,con,Con hablantes,6011,51671,11.633,1.323,1292
+entidad,16,Michoacán,Centro-Occidente,Internet,sin,Sin hablantes,518138,1209826,42.827,0.422,30246
+entidad,17,Morelos,Centro,Internet,con,Con hablantes,5888,14644,40.208,3.801,366
+entidad,17,Morelos,Centro,Internet,sin,Sin hablantes,386226,549995,70.224,0.578,13750
+entidad,18,Nayarit,Centro-Occidente,Internet,con,Con hablantes,6102,20020,30.48,3.05,501
+entidad,18,Nayarit,Centro-Occidente,Internet,sin,Sin hablantes,190383,343237,55.467,0.796,8581
+entidad,19,Nuevo León,Norte,Internet,con,Con hablantes,6937,30781,22.537,2.233,770
+entidad,19,Nuevo León,Norte,Internet,sin,Sin hablantes,937970,1641162,57.153,0.362,41029
+entidad,20,Oaxaca,Sur-Sureste,Internet,con,Con hablantes,79546,412890,19.266,0.576,10322
+entidad,20,Oaxaca,Sur-Sureste,Internet,sin,Sin hablantes,381139,728868,52.292,0.549,18222
+entidad,21,Puebla,Centro,Internet,con,Con hablantes,30699,210120,14.61,0.723,5253
+entidad,21,Puebla,Centro,Internet,sin,Sin hablantes,718036,1530489,46.915,0.378,38262
+entidad,22,Querétaro,Centro,Internet,con,Con hablantes,1612,10683,15.089,3.249,267
+entidad,22,Querétaro,Centro,Internet,sin,Sin hablantes,327096,676029,48.385,0.57,16901
+entidad,23,Quintana Roo,Sur-Sureste,Internet,con,Con hablantes,14202,76492,18.567,1.319,1912
+entidad,23,Quintana Roo,Sur-Sureste,Internet,sin,Sin hablantes,242603,507560,47.798,0.658,12689
+entidad,24,San Luis Potosí,Centro-Occidente,Internet,con,Con hablantes,27600,76321,36.163,1.632,1908
+entidad,24,San Luis Potosí,Centro-Occidente,Internet,sin,Sin hablantes,409496,680328,60.191,0.557,17008
+entidad,25,Sinaloa,Norte,Internet,con,Con hablantes,6019,13128,45.849,4.081,328
+entidad,25,Sinaloa,Norte,Internet,sin,Sin hablantes,645857,845548,76.383,0.433,21139
+entidad,26,Sonora,Norte,Internet,con,Con hablantes,10017,21480,46.634,3.193,537
+entidad,26,Sonora,Norte,Internet,sin,Sin hablantes,608894,897070,67.876,0.462,22427
+entidad,27,Tabasco,Sur-Sureste,Internet,con,Con hablantes,7653,33662,22.735,2.142,842
+entidad,27,Tabasco,Sur-Sureste,Internet,sin,Sin hablantes,347905,661959,52.557,0.576,16549
+entidad,28,Tamaulipas,Norte,Internet,con,Con hablantes,2947,9959,29.591,4.29,249
+entidad,28,Tamaulipas,Norte,Internet,sin,Sin hablantes,640827,1027355,62.376,0.448,25684
+entidad,29,Tlaxcala,Centro,Internet,con,Con hablantes,4239,10096,41.987,4.611,252
+entidad,29,Tlaxcala,Centro,Internet,sin,Sin hablantes,234419,333691,70.25,0.742,8342
+entidad,30,Veracruz,Sur-Sureste,Internet,con,Con hablantes,55042,236105,23.313,0.816,5903
+entidad,30,Veracruz,Sur-Sureste,Internet,sin,Sin hablantes,1229138,2165109,56.77,0.316,54128
+entidad,31,Yucatán,Sur-Sureste,Internet,con,Con hablantes,16609,212932,7.8,0.545,5323
+entidad,31,Yucatán,Sur-Sureste,Internet,sin,Sin hablantes,160002,456628,35.04,0.662,11416
+entidad,32,Zacatecas,Centro-Occidente,Internet,con,Con hablantes,,1027,,,26
+entidad,32,Zacatecas,Centro-Occidente,Internet,sin,Sin hablantes,242052,448341,53.988,0.698,11209
+region,Norte,Norte,Norte,Internet,con,Con hablantes,44154,152640,28.927,1.089,3816
+region,Norte,Norte,Norte,Internet,sin,Sin hablantes,5052637,8248192,61.258,0.159,206206
+region,Centro-Occidente,Centro-Occidente,Centro-Occidente,Internet,con,Con hablantes,49104,185085,26.531,0.962,4629
+region,Centro-Occidente,Centro-Occidente,Centro-Occidente,Internet,sin,Sin hablantes,3732096,7155865,52.154,0.175,178897
+region,Centro,Centro,Centro,Internet,con,Con hablantes,134116,590404,22.716,0.512,14760
+region,Centro,Centro,Centro,Internet,sin,Sin hablantes,6157538,10928796,56.342,0.141,273219
+region,Sur-Sureste,Sur-Sureste,Sur-Sureste,Internet,con,Con hablantes,290972,1579826,18.418,0.289,39495
+region,Sur-Sureste,Sur-Sureste,Sur-Sureste,Internet,sin,Sin hablantes,3363542,6544407,51.396,0.183,163611
+pais,00,Todo el país,,Internet,con,Con hablantes,518346,2507955,20.668,0.24,62700
+pais,00,Todo el país,,Internet,sin,Sin hablantes,18305813,32877260,55.679,0.081,821933

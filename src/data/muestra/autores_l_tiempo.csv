@@ -1,0 +1,73 @@
+anio,sexo,condicion,actividad,horas,ee,casos,poblacion
+2014,Mujeres,Sin discapacidad,Trabajo pagado,16.4,0.172,24120,43334000
+2014,Mujeres,Sin discapacidad,Trabajo doméstico,24.7,0.26,24120,43334000
+2014,Mujeres,Sin discapacidad,Cuidados,12,0.126,24120,43334000
+2014,Mujeres,Sin discapacidad,Estudio,6.6,0.07,24120,43334000
+2014,Mujeres,Sin discapacidad,Convivencia y ocio,19.6,0.206,24120,43334000
+2014,Mujeres,Sin discapacidad,Traslados,3.6,0.038,24120,43334000
+2014,Hombres,Sin discapacidad,Trabajo pagado,33.2,0.368,21690,40796000
+2014,Hombres,Sin discapacidad,Trabajo doméstico,11,0.122,21690,40796000
+2014,Hombres,Sin discapacidad,Cuidados,5.1,0.056,21690,40796000
+2014,Hombres,Sin discapacidad,Estudio,6,0.067,21690,40796000
+2014,Hombres,Sin discapacidad,Convivencia y ocio,22.3,0.247,21690,40796000
+2014,Hombres,Sin discapacidad,Traslados,5.1,0.057,21690,40796000
+2014,Mujeres,Con discapacidad,Trabajo pagado,7,0.266,1845,3666000
+2014,Mujeres,Con discapacidad,Trabajo doméstico,27.8,1.054,1845,3666000
+2014,Mujeres,Con discapacidad,Cuidados,9.3,0.352,1845,3666000
+2014,Mujeres,Con discapacidad,Estudio,1.7,0.066,1845,3666000
+2014,Mujeres,Con discapacidad,Convivencia y ocio,23.3,0.886,1845,3666000
+2014,Mujeres,Con discapacidad,Traslados,2.4,0.091,1845,3666000
+2014,Hombres,Con discapacidad,Trabajo pagado,18.4,0.783,1476,3008000
+2014,Hombres,Con discapacidad,Trabajo doméstico,12.2,0.519,1476,3008000
+2014,Hombres,Con discapacidad,Cuidados,3.6,0.152,1476,3008000
+2014,Hombres,Con discapacidad,Estudio,1.7,0.073,1476,3008000
+2014,Hombres,Con discapacidad,Convivencia y ocio,27,1.147,1476,3008000
+2014,Hombres,Con discapacidad,Traslados,2.8,0.121,1476,3008000
+2019,Mujeres,Sin discapacidad,Trabajo pagado,18.2,0.182,26800,46100000
+2019,Mujeres,Sin discapacidad,Trabajo doméstico,24.4,0.243,26800,46100000
+2019,Mujeres,Sin discapacidad,Cuidados,12,0.119,26800,46100000
+2019,Mujeres,Sin discapacidad,Estudio,5.8,0.058,26800,46100000
+2019,Mujeres,Sin discapacidad,Convivencia y ocio,18,0.18,26800,46100000
+2019,Mujeres,Sin discapacidad,Traslados,4.6,0.045,26800,46100000
+2019,Hombres,Sin discapacidad,Trabajo pagado,34.6,0.363,24100,43400000
+2019,Hombres,Sin discapacidad,Trabajo doméstico,9.9,0.104,24100,43400000
+2019,Hombres,Sin discapacidad,Cuidados,5.7,0.06,24100,43400000
+2019,Hombres,Sin discapacidad,Estudio,6,0.064,24100,43400000
+2019,Hombres,Sin discapacidad,Convivencia y ocio,21.3,0.224,24100,43400000
+2019,Hombres,Sin discapacidad,Traslados,5.5,0.058,24100,43400000
+2019,Mujeres,Con discapacidad,Trabajo pagado,9.5,0.343,2050,3900000
+2019,Mujeres,Con discapacidad,Trabajo doméstico,26.8,0.964,2050,3900000
+2019,Mujeres,Con discapacidad,Cuidados,9.1,0.329,2050,3900000
+2019,Mujeres,Con discapacidad,Estudio,1,0.037,2050,3900000
+2019,Mujeres,Con discapacidad,Convivencia y ocio,22.2,0.798,2050,3900000
+2019,Mujeres,Con discapacidad,Traslados,2.8,0.099,2050,3900000
+2019,Hombres,Con discapacidad,Trabajo pagado,20.2,0.813,1640,3200000
+2019,Hombres,Con discapacidad,Trabajo doméstico,11.1,0.448,1640,3200000
+2019,Hombres,Con discapacidad,Cuidados,3.9,0.155,1640,3200000
+2019,Hombres,Con discapacidad,Estudio,1.1,0.043,1640,3200000
+2019,Hombres,Con discapacidad,Convivencia y ocio,26.2,1.054,1640,3200000
+2019,Hombres,Con discapacidad,Traslados,3.2,0.128,1640,3200000
+2024,Mujeres,Sin discapacidad,Trabajo pagado,18.4,0.177,28944,48405000
+2024,Mujeres,Sin discapacidad,Trabajo doméstico,23.4,0.225,28944,48405000
+2024,Mujeres,Sin discapacidad,Cuidados,12.9,0.124,28944,48405000
+2024,Mujeres,Sin discapacidad,Estudio,5.7,0.054,28944,48405000
+2024,Mujeres,Sin discapacidad,Convivencia y ocio,17.8,0.17,28944,48405000
+2024,Mujeres,Sin discapacidad,Traslados,4.9,0.047,28944,48405000
+2024,Hombres,Sin discapacidad,Trabajo pagado,35.3,0.357,26028,45570000
+2024,Hombres,Sin discapacidad,Trabajo doméstico,9.5,0.096,26028,45570000
+2024,Hombres,Sin discapacidad,Cuidados,6.2,0.062,26028,45570000
+2024,Hombres,Sin discapacidad,Estudio,5.9,0.059,26028,45570000
+2024,Hombres,Sin discapacidad,Convivencia y ocio,19.7,0.2,26028,45570000
+2024,Hombres,Sin discapacidad,Traslados,6.4,0.065,26028,45570000
+2024,Mujeres,Con discapacidad,Trabajo pagado,10,0.347,2214,4095000
+2024,Mujeres,Con discapacidad,Trabajo doméstico,26.5,0.92,2214,4095000
+2024,Mujeres,Con discapacidad,Cuidados,9.5,0.329,2214,4095000
+2024,Mujeres,Con discapacidad,Estudio,1,0.036,2214,4095000
+2024,Mujeres,Con discapacidad,Convivencia y ocio,21.6,0.748,2214,4095000
+2024,Mujeres,Con discapacidad,Traslados,3.8,0.131,2214,4095000
+2024,Hombres,Con discapacidad,Trabajo pagado,21.5,0.832,1771,3360000
+2024,Hombres,Con discapacidad,Trabajo doméstico,10.4,0.403,1771,3360000
+2024,Hombres,Con discapacidad,Cuidados,4.7,0.183,1771,3360000
+2024,Hombres,Con discapacidad,Estudio,0.8,0.032,1771,3360000
+2024,Hombres,Con discapacidad,Convivencia y ocio,24.9,0.966,1771,3360000
+2024,Hombres,Con discapacidad,Traslados,3.1,0.121,1771,3360000

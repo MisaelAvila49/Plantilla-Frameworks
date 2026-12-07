@@ -1,0 +1,42 @@
+/* ==========================================================================
+   Estilos de la hoja en espejo y de la escala con nombre
+   (src/components/formas/hoja-espejo.js y escala-nombrada.js), formas
+   adaptadas del «Atlante geopolitico dell'acqua».
+
+   Como src/estilo.css, esta hoja no escribe ningún color: usa las variables
+   que genera src/components/paleta.js. Las formas se dibujan completas sin
+   ella; aquí solo van la rejilla, el foco de teclado, el realce al pasar el
+   puntero, el acomodo de la leyenda y la entrada, que cambia SOLO la
+   opacidad.
+
+   Se enlaza desde cada página que usa estas formas con
+     <link rel="stylesheet" href="../formas-atlas-b.css">
+   ========================================================================== */
+
+/* Hoja en espejo: rejilla de recuadros del mismo ancho, alineada a la izquierda. */
+.he-rejilla { display: grid; grid-template-columns: repeat(var(--he-columnas, 1), minmax(0, var(--he-celda, 1fr))); row-gap: 0.6rem; max-width: 100%; }
+.he-celda { min-width: 0; }
+.he-mitad { outline: none; }
+.he-mitad.marca-viva:hover, .he-mitad.marca-viva:focus-visible { stroke: none; }
+.he-mitad:is(:hover, :focus-visible) > .he-forma { stroke: var(--tinta); stroke-width: 1.6px; stroke-dasharray: none; }
+.he-leyenda { display: flex; flex-wrap: wrap; align-items: center; gap: 0.4rem 1.4rem; font: 0.84rem var(--sans-serif); color: var(--tinta-2); }
+.he-clave { display: flex; align-items: center; gap: 0.55rem; }
+.he-clave-textos { display: flex; flex-direction: column; gap: 0.1rem; }
+.he-punto { display: inline-block; width: 10px; height: 10px; border-radius: 50%; }
+
+/* Escala con nombre: la banda bajo el puntero se contornea; las demás no se mueven. */
+.escala-nombrada .en-banda, .escala-nombrada .en-sin-dato { outline: none; }
+.en-leyenda { display: flex; flex-wrap: wrap; align-items: center; gap: 0.35rem 1.1rem; font: 0.84rem var(--sans-serif); color: var(--tinta-2); }
+.en-leyenda-titulo { font-weight: 600; }
+.en-leyenda-bandas { display: flex; flex-wrap: wrap; align-items: center; gap: 0.3rem 1rem; }
+
+/* Entrada: UNA vez, al dibujarse la sección por primera vez, con el mismo
+   interruptor de src/estilo.css (`.en-vista` y todavía no `.animada`).
+   Solo opacidad. */
+@keyframes atlas-b-aparecer { from { opacity: 0; } to { opacity: 1; } }
+.seccion-cuerpo.en-vista:not(.animada) .he-celda,
+.seccion-cuerpo.en-vista:not(.animada) .escala-nombrada .en-banda { animation: atlas-b-aparecer 0.5s ease both; }
+@media (prefers-reduced-motion: reduce) {
+  .seccion-cuerpo.en-vista:not(.animada) .he-celda,
+  .seccion-cuerpo.en-vista:not(.animada) .escala-nombrada .en-banda { animation: none; }
+}

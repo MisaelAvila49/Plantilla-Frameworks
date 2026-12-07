@@ -1,0 +1,45 @@
+/* ==========================================================================
+   Estilos de las formas que agrega el agente J, adaptadas de visualizadores
+   de referencia: columna de rombos (Federica Fragapane), área radial contra
+   el promedio (Nadieh Bremer y Zan Armstrong) y serpiente (Marco Hernández).
+   Componentes: src/components/formas/columna-rombos.js,
+   area-radial-promedio.js y serpiente.js.
+
+   Como src/estilo.css, esta hoja no escribe ningún color: usa las variables
+   que genera src/components/paleta.js. Las formas se dibujan completas sin
+   ella; aquí van el acomodo de las leyendas, la rejilla de pequeños
+   múltiplos, el realce al pasar o enfocar y la entrada (UNA vez y solo de
+   opacidad, sin movimiento continuo; quieta con prefers-reduced-motion).
+
+   Se enlaza desde la página que usa estas formas con
+     <link rel="stylesheet" href="../formas-autores-j.css">
+   ========================================================================== */
+
+/* ------------------------------------------------------------- leyendas */
+.cr-leyendas, .sp-leyendas, .ar-leyendas { display: flex; flex-wrap: wrap; align-items: center; gap: 0.5rem 1.8rem; max-width: 100%; margin-bottom: 0.7rem; }
+.cr-leyenda-texto, .sp-leyenda-texto { display: flex; flex-direction: column; gap: 0.45rem; }
+.ar-leyendas { flex-direction: column; align-items: flex-start; gap: 0.45rem; }
+.cr-llave, .sp-llave { flex: none; max-width: 100%; height: auto; }
+.ar-anillos { margin: 0; max-width: none; font: 0.92rem var(--sans-serif); color: var(--tinta-2); }
+.ar-anillos strong { color: var(--tinta); }
+
+/* ------------------------------------------------- figuras y rejillas */
+.cr-forma > svg.columna-rombos, .ar-forma > svg.area-radial-promedio { display: block; }
+.sp-rejilla { display: grid; grid-template-columns: repeat(var(--sp-columnas, 4), minmax(0, 1fr)); gap: 0.9rem 0; max-width: 100%; }
+.sp-celda svg { display: block; margin: 0 auto; }
+
+/* --------------------------------------------- realce al pasar o enfocar */
+g.cr-rombo.marca-viva, g.ar-marca.marca-viva, g.sp-tramo.marca-viva { cursor: default; outline: none; }
+g.cr-rombo.marca-viva:is(:hover, :focus-visible) > path { stroke: var(--tinta); stroke-width: 1.8px; }
+g.ar-marca.marca-viva:is(:hover, :focus-visible) > circle { stroke: var(--tinta); stroke-width: 2px; r: 5px; }
+g.ar-marca.marca-viva:is(:hover, :focus-visible) > path { fill: var(--tinta); fill-opacity: 0.06; }
+g.sp-tramo.marca-viva:is(:hover, :focus-visible) > .sp-cinta { filter: drop-shadow(0 0 1.5px var(--tinta)); }
+
+/* ---------------------------------------------------------- la entrada */
+@keyframes autj-aparecer { from { opacity: 0; } to { opacity: 1; } }
+.seccion-cuerpo.en-vista:not(.animada) .cr-rombo { animation: autj-aparecer 0.35s ease both; animation-delay: calc(0.05s + var(--c, 0) * 14ms + var(--k, 0) * 40ms); }
+.seccion-cuerpo.en-vista:not(.animada) .ar-area { animation: autj-aparecer 0.6s ease both; }
+.seccion-cuerpo.en-vista:not(.animada) .sp-tramo { animation: autj-aparecer 0.35s ease both; animation-delay: calc(0.05s + var(--c, 0) * 12ms + var(--j, 0) * 90ms); }
+@media (prefers-reduced-motion: reduce) {
+  .seccion-cuerpo.en-vista:not(.animada) :is(.cr-rombo, .ar-area, .sp-tramo) { animation: none; }
+}

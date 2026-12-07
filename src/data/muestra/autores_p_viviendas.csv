@@ -1,0 +1,331 @@
+cve_ent,entidad,region,servicio,grupo,num,den,pct,ee,casos
+01,Aguascalientes,Centro-Occidente,Agua entubada,todas,374253,386877,96.737,0.268,9672
+01,Aguascalientes,Centro-Occidente,Agua entubada,hablantes,,1119,,,28
+02,Baja California,Norte,Agua entubada,todas,1131160,1160527,97.47,0.137,29013
+02,Baja California,Norte,Agua entubada,hablantes,16123,19193,84.005,2.482,480
+03,Baja California Sur,Norte,Agua entubada,todas,229611,234534,97.901,0.278,5863
+03,Baja California Sur,Norte,Agua entubada,hablantes,6987,7818,89.371,3.274,195
+04,Campeche,Sur-Sureste,Agua entubada,todas,237223,255291,92.923,0.476,6383
+04,Campeche,Sur-Sureste,Agua entubada,hablantes,25543,31745,80.463,2.087,794
+05,Coahuila,Norte,Agua entubada,todas,920857,938717,98.097,0.132,23468
+05,Coahuila,Norte,Agua entubada,hablantes,2812,3087,91.092,4.815,77
+06,Colima,Centro-Occidente,Agua entubada,todas,220405,227751,96.775,0.347,5694
+06,Colima,Centro-Occidente,Agua entubada,hablantes,1852,2231,83.012,7.443,56
+07,Chiapas,Sur-Sureste,Agua entubada,todas,1233236,1372589,89.847,0.242,34315
+07,Chiapas,Sur-Sureste,Agua entubada,hablantes,342329,428124,79.96,0.574,10703
+08,Chihuahua,Norte,Agua entubada,todas,1117440,1145531,97.548,0.136,28638
+08,Chihuahua,Norte,Agua entubada,hablantes,28398,33153,85.657,1.806,829
+09,Ciudad de México,Centro,Agua entubada,todas,2719395,2791156,97.429,0.089,69779
+09,Ciudad de México,Centro,Agua entubada,hablantes,48929,55326,88.438,1.275,1383
+10,Durango,Norte,Agua entubada,todas,490302,508799,96.365,0.246,12720
+10,Durango,Norte,Agua entubada,hablantes,12001,14674,81.784,2.988,367
+11,Guanajuato,Centro-Occidente,Agua entubada,todas,1639346,1680362,97.559,0.112,42009
+11,Guanajuato,Centro-Occidente,Agua entubada,hablantes,5398,6132,88.03,3.892,153
+12,Guerrero,Sur-Sureste,Agua entubada,todas,877671,958995,91.52,0.267,23975
+12,Guerrero,Sur-Sureste,Agua entubada,hablantes,115612,149064,77.559,1.014,3727
+13,Hidalgo,Centro,Agua entubada,todas,814256,852760,95.485,0.211,21319
+13,Hidalgo,Centro,Agua entubada,hablantes,111548,130869,85.236,0.92,3272
+14,Jalisco,Centro-Occidente,Agua entubada,todas,2279455,2336417,97.562,0.095,58411
+14,Jalisco,Centro-Occidente,Agua entubada,hablantes,22766,25676,88.666,1.856,642
+15,Estado de México,Centro,Agua entubada,todas,4383288,4472609,98.003,0.062,111815
+15,Estado de México,Centro,Agua entubada,hablantes,150654,162969,92.443,0.614,4074
+16,Michoacán,Centro-Occidente,Agua entubada,todas,1212013,1252198,96.791,0.148,31305
+16,Michoacán,Centro-Occidente,Agua entubada,hablantes,45342,53368,84.961,1.452,1334
+17,Morelos,Centro,Agua entubada,todas,566872,583480,97.154,0.204,14587
+17,Morelos,Centro,Agua entubada,hablantes,13044,14956,87.216,2.561,374
+18,Nayarit,Centro-Occidente,Agua entubada,todas,347761,358795,96.925,0.27,8970
+18,Nayarit,Centro-Occidente,Agua entubada,hablantes,17344,19665,88.197,2.157,492
+19,Nuevo León,Norte,Agua entubada,todas,1636506,1676140,97.635,0.11,41903
+19,Nuevo León,Norte,Agua entubada,hablantes,26666,30495,87.444,1.78,762
+20,Oaxaca,Sur-Sureste,Agua entubada,todas,1001007,1129099,88.655,0.28,28227
+20,Oaxaca,Sur-Sureste,Agua entubada,hablantes,333150,421567,79.027,0.588,10539
+21,Puebla,Centro,Agua entubada,todas,1704610,1769847,96.314,0.133,44246
+21,Puebla,Centro,Agua entubada,hablantes,185741,214678,86.521,0.691,5367
+22,Querétaro,Centro,Agua entubada,todas,657823,673528,97.668,0.172,16838
+22,Querétaro,Centro,Agua entubada,hablantes,9513,10755,88.452,2.89,269
+23,Quintana Roo,Sur-Sureste,Agua entubada,todas,529181,569351,92.945,0.318,14234
+23,Quintana Roo,Sur-Sureste,Agua entubada,hablantes,59759,75000,79.679,1.378,1875
+24,San Luis Potosí,Centro-Occidente,Agua entubada,todas,728008,758293,96.006,0.211,18958
+24,San Luis Potosí,Centro-Occidente,Agua entubada,hablantes,63377,73983,85.664,1.208,1850
+25,Sinaloa,Norte,Agua entubada,todas,872033,892148,97.745,0.147,22304
+25,Sinaloa,Norte,Agua entubada,hablantes,11168,12797,87.27,2.764,320
+26,Sonora,Norte,Agua entubada,todas,871345,889055,98.008,0.139,22226
+26,Sonora,Norte,Agua entubada,hablantes,19645,22200,88.491,2.009,555
+27,Tabasco,Sur-Sureste,Agua entubada,todas,653180,702236,93.014,0.285,17556
+27,Tabasco,Sur-Sureste,Agua entubada,hablantes,25066,33285,75.307,2.217,832
+28,Tamaulipas,Norte,Agua entubada,todas,1032387,1063484,97.076,0.153,26587
+28,Tamaulipas,Norte,Agua entubada,hablantes,8098,9731,83.219,3.556,243
+29,Tlaxcala,Centro,Agua entubada,todas,337558,349599,96.556,0.289,8740
+29,Tlaxcala,Centro,Agua entubada,hablantes,8238,9776,84.268,3.457,244
+30,Veracruz,Sur-Sureste,Agua entubada,todas,2310311,2463895,93.767,0.144,61598
+30,Veracruz,Sur-Sureste,Agua entubada,hablantes,195983,236863,82.741,0.728,5922
+31,Yucatán,Sur-Sureste,Agua entubada,todas,600022,669330,89.645,0.349,16733
+31,Yucatán,Sur-Sureste,Agua entubada,hablantes,168772,213371,79.098,0.826,5334
+32,Zacatecas,Centro-Occidente,Agua entubada,todas,433369,449220,96.471,0.258,11231
+32,Zacatecas,Centro-Occidente,Agua entubada,hablantes,,1040,,,26
+00,Todo el país,,Agua entubada,todas,34161884,35572613,96.034,0.031,889317
+00,Todo el país,,Agua entubada,hablantes,2083670,2524710,82.531,0.224,63118
+01,Aguascalientes,Centro-Occidente,Drenaje,todas,370604,386877,95.794,0.303,9672
+01,Aguascalientes,Centro-Occidente,Drenaje,hablantes,,1119,,,28
+02,Baja California,Norte,Drenaje,todas,1121719,1160527,96.656,0.157,29013
+02,Baja California,Norte,Drenaje,hablantes,15261,19193,79.513,2.732,480
+03,Baja California Sur,Norte,Drenaje,todas,227965,234534,97.199,0.32,5863
+03,Baja California Sur,Norte,Drenaje,hablantes,6808,7818,87.081,3.563,195
+04,Campeche,Sur-Sureste,Drenaje,todas,233521,255291,91.472,0.519,6383
+04,Campeche,Sur-Sureste,Drenaje,hablantes,23311,31745,73.432,2.325,794
+05,Coahuila,Norte,Drenaje,todas,918904,938717,97.889,0.139,23468
+05,Coahuila,Norte,Drenaje,hablantes,2649,3087,85.811,5.898,77
+06,Colima,Centro-Occidente,Drenaje,todas,217718,227751,95.595,0.403,5694
+06,Colima,Centro-Occidente,Drenaje,hablantes,1686,2231,75.571,8.516,56
+07,Chiapas,Sur-Sureste,Drenaje,todas,1215735,1372589,88.572,0.255,34315
+07,Chiapas,Sur-Sureste,Drenaje,hablantes,326025,428124,76.152,0.611,10703
+08,Chihuahua,Norte,Drenaje,todas,1102236,1145531,96.221,0.167,28638
+08,Chihuahua,Norte,Drenaje,hablantes,27794,33153,83.836,1.896,829
+09,Ciudad de México,Centro,Drenaje,todas,2704049,2791156,96.879,0.098,69779
+09,Ciudad de México,Centro,Drenaje,hablantes,48494,55326,87.651,1.312,1383
+10,Durango,Norte,Drenaje,todas,485926,508799,95.505,0.273,12720
+10,Durango,Norte,Drenaje,hablantes,11273,14674,76.823,3.267,367
+11,Guanajuato,Centro-Occidente,Drenaje,todas,1627730,1680362,96.868,0.126,42009
+11,Guanajuato,Centro-Occidente,Drenaje,hablantes,5108,6132,83.301,4.472,153
+12,Guerrero,Sur-Sureste,Drenaje,todas,864227,958995,90.118,0.286,23975
+12,Guerrero,Sur-Sureste,Drenaje,hablantes,105142,149064,70.535,1.108,3727
+13,Hidalgo,Centro,Drenaje,todas,802882,852760,94.151,0.238,21319
+13,Hidalgo,Centro,Drenaje,hablantes,105685,130869,80.756,1.022,3272
+14,Jalisco,Centro-Occidente,Drenaje,todas,2265887,2336417,96.981,0.105,58411
+14,Jalisco,Centro-Occidente,Drenaje,hablantes,22049,25676,85.874,2.039,642
+15,Estado de México,Centro,Drenaje,todas,4370977,4472609,97.728,0.066,111815
+15,Estado de México,Centro,Drenaje,hablantes,151371,162969,92.883,0.597,4074
+16,Michoacán,Centro-Occidente,Drenaje,todas,1195467,1252198,95.469,0.174,31305
+16,Michoacán,Centro-Occidente,Drenaje,hablantes,41868,53368,78.452,1.67,1334
+17,Morelos,Centro,Drenaje,todas,563022,583480,96.494,0.226,14587
+17,Morelos,Centro,Drenaje,hablantes,12353,14956,82.596,2.908,374
+18,Nayarit,Centro-Occidente,Drenaje,todas,344658,358795,96.06,0.305,8970
+18,Nayarit,Centro-Occidente,Drenaje,hablantes,16700,19665,84.922,2.393,492
+19,Nuevo León,Norte,Drenaje,todas,1621954,1676140,96.767,0.128,41903
+19,Nuevo León,Norte,Drenaje,hablantes,25360,30495,83.161,2.011,762
+20,Oaxaca,Sur-Sureste,Drenaje,todas,981054,1129099,86.888,0.298,28227
+20,Oaxaca,Sur-Sureste,Drenaje,hablantes,313332,421567,74.326,0.631,10539
+21,Puebla,Centro,Drenaje,todas,1701300,1769847,96.127,0.136,44246
+21,Puebla,Centro,Drenaje,hablantes,181536,214678,84.562,0.732,5367
+22,Querétaro,Centro,Drenaje,todas,654523,673528,97.178,0.189,16838
+22,Querétaro,Centro,Drenaje,hablantes,9260,10755,86.099,3.129,269
+23,Quintana Roo,Sur-Sureste,Drenaje,todas,521423,569351,91.582,0.345,14234
+23,Quintana Roo,Sur-Sureste,Drenaje,hablantes,54741,75000,72.988,1.521,1875
+24,San Luis Potosí,Centro-Occidente,Drenaje,todas,717479,758293,94.618,0.243,18958
+24,San Luis Potosí,Centro-Occidente,Drenaje,hablantes,59884,73983,80.943,1.354,1850
+25,Sinaloa,Norte,Drenaje,todas,865626,892148,97.027,0.169,22304
+25,Sinaloa,Norte,Drenaje,hablantes,10688,12797,83.52,3.076,320
+26,Sonora,Norte,Drenaje,todas,868157,889055,97.649,0.151,22226
+26,Sonora,Norte,Drenaje,hablantes,19596,22200,88.27,2.026,555
+27,Tabasco,Sur-Sureste,Drenaje,todas,648166,702236,92.3,0.298,17556
+27,Tabasco,Sur-Sureste,Drenaje,hablantes,22720,33285,68.259,2.394,832
+28,Tamaulipas,Norte,Drenaje,todas,1026080,1063484,96.483,0.168,26587
+28,Tamaulipas,Norte,Drenaje,hablantes,7654,9731,78.656,3.899,243
+29,Tlaxcala,Centro,Drenaje,todas,336177,349599,96.161,0.305,8740
+29,Tlaxcala,Centro,Drenaje,hablantes,7821,9776,80.002,3.798,244
+30,Veracruz,Sur-Sureste,Drenaje,todas,2299891,2463895,93.344,0.149,61598
+30,Veracruz,Sur-Sureste,Drenaje,hablantes,186597,236863,78.778,0.788,5922
+31,Yucatán,Sur-Sureste,Drenaje,todas,588864,669330,87.978,0.373,16733
+31,Yucatán,Sur-Sureste,Drenaje,hablantes,160688,213371,75.309,0.876,5334
+32,Zacatecas,Centro-Occidente,Drenaje,todas,429743,449220,95.664,0.285,11231
+32,Zacatecas,Centro-Occidente,Drenaje,hablantes,,1040,,,26
+00,Todo el país,,Drenaje,todas,33893664,35572613,95.28,0.033,889317
+00,Todo el país,,Drenaje,hablantes,1985103,2524710,78.627,0.242,63118
+01,Aguascalientes,Centro-Occidente,Electricidad,todas,384034,386877,99.265,0.129,9672
+01,Aguascalientes,Centro-Occidente,Electricidad,hablantes,,1119,,,28
+02,Baja California,Norte,Electricidad,todas,1152113,1160527,99.275,0.074,29013
+02,Baja California,Norte,Electricidad,hablantes,18017,19193,93.873,1.624,480
+03,Baja California Sur,Norte,Electricidad,todas,233356,234534,99.498,0.137,5863
+03,Baja California Sur,Norte,Electricidad,hablantes,7430,7818,95.037,2.307,195
+04,Campeche,Sur-Sureste,Electricidad,todas,251512,255291,98.52,0.224,6383
+04,Campeche,Sur-Sureste,Electricidad,hablantes,30453,31745,95.93,1.04,794
+05,Coahuila,Norte,Electricidad,todas,935329,938717,99.639,0.058,23468
+05,Coahuila,Norte,Electricidad,hablantes,2947,3087,95.465,3.517,77
+06,Colima,Centro-Occidente,Electricidad,todas,226052,227751,99.254,0.169,5694
+06,Colima,Centro-Occidente,Electricidad,hablantes,2135,2231,95.697,4.022,56
+07,Chiapas,Sur-Sureste,Electricidad,todas,1344485,1372589,97.952,0.113,34315
+07,Chiapas,Sur-Sureste,Electricidad,hablantes,410098,428124,95.79,0.288,10703
+08,Chihuahua,Norte,Electricidad,todas,1138039,1145531,99.346,0.071,28638
+08,Chihuahua,Norte,Electricidad,hablantes,31246,33153,94.248,1.199,829
+09,Ciudad de México,Centro,Electricidad,todas,2780476,2791156,99.617,0.035,69779
+09,Ciudad de México,Centro,Electricidad,hablantes,54152,55326,97.878,0.575,1383
+10,Durango,Norte,Electricidad,todas,504483,508799,99.152,0.121,12720
+10,Durango,Norte,Electricidad,hablantes,13648,14674,93.008,1.974,367
+11,Guanajuato,Centro-Occidente,Electricidad,todas,1672922,1680362,99.557,0.048,42009
+11,Guanajuato,Centro-Occidente,Electricidad,hablantes,5931,6132,96.722,2.135,153
+12,Guerrero,Sur-Sureste,Electricidad,todas,941943,958995,98.222,0.127,23975
+12,Guerrero,Sur-Sureste,Electricidad,hablantes,141546,149064,94.957,0.532,3727
+13,Hidalgo,Centro,Electricidad,todas,844863,852760,99.074,0.097,21319
+13,Hidalgo,Centro,Electricidad,hablantes,126416,130869,96.597,0.47,3272
+14,Jalisco,Centro-Occidente,Electricidad,todas,2324600,2336417,99.494,0.044,58411
+14,Jalisco,Centro-Occidente,Electricidad,hablantes,25092,25676,97.726,0.873,642
+15,Estado de México,Centro,Electricidad,todas,4460152,4472609,99.721,0.023,111815
+15,Estado de México,Centro,Electricidad,hablantes,160361,162969,98.4,0.292,4074
+16,Michoacán,Centro-Occidente,Electricidad,todas,1243602,1252198,99.314,0.069,31305
+16,Michoacán,Centro-Occidente,Electricidad,hablantes,51692,53368,96.86,0.708,1334
+17,Morelos,Centro,Electricidad,todas,580934,583480,99.564,0.081,14587
+17,Morelos,Centro,Electricidad,hablantes,14537,14956,97.198,1.266,374
+18,Nayarit,Centro-Occidente,Electricidad,todas,356684,358795,99.412,0.12,8970
+18,Nayarit,Centro-Occidente,Electricidad,hablantes,19070,19665,96.974,1.145,492
+19,Nuevo León,Norte,Electricidad,todas,1665598,1676140,99.371,0.057,41903
+19,Nuevo León,Norte,Electricidad,hablantes,28886,30495,94.724,1.201,762
+20,Oaxaca,Sur-Sureste,Electricidad,todas,1102345,1129099,97.631,0.134,28227
+20,Oaxaca,Sur-Sureste,Electricidad,hablantes,402874,421567,95.566,0.297,10539
+21,Puebla,Centro,Electricidad,todas,1758811,1769847,99.376,0.056,44246
+21,Puebla,Centro,Electricidad,hablantes,209471,214678,97.575,0.311,5367
+22,Querétaro,Centro,Electricidad,todas,670612,673528,99.567,0.075,16838
+22,Querétaro,Centro,Electricidad,hablantes,10538,10755,97.982,1.272,269
+23,Quintana Roo,Sur-Sureste,Electricidad,todas,560949,569351,98.524,0.15,14234
+23,Quintana Roo,Sur-Sureste,Electricidad,hablantes,71737,75000,95.649,0.699,1875
+24,San Luis Potosí,Centro-Occidente,Electricidad,todas,751519,758293,99.107,0.101,18958
+24,San Luis Potosí,Centro-Occidente,Electricidad,hablantes,71494,73983,96.636,0.622,1850
+25,Sinaloa,Norte,Electricidad,todas,887280,892148,99.454,0.073,22304
+25,Sinaloa,Norte,Electricidad,hablantes,12134,12797,94.819,1.838,320
+26,Sonora,Norte,Electricidad,todas,884276,889055,99.462,0.073,22226
+26,Sonora,Norte,Electricidad,hablantes,21070,22200,94.91,1.384,555
+27,Tabasco,Sur-Sureste,Electricidad,todas,692451,702236,98.607,0.131,17556
+27,Tabasco,Sur-Sureste,Electricidad,hablantes,31570,33285,94.848,1.137,832
+28,Tamaulipas,Norte,Electricidad,todas,1057061,1063484,99.396,0.07,26587
+28,Tamaulipas,Norte,Electricidad,hablantes,9124,9731,93.762,2.301,243
+29,Tlaxcala,Centro,Electricidad,todas,347399,349599,99.371,0.125,8740
+29,Tlaxcala,Centro,Electricidad,hablantes,9434,9776,96.502,1.745,244
+30,Veracruz,Sur-Sureste,Electricidad,todas,2432583,2463895,98.729,0.067,61598
+30,Veracruz,Sur-Sureste,Electricidad,hablantes,227730,236863,96.144,0.371,5922
+31,Yucatán,Sur-Sureste,Electricidad,todas,654716,669330,97.817,0.168,16733
+31,Yucatán,Sur-Sureste,Electricidad,hablantes,203617,213371,95.429,0.424,5334
+32,Zacatecas,Centro-Occidente,Electricidad,todas,445992,449220,99.281,0.118,11231
+32,Zacatecas,Centro-Occidente,Electricidad,hablantes,,1040,,,26
+00,Todo el país,,Electricidad,todas,35287171,35572613,99.198,0.014,889317
+00,Todo el país,,Electricidad,hablantes,2426514,2524710,96.111,0.114,63118
+01,Aguascalientes,Centro-Occidente,Internet,todas,171220,386877,44.257,0.749,9672
+01,Aguascalientes,Centro-Occidente,Internet,hablantes,,1119,,,28
+02,Baja California,Norte,Internet,todas,641264,1160527,55.256,0.433,29013
+02,Baja California,Norte,Internet,hablantes,4709,19193,24.535,2.913,480
+03,Baja California Sur,Norte,Internet,todas,143322,234534,61.109,0.944,5863
+03,Baja California Sur,Norte,Internet,hablantes,3065,7818,39.204,5.186,195
+04,Campeche,Sur-Sureste,Internet,todas,122196,255291,47.865,0.927,6383
+04,Campeche,Sur-Sureste,Internet,hablantes,6033,31745,19.005,2.065,794
+05,Coahuila,Norte,Internet,todas,639409,938717,68.115,0.451,23468
+05,Coahuila,Norte,Internet,hablantes,1195,3087,38.711,8.233,77
+06,Colima,Centro-Occidente,Internet,todas,105382,227751,46.271,0.98,5694
+06,Colima,Centro-Occidente,Internet,hablantes,319,2231,14.299,6.938,56
+07,Chiapas,Sur-Sureste,Internet,todas,511620,1372589,37.274,0.387,34315
+07,Chiapas,Sur-Sureste,Internet,hablantes,74577,428124,17.419,0.544,10703
+08,Chihuahua,Norte,Internet,todas,679579,1145531,59.324,0.431,28638
+08,Chihuahua,Norte,Internet,hablantes,10102,33153,30.471,2.371,829
+09,Ciudad de México,Centro,Internet,todas,1669707,2791156,59.821,0.275,69779
+09,Ciudad de México,Centro,Internet,hablantes,19479,55326,35.208,1.905,1383
+10,Durango,Norte,Internet,todas,237470,508799,46.673,0.656,12720
+10,Durango,Norte,Internet,hablantes,2173,14674,14.809,2.75,367
+11,Guanajuato,Centro-Occidente,Internet,todas,1023138,1680362,60.888,0.353,42009
+11,Guanajuato,Centro-Occidente,Internet,hablantes,1879,6132,30.643,5.528,153
+12,Guerrero,Sur-Sureste,Internet,todas,365608,958995,38.124,0.465,23975
+12,Guerrero,Sur-Sureste,Internet,hablantes,16495,149064,11.066,0.762,3727
+13,Hidalgo,Centro,Internet,todas,406434,852760,47.661,0.507,21319
+13,Hidalgo,Centro,Internet,hablantes,28712,130869,21.939,1.073,3272
+14,Jalisco,Centro-Occidente,Internet,todas,1364194,2336417,58.388,0.303,58411
+14,Jalisco,Centro-Occidente,Internet,hablantes,9637,25676,37.533,2.834,642
+15,Estado de México,Centro,Internet,todas,3011839,4472609,67.34,0.208,111815
+15,Estado de México,Centro,Internet,hablantes,69562,162969,42.684,1.149,4074
+16,Michoacán,Centro-Occidente,Internet,todas,693158,1252198,55.355,0.417,31305
+16,Michoacán,Centro-Occidente,Internet,hablantes,12330,53368,23.104,1.712,1334
+17,Morelos,Centro,Internet,todas,322518,583480,55.275,0.611,14587
+17,Morelos,Centro,Internet,hablantes,4172,14956,27.895,3.44,374
+18,Nayarit,Centro-Occidente,Internet,todas,199964,358795,55.732,0.778,8970
+18,Nayarit,Centro-Occidente,Internet,hablantes,5944,19665,30.226,3.071,492
+19,Nuevo León,Norte,Internet,todas,1140027,1676140,68.015,0.338,41903
+19,Nuevo León,Norte,Internet,hablantes,9469,30495,31.051,2.486,762
+20,Oaxaca,Sur-Sureste,Internet,todas,399249,1129099,35.36,0.422,28227
+20,Oaxaca,Sur-Sureste,Internet,hablantes,74932,421567,17.775,0.552,10539
+21,Puebla,Centro,Internet,todas,964467,1769847,54.494,0.351,44246
+21,Puebla,Centro,Internet,hablantes,65923,214678,30.708,0.934,5367
+22,Querétaro,Centro,Internet,todas,406645,673528,60.375,0.559,16838
+22,Querétaro,Centro,Internet,hablantes,3757,10755,34.933,4.312,269
+23,Quintana Roo,Sur-Sureste,Internet,todas,254800,569351,44.753,0.618,14234
+23,Quintana Roo,Sur-Sureste,Internet,hablantes,14132,75000,18.843,1.34,1875
+24,San Luis Potosí,Centro-Occidente,Internet,todas,420448,758293,55.447,0.535,18958
+24,San Luis Potosí,Centro-Occidente,Internet,hablantes,21661,73983,29.278,1.569,1850
+25,Sinaloa,Norte,Internet,todas,565587,892148,63.396,0.478,22304
+25,Sinaloa,Norte,Internet,hablantes,4719,12797,36.876,4,320
+26,Sonora,Norte,Internet,todas,602343,889055,67.751,0.465,22226
+26,Sonora,Norte,Internet,hablantes,9032,22200,40.685,3.093,555
+27,Tabasco,Sur-Sureste,Internet,todas,231100,702236,32.909,0.526,17556
+27,Tabasco,Sur-Sureste,Internet,hablantes,2596,33285,7.799,1.379,832
+28,Tamaulipas,Norte,Internet,todas,594229,1063484,55.876,0.452,26587
+28,Tamaulipas,Norte,Internet,hablantes,2404,9731,24.705,4.104,243
+29,Tlaxcala,Centro,Internet,todas,151555,349599,43.351,0.786,8740
+29,Tlaxcala,Centro,Internet,hablantes,1997,9776,20.428,3.828,244
+30,Veracruz,Sur-Sureste,Internet,todas,1146468,2463895,46.531,0.298,61598
+30,Veracruz,Sur-Sureste,Internet,hablantes,53313,236863,22.508,0.805,5922
+31,Yucatán,Sur-Sureste,Internet,todas,253551,669330,37.881,0.556,16733
+31,Yucatán,Sur-Sureste,Internet,hablantes,34300,213371,16.075,0.746,5334
+32,Zacatecas,Centro-Occidente,Internet,todas,198875,449220,44.271,0.695,11231
+32,Zacatecas,Centro-Occidente,Internet,hablantes,,1040,,,26
+00,Todo el país,,Internet,todas,19637366,35572613,55.204,0.078,889317
+00,Todo el país,,Internet,hablantes,568910,2524710,22.534,0.247,63118
+01,Aguascalientes,Centro-Occidente,Refrigerador,todas,340503,386877,88.013,0.49,9672
+01,Aguascalientes,Centro-Occidente,Refrigerador,hablantes,,1119,,,28
+02,Baja California,Norte,Refrigerador,todas,1055275,1160527,90.931,0.25,29013
+02,Baja California,Norte,Refrigerador,hablantes,12712,19193,66.232,3.202,480
+03,Baja California Sur,Norte,Refrigerador,todas,218972,234534,93.365,0.482,5863
+03,Baja California Sur,Norte,Refrigerador,hablantes,6065,7818,77.577,4.43,195
+04,Campeche,Sur-Sureste,Refrigerador,todas,207292,255291,81.198,0.725,6383
+04,Campeche,Sur-Sureste,Refrigerador,hablantes,17632,31745,55.543,2.616,794
+05,Coahuila,Norte,Refrigerador,todas,883549,938717,94.123,0.228,23468
+05,Coahuila,Norte,Refrigerador,hablantes,2359,3087,76.417,7.176,77
+06,Colima,Centro-Occidente,Refrigerador,todas,200171,227751,87.89,0.641,5694
+06,Colima,Centro-Occidente,Refrigerador,hablantes,1308,2231,58.628,9.762,56
+07,Chiapas,Sur-Sureste,Refrigerador,todas,1038274,1372589,75.643,0.344,34315
+07,Chiapas,Sur-Sureste,Refrigerador,hablantes,227732,428124,53.193,0.715,10703
+08,Chihuahua,Norte,Refrigerador,todas,1042226,1145531,90.982,0.251,28638
+08,Chihuahua,Norte,Refrigerador,hablantes,22609,33153,68.196,2.399,829
+09,Ciudad de México,Centro,Refrigerador,todas,2442695,2791156,87.516,0.186,69779
+09,Ciudad de México,Centro,Refrigerador,hablantes,36860,55326,66.623,1.881,1383
+10,Durango,Norte,Refrigerador,todas,453274,508799,89.087,0.41,12720
+10,Durango,Norte,Refrigerador,hablantes,8212,14674,55.963,3.844,367
+11,Guanajuato,Centro-Occidente,Refrigerador,todas,1526722,1680362,90.857,0.209,42009
+11,Guanajuato,Centro-Occidente,Refrigerador,hablantes,4355,6132,71.021,5.44,153
+12,Guerrero,Sur-Sureste,Refrigerador,todas,761759,958995,79.433,0.387,23975
+12,Guerrero,Sur-Sureste,Refrigerador,hablantes,76486,149064,51.311,1.214,3727
+13,Hidalgo,Centro,Refrigerador,todas,698021,852760,81.854,0.392,21319
+13,Hidalgo,Centro,Refrigerador,hablantes,74545,130869,56.962,1.284,3272
+14,Jalisco,Centro-Occidente,Refrigerador,todas,2156311,2336417,92.291,0.164,58411
+14,Jalisco,Centro-Occidente,Refrigerador,hablantes,20050,25676,78.088,2.421,642
+15,Estado de México,Centro,Refrigerador,todas,4062678,4472609,90.835,0.128,111815
+15,Estado de México,Centro,Refrigerador,hablantes,124311,162969,76.279,0.988,4074
+16,Michoacán,Centro-Occidente,Refrigerador,todas,1125252,1252198,89.862,0.253,31305
+16,Michoacán,Centro-Occidente,Refrigerador,hablantes,36046,53368,67.542,1.901,1334
+17,Morelos,Centro,Refrigerador,todas,499310,583480,85.574,0.431,14587
+17,Morelos,Centro,Refrigerador,hablantes,9762,14956,65.271,3.652,374
+18,Nayarit,Centro-Occidente,Refrigerador,todas,319795,358795,89.13,0.487,8970
+18,Nayarit,Centro-Occidente,Refrigerador,hablantes,14271,19665,72.571,2.983,492
+19,Nuevo León,Norte,Refrigerador,todas,1553294,1676140,92.671,0.189,41903
+19,Nuevo León,Norte,Refrigerador,hablantes,23089,30495,75.714,2.304,762
+20,Oaxaca,Sur-Sureste,Refrigerador,todas,843637,1129099,74.718,0.384,28227
+20,Oaxaca,Sur-Sureste,Refrigerador,hablantes,241667,421567,57.326,0.715,10539
+21,Puebla,Centro,Refrigerador,todas,1513931,1769847,85.54,0.248,44246
+21,Puebla,Centro,Refrigerador,hablantes,142285,214678,66.278,0.957,5367
+22,Querétaro,Centro,Refrigerador,todas,587354,673528,87.206,0.382,16838
+22,Querétaro,Centro,Refrigerador,hablantes,7056,10755,65.607,4.296,269
+23,Quintana Roo,Sur-Sureste,Refrigerador,todas,463745,569351,81.452,0.483,14234
+23,Quintana Roo,Sur-Sureste,Refrigerador,hablantes,44517,75000,59.356,1.682,1875
+24,San Luis Potosí,Centro-Occidente,Refrigerador,todas,669917,758293,88.345,0.346,18958
+24,San Luis Potosí,Centro-Occidente,Refrigerador,hablantes,51708,73983,69.892,1.582,1850
+25,Sinaloa,Norte,Refrigerador,todas,826314,892148,92.621,0.26,22304
+25,Sinaloa,Norte,Refrigerador,hablantes,8472,12797,66.203,3.922,320
+26,Sonora,Norte,Refrigerador,todas,835438,889055,93.969,0.237,22226
+26,Sonora,Norte,Refrigerador,hablantes,16585,22200,74.707,2.737,555
+27,Tabasco,Sur-Sureste,Refrigerador,todas,572388,702236,81.509,0.435,17556
+27,Tabasco,Sur-Sureste,Refrigerador,hablantes,16364,33285,49.163,2.571,832
+28,Tamaulipas,Norte,Refrigerador,todas,962273,1063484,90.483,0.267,26587
+28,Tamaulipas,Norte,Refrigerador,hablantes,6029,9731,61.957,4.619,243
+29,Tlaxcala,Centro,Refrigerador,todas,297811,349599,85.186,0.564,8740
+29,Tlaxcala,Centro,Refrigerador,hablantes,5393,9776,55.166,4.722,244
+30,Veracruz,Sur-Sureste,Refrigerador,todas,2054313,2463895,83.377,0.222,61598
+30,Veracruz,Sur-Sureste,Refrigerador,hablantes,151948,236863,64.15,0.924,5922
+31,Yucatán,Sur-Sureste,Refrigerador,todas,507726,669330,75.856,0.491,16733
+31,Yucatán,Sur-Sureste,Refrigerador,hablantes,122983,213371,57.638,1.004,5334
+32,Zacatecas,Centro-Occidente,Refrigerador,todas,393209,449220,87.531,0.462,11231
+32,Zacatecas,Centro-Occidente,Refrigerador,hablantes,,1040,,,26
+00,Todo el país,,Refrigerador,todas,31113429,35572613,87.465,0.052,889317
+00,Todo el país,,Refrigerador,hablantes,1534648,2524710,60.785,0.288,63118

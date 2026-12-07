@@ -1,0 +1,769 @@
+cve_ent,entidad,region,anio,rubro,gasto,gasto_ee,pct,pct_ee,hogares_con,hogares,casos
+01,Aguascalientes,Centro-Occidente,2020,"Alimentos, bebidas y tabaco",17808,1088,99.817,0.187,391073,391790,1155
+01,Aguascalientes,Centro-Occidente,2020,Vivienda y servicios,6261,387,97.35,0.709,381406,391790,1128
+01,Aguascalientes,Centro-Occidente,2020,Vestido y calzado,3178,271,48.407,3.049,189653,391790,591
+01,Aguascalientes,Centro-Occidente,2020,Artículos y servicios para la casa,3540,225,91.881,1.24,359980,391790,1068
+01,Aguascalientes,Centro-Occidente,2020,Cuidados de la salud,3560,257,70.036,2.361,274395,391790,828
+01,Aguascalientes,Centro-Occidente,2020,Cuidados personales,3816,235,98.225,0.581,384836,391790,1138
+01,Aguascalientes,Centro-Occidente,2020,Transporte y comunicaciones,12155,757,95.844,0.888,375507,391790,1111
+01,Aguascalientes,Centro-Occidente,2020,Educación y esparcimiento,7766,595,61.526,2.662,241052,391790,735
+01,Aguascalientes,Centro-Occidente,2022,"Alimentos, bebidas y tabaco",18816,1136,99.9,0.136,401039,401440,1183
+01,Aguascalientes,Centro-Occidente,2022,Vivienda y servicios,6532,400,97.177,0.724,390108,401440,1152
+01,Aguascalientes,Centro-Occidente,2022,Vestido y calzado,3384,264,57.554,2.757,231045,401440,707
+01,Aguascalientes,Centro-Occidente,2022,Artículos y servicios para la casa,3715,232,92.863,1.149,372789,401440,1104
+01,Aguascalientes,Centro-Occidente,2022,Cuidados de la salud,3556,263,64.662,2.527,259579,401440,787
+01,Aguascalientes,Centro-Occidente,2022,Cuidados personales,3916,238,98.586,0.512,395766,401440,1168
+01,Aguascalientes,Centro-Occidente,2022,Transporte y comunicaciones,12283,766,93.337,1.111,374691,401440,1109
+01,Aguascalientes,Centro-Occidente,2022,Educación y esparcimiento,8051,571,71.038,2.297,285175,401440,858
+01,Aguascalientes,Centro-Occidente,2024,"Alimentos, bebidas y tabaco",19243,1146,99.9,0.134,412607,413020,1215
+01,Aguascalientes,Centro-Occidente,2024,Vivienda y servicios,6605,399,96.821,0.758,399889,413020,1180
+01,Aguascalientes,Centro-Occidente,2024,Vestido y calzado,3408,257,60.306,2.638,249075,413020,757
+01,Aguascalientes,Centro-Occidente,2024,Artículos y servicios para la casa,4003,247,92.995,1.124,384089,413020,1135
+01,Aguascalientes,Centro-Occidente,2024,Cuidados de la salud,3699,273,63.162,2.546,260872,413020,790
+01,Aguascalientes,Centro-Occidente,2024,Cuidados personales,4152,249,98.469,0.526,406698,413020,1199
+01,Aguascalientes,Centro-Occidente,2024,Transporte y comunicaciones,12925,779,97.371,0.689,402160,413020,1186
+01,Aguascalientes,Centro-Occidente,2024,Educación y esparcimiento,8099,562,72.139,2.224,297949,413020,894
+02,Baja California,Norte,2020,"Alimentos, bebidas y tabaco",15819,570,99.9,0.081,1165069,1166235,3322
+02,Baja California,Norte,2020,Vivienda y servicios,6349,231,97.667,0.393,1139030,1166235,3249
+02,Baja California,Norte,2020,Vestido y calzado,2850,143,50.661,1.791,590829,1166235,1714
+02,Baja California,Norte,2020,Artículos y servicios para la casa,4007,146,97.911,0.372,1141870,1166235,3257
+02,Baja California,Norte,2020,Cuidados de la salud,3411,146,69.847,1.407,814580,1166235,2341
+02,Baja California,Norte,2020,Cuidados personales,3279,119,97.822,0.38,1140833,1166235,3254
+02,Baja California,Norte,2020,Transporte y comunicaciones,11238,418,93.656,0.647,1092251,1166235,3118
+02,Baja California,Norte,2020,Educación y esparcimiento,8037,352,67.158,1.468,783222,1166235,2253
+02,Baja California,Norte,2022,"Alimentos, bebidas y tabaco",15866,565,99.717,0.135,1191578,1194960,3396
+02,Baja California,Norte,2022,Vivienda y servicios,6430,231,98.125,0.348,1172549,1194960,3343
+02,Baja California,Norte,2022,Vestido y calzado,2930,139,55.555,1.682,663863,1194960,1919
+02,Baja California,Norte,2022,Artículos y servicios para la casa,4247,158,90.902,0.766,1086245,1194960,3101
+02,Baja California,Norte,2022,Cuidados de la salud,3590,149,73.304,1.309,875957,1194960,2513
+02,Baja California,Norte,2022,Cuidados personales,3681,132,97.922,0.366,1170128,1194960,3336
+02,Baja California,Norte,2022,Transporte y comunicaciones,11741,422,98.085,0.352,1172073,1194960,3342
+02,Baja California,Norte,2022,Educación y esparcimiento,8408,350,72.706,1.323,868803,1194960,2493
+02,Baja California,Norte,2024,"Alimentos, bebidas y tabaco",17016,597,99.9,0.079,1228201,1229430,3499
+02,Baja California,Norte,2024,Vivienda y servicios,6545,233,97.515,0.395,1198879,1229430,3417
+02,Baja California,Norte,2024,Vestido y calzado,2983,132,62.206,1.533,764784,1229430,2201
+02,Baja California,Norte,2024,Artículos y servicios para la casa,4181,151,93.965,0.615,1155231,1229430,3295
+02,Baja California,Norte,2024,Cuidados de la salud,3588,151,68.672,1.397,844277,1229430,2424
+02,Baja California,Norte,2024,Cuidados personales,3673,130,98.588,0.298,1212072,1229430,3454
+02,Baja California,Norte,2024,Transporte y comunicaciones,12010,426,97.996,0.355,1204795,1229430,3433
+02,Baja California,Norte,2024,Educación y esparcimiento,8435,340,75.344,1.241,926302,1229430,2654
+03,Baja California Sur,Norte,2020,"Alimentos, bebidas y tabaco",16115,1229,99.9,0.172,243356,243600,741
+03,Baja California Sur,Norte,2020,Vivienda y servicios,6565,507,97.067,0.931,236456,243600,722
+03,Baja California Sur,Norte,2020,Vestido y calzado,3145,325,50.403,3.69,122781,243600,404
+03,Baja California Sur,Norte,2020,Artículos y servicios para la casa,3619,286,92.432,1.493,225164,243600,690
+03,Baja California Sur,Norte,2020,Cuidados de la salud,3810,338,71.413,2.865,173963,243600,547
+03,Baja California Sur,Norte,2020,Cuidados personales,4084,313,98.538,0.658,240038,243600,732
+03,Baja California Sur,Norte,2020,Transporte y comunicaciones,12333,975,92.331,1.503,224918,243600,690
+03,Baja California Sur,Norte,2020,Educación y esparcimiento,,,,,,243600,
+03,Baja California Sur,Norte,2022,"Alimentos, bebidas y tabaco",16751,1263,99.9,0.17,249350,249600,758
+03,Baja California Sur,Norte,2022,Vivienda y servicios,7019,535,97.588,0.835,243579,249600,742
+03,Baja California Sur,Norte,2022,Vestido y calzado,3392,329,57.158,3.426,142667,249600,459
+03,Baja California Sur,Norte,2022,Artículos y servicios para la casa,3782,295,92.594,1.461,231114,249600,707
+03,Baja California Sur,Norte,2022,Cuidados de la salud,3951,368,62.641,3.215,156351,249600,498
+03,Baja California Sur,Norte,2022,Cuidados personales,4370,332,98.189,0.724,245081,249600,746
+03,Baja California Sur,Norte,2022,Transporte y comunicaciones,13125,996,98.515,0.656,245893,249600,749
+03,Baja California Sur,Norte,2022,Educación y esparcimiento,9340,825,70.552,2.875,176097,249600,553
+03,Baja California Sur,Norte,2024,"Alimentos, bebidas y tabaco",16429,1224,99.699,0.292,256026,256800,777
+03,Baja California Sur,Norte,2024,Vivienda y servicios,6845,517,96.989,0.921,249069,256800,757
+03,Baja California Sur,Norte,2024,Vestido y calzado,3421,338,53.073,3.521,136291,256800,442
+03,Baja California Sur,Norte,2024,Artículos y servicios para la casa,3807,291,94.238,1.272,242002,256800,738
+03,Baja California Sur,Norte,2024,Cuidados de la salud,4143,375,64.832,3.088,166489,256800,526
+03,Baja California Sur,Norte,2024,Cuidados personales,4500,337,98.851,0.569,253848,256800,771
+03,Baja California Sur,Norte,2024,Transporte y comunicaciones,13497,1035,93.656,1.335,240508,256800,733
+03,Baja California Sur,Norte,2024,Educación y esparcimiento,10099,869,72.79,2.734,186925,256800,583
+04,Campeche,Sur-Sureste,2020,"Alimentos, bebidas y tabaco",14954,1095,99.875,0.185,265597,265930,804
+04,Campeche,Sur-Sureste,2020,Vivienda y servicios,4901,366,95.771,1.074,254684,265930,773
+04,Campeche,Sur-Sureste,2020,Vestido y calzado,2240,226,48.875,3.601,129972,265930,424
+04,Campeche,Sur-Sureste,2020,Artículos y servicios para la casa,2423,192,84.562,2.04,224876,265930,690
+04,Campeche,Sur-Sureste,2020,Cuidados de la salud,2955,266,63.698,3.087,169393,265930,534
+04,Campeche,Sur-Sureste,2020,Cuidados personales,2889,213,98.08,0.724,260824,265930,790
+04,Campeche,Sur-Sureste,2020,Transporte y comunicaciones,8676,688,84.058,2.073,223535,265930,686
+04,Campeche,Sur-Sureste,2020,Educación y esparcimiento,5939,553,58.629,3.277,155911,265930,497
+04,Campeche,Sur-Sureste,2022,"Alimentos, bebidas y tabaco",15673,1137,99.503,0.364,271126,272480,819
+04,Campeche,Sur-Sureste,2022,Vivienda y servicios,5172,381,96.253,1,262271,272480,794
+04,Campeche,Sur-Sureste,2022,Vestido y calzado,2489,250,48.102,3.586,131070,272480,427
+04,Campeche,Sur-Sureste,2022,Artículos y servicios para la casa,2573,202,84.084,2.048,229112,272480,702
+04,Campeche,Sur-Sureste,2022,Cuidados de la salud,2992,274,59.412,3.216,161885,272480,513
+04,Campeche,Sur-Sureste,2022,Cuidados personales,2946,215,98.087,0.715,267267,272480,808
+04,Campeche,Sur-Sureste,2022,Transporte y comunicaciones,9364,701,93.03,1.361,253489,272480,770
+04,Campeche,Sur-Sureste,2022,Educación y esparcimiento,6147,537,66.352,2.946,180796,272480,566
+04,Campeche,Sur-Sureste,2024,"Alimentos, bebidas y tabaco",16216,1160,99.63,0.31,279303,280340,842
+04,Campeche,Sur-Sureste,2024,Vivienda y servicios,5309,386,96.254,0.986,269838,280340,816
+04,Campeche,Sur-Sureste,2024,Vestido y calzado,2437,234,51.764,3.433,145115,280340,466
+04,Campeche,Sur-Sureste,2024,Artículos y servicios para la casa,2687,206,86.263,1.881,241829,280340,737
+04,Campeche,Sur-Sureste,2024,Cuidados de la salud,3082,283,57.478,3.244,161134,280340,511
+04,Campeche,Sur-Sureste,2024,Cuidados personales,2918,211,97.349,0.83,272907,280340,824
+04,Campeche,Sur-Sureste,2024,Transporte y comunicaciones,9499,713,89.874,1.618,251952,280340,765
+04,Campeche,Sur-Sureste,2024,Educación y esparcimiento,,,,,,280340,
+05,Coahuila,Norte,2020,"Alimentos, bebidas y tabaco",18253,735,99.9,0.091,927796,928725,2658
+05,Coahuila,Norte,2020,Vivienda y servicios,6074,248,97.349,0.468,904100,928725,2591
+05,Coahuila,Norte,2020,Vestido y calzado,2947,167,49.222,2.026,457138,928725,1340
+05,Coahuila,Norte,2020,Artículos y servicios para la casa,3731,157,91.702,0.827,851661,928725,2445
+05,Coahuila,Norte,2020,Cuidados de la salud,3698,181,67.089,1.64,623074,928725,1805
+05,Coahuila,Norte,2020,Cuidados personales,4315,175,98.124,0.394,911306,928725,2612
+05,Coahuila,Norte,2020,Transporte y comunicaciones,11562,466,99.872,0.103,927537,928725,2657
+05,Coahuila,Norte,2020,Educación y esparcimiento,7836,394,63.198,1.733,586931,928725,1703
+05,Coahuila,Norte,2022,"Alimentos, bebidas y tabaco",18628,741,99.9,0.09,950648,951600,2722
+05,Coahuila,Norte,2022,Vivienda y servicios,6177,248,97.88,0.414,931429,951600,2668
+05,Coahuila,Norte,2022,Vestido y calzado,3126,163,57.635,1.835,548456,951600,1596
+05,Coahuila,Norte,2022,Artículos y servicios para la casa,3903,162,92.258,0.79,877929,951600,2518
+05,Coahuila,Norte,2022,Cuidados de la salud,3984,185,72.896,1.473,693679,951600,2002
+05,Coahuila,Norte,2022,Cuidados personales,4353,175,98.276,0.373,935199,951600,2679
+05,Coahuila,Norte,2022,Transporte y comunicaciones,11874,473,99.807,0.125,949767,951600,2719
+05,Coahuila,Norte,2022,Educación y esparcimiento,7908,374,70.25,1.543,668500,951600,1932
+05,Coahuila,Norte,2024,"Alimentos, bebidas y tabaco",19676,772,99.9,0.089,978071,979050,2799
+05,Coahuila,Norte,2024,Vivienda y servicios,6385,254,97.056,0.481,950229,979050,2721
+05,Coahuila,Norte,2024,Vestido y calzado,3293,165,60.642,1.746,593713,979050,1722
+05,Coahuila,Norte,2024,Artículos y servicios para la casa,4128,165,95.764,0.577,937574,979050,2685
+05,Coahuila,Norte,2024,Cuidados de la salud,4040,183,74.732,1.404,731661,979050,2109
+05,Coahuila,Norte,2024,Cuidados personales,4463,176,98.426,0.352,963637,979050,2758
+05,Coahuila,Norte,2024,Transporte y comunicaciones,12458,491,99.276,0.238,971959,979050,2781
+05,Coahuila,Norte,2024,Educación y esparcimiento,8096,363,76.169,1.364,745730,979050,2148
+06,Colima,Centro-Occidente,2020,"Alimentos, bebidas y tabaco",17292,1348,99.866,0.204,232123,232435,710
+06,Colima,Centro-Occidente,2020,Vivienda y servicios,6052,477,97.575,0.866,226797,232435,695
+06,Colima,Centro-Occidente,2020,Vestido y calzado,,,,,,232435,
+06,Colima,Centro-Occidente,2020,Artículos y servicios para la casa,3303,266,93.189,1.448,216603,232435,666
+06,Colima,Centro-Occidente,2020,Cuidados de la salud,3305,313,64.878,3.225,150799,232435,482
+06,Colima,Centro-Occidente,2020,Cuidados personales,3762,296,97.746,0.835,227195,232435,696
+06,Colima,Centro-Occidente,2020,Transporte y comunicaciones,12508,1016,91.268,1.637,212139,232435,654
+06,Colima,Centro-Occidente,2020,Educación y esparcimiento,7543,726,62.201,3.335,144577,232435,465
+06,Colima,Centro-Occidente,2022,"Alimentos, bebidas y tabaco",17992,1387,99.9,0.174,237922,238160,726
+06,Colima,Centro-Occidente,2022,Vivienda y servicios,6333,495,96.726,0.994,230362,238160,705
+06,Colima,Centro-Occidente,2022,Vestido y calzado,3105,316,53.324,3.628,126997,238160,416
+06,Colima,Centro-Occidente,2022,Artículos y servicios para la casa,3410,276,89.77,1.751,213797,238160,659
+06,Colima,Centro-Occidente,2022,Cuidados de la salud,3396,320,63.974,3.227,152360,238160,487
+06,Colima,Centro-Occidente,2022,Cuidados personales,3921,304,98.617,0.646,234867,238160,718
+06,Colima,Centro-Occidente,2022,Transporte y comunicaciones,12770,1021,92.287,1.523,219790,238160,675
+06,Colima,Centro-Occidente,2022,Educación y esparcimiento,7731,719,65.855,3.149,156840,238160,499
+06,Colima,Centro-Occidente,2024,"Alimentos, bebidas y tabaco",18857,1435,99.9,0.172,244785,245030,745
+06,Colima,Centro-Occidente,2024,Vivienda y servicios,6547,505,96.885,0.957,237398,245030,725
+06,Colima,Centro-Occidente,2024,Vestido y calzado,3218,309,59.4,3.367,145549,245030,468
+06,Colima,Centro-Occidente,2024,Artículos y servicios para la casa,3492,277,90.924,1.629,222791,245030,684
+06,Colima,Centro-Occidente,2024,Cuidados de la salud,3527,328,64.094,3.182,157049,245030,500
+06,Colima,Centro-Occidente,2024,Cuidados personales,4172,320,97.914,0.783,239919,245030,732
+06,Colima,Centro-Occidente,2024,Transporte y comunicaciones,13487,1049,95.122,1.197,233077,245030,713
+06,Colima,Centro-Occidente,2024,Educación y esparcimiento,7902,702,70.822,2.886,173536,245030,546
+07,Chiapas,Sur-Sureste,2020,"Alimentos, bebidas y tabaco",11922,399,98.482,0.292,1355449,1376340,3855
+07,Chiapas,Sur-Sureste,2020,Vivienda y servicios,4473,151,96.806,0.424,1332377,1376340,3791
+07,Chiapas,Sur-Sureste,2020,Vestido y calzado,1758,99,33.407,1.906,459797,1376340,1347
+07,Chiapas,Sur-Sureste,2020,Artículos y servicios para la casa,1827,71,73.569,1.216,1012565,1376340,2895
+07,Chiapas,Sur-Sureste,2020,Cuidados de la salud,1912,89,50.393,1.657,693572,1376340,2002
+07,Chiapas,Sur-Sureste,2020,Cuidados personales,2041,69,97.538,0.372,1342455,1376340,3819
+07,Chiapas,Sur-Sureste,2020,Transporte y comunicaciones,6033,229,76.203,1.154,1048815,1376340,2997
+07,Chiapas,Sur-Sureste,2020,Educación y esparcimiento,4191,210,42.831,1.774,589495,1376340,1711
+07,Chiapas,Sur-Sureste,2022,"Alimentos, bebidas y tabaco",12576,414,99.215,0.208,1399171,1410240,3978
+07,Chiapas,Sur-Sureste,2022,Vivienda y servicios,4510,151,95.854,0.477,1351773,1410240,3845
+07,Chiapas,Sur-Sureste,2022,Vestido y calzado,1868,105,32.912,1.89,464137,1410240,1360
+07,Chiapas,Sur-Sureste,2022,Artículos y servicios para la casa,1952,73,77.449,1.11,1092223,1410240,3118
+07,Chiapas,Sur-Sureste,2022,Cuidados de la salud,2016,95,47.303,1.687,667082,1410240,1928
+07,Chiapas,Sur-Sureste,2022,Cuidados personales,2075,69,97.683,0.357,1377559,1410240,3917
+07,Chiapas,Sur-Sureste,2022,Transporte y comunicaciones,6305,233,78.602,1.081,1108482,1410240,3164
+07,Chiapas,Sur-Sureste,2022,Educación y esparcimiento,4277,195,51.201,1.625,722060,1410240,2082
+07,Chiapas,Sur-Sureste,2024,"Alimentos, bebidas y tabaco",12834,418,98.49,0.284,1429010,1450920,4061
+07,Chiapas,Sur-Sureste,2024,Vivienda y servicios,4655,153,96.703,0.419,1403077,1450920,3989
+07,Chiapas,Sur-Sureste,2024,Vestido y calzado,1891,93,42.317,1.737,613988,1450920,1779
+07,Chiapas,Sur-Sureste,2024,Artículos y servicios para la casa,1956,72,76.73,1.112,1113296,1450920,3177
+07,Chiapas,Sur-Sureste,2024,Cuidados de la salud,2058,94,49.423,1.631,717083,1450920,2068
+07,Chiapas,Sur-Sureste,2024,Cuidados personales,2229,73,97.022,0.399,1407709,1450920,4002
+07,Chiapas,Sur-Sureste,2024,Transporte y comunicaciones,6417,233,78.953,1.058,1145548,1450920,3268
+07,Chiapas,Sur-Sureste,2024,Educación y esparcimiento,4612,201,54.177,1.554,786070,1450920,2261
+08,Chihuahua,Norte,2020,"Alimentos, bebidas y tabaco",18193,657,99.9,0.082,1159999,1161160,3308
+08,Chihuahua,Norte,2020,Vivienda y servicios,5947,219,96.152,0.505,1116483,1161160,3186
+08,Chihuahua,Norte,2020,Vestido y calzado,2570,128,51.631,1.777,599514,1161160,1739
+08,Chihuahua,Norte,2020,Artículos y servicios para la casa,3510,133,90.815,0.78,1054506,1161160,3013
+08,Chihuahua,Norte,2020,Cuidados de la salud,3491,152,68.334,1.444,793473,1161160,2282
+08,Chihuahua,Norte,2020,Cuidados personales,3493,127,98.263,0.34,1140994,1161160,3255
+08,Chihuahua,Norte,2020,Transporte y comunicaciones,9678,367,90.594,0.79,1051942,1161160,3005
+08,Chihuahua,Norte,2020,Educación y esparcimiento,8091,366,63.126,1.557,732995,1161160,2112
+08,Chihuahua,Norte,2022,"Alimentos, bebidas y tabaco",17906,640,99.453,0.188,1183253,1189760,3373
+08,Chihuahua,Norte,2022,Vivienda y servicios,6099,220,97.257,0.422,1157121,1189760,3300
+08,Chihuahua,Norte,2022,Vestido y calzado,2774,133,54.879,1.699,652932,1189760,1888
+08,Chihuahua,Norte,2022,Artículos y servicios para la casa,3708,138,91.472,0.743,1088294,1189760,3107
+08,Chihuahua,Norte,2022,Cuidados de la salud,3521,156,64.232,1.516,764212,1189760,2200
+08,Chihuahua,Norte,2022,Cuidados personales,3700,133,97.962,0.364,1165516,1189760,3323
+08,Chihuahua,Norte,2022,Transporte y comunicaciones,9736,351,98.017,0.359,1166167,1189760,3325
+08,Chihuahua,Norte,2022,Educación y esparcimiento,8624,372,67.799,1.439,806649,1189760,2319
+08,Chihuahua,Norte,2024,"Alimentos, bebidas y tabaco",18192,643,98.862,0.268,1210144,1224080,3448
+08,Chihuahua,Norte,2024,Vivienda y servicios,6230,222,97.548,0.393,1194062,1224080,3403
+08,Chihuahua,Norte,2024,Vestido y calzado,2924,138,54.437,1.683,666347,1224080,1926
+08,Chihuahua,Norte,2024,Artículos y servicios para la casa,3692,140,85.566,0.953,1047391,1224080,2993
+08,Chihuahua,Norte,2024,Cuidados de la salud,3535,153,65.218,1.475,798325,1224080,2295
+08,Chihuahua,Norte,2024,Cuidados personales,3731,132,98.042,0.351,1200108,1224080,3420
+08,Chihuahua,Norte,2024,Transporte y comunicaciones,10195,371,93.068,0.661,1139221,1224080,3250
+08,Chihuahua,Norte,2024,Educación y esparcimiento,8508,356,69.939,1.372,856115,1224080,2457
+09,Ciudad de México,Centro,2020,"Alimentos, bebidas y tabaco",18738,438,99.799,0.075,2792726,2798355,7880
+09,Ciudad de México,Centro,2020,Vivienda y servicios,6322,150,96.948,0.292,2712944,2798355,7656
+09,Ciudad de México,Centro,2020,Vestido y calzado,3527,110,55.689,1.108,1558362,2798355,4423
+09,Ciudad de México,Centro,2020,Artículos y servicios para la casa,3432,80,99.264,0.143,2777748,2798355,7838
+09,Ciudad de México,Centro,2020,Cuidados de la salud,3910,107,73.282,0.862,2050696,2798355,5802
+09,Ciudad de México,Centro,2020,Cuidados personales,4425,104,98.65,0.194,2760580,2798355,7790
+09,Ciudad de México,Centro,2020,Transporte y comunicaciones,12590,294,99.9,0.053,2795557,2798355,7888
+09,Ciudad de México,Centro,2020,Educación y esparcimiento,8227,237,65.442,0.979,1831310,2798355,5188
+09,Ciudad de México,Centro,2022,"Alimentos, bebidas y tabaco",20160,466,99.817,0.071,2862021,2867280,8074
+09,Ciudad de México,Centro,2022,Vivienda y servicios,6629,155,97.717,0.249,2801815,2867280,7905
+09,Ciudad de México,Centro,2022,Vestido y calzado,3768,112,59.628,1.045,1709698,2867280,4847
+09,Ciudad de México,Centro,2022,Artículos y servicios para la casa,3551,84,95.649,0.344,2742512,2867280,7739
+09,Ciudad de México,Centro,2022,Cuidados de la salud,4005,109,71.644,0.877,2054228,2867280,5812
+09,Ciudad de México,Centro,2022,Cuidados personales,4663,108,98.952,0.169,2837237,2867280,8004
+09,Ciudad de México,Centro,2022,Transporte y comunicaciones,13769,318,99.9,0.052,2864413,2867280,8080
+09,Ciudad de México,Centro,2022,Educación y esparcimiento,8793,245,68.597,0.923,1966864,2867280,5567
+09,Ciudad de México,Centro,2024,"Alimentos, bebidas y tabaco",20113,458,99.835,0.066,2945122,2949990,8306
+09,Ciudad de México,Centro,2024,Vivienda y servicios,6726,155,97.464,0.259,2875186,2949990,8111
+09,Ciudad de México,Centro,2024,Vestido y calzado,3981,116,60.461,1.02,1783586,2949990,5054
+09,Ciudad de México,Centro,2024,Artículos y servicios para la casa,3595,84,95.552,0.343,2818784,2949990,7953
+09,Ciudad de México,Centro,2024,Cuidados de la salud,4058,110,70.449,0.883,2078246,2949990,5879
+09,Ciudad de México,Centro,2024,Cuidados personales,4688,108,98.47,0.201,2904842,2949990,8194
+09,Ciudad de México,Centro,2024,Transporte y comunicaciones,13581,310,99.403,0.126,2932367,2949990,8271
+09,Ciudad de México,Centro,2024,Educación y esparcimiento,8968,231,78.077,0.761,2303274,2949990,6509
+10,Durango,Norte,2020,"Alimentos, bebidas y tabaco",16281,879,99.362,0.307,507286,510545,1480
+10,Durango,Norte,2020,Vivienda y servicios,5941,324,97.344,0.626,496983,510545,1452
+10,Durango,Norte,2020,Vestido y calzado,2751,212,46.414,2.751,236963,510545,723
+10,Durango,Norte,2020,Artículos y servicios para la casa,3360,197,83.1,1.573,424261,510545,1248
+10,Durango,Norte,2020,Cuidados de la salud,3275,216,64.948,2.251,331590,510545,988
+10,Durango,Norte,2020,Cuidados personales,2932,159,98.082,0.532,500754,510545,1462
+10,Durango,Norte,2020,Transporte y comunicaciones,9858,562,88.582,1.295,452252,510545,1326
+10,Durango,Norte,2020,Educación y esparcimiento,7097,498,56.999,2.482,291005,510545,875
+10,Durango,Norte,2022,"Alimentos, bebidas y tabaco",18123,964,99.899,0.121,522591,523120,1523
+10,Durango,Norte,2022,Vivienda y servicios,6215,335,96.916,0.667,506985,523120,1480
+10,Durango,Norte,2022,Vestido y calzado,2963,205,57.242,2.449,299445,523120,898
+10,Durango,Norte,2022,Artículos y servicios para la casa,3336,189,87.233,1.353,456331,523120,1338
+10,Durango,Norte,2022,Cuidados de la salud,3365,217,66.871,2.166,349816,523120,1039
+10,Durango,Norte,2022,Cuidados personales,3189,172,97.234,0.631,508649,523120,1484
+10,Durango,Norte,2022,Transporte y comunicaciones,10510,585,90.851,1.147,475260,523120,1391
+10,Durango,Norte,2022,Educación y esparcimiento,7279,466,67.887,2.133,355131,523120,1054
+10,Durango,Norte,2024,"Alimentos, bebidas y tabaco",17715,932,99.396,0.291,534962,538210,1558
+10,Durango,Norte,2024,Vivienda y servicios,6230,332,96.841,0.666,521207,538210,1519
+10,Durango,Norte,2024,Vestido y calzado,2999,220,49.165,2.62,264611,538210,801
+10,Durango,Norte,2024,Artículos y servicios para la casa,3469,197,85.057,1.443,457786,538210,1342
+10,Durango,Norte,2024,Cuidados de la salud,3423,228,60.598,2.324,326144,538210,973
+10,Durango,Norte,2024,Cuidados personales,3265,173,97.619,0.578,525393,538210,1531
+10,Durango,Norte,2024,Transporte y comunicaciones,10737,572,96.809,0.669,521037,538210,1519
+10,Durango,Norte,2024,Educación y esparcimiento,7652,482,68.091,2.098,366471,538210,1086
+11,Guanajuato,Centro-Occidente,2020,"Alimentos, bebidas y tabaco",16233,489,99.338,0.175,1672739,1683885,4744
+11,Guanajuato,Centro-Occidente,2020,Vivienda y servicios,5157,157,97.297,0.353,1638377,1683885,4647
+11,Guanajuato,Centro-Occidente,2020,Vestido y calzado,2477,108,46.577,1.558,784307,1683885,2256
+11,Guanajuato,Centro-Occidente,2020,Artículos y servicios para la casa,2805,89,88.761,0.719,1494627,1683885,4245
+11,Guanajuato,Centro-Occidente,2020,Cuidados de la salud,2867,107,64.018,1.283,1077998,1683885,3078
+11,Guanajuato,Centro-Occidente,2020,Cuidados personales,3144,95,98.177,0.29,1653192,1683885,4689
+11,Guanajuato,Centro-Occidente,2020,Transporte y comunicaciones,8377,267,88.508,0.727,1490373,1683885,4233
+11,Guanajuato,Centro-Occidente,2020,Educación y esparcimiento,5645,218,59.858,1.354,1007940,1683885,2882
+11,Guanajuato,Centro-Occidente,2022,"Alimentos, bebidas y tabaco",16960,504,99.785,0.098,1721648,1725360,4881
+11,Guanajuato,Centro-Occidente,2022,Vivienda y servicios,5242,158,96.569,0.393,1666167,1725360,4725
+11,Guanajuato,Centro-Occidente,2022,Vestido y calzado,2552,103,53.294,1.442,919510,1725360,2635
+11,Guanajuato,Centro-Occidente,2022,Artículos y servicios para la casa,2801,87,90.664,0.648,1564286,1725360,4440
+11,Guanajuato,Centro-Occidente,2022,Cuidados de la salud,3038,114,62.359,1.296,1075910,1725360,3073
+11,Guanajuato,Centro-Occidente,2022,Cuidados personales,3347,101,97.652,0.325,1684847,1725360,4778
+11,Guanajuato,Centro-Occidente,2022,Transporte y comunicaciones,8701,269,92.203,0.592,1590838,1725360,4514
+11,Guanajuato,Centro-Occidente,2022,Educación y esparcimiento,5966,222,63.184,1.282,1090145,1725360,3112
+11,Guanajuato,Centro-Occidente,2024,"Alimentos, bebidas y tabaco",17815,523,99.268,0.179,1762137,1775130,4994
+11,Guanajuato,Centro-Occidente,2024,Vivienda y servicios,5662,169,96.437,0.395,1711880,1775130,4853
+11,Guanajuato,Centro-Occidente,2024,Vestido y calzado,2614,102,55.925,1.382,992743,1775130,2840
+11,Guanajuato,Centro-Occidente,2024,Artículos y servicios para la casa,2967,92,89.911,0.664,1596036,1775130,4529
+11,Guanajuato,Centro-Occidente,2024,Cuidados de la salud,3143,117,61.382,1.295,1089602,1775130,3111
+11,Guanajuato,Centro-Occidente,2024,Cuidados personales,3327,98,98.132,0.286,1741976,1775130,4938
+11,Guanajuato,Centro-Occidente,2024,Transporte y comunicaciones,9131,278,92.048,0.589,1633978,1775130,4635
+11,Guanajuato,Centro-Occidente,2024,Educación y esparcimiento,6109,225,62.723,1.272,1113420,1775130,3178
+12,Guerrero,Sur-Sureste,2020,"Alimentos, bebidas y tabaco",13403,526,98.649,0.324,977255,990640,2796
+12,Guerrero,Sur-Sureste,2020,Vivienda y servicios,3871,154,96.608,0.513,957036,990640,2740
+12,Guerrero,Sur-Sureste,2020,Vestido y calzado,1866,123,33.78,2.222,334641,990640,997
+12,Guerrero,Sur-Sureste,2020,Artículos y servicios para la casa,2162,96,76.265,1.353,755513,990640,2175
+12,Guerrero,Sur-Sureste,2020,Cuidados de la salud,2279,126,49.039,1.968,485800,990640,1420
+12,Guerrero,Sur-Sureste,2020,Cuidados personales,2328,92,96.655,0.509,957506,990640,2741
+12,Guerrero,Sur-Sureste,2020,Transporte y comunicaciones,7452,328,77.982,1.304,772520,990640,2223
+12,Guerrero,Sur-Sureste,2020,Educación y esparcimiento,5378,296,48.981,1.968,485229,990640,1419
+12,Guerrero,Sur-Sureste,2022,"Alimentos, bebidas y tabaco",14840,576,98.634,0.322,1001175,1015040,2863
+12,Guerrero,Sur-Sureste,2022,Vivienda y servicios,4233,166,96.337,0.527,977860,1015040,2798
+12,Guerrero,Sur-Sureste,2022,Vestido y calzado,1962,114,42.911,2.052,435565,1015040,1280
+12,Guerrero,Sur-Sureste,2022,Artículos y servicios para la casa,2273,99,78.009,1.287,791819,1015040,2277
+12,Guerrero,Sur-Sureste,2022,Cuidados de la salud,2411,132,48.78,1.95,495136,1015040,1446
+12,Guerrero,Sur-Sureste,2022,Cuidados personales,2483,97,97.692,0.418,991611,1015040,2837
+12,Guerrero,Sur-Sureste,2022,Transporte y comunicaciones,7565,321,81.971,1.166,832042,1015040,2390
+12,Guerrero,Sur-Sureste,2022,Educación y esparcimiento,5757,297,54.79,1.836,556140,1015040,1617
+12,Guerrero,Sur-Sureste,2024,"Alimentos, bebidas y tabaco",14906,570,98.857,0.29,1032387,1044320,2951
+12,Guerrero,Sur-Sureste,2024,Vivienda y servicios,4348,168,96.291,0.523,1005585,1044320,2876
+12,Guerrero,Sur-Sureste,2024,Vestido y calzado,1948,110,43.982,2.007,459313,1044320,1346
+12,Guerrero,Sur-Sureste,2024,Artículos y servicios para la casa,2211,97,74.113,1.377,773978,1044320,2227
+12,Guerrero,Sur-Sureste,2024,Cuidados de la salud,2437,131,49.242,1.915,514248,1044320,1500
+12,Guerrero,Sur-Sureste,2024,Cuidados personales,2576,100,96.721,0.492,1010078,1044320,2888
+12,Guerrero,Sur-Sureste,2024,Transporte y comunicaciones,8120,342,81.189,1.175,847870,1044320,2434
+12,Guerrero,Sur-Sureste,2024,Educación y esparcimiento,5785,290,56.554,1.776,590605,1044320,1714
+13,Hidalgo,Centro,2020,"Alimentos, bebidas y tabaco",15262,637,98.817,0.323,861570,871885,2472
+13,Hidalgo,Centro,2020,Vivienda y servicios,4411,186,96.68,0.54,842939,871885,2420
+13,Hidalgo,Centro,2020,Vestido y calzado,2097,132,41.821,2.225,364628,871885,1081
+13,Hidalgo,Centro,2020,Artículos y servicios para la casa,2580,118,81.335,1.278,709149,871885,2046
+13,Hidalgo,Centro,2020,Cuidados de la salud,2626,140,59.711,1.867,520611,871885,1518
+13,Hidalgo,Centro,2020,Cuidados personales,2664,112,97.235,0.493,847777,871885,2434
+13,Hidalgo,Centro,2020,Transporte y comunicaciones,8019,363,83.969,1.185,732112,871885,2110
+13,Hidalgo,Centro,2020,Educación y esparcimiento,5584,317,52.272,2.027,455750,871885,1336
+13,Hidalgo,Centro,2022,"Alimentos, bebidas y tabaco",16032,660,99.41,0.225,888086,893360,2547
+13,Hidalgo,Centro,2022,Vivienda y servicios,4367,182,97.139,0.496,867802,893360,2490
+13,Hidalgo,Centro,2022,Vestido y calzado,2136,124,48.737,2.073,435393,893360,1279
+13,Hidalgo,Centro,2022,Artículos y servicios para la casa,2747,124,82.202,1.233,734358,893360,2116
+13,Hidalgo,Centro,2022,Cuidados de la salud,2627,136,61.465,1.806,549100,893360,1597
+13,Hidalgo,Centro,2022,Cuidados personales,2738,114,97.499,0.463,871014,893360,2499
+13,Hidalgo,Centro,2022,Transporte y comunicaciones,8485,365,90.524,0.901,808703,893360,2324
+13,Hidalgo,Centro,2022,Educación y esparcimiento,5969,314,59.823,1.843,534438,893360,1556
+13,Hidalgo,Centro,2024,"Alimentos, bebidas y tabaco",16352,664,99.241,0.252,912152,919130,2614
+13,Hidalgo,Centro,2024,Vivienda y servicios,4815,198,96.357,0.551,885644,919130,2540
+13,Hidalgo,Centro,2024,Vestido y calzado,2244,130,47.54,2.068,436952,919130,1283
+13,Hidalgo,Centro,2024,Artículos y servicios para la casa,2656,117,83.395,1.175,766510,919130,2206
+13,Hidalgo,Centro,2024,Cuidados de la salud,2687,142,57.543,1.868,528896,919130,1541
+13,Hidalgo,Centro,2024,Cuidados personales,2664,109,97.795,0.429,898863,919130,2577
+13,Hidalgo,Centro,2024,Transporte y comunicaciones,8720,376,87.704,1.012,806114,919130,2317
+13,Hidalgo,Centro,2024,Educación y esparcimiento,6132,316,60.568,1.802,556696,919130,1619
+14,Jalisco,Centro-Occidente,2020,"Alimentos, bebidas y tabaco",15211,387,99.9,0.057,2353459,2355815,6650
+14,Jalisco,Centro-Occidente,2020,Vivienda y servicios,5395,139,97.233,0.302,2290618,2355815,6474
+14,Jalisco,Centro-Occidente,2020,Vestido y calzado,2847,102,50.255,1.277,1183917,2355815,3375
+14,Jalisco,Centro-Occidente,2020,Artículos y servicios para la casa,3376,90,92.09,0.511,2169469,2355815,6135
+14,Jalisco,Centro-Occidente,2020,Cuidados de la salud,3077,93,70.957,0.978,1671617,2355815,4741
+14,Jalisco,Centro-Occidente,2020,Cuidados personales,3464,89,98.596,0.215,2322740,2355815,6564
+14,Jalisco,Centro-Occidente,2020,Transporte y comunicaciones,10866,284,94.805,0.414,2233422,2355815,6314
+14,Jalisco,Centro-Occidente,2020,Educación y esparcimiento,7434,239,62.14,1.116,1463915,2355815,4159
+14,Jalisco,Centro-Occidente,2022,"Alimentos, bebidas y tabaco",16500,415,99.9,0.057,2411426,2413840,6812
+14,Jalisco,Centro-Occidente,2022,Vivienda y servicios,5667,145,96.701,0.326,2334216,2413840,6596
+14,Jalisco,Centro-Occidente,2022,Vestido y calzado,2911,96,57.462,1.168,1387039,2413840,3944
+14,Jalisco,Centro-Occidente,2022,Artículos y servicios para la casa,3365,88,92.671,0.486,2236942,2413840,6323
+14,Jalisco,Centro-Occidente,2022,Cuidados de la salud,3225,101,64.308,1.071,1552288,2413840,4406
+14,Jalisco,Centro-Occidente,2022,Cuidados personales,3596,91,98.8,0.197,2384867,2413840,6738
+14,Jalisco,Centro-Occidente,2022,Transporte y comunicaciones,10851,278,96.137,0.353,2320585,2413840,6558
+14,Jalisco,Centro-Occidente,2022,Educación y esparcimiento,7519,224,71.218,0.962,1719088,2413840,4873
+14,Jalisco,Centro-Occidente,2024,"Alimentos, bebidas y tabaco",15939,395,99.9,0.056,2480987,2483470,7007
+14,Jalisco,Centro-Occidente,2024,Vivienda y servicios,5825,147,96.701,0.322,2401529,2483470,6784
+14,Jalisco,Centro-Occidente,2024,Vestido y calzado,3017,98,58.155,1.142,1444256,2483470,4104
+14,Jalisco,Centro-Occidente,2024,Artículos y servicios para la casa,3616,93,92.692,0.479,2301970,2483470,6506
+14,Jalisco,Centro-Occidente,2024,Cuidados de la salud,3371,104,64.864,1.047,1610879,2483470,4570
+14,Jalisco,Centro-Occidente,2024,Cuidados personales,3765,95,97.516,0.279,2421773,2483470,6841
+14,Jalisco,Centro-Occidente,2024,Transporte y comunicaciones,11448,286,98.226,0.236,2439409,2483470,6890
+14,Jalisco,Centro-Occidente,2024,Educación y esparcimiento,8060,237,71.095,0.951,1765624,2483470,5004
+15,Estado de México,Centro,2020,"Alimentos, bebidas y tabaco",16178,295,99.132,0.121,4596293,4636520,12930
+15,Estado de México,Centro,2020,Vivienda y servicios,5450,101,96.482,0.244,4473394,4636520,12586
+15,Estado de México,Centro,2020,Vestido y calzado,2634,71,45.531,0.956,2111041,4636520,5971
+15,Estado de México,Centro,2020,Artículos y servicios para la casa,2808,54,89.115,0.428,4131822,4636520,11629
+15,Estado de México,Centro,2020,Cuidados de la salud,2944,67,63.551,0.783,2946549,4636520,8310
+15,Estado de México,Centro,2020,Cuidados personales,3091,57,97.904,0.188,4539343,4636520,12770
+15,Estado de México,Centro,2020,Transporte y comunicaciones,9404,179,90.865,0.392,4212955,4636520,11856
+15,Estado de México,Centro,2020,Educación y esparcimiento,6556,153,60.287,0.817,2795206,4636520,7887
+15,Estado de México,Centro,2022,"Alimentos, bebidas y tabaco",16329,294,99.615,0.08,4732447,4750720,13311
+15,Estado de México,Centro,2022,Vivienda y servicios,5830,106,97.953,0.184,4653458,4750720,13090
+15,Estado de México,Centro,2022,Vestido y calzado,2645,63,56.949,0.841,2705507,4750720,7635
+15,Estado de México,Centro,2022,Artículos y servicios para la casa,2906,56,85.792,0.483,4075757,4750720,11472
+15,Estado de México,Centro,2022,Cuidados de la salud,3152,73,59.578,0.815,2830376,4750720,7985
+15,Estado de México,Centro,2022,Cuidados personales,3238,59,98.085,0.178,4659743,4750720,13107
+15,Estado de México,Centro,2022,Transporte y comunicaciones,9893,181,96.676,0.234,4592787,4750720,12920
+15,Estado de México,Centro,2022,Educación y esparcimiento,7031,155,66.219,0.745,3145900,4750720,8869
+15,Estado de México,Centro,2024,"Alimentos, bebidas y tabaco",16977,301,99.9,0.04,4882872,4887760,13732
+15,Estado de México,Centro,2024,Vivienda y servicios,5851,105,97.061,0.217,4744087,4887760,13343
+15,Estado de México,Centro,2024,Vestido y calzado,2704,65,53.935,0.857,2636226,4887760,7441
+15,Estado de México,Centro,2024,Artículos y servicios para la casa,3037,56,90.787,0.384,4437449,4887760,12485
+15,Estado de México,Centro,2024,Cuidados de la salud,3211,76,56.335,0.835,2753510,4887760,7770
+15,Estado de México,Centro,2024,Cuidados personales,3252,58,97.999,0.179,4789936,4887760,13472
+15,Estado de México,Centro,2024,Transporte y comunicaciones,10153,182,97.814,0.187,4780936,4887760,13447
+15,Estado de México,Centro,2024,Educación y esparcimiento,6931,145,71.217,0.678,3480896,4887760,9807
+16,Michoacán,Centro-Occidente,2020,"Alimentos, bebidas y tabaco",14892,509,99.443,0.182,1298020,1305290,3694
+16,Michoacán,Centro-Occidente,2020,Vivienda y servicios,5310,184,97.011,0.421,1266273,1305290,3606
+16,Michoacán,Centro-Occidente,2020,Vestido y calzado,2233,118,40.96,1.849,534647,1305290,1557
+16,Michoacán,Centro-Occidente,2020,Artículos y servicios para la casa,2700,101,82.843,1.006,1081340,1305290,3088
+16,Michoacán,Centro-Occidente,2020,Cuidados de la salud,2490,105,64.261,1.448,838794,1305290,2409
+16,Michoacán,Centro-Occidente,2020,Cuidados personales,2933,101,98.191,0.327,1281676,1305290,3649
+16,Michoacán,Centro-Occidente,2020,Transporte y comunicaciones,8668,324,82.922,1.004,1082375,1305290,3091
+16,Michoacán,Centro-Occidente,2020,Educación y esparcimiento,6245,272,60.339,1.525,787596,1305290,2265
+16,Michoacán,Centro-Occidente,2022,"Alimentos, bebidas y tabaco",16386,554,99.317,0.199,1328306,1337440,3779
+16,Michoacán,Centro-Occidente,2022,Vivienda y servicios,5558,191,96.135,0.473,1285751,1337440,3660
+16,Michoacán,Centro-Occidente,2022,Vestido y calzado,2361,111,50.506,1.679,675484,1337440,1951
+16,Michoacán,Centro-Occidente,2022,Artículos y servicios para la casa,2760,99,87.211,0.859,1166397,1337440,3326
+16,Michoacán,Centro-Occidente,2022,Cuidados de la salud,2646,115,59.098,1.53,790396,1337440,2273
+16,Michoacán,Centro-Occidente,2022,Cuidados personales,2934,100,97.918,0.347,1309599,1337440,3727
+16,Michoacán,Centro-Occidente,2022,Transporte y comunicaciones,9208,337,84.226,0.954,1126466,1337440,3214
+16,Michoacán,Centro-Occidente,2022,Educación y esparcimiento,6518,276,62.805,1.46,839986,1337440,2412
+16,Michoacán,Centro-Occidente,2024,"Alimentos, bebidas y tabaco",15949,532,99.029,0.234,1362660,1376020,3875
+16,Michoacán,Centro-Occidente,2024,Vivienda y servicios,5747,193,97.442,0.379,1340824,1376020,3814
+16,Michoacán,Centro-Occidente,2024,Vestido y calzado,2419,111,51.67,1.637,710989,1376020,2051
+16,Michoacán,Centro-Occidente,2024,Artículos y servicios para la casa,2833,104,81.136,1.028,1116450,1376020,3186
+16,Michoacán,Centro-Occidente,2024,Cuidados de la salud,2763,120,57.944,1.529,797320,1376020,2292
+16,Michoacán,Centro-Occidente,2024,Cuidados personales,3224,108,98.641,0.276,1357324,1376020,3861
+16,Michoacán,Centro-Occidente,2024,Transporte y comunicaciones,9314,333,85.738,0.894,1179774,1376020,3363
+16,Michoacán,Centro-Occidente,2024,Educación y esparcimiento,6624,278,62.216,1.451,856107,1376020,2457
+17,Morelos,Centro,2020,"Alimentos, bebidas y tabaco",14515,741,98.794,0.398,569565,576520,1655
+17,Morelos,Centro,2020,Vivienda y servicios,5213,268,97.471,0.576,561940,576520,1633
+17,Morelos,Centro,2020,Vestido y calzado,2506,185,45.511,2.62,262380,576520,795
+17,Morelos,Centro,2020,Artículos y servicios para la casa,3060,167,85.54,1.374,493157,576520,1441
+17,Morelos,Centro,2020,Cuidados de la salud,3329,207,65.244,2.117,376147,576520,1113
+17,Morelos,Centro,2020,Cuidados personales,3175,163,97.355,0.589,561273,576520,1632
+17,Morelos,Centro,2020,Transporte y comunicaciones,9425,503,89.958,1.146,518625,576520,1512
+17,Morelos,Centro,2020,Educación y esparcimiento,6913,456,57.643,2.328,332321,576520,991
+17,Morelos,Centro,2022,"Alimentos, bebidas y tabaco",14645,737,99.314,0.297,586670,590720,1703
+17,Morelos,Centro,2022,Vivienda y servicios,5336,272,96.901,0.63,572416,590720,1663
+17,Morelos,Centro,2022,Vestido y calzado,2726,187,51.487,2.455,304146,590720,912
+17,Morelos,Centro,2022,Artículos y servicios para la casa,3181,168,89.514,1.158,528774,590720,1541
+17,Morelos,Centro,2022,Cuidados de la salud,3334,209,62.845,2.162,371235,590720,1099
+17,Morelos,Centro,2022,Cuidados personales,3527,179,98.079,0.496,579374,590720,1682
+17,Morelos,Centro,2022,Transporte y comunicaciones,9735,509,91.688,1.031,541622,590720,1577
+17,Morelos,Centro,2022,Educación y esparcimiento,7230,445,65.156,2.095,384890,590720,1138
+17,Morelos,Centro,2024,"Alimentos, bebidas y tabaco",15087,747,99.748,0.177,606227,607760,1757
+17,Morelos,Centro,2024,Vivienda y servicios,5446,274,96.618,0.65,587206,607760,1704
+17,Morelos,Centro,2024,Vestido y calzado,2770,184,53.569,2.373,325569,607760,972
+17,Morelos,Centro,2024,Artículos y servicios para la casa,3217,169,88.236,1.209,536265,607760,1562
+17,Morelos,Centro,2024,Cuidados de la salud,3566,218,64.287,2.092,390708,607760,1154
+17,Morelos,Centro,2024,Cuidados personales,3569,179,97.598,0.547,593160,607760,1721
+17,Morelos,Centro,2024,Transporte y comunicaciones,10141,523,91.844,1.008,558194,607760,1623
+17,Morelos,Centro,2024,Educación y esparcimiento,7666,449,70.391,1.909,427807,607760,1258
+18,Nayarit,Centro-Occidente,2020,"Alimentos, bebidas y tabaco",15371,968,99.253,0.387,366700,369460,1087
+18,Nayarit,Centro-Occidente,2020,Vivienda y servicios,6090,386,97.921,0.646,361779,369460,1073
+18,Nayarit,Centro-Occidente,2020,Vestido y calzado,2797,248,47.334,3.158,174881,369460,550
+18,Nayarit,Centro-Occidente,2020,Artículos y servicios para la casa,2885,190,89.968,1.415,332396,369460,991
+18,Nayarit,Centro-Occidente,2020,Cuidados de la salud,3106,238,64.941,2.616,239931,369460,732
+18,Nayarit,Centro-Occidente,2020,Cuidados personales,3445,218,97.879,0.652,361624,369460,1073
+18,Nayarit,Centro-Occidente,2020,Transporte y comunicaciones,10767,701,92.482,1.226,341683,369460,1017
+18,Nayarit,Centro-Occidente,2020,Educación y esparcimiento,7453,601,58.374,2.837,215667,369460,664
+18,Nayarit,Centro-Occidente,2022,"Alimentos, bebidas y tabaco",15930,991,99.437,0.332,376430,378560,1114
+18,Nayarit,Centro-Occidente,2022,Vivienda y servicios,6345,400,96.775,0.795,366351,378560,1086
+18,Nayarit,Centro-Occidente,2022,Vestido y calzado,3033,256,51.47,3.011,194844,378560,606
+18,Nayarit,Centro-Occidente,2022,Artículos y servicios para la casa,3124,203,91.058,1.322,344708,378560,1025
+18,Nayarit,Centro-Occidente,2022,Cuidados de la salud,3202,247,62.576,2.669,236888,378560,723
+18,Nayarit,Centro-Occidente,2022,Cuidados personales,3596,225,98.027,0.622,371090,378560,1099
+18,Nayarit,Centro-Occidente,2022,Transporte y comunicaciones,11063,726,88.782,1.479,336094,378560,1001
+18,Nayarit,Centro-Occidente,2022,Educación y esparcimiento,7546,567,66.45,2.534,251552,378560,764
+18,Nayarit,Centro-Occidente,2024,"Alimentos, bebidas y tabaco",16586,1017,99.563,0.289,387780,389480,1146
+18,Nayarit,Centro-Occidente,2024,Vivienda y servicios,6559,408,96.797,0.782,377006,389480,1116
+18,Nayarit,Centro-Occidente,2024,Vestido y calzado,3257,263,55.224,2.867,215086,389480,662
+18,Nayarit,Centro-Occidente,2024,Artículos y servicios para la casa,3048,199,87.502,1.54,340803,389480,1014
+18,Nayarit,Centro-Occidente,2024,Cuidados de la salud,3302,254,61.416,2.672,239202,389480,730
+18,Nayarit,Centro-Occidente,2024,Cuidados personales,3711,229,98.026,0.614,381791,389480,1129
+18,Nayarit,Centro-Occidente,2024,Transporte y comunicaciones,11121,721,88.572,1.473,344971,389480,1026
+18,Nayarit,Centro-Occidente,2024,Educación y esparcimiento,7970,578,69.694,2.38,271444,389480,820
+19,Nuevo León,Norte,2020,"Alimentos, bebidas y tabaco",16698,503,99.795,0.097,1674350,1677795,4748
+19,Nuevo León,Norte,2020,Vivienda y servicios,6696,204,97.93,0.309,1643061,1677795,4661
+19,Nuevo León,Norte,2020,Vestido y calzado,3046,127,51.514,1.489,864305,1677795,2480
+19,Nuevo León,Norte,2020,Artículos y servicios para la casa,3601,110,96.505,0.402,1619160,1677795,4594
+19,Nuevo León,Norte,2020,Cuidados de la salud,3917,136,75.254,1.068,1262603,1677795,3595
+19,Nuevo León,Norte,2020,Cuidados personales,3963,120,98.388,0.273,1650744,1677795,4682
+19,Nuevo León,Norte,2020,Transporte y comunicaciones,11030,334,98.576,0.257,1653901,1677795,4691
+19,Nuevo León,Norte,2020,Educación y esparcimiento,7736,286,65.781,1.254,1103663,1677795,3150
+19,Nuevo León,Norte,2022,"Alimentos, bebidas y tabaco",16547,492,99.9,0.067,1717401,1719120,4869
+19,Nuevo León,Norte,2022,Vivienda y servicios,6814,205,97.546,0.333,1676926,1719120,4755
+19,Nuevo León,Norte,2022,Vestido y calzado,3185,122,59.7,1.343,1026308,1719120,2934
+19,Nuevo León,Norte,2022,Artículos y servicios para la casa,3802,115,95.98,0.426,1650008,1719120,4680
+19,Nuevo León,Norte,2022,Cuidados de la salud,3926,141,67.751,1.203,1164717,1719120,3321
+19,Nuevo León,Norte,2022,Cuidados personales,4090,123,98.562,0.255,1694401,1719120,4804
+19,Nuevo León,Norte,2022,Transporte y comunicaciones,11449,345,97.284,0.35,1672423,1719120,4743
+19,Nuevo León,Norte,2022,Educación y esparcimiento,8326,289,73.163,1.098,1257755,1719120,3582
+19,Nuevo León,Norte,2024,"Alimentos, bebidas y tabaco",17380,511,99.467,0.153,1759285,1768710,4986
+19,Nuevo León,Norte,2024,Vivienda y servicios,7168,213,97.092,0.357,1717270,1768710,4868
+19,Nuevo León,Norte,2024,Vestido y calzado,3236,119,62.991,1.27,1114131,1768710,3180
+19,Nuevo León,Norte,2024,Artículos y servicios para la casa,3874,116,95.45,0.447,1688235,1768710,4787
+19,Nuevo León,Norte,2024,Cuidados de la salud,4183,149,67.567,1.19,1195065,1768710,3406
+19,Nuevo León,Norte,2024,Cuidados personales,4355,129,98.41,0.264,1740580,1768710,4934
+19,Nuevo León,Norte,2024,Transporte y comunicaciones,11652,342,99.9,0.066,1766941,1768710,5007
+19,Nuevo León,Norte,2024,Educación y esparcimiento,8767,295,75.799,1.029,1340658,1768710,3814
+20,Oaxaca,Sur-Sureste,2020,"Alimentos, bebidas y tabaco",13500,489,99.113,0.243,1152871,1163190,3288
+20,Oaxaca,Sur-Sureste,2020,Vivienda y servicios,3725,138,95.083,0.571,1105997,1163190,3157
+20,Oaxaca,Sur-Sureste,2020,Vestido y calzado,1495,92,33.372,2.065,388179,1163190,1147
+20,Oaxaca,Sur-Sureste,2020,Artículos y servicios para la casa,1730,71,76.23,1.252,886704,1163190,2543
+20,Oaxaca,Sur-Sureste,2020,Cuidados de la salud,1894,93,53.325,1.746,620272,1163190,1797
+20,Oaxaca,Sur-Sureste,2020,Cuidados personales,2178,80,96.96,0.449,1127824,1163190,3218
+20,Oaxaca,Sur-Sureste,2020,Transporte y comunicaciones,5911,239,79.128,1.174,920409,1163190,2637
+20,Oaxaca,Sur-Sureste,2020,Educación y esparcimiento,4206,231,41.931,1.938,487732,1163190,1426
+20,Oaxaca,Sur-Sureste,2022,"Alimentos, bebidas y tabaco",14429,516,99.071,0.245,1180768,1191840,3366
+20,Oaxaca,Sur-Sureste,2022,Vivienda y servicios,3952,144,96.094,0.503,1145290,1191840,3267
+20,Oaxaca,Sur-Sureste,2022,Vestido y calzado,1553,88,38.863,1.963,463186,1191840,1357
+20,Oaxaca,Sur-Sureste,2022,Artículos y servicios para la casa,1830,74,77.7,1.199,926064,1191840,2653
+20,Oaxaca,Sur-Sureste,2022,Cuidados de la salud,1923,97,49.476,1.793,589677,1191840,1711
+20,Oaxaca,Sur-Sureste,2022,Cuidados personales,2352,85,97.203,0.425,1158506,1191840,3304
+20,Oaxaca,Sur-Sureste,2022,Transporte y comunicaciones,6122,246,78.33,1.182,933573,1191840,2674
+20,Oaxaca,Sur-Sureste,2022,Educación y esparcimiento,4214,211,49.597,1.791,591119,1191840,1715
+20,Oaxaca,Sur-Sureste,2024,"Alimentos, bebidas y tabaco",14286,505,98.927,0.26,1213066,1226220,3457
+20,Oaxaca,Sur-Sureste,2024,Vivienda y servicios,4110,147,96.265,0.485,1180417,1226220,3365
+20,Oaxaca,Sur-Sureste,2024,Vestido y calzado,1602,88,40.015,1.919,490672,1226220,1434
+20,Oaxaca,Sur-Sureste,2024,Artículos y servicios para la casa,1873,76,74.757,1.257,916682,1226220,2627
+20,Oaxaca,Sur-Sureste,2024,Cuidados de la salud,2066,105,47.22,1.806,579027,1226220,1681
+20,Oaxaca,Sur-Sureste,2024,Cuidados personales,2412,86,97.108,0.427,1190762,1226220,3394
+20,Oaxaca,Sur-Sureste,2024,Transporte y comunicaciones,6229,242,81.219,1.085,995919,1226220,2849
+20,Oaxaca,Sur-Sureste,2024,Educación y esparcimiento,4493,207,57.159,1.632,700894,1226220,2023
+21,Puebla,Centro,2020,"Alimentos, bebidas y tabaco",14582,431,99.211,0.187,1738070,1751890,4927
+21,Puebla,Centro,2020,Vivienda y servicios,5129,154,96.369,0.401,1688276,1751890,4787
+21,Puebla,Centro,2020,Vestido y calzado,2022,91,42.313,1.586,741277,1751890,2136
+21,Puebla,Centro,2020,Artículos y servicios para la casa,2434,78,83.557,0.853,1463829,1751890,4159
+21,Puebla,Centro,2020,Cuidados de la salud,2647,99,61.021,1.309,1069015,1751890,3053
+21,Puebla,Centro,2020,Cuidados personales,2915,87,97.912,0.304,1715307,1751890,4863
+21,Puebla,Centro,2020,Transporte y comunicaciones,7726,248,83.882,0.844,1469520,1751890,4175
+21,Puebla,Centro,2020,Educación y esparcimiento,5660,237,48.723,1.498,853579,1751890,2450
+21,Puebla,Centro,2022,"Alimentos, bebidas y tabaco",14831,432,99.847,0.081,1792295,1795040,5078
+21,Puebla,Centro,2022,Vivienda y servicios,5417,160,96.589,0.384,1733806,1795040,4915
+21,Puebla,Centro,2022,Vestido y calzado,2088,85,50.41,1.456,904882,1795040,2594
+21,Puebla,Centro,2022,Artículos y servicios para la casa,2530,82,80.386,0.92,1442955,1795040,4100
+21,Puebla,Centro,2022,Cuidados de la salud,2774,107,55.98,1.373,1004862,1795040,2874
+21,Puebla,Centro,2022,Cuidados personales,2907,86,97.676,0.317,1753325,1795040,4969
+21,Puebla,Centro,2022,Transporte y comunicaciones,8295,256,88.99,0.69,1597402,1795040,4533
+21,Puebla,Centro,2022,Educación y esparcimiento,5825,221,58.17,1.339,1044174,1795040,2984
+21,Puebla,Centro,2024,"Alimentos, bebidas y tabaco",15765,455,99.157,0.188,1831244,1846820,5187
+21,Puebla,Centro,2024,Vivienda y servicios,5719,167,96.048,0.408,1773825,1846820,5027
+21,Puebla,Centro,2024,Vestido y calzado,2221,93,46.082,1.496,851055,1846820,2443
+21,Puebla,Centro,2024,Artículos y servicios para la casa,2544,78,87.776,0.716,1621058,1846820,4599
+21,Puebla,Centro,2024,Cuidados de la salud,2804,108,55.538,1.361,1025692,1846820,2932
+21,Puebla,Centro,2024,Cuidados personales,3179,93,97.281,0.338,1796596,1846820,5090
+21,Puebla,Centro,2024,Transporte y comunicaciones,8490,256,90.473,0.633,1670881,1846820,4738
+21,Puebla,Centro,2024,Educación y esparcimiento,6045,221,61.19,1.273,1130070,1846820,3224
+22,Querétaro,Centro,2020,"Alimentos, bebidas y tabaco",16921,793,99.9,0.106,679370,680050,1962
+22,Querétaro,Centro,2020,Vivienda y servicios,5994,284,97.669,0.511,664197,680050,1920
+22,Querétaro,Centro,2020,Vestido y calzado,2956,193,49.786,2.336,338568,680050,1008
+22,Querétaro,Centro,2020,Artículos y servicios para la casa,3433,166,93.271,0.867,634291,680050,1836
+22,Querétaro,Centro,2020,Cuidados de la salud,3307,192,63.947,1.992,434870,680050,1278
+22,Querétaro,Centro,2020,Cuidados personales,3732,176,98.478,0.413,669703,680050,1935
+22,Querétaro,Centro,2020,Transporte y comunicaciones,10851,525,93.74,0.836,637478,680050,1845
+22,Querétaro,Centro,2020,Educación y esparcimiento,7379,431,63.279,2.01,430330,680050,1265
+22,Querétaro,Centro,2022,"Alimentos, bebidas y tabaco",17642,818,99.704,0.18,694739,696800,2005
+22,Querétaro,Centro,2022,Vivienda y servicios,6063,285,97.205,0.553,677324,696800,1957
+22,Querétaro,Centro,2022,Vestido y calzado,3129,198,52.228,2.255,363923,696800,1079
+22,Querétaro,Centro,2022,Artículos y servicios para la casa,3539,172,90.59,1.013,631228,696800,1827
+22,Querétaro,Centro,2022,Cuidados de la salud,3548,206,62.499,2.008,435496,696800,1279
+22,Querétaro,Centro,2022,Cuidados personales,3810,178,98.446,0.412,685975,696800,1981
+22,Querétaro,Centro,2022,Transporte y comunicaciones,10831,514,95.255,0.72,663736,696800,1918
+22,Querétaro,Centro,2022,Educación y esparcimiento,7796,447,64.157,1.964,447044,696800,1312
+22,Querétaro,Centro,2024,"Alimentos, bebidas y tabaco",18673,855,99.586,0.21,713932,716900,2059
+22,Querétaro,Centro,2024,Vivienda y servicios,6237,290,96.587,0.602,692429,716900,1999
+22,Querétaro,Centro,2024,Vestido y calzado,3214,193,56.343,2.132,403923,716900,1191
+22,Querétaro,Centro,2024,Artículos y servicios para la casa,3724,177,91.621,0.943,656830,716900,1899
+22,Querétaro,Centro,2024,Cuidados de la salud,3672,210,62.88,1.971,450786,716900,1322
+22,Querétaro,Centro,2024,Cuidados personales,4105,190,97.629,0.502,699900,716900,2020
+22,Querétaro,Centro,2024,Transporte y comunicaciones,11544,552,90.929,0.981,651867,716900,1885
+22,Querétaro,Centro,2024,Educación y esparcimiento,8078,443,68.58,1.816,491647,716900,1437
+23,Quintana Roo,Sur-Sureste,2020,"Alimentos, bebidas y tabaco",16908,857,99.9,0.114,577971,578550,1678
+23,Quintana Roo,Sur-Sureste,2020,Vivienda y servicios,5668,291,97.18,0.607,562234,578550,1634
+23,Quintana Roo,Sur-Sureste,2020,Vestido y calzado,2727,193,49.273,2.532,285066,578550,858
+23,Quintana Roo,Sur-Sureste,2020,Artículos y servicios para la casa,3188,171,88.427,1.228,511595,578550,1492
+23,Quintana Roo,Sur-Sureste,2020,Cuidados de la salud,3348,210,63.809,2.155,369169,578550,1094
+23,Quintana Roo,Sur-Sureste,2020,Cuidados personales,2895,148,98.089,0.5,567496,578550,1649
+23,Quintana Roo,Sur-Sureste,2020,Transporte y comunicaciones,10128,530,93.379,0.93,540244,578550,1573
+23,Quintana Roo,Sur-Sureste,2020,Educación y esparcimiento,7738,509,57.862,2.32,334763,578550,997
+23,Quintana Roo,Sur-Sureste,2022,"Alimentos, bebidas y tabaco",18024,905,99.416,0.273,589340,592800,1710
+23,Quintana Roo,Sur-Sureste,2022,Vivienda y servicios,5430,276,96.842,0.635,574080,592800,1667
+23,Quintana Roo,Sur-Sureste,2022,Vestido y calzado,2634,174,56.263,2.334,333528,592800,994
+23,Quintana Roo,Sur-Sureste,2022,Artículos y servicios para la casa,3304,173,90.801,1.083,538268,592800,1567
+23,Quintana Roo,Sur-Sureste,2022,Cuidados de la salud,3447,215,63.147,2.15,374338,592800,1108
+23,Quintana Roo,Sur-Sureste,2022,Cuidados personales,3122,158,97.829,0.527,579933,592800,1684
+23,Quintana Roo,Sur-Sureste,2022,Transporte y comunicaciones,10858,555,95.924,0.722,568636,592800,1652
+23,Quintana Roo,Sur-Sureste,2022,Educación y esparcimiento,7778,478,65.109,2.093,385966,592800,1141
+23,Quintana Roo,Sur-Sureste,2024,"Alimentos, bebidas y tabaco",18140,896,99.9,0.112,609290,609900,1766
+23,Quintana Roo,Sur-Sureste,2024,Vivienda y servicios,6189,309,97.826,0.52,596641,609900,1731
+23,Quintana Roo,Sur-Sureste,2024,Vestido y calzado,2919,194,53.443,2.372,325950,609900,973
+23,Quintana Roo,Sur-Sureste,2024,Artículos y servicios para la casa,3363,175,89.85,1.122,547996,609900,1594
+23,Quintana Roo,Sur-Sureste,2024,Cuidados de la salud,3561,224,60.424,2.195,368526,609900,1092
+23,Quintana Roo,Sur-Sureste,2024,Cuidados personales,3158,157,98.706,0.401,602007,609900,1746
+23,Quintana Roo,Sur-Sureste,2024,Transporte y comunicaciones,11113,560,95.797,0.723,584264,609900,1696
+23,Quintana Roo,Sur-Sureste,2024,Educación y esparcimiento,8013,471,69.67,1.928,424916,609900,1250
+24,San Luis Potosí,Centro-Occidente,2020,"Alimentos, bebidas y tabaco",14001,612,99.633,0.189,784750,787640,2257
+24,San Luis Potosí,Centro-Occidente,2020,Vivienda y servicios,4332,192,96.973,0.542,763800,787640,2199
+24,San Luis Potosí,Centro-Occidente,2020,Vestido y calzado,2159,145,40.782,2.354,321217,787640,959
+24,San Luis Potosí,Centro-Occidente,2020,Artículos y servicios para la casa,2649,127,81.784,1.326,644161,787640,1864
+24,San Luis Potosí,Centro-Occidente,2020,Cuidados de la salud,2600,145,60.197,1.949,474137,787640,1388
+24,San Luis Potosí,Centro-Occidente,2020,Cuidados personales,2860,126,97.203,0.521,765607,787640,2204
+24,San Luis Potosí,Centro-Occidente,2020,Transporte y comunicaciones,7696,366,83.594,1.259,658416,787640,1904
+24,San Luis Potosí,Centro-Occidente,2020,Educación y esparcimiento,5271,311,53.259,2.106,419485,787640,1235
+24,San Luis Potosí,Centro-Occidente,2022,"Alimentos, bebidas y tabaco",14967,648,99.252,0.266,801004,807040,2303
+24,San Luis Potosí,Centro-Occidente,2022,Vivienda y servicios,4335,190,97.072,0.527,783410,807040,2254
+24,San Luis Potosí,Centro-Occidente,2022,Vestido y calzado,2316,144,46.616,2.218,376213,807040,1113
+24,San Luis Potosí,Centro-Occidente,2022,Artículos y servicios para la casa,2852,134,84.312,1.217,680432,807040,1965
+24,San Luis Potosí,Centro-Occidente,2022,Cuidados de la salud,2745,156,56.719,2.006,457742,807040,1342
+24,San Luis Potosí,Centro-Occidente,2022,Cuidados personales,2795,122,97.895,0.447,790049,807040,2272
+24,San Luis Potosí,Centro-Occidente,2022,Transporte y comunicaciones,7878,360,88.644,1.036,715392,807040,2063
+24,San Luis Potosí,Centro-Occidente,2022,Educación y esparcimiento,5716,312,61.387,1.898,495416,807040,1447
+24,San Luis Potosí,Centro-Occidente,2024,"Alimentos, bebidas y tabaco",15617,669,98.488,0.373,817769,830320,2350
+24,San Luis Potosí,Centro-Occidente,2024,Vivienda y servicios,4762,206,96.552,0.564,801689,830320,2305
+24,San Luis Potosí,Centro-Occidente,2024,Vestido y calzado,2362,146,45.672,2.206,379223,830320,1122
+24,San Luis Potosí,Centro-Occidente,2024,Artículos y servicios para la casa,2751,128,83.452,1.233,692915,830320,2000
+24,San Luis Potosí,Centro-Occidente,2024,Cuidados de la salud,2850,162,55.141,2.014,457848,830320,1342
+24,San Luis Potosí,Centro-Occidente,2024,Cuidados personales,2987,129,97.527,0.478,809787,830320,2327
+24,San Luis Potosí,Centro-Occidente,2024,Transporte y comunicaciones,8244,367,90.942,0.913,755106,830320,2174
+24,San Luis Potosí,Centro-Occidente,2024,Educación y esparcimiento,5777,317,59.072,1.927,490487,830320,1433
+25,Sinaloa,Norte,2020,"Alimentos, bebidas y tabaco",17920,745,98.782,0.326,869285,880005,2494
+25,Sinaloa,Norte,2020,Vivienda y servicios,6068,254,97.121,0.501,854672,880005,2453
+25,Sinaloa,Norte,2020,Vestido y calzado,2579,149,49.885,2.066,438992,880005,1289
+25,Sinaloa,Norte,2020,Artículos y servicios para la casa,3293,140,93.904,0.728,826360,880005,2374
+25,Sinaloa,Norte,2020,Cuidados de la salud,3106,157,66.45,1.7,584764,880005,1697
+25,Sinaloa,Norte,2020,Cuidados personales,3581,149,98.348,0.379,865466,880005,2483
+25,Sinaloa,Norte,2020,Transporte y comunicaciones,10591,453,93.004,0.78,818436,880005,2352
+25,Sinaloa,Norte,2020,Educación y esparcimiento,7081,376,59.785,1.858,526107,880005,1533
+25,Sinaloa,Norte,2022,"Alimentos, bebidas y tabaco",17385,714,98.952,0.299,892227,901680,2558
+25,Sinaloa,Norte,2022,Vivienda y servicios,6304,262,96.841,0.518,873198,901680,2505
+25,Sinaloa,Norte,2022,Vestido y calzado,2692,144,57.432,1.887,517849,901680,1510
+25,Sinaloa,Norte,2022,Artículos y servicios para la casa,3551,153,89.253,0.955,804780,901680,2313
+25,Sinaloa,Norte,2022,Cuidados de la salud,3225,166,62.46,1.775,563193,901680,1637
+25,Sinaloa,Norte,2022,Cuidados personales,3791,156,97.873,0.425,882503,901680,2531
+25,Sinaloa,Norte,2022,Transporte y comunicaciones,11305,474,94.58,0.679,852808,901680,2448
+25,Sinaloa,Norte,2022,Educación y esparcimiento,7133,366,62.546,1.773,563967,901680,1639
+25,Sinaloa,Norte,2024,"Alimentos, bebidas y tabaco",18746,757,99.561,0.191,923617,927690,2646
+25,Sinaloa,Norte,2024,Vivienda y servicios,6356,260,97.057,0.493,900392,927690,2581
+25,Sinaloa,Norte,2024,Vestido y calzado,2847,155,53.755,1.938,498678,927690,1456
+25,Sinaloa,Norte,2024,Artículos y servicios para la casa,3605,153,90.083,0.905,835691,927690,2400
+25,Sinaloa,Norte,2024,Cuidados de la salud,3592,174,68.138,1.616,632113,927690,1830
+25,Sinaloa,Norte,2024,Cuidados personales,3852,157,98.219,0.384,911169,927690,2611
+25,Sinaloa,Norte,2024,Transporte y comunicaciones,11363,479,91.29,0.848,846892,927690,2431
+25,Sinaloa,Norte,2024,Educación y esparcimiento,7756,365,72.526,1.502,672815,927690,1944
+26,Sonora,Norte,2020,"Alimentos, bebidas y tabaco",17659,717,99.548,0.194,913413,917560,2618
+26,Sonora,Norte,2020,Vivienda y servicios,6484,267,96.979,0.503,889843,917560,2552
+26,Sonora,Norte,2020,Vestido y calzado,2931,167,49.337,2.035,452697,917560,1328
+26,Sonora,Norte,2020,Artículos y servicios para la casa,3545,151,90.075,0.91,826495,917560,2374
+26,Sonora,Norte,2020,Cuidados de la salud,3726,182,68.074,1.626,624621,917560,1809
+26,Sonora,Norte,2020,Cuidados personales,4061,166,97.766,0.432,897066,917560,2572
+26,Sonora,Norte,2020,Transporte y comunicaciones,11710,485,95.53,0.611,876544,917560,2514
+26,Sonora,Norte,2020,Educación y esparcimiento,8509,427,64.167,1.72,588775,917560,1709
+26,Sonora,Norte,2022,"Alimentos, bebidas y tabaco",19639,787,99.791,0.131,938194,940160,2687
+26,Sonora,Norte,2022,Vivienda y servicios,6812,276,97.685,0.435,918394,940160,2632
+26,Sonora,Norte,2022,Vestido y calzado,3154,164,58.365,1.83,548726,940160,1596
+26,Sonora,Norte,2022,Artículos y servicios para la casa,3551,148,91.911,0.812,864112,940160,2480
+26,Sonora,Norte,2022,Cuidados de la salud,3875,188,67.137,1.63,631193,940160,1827
+26,Sonora,Norte,2022,Cuidados personales,4371,176,98.41,0.36,925213,940160,2651
+26,Sonora,Norte,2022,Transporte y comunicaciones,12380,499,98.387,0.363,924997,940160,2650
+26,Sonora,Norte,2022,Educación y esparcimiento,8905,439,65.129,1.678,612320,940160,1774
+26,Sonora,Norte,2024,"Alimentos, bebidas y tabaco",19325,765,99.298,0.236,960485,967280,2749
+26,Sonora,Norte,2024,Vivienda y servicios,7043,282,97.295,0.463,941118,967280,2695
+26,Sonora,Norte,2024,Vestido y calzado,3223,165,58.216,1.808,563111,967280,1637
+26,Sonora,Norte,2024,Artículos y servicios para la casa,3769,156,90.696,0.859,877280,967280,2516
+26,Sonora,Norte,2024,Cuidados de la salud,4033,192,67.887,1.589,656654,967280,1899
+26,Sonora,Norte,2024,Cuidados personales,4426,176,98.455,0.35,952331,967280,2727
+26,Sonora,Norte,2024,Transporte y comunicaciones,12616,505,97.304,0.463,941201,967280,2695
+26,Sonora,Norte,2024,Educación y esparcimiento,8994,414,72.928,1.461,705413,967280,2035
+27,Tabasco,Sur-Sureste,2020,"Alimentos, bebidas y tabaco",15260,704,98.647,0.381,702887,712530,2028
+27,Tabasco,Sur-Sureste,2020,Vivienda y servicios,4885,227,96.948,0.571,690786,712530,1994
+27,Tabasco,Sur-Sureste,2020,Vestido y calzado,2317,163,40.806,2.466,290756,712530,874
+27,Tabasco,Sur-Sureste,2020,Artículos y servicios para la casa,2617,130,84.287,1.293,600567,712530,1742
+27,Tabasco,Sur-Sureste,2020,Cuidados de la salud,2838,164,61.962,2,441496,712530,1296
+27,Tabasco,Sur-Sureste,2020,Cuidados personales,3198,148,97.332,0.534,693521,712530,2002
+27,Tabasco,Sur-Sureste,2020,Transporte y comunicaciones,9077,449,85.372,1.248,608298,712530,1763
+27,Tabasco,Sur-Sureste,2020,Educación y esparcimiento,6453,381,58.854,2.078,419350,712530,1234
+27,Tabasco,Sur-Sureste,2022,"Alimentos, bebidas y tabaco",16331,740,99.9,0.102,729350,730080,2102
+27,Tabasco,Sur-Sureste,2022,Vivienda y servicios,5088,234,96.51,0.604,704603,730080,2033
+27,Tabasco,Sur-Sureste,2022,Vestido y calzado,2365,148,50.703,2.24,370175,730080,1096
+27,Tabasco,Sur-Sureste,2022,Artículos y servicios para la casa,2750,131,89.494,1.046,653376,730080,1889
+27,Tabasco,Sur-Sureste,2022,Cuidados de la salud,2923,168,60.743,2.007,443475,730080,1302
+27,Tabasco,Sur-Sureste,2022,Cuidados personales,3448,158,97.504,0.511,711859,730080,2053
+27,Tabasco,Sur-Sureste,2022,Transporte y comunicaciones,8913,424,90.312,1.005,659350,730080,1906
+27,Tabasco,Sur-Sureste,2022,Educación y esparcimiento,6532,374,61.531,1.988,449223,730080,1318
+27,Tabasco,Sur-Sureste,2024,"Alimentos, bebidas y tabaco",16484,739,99.025,0.315,743818,751140,2143
+27,Tabasco,Sur-Sureste,2024,Vivienda y servicios,5552,253,96.205,0.621,722637,751140,2083
+27,Tabasco,Sur-Sureste,2024,Vestido y calzado,2473,151,51.781,2.186,388948,751140,1149
+27,Tabasco,Sur-Sureste,2024,Artículos y servicios para la casa,2917,142,84.116,1.268,631832,751140,1829
+27,Tabasco,Sur-Sureste,2024,Cuidados de la salud,3010,176,57.215,2.065,429765,751140,1263
+27,Tabasco,Sur-Sureste,2024,Cuidados personales,3632,164,97.933,0.458,735615,751140,2120
+27,Tabasco,Sur-Sureste,2024,Transporte y comunicaciones,9579,450,90.067,1.004,676530,751140,1954
+27,Tabasco,Sur-Sureste,2024,Educación y esparcimiento,6840,386,61.661,1.958,463157,751140,1357
+28,Tamaulipas,Norte,2020,"Alimentos, bebidas y tabaco",17997,675,99.861,0.1,1074403,1075900,3068
+28,Tamaulipas,Norte,2020,Vivienda y servicios,5591,213,97.047,0.46,1044128,1075900,2984
+28,Tamaulipas,Norte,2020,Vestido y calzado,2941,158,47.577,1.917,511881,1075900,1493
+28,Tamaulipas,Norte,2020,Artículos y servicios para la casa,3555,143,86.021,0.999,925501,1075900,2651
+28,Tamaulipas,Norte,2020,Cuidados de la salud,3446,155,68.556,1.494,737596,1075900,2125
+28,Tamaulipas,Norte,2020,Cuidados personales,3715,141,97.852,0.392,1052794,1075900,3008
+28,Tamaulipas,Norte,2020,Transporte y comunicaciones,10986,432,90.621,0.819,974992,1075900,2790
+28,Tamaulipas,Norte,2020,Educación y esparcimiento,8115,385,61.652,1.647,663319,1075900,1917
+28,Tamaulipas,Norte,2022,"Alimentos, bebidas y tabaco",18432,684,99.604,0.166,1098035,1102400,3134
+28,Tamaulipas,Norte,2022,Vivienda y servicios,5900,221,97.322,0.433,1072880,1102400,3064
+28,Tamaulipas,Norte,2022,Vestido y calzado,2925,148,52.261,1.811,576123,1102400,1673
+28,Tamaulipas,Norte,2022,Artículos y servicios para la casa,3657,142,90.868,0.798,1001724,1102400,2865
+28,Tamaulipas,Norte,2022,Cuidados de la salud,3721,170,64.7,1.563,713256,1102400,2057
+28,Tamaulipas,Norte,2022,Cuidados personales,3964,148,97.915,0.382,1079415,1102400,3082
+28,Tamaulipas,Norte,2022,Transporte y comunicaciones,11093,426,92.776,0.71,1022758,1102400,2924
+28,Tamaulipas,Norte,2022,Educación y esparcimiento,8542,389,65.457,1.546,721593,1102400,2080
+28,Tamaulipas,Norte,2024,"Alimentos, bebidas y tabaco",19274,704,99.9,0.082,1133066,1134200,3233
+28,Tamaulipas,Norte,2024,Vivienda y servicios,6056,224,97.224,0.434,1102717,1134200,3148
+28,Tamaulipas,Norte,2024,Vestido y calzado,3124,156,52.801,1.777,598868,1134200,1737
+28,Tamaulipas,Norte,2024,Artículos y servicios para la casa,3967,153,89.461,0.846,1014671,1134200,2901
+28,Tamaulipas,Norte,2024,Cuidados de la salud,3710,168,64.117,1.554,727220,1134200,2096
+28,Tamaulipas,Norte,2024,Cuidados personales,3971,147,97.579,0.406,1106743,1134200,3159
+28,Tamaulipas,Norte,2024,Transporte y comunicaciones,11389,423,96.734,0.471,1097162,1134200,3132
+28,Tamaulipas,Norte,2024,Educación y esparcimiento,8835,385,69.653,1.431,790008,1134200,2272
+29,Tlaxcala,Centro,2020,"Alimentos, bebidas y tabaco",15466,986,99.526,0.313,357606,359310,1061
+29,Tlaxcala,Centro,2020,Vivienda y servicios,5455,352,96.979,0.789,348455,359310,1036
+29,Tlaxcala,Centro,2020,Vestido y calzado,2450,229,43.079,3.308,154788,359310,493
+29,Tlaxcala,Centro,2020,Artículos y servicios para la casa,3006,204,87.345,1.609,313838,359310,939
+29,Tlaxcala,Centro,2020,Cuidados de la salud,3089,243,63.092,2.715,226695,359310,695
+29,Tlaxcala,Centro,2020,Cuidados personales,3110,200,98.104,0.625,352497,359310,1047
+29,Tlaxcala,Centro,2020,Transporte y comunicaciones,9977,658,92.393,1.25,331978,359310,990
+29,Tlaxcala,Centro,2020,Educación y esparcimiento,7194,607,54.168,3.005,194630,359310,605
+29,Tlaxcala,Centro,2022,"Alimentos, bebidas y tabaco",15920,1002,99.866,0.164,367668,368160,1089
+29,Tlaxcala,Centro,2022,Vivienda y servicios,5787,369,97.164,0.756,357720,368160,1062
+29,Tlaxcala,Centro,2022,Vestido y calzado,2571,210,57.098,2.882,210213,368160,649
+29,Tlaxcala,Centro,2022,Artículos y servicios para la casa,3145,213,85.217,1.719,313735,368160,938
+29,Tlaxcala,Centro,2022,Cuidados de la salud,,,,,,368160,
+29,Tlaxcala,Centro,2022,Cuidados personales,3354,213,98.16,0.609,361387,368160,1072
+29,Tlaxcala,Centro,2022,Transporte y comunicaciones,10421,669,95.71,0.929,352366,368160,1047
+29,Tlaxcala,Centro,2022,Educación y esparcimiento,7252,556,65.407,2.604,240801,368160,734
+29,Tlaxcala,Centro,2024,"Alimentos, bebidas y tabaco",16186,1007,99.465,0.324,376752,378780,1115
+29,Tlaxcala,Centro,2024,Vivienda y servicios,5984,376,97.123,0.751,367884,378780,1090
+29,Tlaxcala,Centro,2024,Vestido y calzado,2608,226,48.685,3.089,184409,378780,576
+29,Tlaxcala,Centro,2024,Artículos y servicios para la casa,3206,213,86.304,1.633,326902,378780,975
+29,Tlaxcala,Centro,2024,Cuidados de la salud,3328,252,65.144,2.579,246752,378780,751
+29,Tlaxcala,Centro,2024,Cuidados personales,3277,206,97.302,0.727,368562,378780,1092
+29,Tlaxcala,Centro,2024,Transporte y comunicaciones,10744,703,89.164,1.454,337735,378780,1006
+29,Tlaxcala,Centro,2024,Educación y esparcimiento,7793,586,66.325,2.538,251225,378780,763
+30,Veracruz,Sur-Sureste,2020,"Alimentos, bebidas y tabaco",15636,393,99.469,0.13,2422058,2434985,6842
+30,Veracruz,Sur-Sureste,2020,Vivienda y servicios,4706,120,96.418,0.338,2347755,2434985,6634
+30,Veracruz,Sur-Sureste,2020,Vestido y calzado,1886,79,34.996,1.43,852142,2434985,2446
+30,Veracruz,Sur-Sureste,2020,Artículos y servicios para la casa,2164,62,76.37,0.868,1859594,2434985,5267
+30,Veracruz,Sur-Sureste,2020,Cuidados de la salud,2205,75,54.296,1.205,1322106,2434985,3762
+30,Veracruz,Sur-Sureste,2020,Cuidados personales,2424,62,97.2,0.299,2366800,2434985,6687
+30,Veracruz,Sur-Sureste,2020,Transporte y comunicaciones,7485,209,80.537,0.788,1961063,2434985,5551
+30,Veracruz,Sur-Sureste,2020,Educación y esparcimiento,4965,182,46.332,1.304,1128173,2434985,3219
+30,Veracruz,Sur-Sureste,2022,"Alimentos, bebidas y tabaco",16286,406,98.437,0.221,2455975,2494960,6937
+30,Veracruz,Sur-Sureste,2022,Vivienda y servicios,4813,121,96.707,0.321,2412791,2494960,6816
+30,Veracruz,Sur-Sureste,2022,Vestido y calzado,1910,70,45.549,1.297,1136441,2494960,3242
+30,Veracruz,Sur-Sureste,2022,Artículos y servicios para la casa,2207,60,81.925,0.751,2044002,2494960,5783
+30,Veracruz,Sur-Sureste,2022,Cuidados de la salud,2363,79,54.181,1.192,1351793,2494960,3845
+30,Veracruz,Sur-Sureste,2022,Cuidados personales,2549,64,97.077,0.302,2422038,2494960,6842
+30,Veracruz,Sur-Sureste,2022,Transporte y comunicaciones,8131,215,87.281,0.63,2177636,2494960,6157
+30,Veracruz,Sur-Sureste,2022,Educación y esparcimiento,5160,169,56.879,1.157,1419108,2494960,4034
+30,Veracruz,Sur-Sureste,2024,"Alimentos, bebidas y tabaco",17533,430,99.035,0.171,2542160,2566930,7178
+30,Veracruz,Sur-Sureste,2024,Vivienda y servicios,4759,118,96.792,0.312,2484587,2566930,7017
+30,Veracruz,Sur-Sureste,2024,Vestido y calzado,1987,70,47.285,1.259,1213771,2566930,3459
+30,Veracruz,Sur-Sureste,2024,Artículos y servicios para la casa,2337,64,78.081,0.815,2004291,2566930,5672
+30,Veracruz,Sur-Sureste,2024,Cuidados de la salud,2496,81,55.85,1.154,1433621,2566930,4074
+30,Veracruz,Sur-Sureste,2024,Cuidados personales,2549,63,97.356,0.283,2499069,2566930,7057
+30,Veracruz,Sur-Sureste,2024,Transporte y comunicaciones,8186,217,84.724,0.68,2174807,2566930,6149
+30,Veracruz,Sur-Sureste,2024,Educación y esparcimiento,5331,166,61.023,1.085,1566408,2566930,4446
+31,Yucatán,Sur-Sureste,2020,"Alimentos, bebidas y tabaco",14515,688,99.799,0.152,664503,665840,1921
+31,Yucatán,Sur-Sureste,2020,Vivienda y servicios,5556,267,96.695,0.614,643833,665840,1863
+31,Yucatán,Sur-Sureste,2020,Vestido y calzado,2285,152,48.783,2.382,324816,665840,969
+31,Yucatán,Sur-Sureste,2020,Artículos y servicios para la casa,2706,136,88.891,1.125,591874,665840,1717
+31,Yucatán,Sur-Sureste,2020,Cuidados de la salud,3136,188,61.356,2.081,408534,665840,1204
+31,Yucatán,Sur-Sureste,2020,Cuidados personales,3028,145,97.724,0.51,650683,665840,1882
+31,Yucatán,Sur-Sureste,2020,Transporte y comunicaciones,9129,458,88.83,1.128,591464,665840,1716
+31,Yucatán,Sur-Sureste,2020,Educación y esparcimiento,6426,402,55.897,2.218,372182,665840,1102
+31,Yucatán,Sur-Sureste,2022,"Alimentos, bebidas y tabaco",15951,748,99.628,0.204,679702,682240,1963
+31,Yucatán,Sur-Sureste,2022,Vivienda y servicios,5766,275,96.218,0.649,656440,682240,1898
+31,Yucatán,Sur-Sureste,2022,Vestido y calzado,2381,154,51.124,2.302,348785,682240,1037
+31,Yucatán,Sur-Sureste,2022,Artículos y servicios para la casa,2872,145,84.921,1.294,579366,682240,1682
+31,Yucatán,Sur-Sureste,2022,Cuidados de la salud,3198,189,61.288,2.059,418131,682240,1231
+31,Yucatán,Sur-Sureste,2022,Cuidados personales,3294,156,97.35,0.544,664162,682240,1920
+31,Yucatán,Sur-Sureste,2022,Transporte y comunicaciones,9518,465,91.407,0.978,623617,682240,1806
+31,Yucatán,Sur-Sureste,2022,Educación y esparcimiento,6739,392,63.423,2.003,432697,682240,1272
+31,Yucatán,Sur-Sureste,2024,"Alimentos, bebidas y tabaco",16372,758,99.211,0.293,696385,701920,2010
+31,Yucatán,Sur-Sureste,2024,Vivienda y servicios,5644,265,96.799,0.589,679452,701920,1962
+31,Yucatán,Sur-Sureste,2024,Vestido y calzado,2505,163,49.051,2.317,344296,701920,1024
+31,Yucatán,Sur-Sureste,2024,Artículos y servicios para la casa,2963,146,86.879,1.191,609818,701920,1767
+31,Yucatán,Sur-Sureste,2024,Cuidados de la salud,3315,200,57.229,2.132,401704,701920,1185
+31,Yucatán,Sur-Sureste,2024,Cuidados personales,3524,165,97.561,0.515,684800,701920,1977
+31,Yucatán,Sur-Sureste,2024,Transporte y comunicaciones,9701,466,92.181,0.92,647035,701920,1872
+31,Yucatán,Sur-Sureste,2024,Educación y esparcimiento,7001,398,64.982,1.935,456125,701920,1337
+32,Zacatecas,Centro-Occidente,2020,"Alimentos, bebidas y tabaco",16271,912,99.9,0.127,468461,468930,1372
+32,Zacatecas,Centro-Occidente,2020,Vivienda y servicios,5400,307,96.932,0.701,454541,468930,1333
+32,Zacatecas,Centro-Occidente,2020,Vestido y calzado,2521,197,49.128,2.793,230375,468930,705
+32,Zacatecas,Centro-Occidente,2020,Artículos y servicios para la casa,2853,169,88.473,1.355,414876,468930,1222
+32,Zacatecas,Centro-Occidente,2020,Cuidados de la salud,2789,195,62.598,2.417,293542,468930,882
+32,Zacatecas,Centro-Occidente,2020,Cuidados personales,3138,177,98.457,0.497,461695,468930,1353
+32,Zacatecas,Centro-Occidente,2020,Transporte y comunicaciones,9668,582,86.05,1.49,403516,468930,1190
+32,Zacatecas,Centro-Occidente,2020,Educación y esparcimiento,6485,468,58.381,2.542,273766,468930,827
+32,Zacatecas,Centro-Occidente,2022,"Alimentos, bebidas y tabaco",16924,941,99.167,0.361,476480,480480,1394
+32,Zacatecas,Centro-Occidente,2022,Vivienda y servicios,5408,305,96.272,0.763,462567,480480,1355
+32,Zacatecas,Centro-Occidente,2022,Vestido y calzado,2711,212,47.773,2.794,229538,480480,703
+32,Zacatecas,Centro-Occidente,2022,Artículos y servicios para la casa,2912,174,85.118,1.521,408975,480480,1205
+32,Zacatecas,Centro-Occidente,2022,Cuidados de la salud,2836,199,60.464,2.454,290516,480480,873
+32,Zacatecas,Centro-Occidente,2022,Cuidados personales,3211,180,97.795,0.587,469884,480480,1376
+32,Zacatecas,Centro-Occidente,2022,Transporte y comunicaciones,10311,597,91.169,1.173,438048,480480,1287
+32,Zacatecas,Centro-Occidente,2022,Educación y esparcimiento,6568,448,64.341,2.335,309146,480480,926
+32,Zacatecas,Centro-Occidente,2024,"Alimentos, bebidas y tabaco",18265,999,99.705,0.212,492884,494340,1440
+32,Zacatecas,Centro-Occidente,2024,Vivienda y servicios,5620,311,97.199,0.653,480492,494340,1405
+32,Zacatecas,Centro-Occidente,2024,Vestido y calzado,2685,205,49.172,2.724,243077,494340,741
+32,Zacatecas,Centro-Occidente,2024,Artículos y servicios para la casa,3067,180,86.043,1.453,425347,494340,1251
+32,Zacatecas,Centro-Occidente,2024,Cuidados de la salud,2952,199,64.13,2.31,317019,494340,948
+32,Zacatecas,Centro-Occidente,2024,Cuidados personales,3441,190,97.716,0.59,483048,494340,1413
+32,Zacatecas,Centro-Occidente,2024,Transporte y comunicaciones,10790,606,94.366,0.925,466490,494340,1366
+32,Zacatecas,Centro-Occidente,2024,Educación y esparcimiento,6963,462,66.304,2.242,327765,494340,978

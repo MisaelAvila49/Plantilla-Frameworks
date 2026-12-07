@@ -20,6 +20,8 @@ toc: true
 <link rel="stylesheet" href="../formas-flujo.css">
 <link rel="stylesheet" href="../formas-territorio.css">
 <link rel="stylesheet" href="../formas-gE.css">
+<link rel="stylesheet" href="../formas-atlas-h.css">
+<link rel="stylesheet" href="../formas-autores-n.css">
 
 ```js
 import * as d3 from "npm:d3";
@@ -800,6 +802,362 @@ const centroEnt = new Map(geo.features.map((f) => [ENTIDADES.find((e) => e.iso =
           {titulo: "De la primera a la segunda", valor: (d) => odPar.get(`${d.a}-${d.b}`)?.personas, formato: "conteo"},
           {titulo: "De la segunda a la primera", valor: (d) => odPar.get(`${d.b}-${d.a}`)?.personas, formato: "conteo"},
           {titulo: "Casos en la muestra", valor: (d) => d.casos, formato: "conteo"},
+        ]},
+      };
+    },
+  }));
+}
+```
+
+---
+
+```js
+// Forma adaptada del Atlante geopolitico dell'acqua (agente H): árbol de
+// abanicos (págs. 68 y 2). Gasto por rubro de atlas_a_gasto.csv
+// (scripts/muestra_atlas_a.mjs) y subrubros de atlas_h_subrubros.csv
+// (scripts/muestra_atlas_h.mjs), que suman el monto de su rubro.
+import {arbolAbanicos} from "../components/formas/arbol-abanicos.js";
+import {pct as pctH, pesos as pesosH} from "../components/formato.js";
+const nuloH = (x) => (x === "" || x == null ? null : +x);
+const gastoH = (await FileAttachment("../data/muestra/atlas_a_gasto.csv").csv()).map((r) => ({
+  grupo: r.grupo, anio: +r.anio, rubro: r.rubro, total: +r.total, monto: nuloH(r.monto), ee: nuloH(r.ee), hogares: +r.hogares,
+}));
+const subrubrosH = (await FileAttachment("../data/muestra/atlas_h_subrubros.csv").csv()).map((r) => ({
+  grupo: r.grupo, anio: +r.anio, rubro: r.rubro, subrubro: r.subrubro, total: +r.total, monto: +r.monto, ee: +r.ee,
+}));
+// Cinco rubros grandes y «Otros», que junta los cuatro rubros chicos de la
+// encuesta. «Otros» se calcula como el gasto total menos los cinco rubros:
+// el total se publica aunque un rubro chico se suprima.
+const RUBROS_H = [
+  {id: "alimentos", nombre: "Alimentos, bebidas y tabaco", de: ["Alimentos, bebidas y tabaco"]},
+  {id: "vivienda", nombre: "Vivienda y servicios", de: ["Vivienda y servicios"]},
+  {id: "transporte", nombre: "Transporte y comunicaciones", de: ["Transporte y comunicaciones"]},
+  {id: "educacion", nombre: "Educación y esparcimiento", de: ["Educación y esparcimiento"]},
+  {id: "salud", nombre: "Cuidados de la salud", de: ["Cuidados de la salud"]},
+  {id: "otros", nombre: "Otros rubros", de: ["Vestido y calzado", "Artículos y servicios para la casa", "Cuidados personales", "Transferencias de gasto"]},
+];
+const NOMBRE_OTROS_H = {"Vestido y calzado": "Vestido y calzado", "Artículos y servicios para la casa": "Artículos para la casa", "Cuidados personales": "Cuidados personales", "Transferencias de gasto": "Regalos y donativos"};
+// El árbol de un grupo de hogares y una edición, con el rubro `abre` abierto
+// en sus subrubros. `valor` es la parte del gasto total, en porcentaje.
+function arbolGastoH(grupo, anio, abre) {
+  const filas = gastoH.filter((r) => r.grupo === grupo && r.anio === anio);
+  if (!filas.length) return null;
+  const total = filas[0].total;
+  const parte = (monto, ee, extra) => ({valor: monto == null ? null : (100 * monto) / total, monto, ee: ee == null ? null : (100 * ee) / total, eePesos: ee, ...extra});
+  const grandes = RUBROS_H.filter((r) => r.id !== "otros").map((r) => {
+    const f = filas.find((x) => x.rubro === r.de[0]);
+    return {...parte(f?.monto ?? null, f?.ee ?? null, {nombre: r.nombre, id: r.id, nivel: "Rubro", rubro: r.nombre})};
+  });
+  const chicos = RUBROS_H.at(-1).de.map((nombre) => {
+    const f = filas.find((x) => x.rubro === nombre);
+    return parte(f?.monto ?? null, f?.ee ?? null, {nombre: NOMBRE_OTROS_H[nombre], nivel: "Subrubro", rubro: "Otros rubros", subrubro: NOMBRE_OTROS_H[nombre]});
+  });
+  const montoOtros = grandes.some((r) => r.monto == null) ? null : total - d3.sum(grandes, (r) => r.monto);
+  const eeOtros = chicos.some((c) => c.eePesos == null) ? null : Math.hypot(...chicos.map((c) => c.eePesos));
+  const otros = parte(montoOtros, eeOtros, {nombre: "Otros rubros", id: "otros", nivel: "Rubro", rubro: "Otros rubros"});
+  // Orden con sentido: rubros de mayor a menor y «Otros» al final; subrubros
+  // de mayor a menor y los que no tienen dato al final.
+  const porValor = (lista) => d3.sort(lista, (x) => (x.valor == null ? Infinity : -x.valor));
+  const hijos = [...porValor(grandes), otros];
+  for (const h of hijos) {
+    if (h.id !== abre) continue;
+    const subs = h.id === "otros" ? chicos : subrubrosH.filter((s) => s.grupo === grupo && s.anio === anio && s.rubro === RUBROS_H.find((r) => r.id === h.id).de[0])
+      .map((s) => parte(s.monto, s.ee, {nombre: s.subrubro, nivel: "Subrubro", rubro: h.nombre, subrubro: s.subrubro}));
+    if (subs.length) h.hijos = porValor(subs);
+  }
+  return {nombre: "Gasto total", nivel: "Total", rubro: "Gasto total", valor: 100, monto: total, ee: null, eePesos: null, hogares: filas[0].hogares, hijos};
+}
+```
+
+<h2 id="arbol-abanicos" class="toc-anchor">De qué se compone el gasto del hogar, rama por rama</h2>
+
+```js
+{
+  const GRUPOS_GASTO_H = ["Todos los hogares", "Con personas con discapacidad", "Con hablantes de lengua indígena"];
+  const filtros = panel({grupos: [
+    {leyenda: "Qué rubro se abre", campos: [campo({id: "abre", rotulo: "Rubro que se abre", inicial: "alimentos", opciones: RUBROS_H.map((r) => ({valor: r.id, texto: r.nombre}))})]},
+    {leyenda: "Cuándo", campos: [campo({id: "anio", rotulo: "Edición", inicial: 2024, opciones: [...new Set(gastoH.map((r) => r.anio))].sort((a, b) => b - a)})]},
+    {leyenda: "Entre quiénes", campos: [campo({id: "grupo", rotulo: "Hogares", inicial: "Todos los hogares", opciones: GRUPOS_GASTO_H.map((g) => ({valor: g, texto: g === "Todos los hogares" ? g : `Hogares ${g.toLowerCase()}`}))})]},
+  ]});
+  display(analisis({
+    id: "arbol-abanicos", numero: 12, titulo: "De qué se compone el gasto del hogar, rama por rama", panel: filtros, metodo: "m-indicador", verifica: VERIFICA_MUESTRA, alto: reservar([1130, 761, 670]),
+    explica: [
+      "Arriba está todo lo que gasta un hogar en promedio cada tres meses, dibujado como un abanico de 100 líneas: cada línea es 1 % del gasto. Del tronco cuelgan los rubros, cada uno con tantas líneas como por ciento del gasto le toca, así que las líneas de los rubros suman las 100 del total. Una de cada diez líneas va más gruesa para contarlas de diez en diez, y junto a cada abanico van su porcentaje y su monto en pesos.",
+      "Todas las líneas tienen el mismo largo y la misma separación: un abanico se abre más porque tiene más líneas, con la misma escala en todos, y las marcas de 25 %, 50 % y 75 % sobre el abanico del total sirven de regla para cualquiera. El largo y la curva de las líneas no significan nada. El rubro elegido en «Rubro que se abre» se divide en sus partes, unidas con una línea punteada, y también ahí cada línea es 1 % del gasto total, no del rubro. Una parte menor a medio por ciento se dibuja con una sola línea; su cifra exacta está en el rótulo, en el globo y en la tabla.",
+      "Los rubros van de mayor a menor, con «Otros rubros» al final, que junta vestido, artículos para la casa, cuidados personales, y regalos y donativos. Los montos están en pesos de 2024, así que las ediciones se comparan. Una parte que no se pudo estimar por pocos casos va como una raya punteada gris con «Sin dato».",
+    ],
+    dibujar: ({v, ancho}) => {
+      const arbol = arbolGastoH(v.grupo, v.anio, v.abre);
+      const abierto = RUBROS_H.find((r) => r.id === v.abre);
+      const g = globo({
+        grupo: (d) => d.nombre, color: (d) => d._color,
+        valor: (d) => d.valor, formato: "pct", ee: (d) => d.ee,
+      });
+      const filas = arbol ? [arbol, ...arbol.hijos, ...arbol.hijos.flatMap((h) => h.hijos ?? [])] : [];
+      return {
+        figura: {
+          titulo: `De qué se compone el gasto del hogar: ${abierto.nombre.toLowerCase()}, abierto en sus partes`,
+          subtitulo: `Gasto corriente monetario por hogar al trimestre, en pesos de 2024 · ${v.grupo === "Todos los hogares" ? v.grupo : `Hogares ${v.grupo.toLowerCase()}`} · ${v.anio} · se abre ${abierto.nombre.toLowerCase()}`,
+          sello: MUESTRA,
+          pie: "Datos de muestra con la forma de la ENIGH · cada línea es 1 % del gasto total del hogar, y los abanicos de las partes suman el de su rama.",
+          cuerpo: arbol ? arbolAbanicos(arbol, {ancho, textoLinea: "1 % del gasto total", formato: (x) => pctH(x), detalle: (n) => (n.monto == null ? null : `${pesosH(n.monto)} al trimestre`), globo: g}) : null,
+        },
+        tabla: {filas, columnas: [
+          {titulo: "Nivel", valor: (d) => d.nivel, texto: true},
+          {titulo: "Rubro", valor: (d) => d.rubro, texto: true},
+          {titulo: "Subrubro", valor: (d) => d.subrubro ?? "", texto: true},
+          {titulo: "Pesos por hogar al trimestre", valor: (d) => d.monto, formato: "pesos"},
+          {titulo: "Margen de error (pesos, 95 %)", valor: (d) => d.eePesos, formato: (x) => (x == null ? "" : `± ${pesosH(1.96 * x)}`)},
+          {titulo: "Parte del gasto total", valor: (d) => d.valor, formato: "pct"},
+          {titulo: "Líneas dibujadas", valor: (d) => (d.valor == null ? null : Math.max(d.valor > 0 ? 1 : 0, Math.round(d.valor))), formato: "conteo"},
+        ]},
+      };
+    },
+  }));
+}
+```
+
+---
+
+```js
+// Formas adaptadas de visualizadores de referencia (agente N): hilos en
+// espejo (Federica Fragapane), carriles (Marco Hernández) y árbol con grosor
+// (Fernando Baptista). Datos de atlas_c_entidades.csv
+// (scripts/muestra_atlas_c.mjs) y de autores_n_trayectoria.csv y
+// autores_n_variantes.csv (scripts/muestra_autores_n.mjs).
+import {hilosEspejo} from "../components/formas/hilos-espejo.js";
+import {carriles} from "../components/formas/carriles.js";
+import {arbolGrosor} from "../components/formas/arbol-grosor.js";
+import {sentido as sentidoN} from "../components/paleta.js";
+import {entero as enteroN, pct as pctN} from "../components/formato.js";
+const entidadesN = (await FileAttachment("../data/muestra/atlas_c_entidades.csv").csv()).map((r) => ({
+  cve: r.cve_ent, entidad: r.entidad, region: r.region, anio: +r.anio, poblacion: +r.poblacion,
+  llegan: r.llegan === "" ? null : +r.llegan, salen: r.salen === "" ? null : +r.salen,
+}));
+const trayectoriaN = (await FileAttachment("../data/muestra/autores_n_trayectoria.csv").csv()).map((r) => ({
+  comparacion: r.comparacion, grupo: r.grupo, sexo: r.sexo, edad: +r.edad, estado: r.estado,
+  num: +r.num, den: +r.den, pct: r.pct === "" ? null : +r.pct, ee: r.ee === "" ? null : +r.ee, casos: +r.casos,
+}));
+const variantesN = (await FileAttachment("../data/muestra/autores_n_variantes.csv").csv()).map((r) => ({
+  familia: r.familia, agrupacion: r.agrupacion, variante: r.variante, hablantes: r.hablantes === "" ? null : +r.hablantes,
+}));
+// Saldo con signo y en miles, para los rótulos.
+const conSignoN = (v) => `${v > 0 ? "+" : v < 0 ? "−" : ""}${enteroN(Math.abs(v))}`;
+const milesN = (v) => (v >= 1000000 ? `${(v / 1000000).toLocaleString("es-MX", {maximumFractionDigits: 1})} millones` : `${enteroN(v / 1000)} mil`);
+```
+
+<h2 id="hilos-espejo" class="toc-anchor">Cuántas personas llegan a cada entidad y cuántas se van, contadas en hilos</h2>
+
+```js
+{
+  // Escala FIJA: un hilo son 20 mil personas (la salida mayor de la muestra,
+  // 471,580, da 24 hilos; con 10 mil pasaba de 40 y el haz se volvía textura)
+  // y el círculo mayor corresponde a un saldo de 300 mil (el mayor de la
+  // muestra es de 266,570).
+  const POR_HILO = 20000, TOPE_SALDO = 300000;
+  const SIG_SALDO = significado({rojo: "pierde: se van más", azul: "gana: llegan más", gris: "saldo menor a 5 mil", desfavorable: "baja"});
+  const signoDe = (s) => sentidoN(0, s, {umbral: 5000});
+  const ORDENES = {
+    saldo: {texto: "Saldo, de mayor a menor", sub: "por saldo", orden: (f) => d3.sort(f, (d) => -(d.llegan - d.salen))},
+    llegan: {texto: "Llegadas, de más a menos", sub: "por llegadas", orden: (f) => d3.sort(f, (d) => -d.llegan)},
+    nombre: {texto: "Nombre de la entidad", sub: "por nombre", orden: (f) => d3.sort(f, (d) => d.entidad.normalize("NFD"))},
+  };
+  const filtros = panel({grupos: [
+    {leyenda: "Qué orden siguen", campos: [campo({id: "orden", rotulo: "Ordenar por", inicial: "saldo", opciones: Object.entries(ORDENES).map(([valor, o]) => ({valor, texto: o.texto}))})]},
+    {leyenda: "Cuándo", campos: [campo({id: "anio", rotulo: "Censo", inicial: 2020, opciones: [2020, 2010]})]},
+    {leyenda: "Dónde", campos: [campo({id: "region", rotulo: "Región", inicial: "todas", opciones: [{valor: "todas", texto: "Todo el país"}, ...REGIONES]})]},
+  ]});
+  display(analisis({
+    id: "hilos-espejo", numero: 13, titulo: "Cuántas personas llegan a cada entidad y cuántas se van, contadas en hilos", panel: filtros, metodo: "m-indicador", verifica: VERIFICA_MUESTRA, alto: reservar([2739, 1623, 1355]),
+    explica: [
+      "Cada entidad es un dibujo con una raya horizontal al centro y su nombre. Arriba van las personas que llegaron a vivir a la entidad desde otra en los cinco años anteriores al censo, y abajo, en espejo, las que se fueron de ella a otra entidad. Cada hilo son 20 mil personas: una entidad con 6 hilos arriba recibió unas 120 mil. Uno de cada diez hilos va punteado para contarlos de diez en diez, y la cifra exacta está escrita junto a cada haz.",
+      "El círculo de la derecha es el saldo, llegadas menos salidas, y su cifra va debajo: su área crece con el saldo, en azul si la entidad ganó población por este movimiento y en rojo si la perdió; en gris, los saldos de menos de 5 mil. La forma y la curva de los hilos no significan nada; solo cuenta cuántos son. La escala no cambia con los filtros: el mismo número de hilos quiere decir lo mismo en cualquier región y censo.",
+    ],
+    dibujar: ({v, ancho}) => {
+      const o = ORDENES[v.orden];
+      const filas = o.orden(entidadesN.filter((r) => r.anio === v.anio && (v.region === "todas" || r.region === v.region)));
+      const lugar = v.region === "todas" ? "Todo el país" : `Región ${v.region}`;
+      const gA = globo({marca: (d) => d.entidad, grupo: "Llegaron de otra entidad", color: () => SIG_FLUJO.color("sube"),
+        valor: (d) => (d.llegan == null ? null : 100 * d.llegan / d.poblacion), formato: "pct", personas: (d) => d.llegan, universo: (d) => d.poblacion, unidad: "habitantes"});
+      const gB = globo({marca: (d) => d.entidad, grupo: "Se fueron a otra entidad", color: () => SIG_FLUJO.color("baja"),
+        valor: (d) => (d.salen == null ? null : 100 * d.salen / d.poblacion), formato: "pct", personas: (d) => d.salen, universo: (d) => d.poblacion, unidad: "habitantes"});
+      // La cifra del globo va en el color del signo; el gris de «sin cambio»
+      // no libra 4.5:1 como texto y se cambia por la tinta tenue.
+      const gS = globo({marca: (d) => d.entidad, grupo: "Saldo: llegaron menos se fueron", color: (d) => (d._color === P.gris ? P.tinta3 : d._color),
+        valor: (d) => d._saldo, formato: (x) => `${conSignoN(x)} personas`});
+      return {
+        figura: {
+          titulo: "Personas que llegaron de otra entidad y que se fueron a otra, con su saldo",
+          subtitulo: `${lugar} · Censo ${v.anio}, migración de los cinco años previos · ordenadas ${o.sub}`,
+          sello: MUESTRA,
+          pie: "Datos de muestra con la forma del Censo · cada hilo es 20 mil personas: arriba las que llegaron, abajo las que se fueron, y el círculo es el saldo.",
+          cuerpo: hilosEspejo(filas, {
+            ancho, arriba: (d) => d.llegan, abajo: (d) => d.salen, nombre: (d) => d.entidad, corto: (d) => POR_CVE.get(d.cve)?.corto ?? d.entidad,
+            porHilo: POR_HILO, topeSaldo: TOPE_SALDO, colorArriba: SIG_FLUJO.color("sube"), colorAbajo: SIG_FLUJO.color("baja"),
+            colorSaldo: (s) => SIG_SALDO.color(signoDe(s)), formatoSaldo: conSignoN,
+            textos: {arriba: "Llegaron de otra entidad", abajo: "Se fueron a otra entidad", saldo: "Saldo", hilo: "20 mil personas"},
+            clavesSaldo: SIG_SALDO.leyenda("punto"),
+            globoArriba: gA, globoAbajo: gB, globoSaldo: gS,
+          }),
+        },
+        tabla: {filas, columnas: [
+          {titulo: "Entidad", valor: (d) => d.entidad, texto: true},
+          {titulo: "Región", valor: (d) => d.region, texto: true},
+          {titulo: "Llegaron de otra entidad", valor: (d) => d.llegan, formato: "conteo"},
+          {titulo: "Se fueron a otra entidad", valor: (d) => d.salen, formato: "conteo"},
+          {titulo: "Saldo", valor: (d) => (d.llegan == null || d.salen == null ? null : d.llegan - d.salen), formato: (x) => conSignoN(x)},
+          {titulo: "Hilos arriba", valor: (d) => (d.llegan == null ? null : Math.round(d.llegan / POR_HILO)), formato: "conteo"},
+          {titulo: "Hilos abajo", valor: (d) => (d.salen == null ? null : Math.round(d.salen / POR_HILO)), formato: "conteo"},
+          {titulo: "Población", valor: (d) => d.poblacion, formato: "conteo"},
+        ]},
+      };
+    },
+  }));
+}
+```
+
+---
+
+<h2 id="carriles" class="toc-anchor">En qué nivel escolar está la mayoría a cada edad, y a qué edad deja la escuela</h2>
+
+```js
+{
+  const ESTADOS_N = [
+    {id: "Preescolar", texto: "Preescolar"}, {id: "Primaria", texto: "Primaria"}, {id: "Secundaria", texto: "Secundaria"},
+    {id: "Media superior", texto: "Media superior"}, {id: "Superior", texto: "Superior"}, {id: "No asiste", texto: "No asiste a la escuela", aparte: true},
+  ];
+  const COMPARACIONES = {
+    lengua: {texto: "Hablantes y no hablantes de lengua indígena", grupos: [
+      {id: "Habla lengua indígena", texto: "Hablan lengua indígena", universo: "hablantes"},
+      {id: "No habla lengua indígena", texto: "No hablan lengua indígena", universo: "no hablantes"}]},
+    discapacidad: {texto: "Con y sin discapacidad", grupos: [
+      {id: "Con discapacidad", texto: "Con discapacidad", universo: "personas con discapacidad"},
+      {id: "Sin discapacidad", texto: "Sin discapacidad", universo: "personas sin discapacidad"}]},
+  };
+  const filtros = panel({grupos: [
+    {leyenda: "Entre quiénes", campos: [
+      campo({id: "comparacion", rotulo: "Grupos comparados", inicial: "lengua", opciones: Object.entries(COMPARACIONES).map(([valor, c]) => ({valor, texto: c.texto}))}),
+      campo({id: "sexo", rotulo: "Sexo", inicial: "Total", opciones: [{valor: "Total", texto: "Mujeres y hombres"}, "Mujeres", "Hombres"]}),
+    ]},
+  ]});
+  display(analisis({
+    id: "carriles", numero: 14, titulo: "En qué nivel escolar está la mayoría a cada edad, y a qué edad deja la escuela", panel: filtros, metodo: "m-indicador", verifica: VERIFICA_MUESTRA, alto: reservar([1234, 1018, 972]),
+    explica: [
+      "Cada franja horizontal es un estado: un nivel escolar o no asistir a la escuela. De izquierda a derecha avanza la edad, de 3 a 24 años. La línea gruesa de cada grupo va por la franja donde está la mayor parte de sus personas de esa edad y cambia de franja justo donde cambia ese estado; la edad del cambio va escrita junto a él. Si a los 15 años la línea de un grupo baja a «No asiste a la escuela», a esa edad ya son más quienes no van que quienes están en cualquier nivel.",
+      "La línea gruesa solo dice cuál es el estado más común, no cuántas personas están en él. Para eso está la línea tenue del mismo color dentro de cada franja: abajo de la franja es 0 % del grupo y arriba, 100 %. El porcentaje exacto de cada edad está en el globo de cada punto y en la tabla, con su margen de error. Las dos líneas van un poco separadas a propósito para que no se tapen; esa separación no significa nada.",
+    ],
+    dibujar: ({v, ancho}) => {
+      const comp = COMPARACIONES[v.comparacion];
+      const color = categorias(comp.grupos.map((x) => x.id));
+      const grupos = comp.grupos.map((x) => ({...x, color: color(x.id)}));
+      const filas = trayectoriaN.filter((r) => r.comparacion === v.comparacion && r.sexo === v.sexo);
+      const quien = v.sexo === "Total" ? "Mujeres y hombres" : v.sexo;
+      const universoDe = new Map(grupos.map((x) => [x.id, x.universo]));
+      const g = globo({
+        marca: (d) => `${d.edad} años`, grupo: (d) => `${d._grupo} · ${d.estado}`, color: (d) => d._color,
+        valor: (d) => d.pct, formato: "pct", ee: (d) => d.ee, personas: (d) => d.num, universo: (d) => d.den,
+        unidad: (d) => universoDe.get(d.grupo), precision: (d) => ({valor: d.pct, ee: d.ee, casos: d.casos}),
+      });
+      const tabla = d3.sort(d3.groups(filas, (d) => d.grupo, (d) => d.edad).flatMap(([gr, es]) => es.map(([edad, fs]) => {
+        const moda = d3.greatest(fs, (d) => d.pct);
+        return {grupo: grupos.find((x) => x.id === gr).texto, edad, moda: moda.estado, pctModa: moda.pct, eeModa: moda.ee,
+          ...Object.fromEntries(fs.map((d) => [d.estado, d.pct]))};
+      })), (d) => d.grupo, (d) => d.edad);
+      return {
+        figura: {
+          titulo: "Estado escolar más común a cada edad, de 3 a 24 años",
+          subtitulo: `Todo el país · Censo 2020 · ${comp.texto.toLowerCase()} · ${quien.toLowerCase()}`,
+          sello: MUESTRA,
+          pie: "Datos de muestra con la forma del Censo · la línea gruesa sigue el estado de la mayoría a cada edad y la tenue, qué parte del grupo está en cada franja.",
+          cuerpo: carriles(filas, {
+            ancho, estados: ESTADOS_N, grupos: grupos.map((x) => ({id: x.id, texto: x.texto, color: x.color})),
+            x: (d) => d.edad, grupo: (d) => d.grupo, estado: (d) => d.estado, pct: (d) => d.pct, dominio: [3, 24],
+            rotuloEje: "Edad en años cumplidos", formatoX: (e) => `${e} años`, formatoCambio: (e) => `${e} años`,
+            globo: g,
+          }),
+        },
+        tabla: {filas: tabla, columnas: [
+          {titulo: "Grupo", valor: (d) => d.grupo, texto: true},
+          {titulo: "Edad", valor: (d) => d.edad, formato: "conteo"},
+          {titulo: "Estado más común", valor: (d) => d.moda, texto: true},
+          {titulo: "Parte en ese estado", valor: (d) => d.pctModa, formato: "pct"},
+          {titulo: "Margen de error (95 %)", valor: (d) => d.eeModa, formato: (x) => (x ? `± ${pctN(1.96 * x)}` : "")},
+          ...ESTADOS_N.map((e) => ({titulo: e.texto, valor: (d) => d[e.id], formato: "pct"})),
+        ]},
+      };
+    },
+  }));
+}
+```
+
+---
+
+<h2 id="arbol-grosor" class="toc-anchor">Cuántas personas hablan cada lengua indígena, de la familia a la variante</h2>
+
+```js
+{
+  // Escala FIJA del grosor: el tronco es el total de hablantes de la muestra,
+  // con cualquier filtro.
+  const TOTAL = d3.sum(variantesN, (r) => r.hablantes);
+  const familias = d3.sort(d3.rollups(variantesN, (f) => d3.sum(f, (r) => r.hablantes), (r) => r.familia), ([, h]) => -h);
+  const UMBRALES = [20000, 50000, 100000];
+  const filtros = panel({grupos: [
+    {leyenda: "Qué familia se abre", campos: [campo({id: "familia", rotulo: "Familia que se abre", inicial: "Yuto-nahua",
+      opciones: familias.filter(([f]) => new Set(variantesN.filter((r) => r.familia === f).map((r) => r.agrupacion)).size > 1).map(([f]) => f)})]},
+    {leyenda: "Qué lenguas se nombran", campos: [campo({id: "umbral", rotulo: "Nombrar desde", inicial: 50000, opciones: UMBRALES.map((u) => ({valor: u, texto: `${milesN(u)} hablantes`}))})]},
+  ]});
+  // Junta las ramas chicas en una sola rama «k … de menos de X», salvo que sea una sola.
+  const juntar = (lista, umbral, nombre) => {
+    const grandes = lista.filter((n) => n.valor != null && n.valor >= umbral), chicas = lista.filter((n) => !(n.valor != null && n.valor >= umbral));
+    if (chicas.length <= 1) return d3.sort(lista, (n) => -(n.valor ?? -1));
+    return [...d3.sort(grandes, (n) => -n.valor), {nombre: `${chicas.length} ${nombre} de menos de ${milesN(umbral)}`, nivel: "Agrupadas", valor: d3.sum(chicas, (n) => n.valor), agrupado: true, de: chicas.map((n) => n.nombre)}];
+  };
+  const arbolDe = (familia, umbral) => {
+    const hijosFamilia = d3.rollups(variantesN.filter((r) => r.familia === familia), (vs) => vs, (r) => r.agrupacion).map(([agr, vs]) => {
+      const nodo = {nombre: agr, nivel: "Agrupación", familia, agrupacion: agr, valor: d3.sum(vs, (r) => r.hablantes)};
+      if (vs.length > 1 && nodo.valor >= umbral) {
+        const hijos = juntar(vs.map((r) => ({nombre: r.variante, nivel: "Variante", familia, agrupacion: agr, variante: r.variante, valor: r.hablantes})), umbral, "variantes");
+        if (hijos.length > 1) nodo.hijos = hijos;
+      }
+      return nodo;
+    });
+    const hijos = familias.map(([f, h]) => (f === familia
+      ? {nombre: f, nivel: "Familia", familia: f, valor: h, abierta: true, hijos: juntar(hijosFamilia, umbral, "agrupaciones")}
+      : {nombre: f, nivel: "Familia", familia: f, valor: h}));
+    return {nombre: "Todas las lenguas indígenas", nivel: "Total", valor: TOTAL, hijos};
+  };
+  display(analisis({
+    id: "arbol-grosor", numero: 15, titulo: "Cuántas personas hablan cada lengua indígena, de la familia a la variante", panel: filtros, metodo: "m-indicador", verifica: VERIFICA_MUESTRA, alto: reservar([1658, 1162, 1070]),
+    explica: [
+      "El árbol crece de izquierda a derecha. El tronco son todas las personas que hablan una lengua indígena; de él salen las once familias lingüísticas, de la familia elegida salen sus agrupaciones y de las agrupaciones grandes, sus variantes. El grosor de cada rama es su número de hablantes, con la misma escala en todo el árbol: al separarse, las ramas hijas suman el grosor de su madre. Cada rama lleva su cifra escrita.",
+      "Las ramas de menos hablantes que el umbral elegido se juntan en una sola rama más clara, con cuántas son en su nombre; la lista completa está en la tabla y en el globo. Ninguna rama se dibuja más delgada que una línea fina, aunque tenga muy pocos hablantes. Las familias que no se abren van en gris. La estructura de familias, agrupaciones y variantes imita la del catálogo de lenguas del INALI, pero los nombres de las variantes y sus cifras son de muestra.",
+    ],
+    dibujar: ({v, ancho}) => {
+      const arbol = arbolDe(v.familia, v.umbral);
+      const filas = [arbol, ...arbol.hijos.flatMap((f) => [f, ...(f.hijos ?? []).flatMap((a) => [a, ...(a.hijos ?? [])])])];
+      const g = globo({
+        marca: (d) => d.nivel, grupo: (d) => d.nombre, color: (d) => (d._color === P.comparacion ? P.tinta3 : d._color),
+        valor: (d) => (d.valor == null ? null : 100 * d.valor / TOTAL), formato: "pct",
+        personas: (d) => d.valor, universo: TOTAL, unidad: "hablantes de lengua indígena",
+      });
+      return {
+        figura: {
+          titulo: `Hablantes de lengua indígena por familia, con la familia ${v.familia} abierta en sus lenguas`,
+          subtitulo: `Todo el país · Censo 2020, personas de 3 años o más · se abre ${v.familia} · se nombran las lenguas de ${milesN(v.umbral)} hablantes o más`,
+          sello: MUESTRA,
+          pie: "Datos de muestra con la estructura del catálogo del INALI · el grosor de cada rama es su número de hablantes, con la misma escala en todo el árbol.",
+          cuerpo: arbolGrosor(arbol, {
+            ancho, tope: TOTAL, color: (d) => (d.nivel === "Total" || d.agrupado || d.familia === v.familia ? P.serie : P.comparacion), formato: enteroN,
+            referencias: [500000, 2000000], textoReferencia: "Grosor de la rama: hablantes, con la misma escala en todo el árbol; en color, la familia que se abre", globo: g,
+          }),
+        },
+        tabla: {filas, columnas: [
+          {titulo: "Nivel", valor: (d) => d.nivel, texto: true},
+          {titulo: "Familia", valor: (d) => d.familia ?? "", texto: true},
+          {titulo: "Agrupación", valor: (d) => d.agrupacion ?? "", texto: true},
+          {titulo: "Rama", valor: (d) => (d.agrupado ? `${d.nombre}: ${d.de.join(", ")}` : d.nombre), texto: true},
+          {titulo: "Hablantes", valor: (d) => d.valor, formato: "conteo"},
+          {titulo: "Parte de todos los hablantes", valor: (d) => (d.valor == null ? null : 100 * d.valor / TOTAL), formato: "pct"},
         ]},
       };
     },

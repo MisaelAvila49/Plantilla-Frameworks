@@ -1,0 +1,67 @@
+/* ==========================================================================
+   Estilos de tres formas adaptadas de visualizadores de referencia que
+   agrega el agente O: casas en el mosaico (Lázaro Gamio y Fernando
+   Baptista), capas translúcidas (Marco Hernández) y polígono con bultos
+   (Federica Fragapane). Archivos: src/components/formas/casas-mosaico.js,
+   capas-translucidas.js y poligono-bultos.js.
+
+   Como src/estilo.css, esta hoja no escribe ningún color: usa las variables
+   que genera src/components/paleta.js. Las formas se dibujan completas sin
+   ella; aquí van el acomodo de las leyendas, el realce al pasar o enfocar y
+   la entrada (UNA vez y solo de opacidad; quieta con movimiento reducido).
+
+   Se enlaza desde la página que usa estas formas con
+     <link rel="stylesheet" href="../formas-autores-o.css">
+   ========================================================================== */
+
+/* ------------------------------------------------------ casas en el mosaico */
+.cm-leyenda { display: flex; flex-wrap: wrap; align-items: flex-start; gap: 0.4rem 1.6rem; margin-bottom: 0.8rem; }
+.cm-leyenda-casa { flex: 0 0 auto; overflow: visible; }
+.cm-claves { flex: 1 1 18rem; max-width: 34rem; font: 0.86rem/1.4 var(--sans-serif); color: var(--tinta-2); }
+.cm-claves p { margin: 0.1rem 0 0.35rem; }
+.cm-claves strong { color: var(--tinta); }
+.cm-claves .cm-nota { font-size: 0.82rem; }
+.cm-rangos { display: flex; flex-wrap: wrap; gap: 0.3rem 0.9rem; margin-bottom: 0.4rem; }
+.cm-rango { display: inline-flex; align-items: center; gap: 0.35rem; font-size: 0.82rem; }
+.cm-rango i { display: inline-block; width: 1.1rem; height: 0.85rem; border-radius: 2px; border: 1px solid var(--borde-fuerte); }
+svg.cm-svg { display: block; }
+svg.cm-svg .marca-viva { outline: none; cursor: default; }
+svg.cm-svg .cm-parte.marca-viva:is(:hover, :focus-visible) .cm-borde { stroke: var(--tinta); stroke-width: 2.2px; }
+svg.cm-svg .cm-parte.marca-viva[data-parte="fondo"]:is(:hover, :focus-visible) .cm-fondo { stroke: var(--tinta); stroke-width: 2px; }
+
+/* ------------------------------------------------------ capas translúcidas */
+.ct-leyenda { display: flex; flex-wrap: wrap; align-items: flex-end; gap: 0.5rem 1.6rem; margin-bottom: 0.5rem; font: 0.84rem var(--sans-serif); color: var(--tinta-2); }
+.ct-escala { display: flex; flex-direction: column; gap: 0.2rem; }
+.ct-titulo { font-weight: 600; color: var(--tinta-2); }
+.ct-pasos { display: flex; flex-wrap: wrap; gap: 0.25rem 0.8rem; }
+.ct-paso { display: inline-flex; flex-direction: column; align-items: flex-start; gap: 0.15rem; font-size: 0.8rem; }
+.ct-paso svg { display: block; }
+svg.ct-svg { display: block; }
+svg.ct-svg .marca-viva { outline: none; cursor: default; }
+svg.ct-svg .ct-entidad.marca-viva:is(:hover, :focus-visible) { stroke: var(--tinta); stroke-width: 2px; }
+/* Al señalar una entidad, los contornos completos de sus capas se marcan. */
+svg.ct-svg .ct-capas.ct-con-activa .ct-capa.ct-activa .ct-borde { stroke: var(--tinta); stroke-opacity: 0.75; stroke-width: 1.3px; }
+.ct-lista { margin: 0.4rem 0 0; max-width: 62rem; font: 0.86rem/1.45 var(--sans-serif); color: var(--tinta-2); min-height: 2.9em; }
+
+/* ------------------------------------------------------ polígono con bultos */
+.pb-leyenda { display: flex; flex-wrap: wrap; align-items: center; gap: 0.4rem 1.6rem; margin-bottom: 0.8rem; }
+.pb-leyenda-ficha { flex: 0 0 auto; }
+.pb-claves { flex: 1 1 18rem; max-width: 36rem; font: 0.86rem/1.4 var(--sans-serif); color: var(--tinta-2); }
+.pb-claves p { margin: 0.1rem 0 0.3rem; }
+.pb-claves strong { color: var(--tinta); }
+.pb-claves svg { display: block; margin-bottom: 0.4rem; overflow: visible; }
+.pb-claves .leyenda-items svg { display: inline; margin: 0; }
+.pb-rejilla { display: grid; grid-template-columns: repeat(var(--pb-columnas), minmax(0, var(--pb-ancho))); gap: 0.6rem 14px; justify-content: start; }
+.pb-celda { line-height: 0; }
+svg.pb-ficha .marca-viva { outline: none; cursor: default; }
+svg.pb-ficha .pb-bulto.marca-viva:is(:hover, :focus-visible) .pb-forma { stroke: var(--tinta); stroke-width: 2px; }
+svg.pb-ficha .pb-curvas.marca-viva:is(:hover, :focus-visible) path:not(.pb-zona) { stroke-width: 1.8px; }
+svg.pb-ficha .pb-curvas.marca-viva:is(:hover, :focus-visible) .pb-zona,
+svg.pb-ficha .pb-sd.marca-viva:is(:hover, :focus-visible) path { stroke: var(--tinta); stroke-width: 1.2px; stroke-dasharray: 2 2; }
+
+/* ------------------------------------------------------------- la entrada */
+@keyframes ao-aparecer { from { opacity: 0; } to { opacity: 1; } }
+.seccion-cuerpo.en-vista:not(.animada) :is(.cm-celda, .ct-capas, .pb-celda) { animation: ao-aparecer 0.45s ease both; }
+@media (prefers-reduced-motion: reduce) {
+  .seccion-cuerpo.en-vista:not(.animada) :is(.cm-celda, .ct-capas, .pb-celda) { animation: none; }
+}

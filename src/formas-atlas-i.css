@@ -1,0 +1,41 @@
+/* ==========================================================================
+   Estilos de la rosa radial y de los cuencos
+   (src/components/formas/rosa-radial.js y cuencos.js), formas adaptadas del
+   «Atlante geopolitico dell'acqua».
+
+   Como src/estilo.css, esta hoja no escribe ningún color: usa las variables
+   que genera src/components/paleta.js. Las formas se dibujan completas sin
+   ella; aquí solo van el foco de teclado, el realce al pasar el puntero, el
+   acomodo de la leyenda y la entrada, que se ve UNA vez y queda quieta con
+   movimiento reducido.
+
+   Se enlaza desde cada página que usa estas formas con
+     <link rel="stylesheet" href="../formas-atlas-i.css">
+   ========================================================================== */
+
+/* Rosa radial: el pétalo bajo el puntero se contornea (regla general de
+   .marca-viva); los demás se atenúan un poco para seguir su rótulo. */
+.rosa-radial .rr-petalo { transition: opacity 0.15s ease; }
+.rosa-radial:has(.rr-petalo:is(:hover, :focus-visible)) .rr-petalo:not(:hover, :focus-visible) { opacity: 0.55; }
+.rr-leyenda, .cu-leyenda { display: flex; flex-wrap: wrap; align-items: center; gap: 0.35rem 1.2rem; font: 0.84rem var(--sans-serif); color: var(--tinta-2); }
+.rr-leyenda-titulo, .cu-leyenda-titulo { font-weight: 600; }
+.cu-leyenda > svg { overflow: visible; }
+
+/* Cuencos: la marca es el grupo; se contornea su borde, no el grupo entero
+   (el trazo del grupo se heredaría a los arcos de nivel). */
+.cuencos .cu-cuenco:is(:hover, :focus-visible) > .cu-borde { stroke: var(--tinta); stroke-width: 2px; }
+
+/* Entrada: UNA vez, al dibujarse la sección por primera vez, con el mismo
+   interruptor de src/estilo.css (`.en-vista` y todavía no `.animada`).
+   Los pétalos crecen desde el centro del círculo (el origen de su grupo) y
+   los cuencos aparecen; sin bucles. */
+@keyframes atlas-i-crecer { from { transform: scale(0.15); opacity: 0; } to { transform: scale(1); opacity: 1; } }
+@keyframes atlas-i-aparecer { from { opacity: 0; } to { opacity: 1; } }
+.rosa-radial .rr-petalos { transform-origin: 0 0; }
+.seccion-cuerpo.en-vista:not(.animada) .rosa-radial .rr-petalos { animation: atlas-i-crecer 0.7s ease-out both; }
+.seccion-cuerpo.en-vista:not(.animada) .cuencos .cu-cuenco { animation: atlas-i-aparecer 0.6s ease both; }
+@media (prefers-reduced-motion: reduce) {
+  .seccion-cuerpo.en-vista:not(.animada) .rosa-radial .rr-petalos,
+  .seccion-cuerpo.en-vista:not(.animada) .cuencos .cu-cuenco { animation: none; }
+  .rosa-radial .rr-petalo { transition: none; }
+}

@@ -2574,6 +2574,1690 @@
    }
   },
   {
+   "id": "campanas",
+   "nombre": "Campanas en fila",
+   "nivel": 1,
+   "familia": [
+    "grafica"
+   ],
+   "entrada": [
+    "categoria-valor",
+    "categoria-series"
+   ],
+   "funcion": [
+    "comparacion",
+    "parte-todo"
+   ],
+   "forma": [
+    "area"
+   ],
+   "pregunta": "¿En qué rubros se va más y cuánto es eso en algo cotidiano?",
+   "si": "De cinco a doce rubros con una misma unidad; uno o dos grupos; una equivalencia que ayude a leer la cifra.",
+   "no": "Más de doce rubros (barras o lollipop) o valores que no comparten unidad.",
+   "datosForma": "[{categoria, valor, serie?}]",
+   "fuentes": [
+    {
+     "texto": "Atlante geopolitico dell'acqua, págs. 46 y 51 del escaneo (pétalos puestos en línea por R75)",
+     "url": null
+    }
+   ],
+   "componente": "src/components/formas/campanas.js",
+   "receta": false,
+   "enGaleria": true,
+   "pagina": "/galeria/parte-todo",
+   "paginaNombre": "Parte de un todo",
+   "ancla": "campanas",
+   "destino": "galeria/parte-todo#campanas",
+   "miniatura": {
+    "claro": "catalogo/miniaturas/campanas.png",
+    "oscuro": "catalogo/miniaturas/campanas-oscuro.png",
+    "ancho": 1320,
+    "alto": 1064,
+    "origen": "galeria"
+   }
+  },
+  {
+   "id": "acercamiento",
+   "nombre": "Banda con acercamiento",
+   "nivel": 2,
+   "familia": [
+    "grafica"
+   ],
+   "entrada": [
+    "partes",
+    "jerarquia"
+   ],
+   "funcion": [
+    "parte-todo",
+    "jerarquia"
+   ],
+   "forma": [
+    "barras"
+   ],
+   "pregunta": "¿Qué parte del total es un grupo y cómo se reparte por dentro?",
+   "si": "Un total en dos a cinco partes y una de ellas abierta en hasta ocho subpartes excluyentes.",
+   "no": "Subpartes que se traslapan (no suman su parte) o más de dos niveles (icicle o treemap).",
+   "datosForma": "partes: [{id, valor}]  subpartes: Map(id → [{id, valor}])",
+   "fuentes": [
+    {
+     "texto": "Atlante geopolitico dell'acqua, págs. 2 y 7 del escaneo",
+     "url": null
+    }
+   ],
+   "componente": "src/components/formas/acercamiento.js",
+   "receta": false,
+   "enGaleria": true,
+   "pagina": "/galeria/parte-todo",
+   "paginaNombre": "Parte de un todo",
+   "ancla": "acercamiento",
+   "destino": "galeria/parte-todo#acercamiento",
+   "miniatura": {
+    "claro": "catalogo/miniaturas/acercamiento.png",
+    "oscuro": "catalogo/miniaturas/acercamiento-oscuro.png",
+    "ancho": 1320,
+    "alto": 1016,
+    "origen": "galeria"
+   }
+  },
+  {
+   "id": "hoja-espejo",
+   "nombre": "Hojas espejo de dos grupos",
+   "nivel": 2,
+   "familia": [
+    "grafica"
+   ],
+   "entrada": [
+    "categoria-series"
+   ],
+   "funcion": [
+    "comparacion"
+   ],
+   "forma": [
+    "area"
+   ],
+   "pregunta": "¿Cómo están dos grupos lado a lado en cada lugar?",
+   "si": "Dos grupos con un porcentaje cada uno, de cuatro a unas 35 unidades en pequeños múltiplos.",
+   "no": "Más de dos grupos o cuando importa leer la brecha exacta (dumbbell).",
+   "datosForma": "[{nombre, a, b}]",
+   "fuentes": [
+    {
+     "texto": "Atlante geopolitico dell'acqua, págs. 54, 69, 85 y 86 del escaneo",
+     "url": null
+    }
+   ],
+   "componente": "src/components/formas/hoja-espejo.js",
+   "receta": false,
+   "enGaleria": true,
+   "pagina": "/galeria/comparacion",
+   "paginaNombre": "Comparación",
+   "ancla": "hoja-espejo",
+   "destino": "galeria/comparacion#hoja-espejo",
+   "miniatura": {
+    "claro": "catalogo/miniaturas/hoja-espejo.png",
+    "oscuro": "catalogo/miniaturas/hoja-espejo-oscuro.png",
+    "ancho": 1320,
+    "alto": 827,
+    "origen": "galeria"
+   }
+  },
+  {
+   "id": "escala-nombrada",
+   "nombre": "Escala nombrada",
+   "nivel": 2,
+   "familia": [
+    "trazado"
+   ],
+   "entrada": [
+    "dos-medidas"
+   ],
+   "funcion": [
+    "distribucion"
+   ],
+   "forma": [
+    "barras",
+    "puntos"
+   ],
+   "pregunta": "¿Dónde cae cada elemento con nombre en una sola escala, y qué tan extendido está?",
+   "si": "De 20 a 80 elementos con nombre, una medida en el eje y una segunda magnitud como ancho; solo los mayores rotulados.",
+   "no": "Pocos elementos (lollipop) o cuando todos deben llevar nombre a la vista.",
+   "datosForma": "[{nombre, valor, magnitud}]",
+   "fuentes": [
+    {
+     "texto": "Atlante geopolitico dell'acqua, pág. 3 del escaneo",
+     "url": null
+    }
+   ],
+   "componente": "src/components/formas/escala-nombrada.js",
+   "receta": false,
+   "enGaleria": true,
+   "pagina": "/galeria/distribucion",
+   "paginaNombre": "Distribución",
+   "ancla": "escala-nombrada",
+   "destino": "galeria/distribucion#escala-nombrada",
+   "miniatura": {
+    "claro": "catalogo/miniaturas/escala-nombrada.png",
+    "oscuro": "catalogo/miniaturas/escala-nombrada-oscuro.png",
+    "ancho": 1320,
+    "alto": 1064,
+    "origen": "galeria"
+   }
+  },
+  {
+   "id": "circulos-anidados",
+   "nombre": "Círculos anidados en el mapa",
+   "nivel": 2,
+   "familia": [
+    "mapa"
+   ],
+   "entrada": [
+    "geo-valor",
+    "conteo"
+   ],
+   "funcion": [
+    "geolocalizacion",
+    "parte-todo"
+   ],
+   "forma": [
+    "circulo",
+    "mapa"
+   ],
+   "pregunta": "¿Qué parte de su población es un grupo en cada lugar, o cuánto se separan dos totales?",
+   "si": "Dos conteos del mismo lugar: una parte dentro de su total, o dos totales comparables (saldo con signo).",
+   "no": "Tasas sin conteo detrás (coropleta) o partes muy chicas frente al total, que no se ven.",
+   "datosForma": "Map(cve → {total, parte} | {a, b})",
+   "fuentes": [
+    {
+     "texto": "Atlante geopolitico dell'acqua, págs. 65, 72 y 73 del escaneo",
+     "url": null
+    }
+   ],
+   "componente": "src/components/formas/circulos-anidados.js",
+   "receta": false,
+   "enGaleria": true,
+   "pagina": "/galeria/mapas",
+   "paginaNombre": "Mapas",
+   "ancla": "circulos-anidados",
+   "destino": "galeria/mapas#circulos-anidados",
+   "miniatura": {
+    "claro": "catalogo/miniaturas/circulos-anidados.png",
+    "oscuro": "catalogo/miniaturas/circulos-anidados-oscuro.png",
+    "ancho": 1320,
+    "alto": 1064,
+    "origen": "galeria"
+   }
+  },
+  {
+   "id": "circulo-barra",
+   "nombre": "Círculo con barra en el mapa",
+   "nivel": 3,
+   "familia": [
+    "mapa"
+   ],
+   "entrada": [
+    "geo-valor",
+    "conteo"
+   ],
+   "funcion": [
+    "geolocalizacion",
+    "correlacion"
+   ],
+   "forma": [
+    "circulo",
+    "barras",
+    "mapa"
+   ],
+   "pregunta": "¿Dónde hay más personas en una condición y dónde pesa más sobre su población?",
+   "si": "Un conteo y una tasa por lugar; pocas marcas grandes (5 a 15) y el resto como punto; una zona sombreada opcional.",
+   "no": "Todas las unidades con barra a la vez o más de dos medidas por sitio.",
+   "datosForma": "Map(cve → {magnitud, tasa})",
+   "fuentes": [
+    {
+     "texto": "Atlante geopolitico dell'acqua, págs. 75 y 76 del escaneo",
+     "url": null
+    }
+   ],
+   "componente": "src/components/formas/circulo-barra.js",
+   "receta": false,
+   "enGaleria": true,
+   "pagina": "/galeria/mapas",
+   "paginaNombre": "Mapas",
+   "ancla": "circulo-barra",
+   "destino": "galeria/mapas#circulo-barra",
+   "miniatura": {
+    "claro": "catalogo/miniaturas/circulo-barra.png",
+    "oscuro": "catalogo/miniaturas/circulo-barra-oscuro.png",
+    "ancho": 1320,
+    "alto": 1064,
+    "origen": "galeria"
+   }
+  },
+  {
+   "id": "minimapa",
+   "nombre": "Minimapa de ubicación",
+   "nivel": 1,
+   "familia": [
+    "mapa"
+   ],
+   "entrada": [
+    "geo-valor"
+   ],
+   "funcion": [
+    "geolocalizacion"
+   ],
+   "forma": [
+    "mapa"
+   ],
+   "pregunta": "¿Dónde queda, dentro del país, la región que muestra el mapa grande?",
+   "si": "Un mapa acercado a una región o entidad que el lector puede no ubicar.",
+   "no": "Un mapa del país completo: el minimapa repetiría lo mismo.",
+   "datosForma": "geo + resaltar(cve) → bool",
+   "fuentes": [
+    {
+     "texto": "Atlante geopolitico dell'acqua, pág. 39 del escaneo",
+     "url": null
+    }
+   ],
+   "componente": "src/components/formas/minimapa.js",
+   "receta": false,
+   "enGaleria": true,
+   "pagina": "/galeria/mapas",
+   "paginaNombre": "Mapas",
+   "ancla": "circulos-anidados",
+   "destino": "galeria/mapas#circulos-anidados",
+   "miniatura": {
+    "claro": "catalogo/miniaturas/minimapa.png",
+    "oscuro": "catalogo/miniaturas/minimapa-oscuro.png",
+    "ancho": 1280,
+    "alto": 1062,
+    "origen": "galeria"
+   }
+  },
+  {
+   "id": "cuadrados-intervalo",
+   "nombre": "Cuadrados de intervalo",
+   "nivel": 2,
+   "familia": [
+    "mapa"
+   ],
+   "entrada": [
+    "geo-valor",
+    "intervalos"
+   ],
+   "funcion": [
+    "geolocalizacion",
+    "distribucion"
+   ],
+   "forma": [
+    "cuadrado",
+    "mapa"
+   ],
+   "pregunta": "¿Qué tan precisa es la cifra de cada entidad?",
+   "si": "Estimaciones de encuesta con error estándar por entidad; grupos chicos donde el intervalo cambia mucho.",
+   "no": "Datos censales sin error de muestreo o cuando importa ordenar las entidades (puntos con intervalo).",
+   "datosForma": "Map(cve → {valor, ee, casos})",
+   "fuentes": [
+    {
+     "texto": "Atlante geopolitico dell'acqua, págs. 35 y 56 del escaneo",
+     "url": null
+    }
+   ],
+   "componente": "src/components/formas/cuadrados-intervalo.js",
+   "receta": false,
+   "enGaleria": true,
+   "pagina": "/galeria/precision",
+   "paginaNombre": "Precisión e incertidumbre",
+   "ancla": "cuadrados-intervalo",
+   "destino": "galeria/precision#cuadrados-intervalo",
+   "miniatura": {
+    "claro": "catalogo/miniaturas/cuadrados-intervalo.png",
+    "oscuro": "catalogo/miniaturas/cuadrados-intervalo-oscuro.png",
+    "ancho": 1320,
+    "alto": 1064,
+    "origen": "galeria"
+   }
+  },
+  {
+   "id": "petalos",
+   "nombre": "Pétalos alrededor de un círculo",
+   "nivel": 3,
+   "familia": [
+    "grafica"
+   ],
+   "entrada": [
+    "categoria-valor",
+    "categoria-series"
+   ],
+   "funcion": [
+    "comparacion",
+    "parte-todo"
+   ],
+   "forma": [
+    "area",
+    "figura"
+   ],
+   "pregunta": "¿En qué rubros se va más, y cómo cambia de un grupo a otro?",
+   "si": "De cinco a doce rubros con una misma unidad, con pictograma por rubro; un segundo grupo como contorno punteado.",
+   "no": "Más de doce rubros o cuando la diferencia exacta importa más que la vista (barras o dumbbell).",
+   "datosForma": "[{categoria, valor, serie?}]",
+   "fuentes": [
+    {
+     "texto": "Atlante geopolitico dell'acqua, págs. 46, 51, 47, 4 y 16 del escaneo",
+     "url": null
+    }
+   ],
+   "componente": "src/components/formas/petalos.js",
+   "receta": false,
+   "enGaleria": true,
+   "pagina": "/galeria/comparacion",
+   "paginaNombre": "Comparación",
+   "ancla": "petalos",
+   "destino": "galeria/comparacion#petalos",
+   "miniatura": {
+    "claro": "catalogo/miniaturas/petalos.png",
+    "oscuro": "catalogo/miniaturas/petalos-oscuro.png",
+    "ancho": 1320,
+    "alto": 1064,
+    "origen": "galeria"
+   }
+  },
+  {
+   "id": "torres",
+   "nombre": "Torres de gotas",
+   "nivel": 2,
+   "familia": [
+    "grafica"
+   ],
+   "entrada": [
+    "partes",
+    "categoria-series"
+   ],
+   "funcion": [
+    "parte-todo",
+    "comparacion"
+   ],
+   "forma": [
+    "circulo",
+    "figura"
+   ],
+   "pregunta": "¿Cuánto suma cada unidad y de qué se compone?",
+   "si": "De cinco a doce unidades con un total y hasta tres componentes más «Lo demás».",
+   "no": "Muchos componentes (barras apiladas) o cuando hay que comparar partes con precisión (agrupadas).",
+   "datosForma": "[{unidad, componente, valor}]  total(unidad)",
+   "fuentes": [
+    {
+     "texto": "Atlante geopolitico dell'acqua, págs. 11 y 61 del escaneo",
+     "url": null
+    }
+   ],
+   "componente": "src/components/formas/torres.js",
+   "receta": false,
+   "enGaleria": true,
+   "pagina": "/galeria/parte-todo",
+   "paginaNombre": "Parte de un todo",
+   "ancla": "torres",
+   "destino": "galeria/parte-todo#torres",
+   "miniatura": {
+    "claro": "catalogo/miniaturas/torres.png",
+    "oscuro": "catalogo/miniaturas/torres-oscuro.png",
+    "ancho": 1320,
+    "alto": 1064,
+    "origen": "galeria"
+   }
+  },
+  {
+   "id": "abanico-serie",
+   "nombre": "Abanico de años por unidad",
+   "nivel": 3,
+   "familia": [
+    "grafica"
+   ],
+   "entrada": [
+    "serie-tiempo"
+   ],
+   "funcion": [
+    "tiempo",
+    "comparacion"
+   ],
+   "forma": [
+    "area"
+   ],
+   "pregunta": "¿Cómo cambió cada lugar año con año, y cuándo fue el mayor cambio?",
+   "si": "Series anuales de 10 a 25 años para muchas unidades; importa el signo y el tamaño del cambio, no el nivel.",
+   "no": "Pocos años (flechas o pendiente) o cuando hay que leer el nivel exacto (mosaico de mini-series).",
+   "datosForma": "[{unidad, tiempo, valor, poblacion?}]",
+   "fuentes": [
+    {
+     "texto": "Atlante geopolitico dell'acqua, págs. 21, 83 y 84 del escaneo",
+     "url": null
+    }
+   ],
+   "componente": "src/components/formas/abanico-serie.js",
+   "receta": false,
+   "enGaleria": true,
+   "pagina": "/galeria/tiempo",
+   "paginaNombre": "Tiempo",
+   "ancla": "abanico-serie",
+   "destino": "galeria/tiempo#abanico-serie",
+   "miniatura": {
+    "claro": "catalogo/miniaturas/abanico-serie.png",
+    "oscuro": "catalogo/miniaturas/abanico-serie-oscuro.png",
+    "ancho": 1320,
+    "alto": 1064,
+    "origen": "galeria"
+   }
+  },
+  {
+   "id": "abanico-lineas",
+   "nombre": "Abanico de líneas",
+   "nivel": 2,
+   "familia": [
+    "grafica"
+   ],
+   "entrada": [
+    "categoria-valor",
+    "categoria-series"
+   ],
+   "funcion": [
+    "unidades",
+    "comparacion"
+   ],
+   "forma": [
+    "linea"
+   ],
+   "pregunta": "¿Cuántos de cada 100 hay en cada lugar?",
+   "si": "Un porcentaje por unidad, de 8 a 35 unidades en pequeños múltiplos; dos grupos en espejo.",
+   "no": "Valores muy chicos sin cambiar la escala de cada línea, o cuando hay que ordenar con precisión (lollipop).",
+   "datosForma": "[{unidad, valor, grupo?}]",
+   "fuentes": [
+    {
+     "texto": "Atlante geopolitico dell'acqua, págs. 53, 62, 68, 70 y 87 del escaneo",
+     "url": null
+    }
+   ],
+   "componente": "src/components/formas/abanico-lineas.js",
+   "receta": false,
+   "enGaleria": true,
+   "pagina": "/galeria/unidades",
+   "paginaNombre": "Unidades",
+   "ancla": "abanico-lineas",
+   "destino": "galeria/unidades#abanico-lineas",
+   "miniatura": {
+    "claro": "catalogo/miniaturas/abanico-lineas.png",
+    "oscuro": "catalogo/miniaturas/abanico-lineas-oscuro.png",
+    "ancho": 1320,
+    "alto": 1064,
+    "origen": "galeria"
+   }
+  },
+  {
+   "id": "rueda-isotipos",
+   "nombre": "Rueda de isotipos",
+   "nivel": 1,
+   "familia": [
+    "grafica"
+   ],
+   "entrada": [
+    "partes"
+   ],
+   "funcion": [
+    "unidades",
+    "parte-todo"
+   ],
+   "forma": [
+    "figura"
+   ],
+   "pregunta": "¿Cuántos de cada 100 están en cada categoría?",
+   "si": "Dos o tres categorías que suman 100, con una figura que representa a la población.",
+   "no": "Más de tres categorías o diferencias menores a un punto.",
+   "datosForma": "[{categoria, valor}]  valores que suman 100",
+   "fuentes": [
+    {
+     "texto": "Atlante geopolitico dell'acqua, pág. 43 del escaneo",
+     "url": null
+    }
+   ],
+   "componente": "src/components/formas/rueda-isotipos.js",
+   "receta": false,
+   "enGaleria": true,
+   "pagina": "/galeria/unidades",
+   "paginaNombre": "Unidades",
+   "ancla": "rueda-isotipos",
+   "destino": "galeria/unidades#rueda-isotipos",
+   "miniatura": {
+    "claro": "catalogo/miniaturas/rueda-isotipos.png",
+    "oscuro": "catalogo/miniaturas/rueda-isotipos-oscuro.png",
+    "ancho": 1320,
+    "alto": 1064,
+    "origen": "galeria"
+   }
+  },
+  {
+   "id": "ficha-glifo",
+   "nombre": "Ficha-glifo de cuatro medidas",
+   "nivel": 2,
+   "familia": [
+    "tabla"
+   ],
+   "entrada": [
+    "dos-medidas",
+    "conteo"
+   ],
+   "funcion": [
+    "comparacion"
+   ],
+   "forma": [
+    "circulo",
+    "area",
+    "barras",
+    "linea"
+   ],
+   "pregunta": "¿Cómo está cada lugar en cuatro medidas a la vez?",
+   "si": "De 4 a 16 unidades con tres o cuatro medidas de escalas distintas; datos faltantes que hay que rotular.",
+   "no": "Más de unas 16 fichas o cuando las medidas deben compararse entre sí (tabla con minigráficas).",
+   "datosForma": "[{nombre, m1, m2, m3, m4}]",
+   "fuentes": [
+    {
+     "texto": "Atlante geopolitico dell'acqua, págs. 77, 78, 81, 82 y 93 del escaneo",
+     "url": null
+    }
+   ],
+   "componente": "src/components/formas/ficha-glifo.js",
+   "receta": false,
+   "enGaleria": true,
+   "pagina": "/galeria/tablas",
+   "paginaNombre": "Tablas",
+   "ancla": "ficha-glifo",
+   "destino": "galeria/tablas#ficha-glifo",
+   "miniatura": {
+    "claro": "catalogo/miniaturas/ficha-glifo.png",
+    "oscuro": "catalogo/miniaturas/ficha-glifo-oscuro.png",
+    "ancho": 1320,
+    "alto": 1064,
+    "origen": "galeria"
+   }
+  },
+  {
+   "id": "rayos-circulo",
+   "nombre": "Rayos con círculo",
+   "nivel": 3,
+   "familia": [
+    "trazado"
+   ],
+   "entrada": [
+    "dos-medidas"
+   ],
+   "funcion": [
+    "correlacion",
+    "comparacion"
+   ],
+   "forma": [
+    "linea",
+    "circulo"
+   ],
+   "pregunta": "¿Qué elementos destacan en dos magnitudes a la vez?",
+   "si": "De 10 a 30 elementos con nombre, una magnitud de largo y otra de tamaño.",
+   "no": "Más de 30 elementos o cuando la relación entre las dos medidas es lo importante (dispersión).",
+   "datosForma": "[{nombre, largo, area}]",
+   "fuentes": [
+    {
+     "texto": "Atlante geopolitico dell'acqua, págs. 28 y 36 del escaneo",
+     "url": null
+    }
+   ],
+   "componente": "src/components/formas/rayos-circulo.js",
+   "receta": false,
+   "enGaleria": true,
+   "pagina": "/galeria/correlacion",
+   "paginaNombre": "Correlación",
+   "ancla": "rayos-circulo",
+   "destino": "galeria/correlacion#rayos-circulo",
+   "miniatura": {
+    "claro": "catalogo/miniaturas/rayos-circulo.png",
+    "oscuro": "catalogo/miniaturas/rayos-circulo-oscuro.png",
+    "ancho": 1320,
+    "alto": 1064,
+    "origen": "galeria"
+   }
+  },
+  {
+   "id": "rosa-radial",
+   "nombre": "Rosa radial",
+   "nivel": 2,
+   "familia": [
+    "grafica"
+   ],
+   "entrada": [
+    "categoria-valor",
+    "partes"
+   ],
+   "funcion": [
+    "distribucion",
+    "comparacion"
+   ],
+   "forma": [
+    "barras"
+   ],
+   "pregunta": "¿Cómo se reparten muchas unidades de la mayor a la menor, de un vistazo?",
+   "si": "Un ranking de 15 a 40 unidades con escala fija y un promedio de referencia; o hasta 12 partes que suman 100.",
+   "no": "Cuando hay que comparar unidades vecinas con precisión (ranking o lollipop) o con menos de ocho barras.",
+   "datosForma": "[{nombre, valor}]",
+   "fuentes": [
+    {
+     "texto": "Atlante geopolitico dell'acqua, págs. 4, 47 y 51 del escaneo",
+     "url": null
+    }
+   ],
+   "componente": "src/components/formas/rosa-radial.js",
+   "receta": false,
+   "enGaleria": true,
+   "pagina": "/galeria/distribucion",
+   "paginaNombre": "Distribución",
+   "ancla": "rosa-radial",
+   "destino": "galeria/distribucion#rosa-radial",
+   "miniatura": {
+    "claro": "catalogo/miniaturas/rosa-radial.png",
+    "oscuro": "catalogo/miniaturas/rosa-radial-oscuro.png",
+    "ancho": 1320,
+    "alto": 1064,
+    "origen": "galeria"
+   }
+  },
+  {
+   "id": "cuencos",
+   "nombre": "Cuencos",
+   "nivel": 2,
+   "familia": [
+    "grafica"
+   ],
+   "entrada": [
+    "categoria-valor",
+    "partes"
+   ],
+   "funcion": [
+    "comparacion",
+    "parte-todo"
+   ],
+   "forma": [
+    "area",
+    "figura"
+   ],
+   "pregunta": "¿Qué parte de un grupo tiene cada característica?",
+   "si": "De tres a ocho porcentajes con un pictograma que los identifique; también partes que suman 100.",
+   "no": "Diferencias pequeñas entre categorías (el área no las distingue) o más de ocho categorías.",
+   "datosForma": "[{nombre, valor, icono?}]",
+   "fuentes": [
+    {
+     "texto": "Atlante geopolitico dell'acqua, págs. 7 y 8 del escaneo",
+     "url": null
+    }
+   ],
+   "componente": "src/components/formas/cuencos.js",
+   "receta": false,
+   "enGaleria": true,
+   "pagina": "/galeria/distribucion",
+   "paginaNombre": "Distribución",
+   "ancla": "cuencos",
+   "destino": "galeria/distribucion#cuencos",
+   "miniatura": {
+    "claro": "catalogo/miniaturas/cuencos.png",
+    "oscuro": "catalogo/miniaturas/cuencos-oscuro.png",
+    "ancho": 1320,
+    "alto": 831,
+    "origen": "galeria"
+   }
+  },
+  {
+   "id": "globo-terraqueo",
+   "nombre": "Globo terráqueo",
+   "nivel": 3,
+   "familia": [
+    "mapa"
+   ],
+   "entrada": [
+    "geo-valor"
+   ],
+   "funcion": [
+    "geolocalizacion",
+    "comparacion"
+   ],
+   "forma": [
+    "mapa",
+    "circulo"
+   ],
+   "pregunta": "¿Cómo se ve una medida por país en una mitad del mundo, con unos países destacados?",
+   "si": "Datos por país en un continente o región, con pocos países destacados y rotulados; dos cortes como contornos.",
+   "no": "Comparar todo el mundo a la vez (mapa equirectangular) o datos de México por entidad.",
+   "datosForma": "mundo (TopoJSON con iso3) + Map(iso3 → {valor})",
+   "fuentes": [
+    {
+     "texto": "Atlante geopolitico dell'acqua, págs. 24, 37 y 38 del escaneo",
+     "url": null
+    },
+    {
+     "texto": "Mike Bostock, world-atlas (ISC)",
+     "url": "https://github.com/topojson/world-atlas"
+    }
+   ],
+   "componente": "src/components/formas/globo-terraqueo.js",
+   "receta": false,
+   "enGaleria": true,
+   "pagina": "/galeria/mapas",
+   "paginaNombre": "Mapas",
+   "ancla": "globo-terraqueo",
+   "destino": "galeria/mapas#globo-terraqueo",
+   "miniatura": {
+    "claro": "catalogo/miniaturas/globo-terraqueo.png",
+    "oscuro": "catalogo/miniaturas/globo-terraqueo-oscuro.png",
+    "ancho": 1320,
+    "alto": 1064,
+    "origen": "galeria"
+   }
+  },
+  {
+   "id": "arbol-abanicos",
+   "nombre": "Árbol de abanicos",
+   "nivel": 2,
+   "familia": [
+    "diagrama"
+   ],
+   "entrada": [
+    "jerarquia",
+    "partes"
+   ],
+   "funcion": [
+    "jerarquia",
+    "parte-todo"
+   ],
+   "forma": [
+    "linea"
+   ],
+   "pregunta": "¿De qué se compone un total, rama por rama?",
+   "si": "Un total que se abre en hasta ocho partes y una de ellas en sus subpartes; una línea = 1 %.",
+   "no": "Más de dos niveles abiertos a la vez (icicle o treemap) o partes menores a 1 %.",
+   "datosForma": "{nombre, valor, hijos: [{nombre, valor, hijos?}]}",
+   "fuentes": [
+    {
+     "texto": "Atlante geopolitico dell'acqua, págs. 2 y 68 del escaneo",
+     "url": null
+    }
+   ],
+   "componente": "src/components/formas/arbol-abanicos.js",
+   "receta": false,
+   "enGaleria": true,
+   "pagina": "/galeria/flujo",
+   "paginaNombre": "Flujo",
+   "ancla": "arbol-abanicos",
+   "destino": "galeria/flujo#arbol-abanicos",
+   "miniatura": {
+    "claro": "catalogo/miniaturas/arbol-abanicos.png",
+    "oscuro": "catalogo/miniaturas/arbol-abanicos-oscuro.png",
+    "ancho": 1320,
+    "alto": 1064,
+    "origen": "galeria"
+   }
+  },
+  {
+   "id": "columna-rombos",
+   "nombre": "Columna de rombos",
+   "nivel": 2,
+   "familia": [
+    "grafica"
+   ],
+   "entrada": [
+    "serie-tiempo"
+   ],
+   "funcion": [
+    "tiempo"
+   ],
+   "forma": [
+    "barras"
+   ],
+   "pregunta": "¿Cuánto vale cada lugar en cada corte y en cuáles subió o bajó?",
+   "si": "Pocas o varias unidades con 4 a 10 cortes y un nivel en escala común.",
+   "no": "Diferencias chicas entre unidades parecidas, series largas o valores con signo.",
+   "datosForma": "[{unidad, corte, valor}]",
+   "fuentes": [
+    {
+     "texto": "Federica Fragapane, «Energia primaria da fonti rinnovabili in Europa dal 1980 al 2021», The Circle, Gallerie d'Italia, 2024",
+     "url": null
+    }
+   ],
+   "componente": "src/components/formas/columna-rombos.js",
+   "receta": false,
+   "enGaleria": true,
+   "pagina": "/galeria/tiempo",
+   "paginaNombre": "Tiempo",
+   "ancla": "columna-rombos",
+   "destino": "galeria/tiempo#columna-rombos",
+   "miniatura": {
+    "claro": "catalogo/miniaturas/columna-rombos.png",
+    "oscuro": "catalogo/miniaturas/columna-rombos-oscuro.png",
+    "ancho": 1320,
+    "alto": 1064,
+    "origen": "galeria"
+   }
+  },
+  {
+   "id": "area-radial-promedio",
+   "nombre": "Área radial contra el promedio",
+   "nivel": 3,
+   "familia": [
+    "grafica"
+   ],
+   "entrada": [
+    "serie-tiempo"
+   ],
+   "funcion": [
+    "tiempo"
+   ],
+   "forma": [
+    "area"
+   ],
+   "pregunta": "¿En qué meses del ciclo hay más que el promedio y en cuáles menos?",
+   "si": "Ciclos que se repiten (meses, días de la semana) medidos como diferencia contra su promedio.",
+   "no": "Comparar niveles entre grupos, ciclos de menos de seis periodos o series que no se repiten.",
+   "datosForma": "[{periodo, valor}]  valor = diferencia relativa al promedio",
+   "fuentes": [
+    {
+     "texto": "Nadieh Bremer y Zan Armstrong, «The Baby Spike», Scientific American, 2017",
+     "url": "https://www.visualcinnamon.com/portfolio/baby-spike/"
+    }
+   ],
+   "componente": "src/components/formas/area-radial-promedio.js",
+   "receta": false,
+   "enGaleria": true,
+   "pagina": "/galeria/tiempo",
+   "paginaNombre": "Tiempo",
+   "ancla": "area-radial-promedio",
+   "destino": "galeria/tiempo#area-radial-promedio",
+   "miniatura": {
+    "claro": "catalogo/miniaturas/area-radial-promedio.png",
+    "oscuro": "catalogo/miniaturas/area-radial-promedio-oscuro.png",
+    "ancho": 1320,
+    "alto": 1064,
+    "origen": "galeria"
+   }
+  },
+  {
+   "id": "serpiente",
+   "nombre": "Serpiente de cambio",
+   "nivel": 2,
+   "familia": [
+    "grafica"
+   ],
+   "entrada": [
+    "serie-tiempo",
+    "dos-cortes"
+   ],
+   "funcion": [
+    "tiempo",
+    "comparacion"
+   ],
+   "forma": [
+    "linea"
+   ],
+   "pregunta": "¿Hacia dónde se movió cada lugar en cada corte y cuánto en el último?",
+   "si": "De 2 a 5 cortes por unidad con cambios de unos cuantos puntos.",
+   "no": "Comparar niveles entre unidades (cada celda tiene su eje) o más de cinco cortes.",
+   "datosForma": "[{unidad, corte, valor, ee?}]",
+   "fuentes": [
+    {
+     "texto": "Marco Hernández, «See the Voting Groups That Swung to the Right in the 2024 Vote», The New York Times, 2024",
+     "url": "https://www.nytimes.com/interactive/2024/11/06/us/elections/trump-america-red-shift-victory.html"
+    }
+   ],
+   "componente": "src/components/formas/serpiente.js",
+   "receta": false,
+   "enGaleria": true,
+   "pagina": "/galeria/tiempo",
+   "paginaNombre": "Tiempo",
+   "ancla": "serpiente",
+   "destino": "galeria/tiempo#serpiente",
+   "miniatura": {
+    "claro": "catalogo/miniaturas/serpiente.png",
+    "oscuro": "catalogo/miniaturas/serpiente-oscuro.png",
+    "ancho": 1320,
+    "alto": 1064,
+    "origen": "galeria"
+   }
+  },
+  {
+   "id": "flor-parametrica",
+   "nombre": "Flor paramétrica",
+   "nivel": 3,
+   "familia": [
+    "diagrama"
+   ],
+   "entrada": [
+    "geo-valor",
+    "dos-medidas"
+   ],
+   "funcion": [
+    "comparacion"
+   ],
+   "forma": [
+    "figura",
+    "circulo"
+   ],
+   "pregunta": "¿Cómo es cada lugar en cuatro o cinco rasgos a la vez, y cuáles se parecen?",
+   "si": "De 10 a 40 unidades con un conteo, un porcentaje, un ordinal de 4 niveles, hasta 3 categorías presentes y un sentido de cambio.",
+   "no": "Comparar valores cercanos (lollipop), más de unos 16 pétalos o más de 40 unidades.",
+   "datosForma": "[{nombre, valor, conteo, nivel, categorias[], cambio}]",
+   "fuentes": [
+    {
+     "texto": "Shirley Wu, «Film Flowers», Data Sketches, 2016",
+     "url": "https://sxywu.github.io/filmflowers/"
+    }
+   ],
+   "componente": "src/components/formas/flor-parametrica.js",
+   "receta": false,
+   "enGaleria": true,
+   "pagina": "/galeria/comparacion",
+   "paginaNombre": "Comparación",
+   "ancla": "flores",
+   "destino": "galeria/comparacion#flores",
+   "miniatura": {
+    "claro": "catalogo/miniaturas/flor-parametrica.png",
+    "oscuro": "catalogo/miniaturas/flor-parametrica-oscuro.png",
+    "ancho": 1320,
+    "alto": 1064,
+    "origen": "galeria"
+   }
+  },
+  {
+   "id": "frondas",
+   "nombre": "Frondas en semicírculo",
+   "nivel": 3,
+   "familia": [
+    "grafica"
+   ],
+   "entrada": [
+    "categoria-series"
+   ],
+   "funcion": [
+    "comparacion",
+    "parte-todo"
+   ],
+   "forma": [
+    "linea",
+    "circulo"
+   ],
+   "pregunta": "¿En qué reparte su tiempo cada grupo y cuál carga más en total?",
+   "si": "De 4 a 8 categorías en una misma unidad para 2 a 6 grupos.",
+   "no": "Categorías con unidades distintas, valores cercanos entre grupos (agrupadas) o más de 6 grupos.",
+   "datosForma": "[{nombre, filas: Map(categoria → valor), total, rango}]",
+   "fuentes": [
+    {
+     "texto": "Federica Fragapane, «Map of Tourism and Costs», La Lettura",
+     "url": null
+    }
+   ],
+   "componente": "src/components/formas/frondas.js",
+   "receta": false,
+   "enGaleria": true,
+   "pagina": "/galeria/comparacion",
+   "paginaNombre": "Comparación",
+   "ancla": "frondas",
+   "destino": "galeria/comparacion#frondas",
+   "miniatura": {
+    "claro": "catalogo/miniaturas/frondas.png",
+    "oscuro": "catalogo/miniaturas/frondas-oscuro.png",
+    "ancho": 1320,
+    "alto": 1064,
+    "origen": "galeria"
+   }
+  },
+  {
+   "id": "espiral-ranking",
+   "nombre": "Espiral de ranking",
+   "nivel": 3,
+   "familia": [
+    "grafica"
+   ],
+   "entrada": [
+    "categoria-valor",
+    "jerarquia"
+   ],
+   "funcion": [
+    "comparacion",
+    "distribucion"
+   ],
+   "forma": [
+    "linea",
+    "puntos"
+   ],
+   "pregunta": "¿Cómo se reparte una cantidad de la cabeza a la cola, y cuáles encabezan cada subgrupo?",
+   "si": "De 20 a 80 elementos ordenados, con subgrupos de los que interesa su top 10.",
+   "no": "Menos de unos 15 elementos (barras) o comparar vecinos con precisión (lollipop).",
+   "datosForma": "[{nombre, valor}]  subgrupos: [{nombre, filas}]",
+   "fuentes": [
+    {
+     "texto": "Federica Fragapane, «Visual analysis of Fabrizio De André's vocabulary», La Lettura",
+     "url": null
+    }
+   ],
+   "componente": "src/components/formas/espiral-ranking.js",
+   "receta": false,
+   "enGaleria": true,
+   "pagina": "/galeria/comparacion",
+   "paginaNombre": "Comparación",
+   "ancla": "espiral-lenguas",
+   "destino": "galeria/comparacion#espiral-lenguas",
+   "miniatura": {
+    "claro": "catalogo/miniaturas/espiral-ranking.png",
+    "oscuro": "catalogo/miniaturas/espiral-ranking-oscuro.png",
+    "ancho": 1320,
+    "alto": 1064,
+    "origen": "galeria"
+   }
+  },
+  {
+   "id": "hilos-espejo",
+   "nombre": "Hilos en espejo",
+   "nivel": 2,
+   "familia": [
+    "diagrama"
+   ],
+   "entrada": [
+    "dos-medidas"
+   ],
+   "funcion": [
+    "flujo",
+    "unidades"
+   ],
+   "forma": [
+    "linea",
+    "circulo"
+   ],
+   "pregunta": "¿Cuántas personas llegan a cada lugar, cuántas se van y qué saldo le queda?",
+   "si": "Conteos grandes que se cuentan en unidades fijas, de 1 a unos 40 hilos por lado, hasta unas 40 unidades.",
+   "no": "Tasas o promedios, o comparar valores muy parecidos (barras divergentes).",
+   "datosForma": "[{nombre, arriba, abajo}]",
+   "fuentes": [
+    {
+     "texto": "Federica Fragapane, «The Epistolary Relationship Between Marx and Engels»",
+     "url": "https://dribbble.com/shots/5629488-The-Epistolary-Relationship-Between-Marx-and-Engels"
+    }
+   ],
+   "componente": "src/components/formas/hilos-espejo.js",
+   "receta": false,
+   "enGaleria": true,
+   "pagina": "/galeria/flujo",
+   "paginaNombre": "Flujo",
+   "ancla": "hilos-espejo",
+   "destino": "galeria/flujo#hilos-espejo",
+   "miniatura": {
+    "claro": "catalogo/miniaturas/hilos-espejo.png",
+    "oscuro": "catalogo/miniaturas/hilos-espejo-oscuro.png",
+    "ancho": 1320,
+    "alto": 1064,
+    "origen": "galeria"
+   }
+  },
+  {
+   "id": "carriles",
+   "nombre": "Carriles de estado",
+   "nivel": 2,
+   "familia": [
+    "grafica"
+   ],
+   "entrada": [
+    "cruce"
+   ],
+   "funcion": [
+    "tiempo",
+    "comparacion"
+   ],
+   "forma": [
+    "linea"
+   ],
+   "pregunta": "¿En qué estado está la mayoría de un grupo en cada punto de un recorrido y cuándo cambia?",
+   "si": "Estados ordenados que se recorren en secuencia, con dos o tres grupos.",
+   "no": "Estados sin orden, más de tres grupos o cuando ningún estado junta a la mayoría.",
+   "datosForma": "[{x, grupo, estado, pct}]",
+   "fuentes": [
+    {
+     "texto": "Marco Hernández, «The Korean clusters», Reuters, 2020",
+     "url": "https://www.informationisbeautifulawards.com/showcase/4853-the-korean-clusters"
+    }
+   ],
+   "componente": "src/components/formas/carriles.js",
+   "receta": false,
+   "enGaleria": true,
+   "pagina": "/galeria/flujo",
+   "paginaNombre": "Flujo",
+   "ancla": "carriles",
+   "destino": "galeria/flujo#carriles",
+   "miniatura": {
+    "claro": "catalogo/miniaturas/carriles.png",
+    "oscuro": "catalogo/miniaturas/carriles-oscuro.png",
+    "ancho": 1320,
+    "alto": 1028,
+    "origen": "galeria"
+   }
+  },
+  {
+   "id": "arbol-grosor",
+   "nombre": "Árbol con grosor",
+   "nivel": 1,
+   "familia": [
+    "diagrama"
+   ],
+   "entrada": [
+    "jerarquia"
+   ],
+   "funcion": [
+    "jerarquia",
+    "parte-todo"
+   ],
+   "forma": [
+    "linea",
+    "area"
+   ],
+   "pregunta": "¿Cómo se reparte un total entre las ramas de una clasificación y cuáles pesan más?",
+   "si": "Conteos que se suman al subir de nivel, con hasta unas 40 hojas a la vista.",
+   "no": "Tasas o promedios, o comparar ramas casi iguales.",
+   "datosForma": "{nombre, valor, hijos: [...]}",
+   "fuentes": [
+    {
+     "texto": "Fernando G. Baptista y Lawson Parker, «Octopus Superpowers», National Geographic, 2024",
+     "url": null
+    }
+   ],
+   "componente": "src/components/formas/arbol-grosor.js",
+   "receta": false,
+   "enGaleria": true,
+   "pagina": "/galeria/flujo",
+   "paginaNombre": "Flujo",
+   "ancla": "arbol-grosor",
+   "destino": "galeria/flujo#arbol-grosor",
+   "miniatura": {
+    "claro": "catalogo/miniaturas/arbol-grosor.png",
+    "oscuro": "catalogo/miniaturas/arbol-grosor-oscuro.png",
+    "ancho": 1320,
+    "alto": 1064,
+    "origen": "galeria"
+   }
+  },
+  {
+   "id": "flor-intervalo",
+   "nombre": "Flores con intervalo",
+   "nivel": 3,
+   "familia": [
+    "grafica"
+   ],
+   "entrada": [
+    "categoria-series",
+    "intervalos"
+   ],
+   "funcion": [
+    "comparacion",
+    "distribucion"
+   ],
+   "forma": [
+    "circulo"
+   ],
+   "pregunta": "¿Cómo le va a cada unidad en cinco medidas a la vez, y qué tan precisa es cada cifra?",
+   "si": "De tres a seis porcentajes de encuesta, con error estándar, para unas 10 a 40 unidades.",
+   "no": "Medidas en escalas distintas, más de seis medidas, o cuando importa la diferencia exacta entre dos unidades (puntos con intervalo).",
+   "datosForma": "[{unidad, variable, valor, ee}]",
+   "fuentes": [
+    {
+     "texto": "Nadieh Bremer, «The Expression Agenda», Article 19, 2017",
+     "url": "https://www.visualcinnamon.com/portfolio/the-freedom-of-expression"
+    }
+   ],
+   "componente": "src/components/formas/flor-intervalo.js",
+   "receta": false,
+   "enGaleria": true,
+   "pagina": "/galeria/precision",
+   "paginaNombre": "Precisión e incertidumbre",
+   "ancla": "flor-intervalo",
+   "destino": "galeria/precision#flor-intervalo",
+   "miniatura": {
+    "claro": "catalogo/miniaturas/flor-intervalo.png",
+    "oscuro": "catalogo/miniaturas/flor-intervalo-oscuro.png",
+    "ancho": 1320,
+    "alto": 1064,
+    "origen": "galeria"
+   }
+  },
+  {
+   "id": "texto-unidades",
+   "nombre": "Texto de unidades",
+   "nivel": 2,
+   "familia": [
+    "grafica"
+   ],
+   "entrada": [
+    "conteo",
+    "categoria-series"
+   ],
+   "funcion": [
+    "unidades",
+    "comparacion"
+   ],
+   "forma": [
+    "figura"
+   ],
+   "pregunta": "¿Cuántas personas tiene cada elemento de una lista larga, de mayor a menor, y qué parte es de cada categoría?",
+   "si": "Listas largas, de 20 a 100 elementos, con conteos muy desiguales y dos o tres categorías.",
+   "no": "Comparar con precisión dos elementos parecidos, más de tres categorías o más de unas 1,500 figuras (se sube N).",
+   "datosForma": "[{clave, nombre, ...partes}]",
+   "fuentes": [
+    {
+     "texto": "Axios Visuals (Lázaro Gamio), «Mass killings 2017», Axios",
+     "url": "https://source.opennews.org/articles/visualizing-mass-shootings/"
+    }
+   ],
+   "componente": "src/components/formas/texto-unidades.js",
+   "receta": false,
+   "enGaleria": true,
+   "pagina": "/galeria/unidades",
+   "paginaNombre": "Unidades",
+   "ancla": "texto-unidades",
+   "destino": "galeria/unidades#texto-unidades",
+   "miniatura": {
+    "claro": "catalogo/miniaturas/texto-unidades.png",
+    "oscuro": "catalogo/miniaturas/texto-unidades-oscuro.png",
+    "ancho": 1320,
+    "alto": 1064,
+    "origen": "galeria"
+   }
+  },
+  {
+   "id": "diagrama-causal",
+   "nombre": "Diagrama de causas",
+   "nivel": 2,
+   "familia": [
+    "diagrama"
+   ],
+   "entrada": [
+    "jerarquia"
+   ],
+   "funcion": [
+    "concepto",
+    "flujo"
+   ],
+   "forma": [
+    "cuadrado",
+    "linea"
+   ],
+   "pregunta": "¿Qué lleva a qué, y cuáles son las causas y consecuencias de cada concepto?",
+   "si": "Explicar cómo se construye un indicador o una cadena de causas con varias entradas por nodo, sin cifras.",
+   "no": "Relaciones con magnitud (sankey), más de unos 30 nodos, ciclos o una secuencia sin ramas.",
+   "datosForma": "{nodos: [{id, texto, tipo}], aristas: [{de, a, tipo}]}",
+   "fuentes": [
+    {
+     "texto": "Lázaro Gamio y Peter S. Goodman, «How the Supply Chain Crisis Unfolded», The New York Times, 2021",
+     "url": null
+    }
+   ],
+   "componente": "src/components/formas/diagrama-causal.js",
+   "receta": false,
+   "enGaleria": true,
+   "pagina": "/galeria/conceptos",
+   "paginaNombre": "Conceptos y diagramas",
+   "ancla": "diagrama-causal",
+   "destino": "galeria/conceptos#diagrama-causal",
+   "miniatura": {
+    "claro": "catalogo/miniaturas/diagrama-causal.png",
+    "oscuro": "catalogo/miniaturas/diagrama-causal-oscuro.png",
+    "ancho": 1320,
+    "alto": 1064,
+    "origen": "galeria"
+   }
+  },
+  {
+   "id": "casas-mosaico",
+   "nombre": "Mosaico de casas",
+   "nivel": 2,
+   "familia": [
+    "mapa"
+   ],
+   "entrada": [
+    "geo-valor"
+   ],
+   "funcion": [
+    "geolocalizacion",
+    "tiempo"
+   ],
+   "forma": [
+    "mapa",
+    "cuadrado"
+   ],
+   "pregunta": "¿Qué servicios tienen las viviendas de cada entidad, todos a la vez, y cómo cambiaron entre censos?",
+   "si": "De tres a cinco porcentajes de una misma unidad que se leen juntos como un perfil.",
+   "no": "Comparar con precisión una sola variable entre entidades (lollipop o tabla con barras).",
+   "datosForma": "[{cve, techo, ventanas, puerta, piso, fondo}]",
+   "fuentes": [
+    {
+     "texto": "Lázaro Gamio, «The Emoji States of America», Axios, 2017",
+     "url": null
+    },
+    {
+     "texto": "Fernando G. Baptista, «Streams of Life», National Geographic",
+     "url": null
+    }
+   ],
+   "componente": "src/components/formas/casas-mosaico.js",
+   "receta": false,
+   "enGaleria": true,
+   "pagina": "/galeria/mapas",
+   "paginaNombre": "Mapas",
+   "ancla": "casas-mosaico",
+   "destino": "galeria/mapas#casas-mosaico",
+   "miniatura": {
+    "claro": "catalogo/miniaturas/casas-mosaico.png",
+    "oscuro": "catalogo/miniaturas/casas-mosaico-oscuro.png",
+    "ancho": 1320,
+    "alto": 1064,
+    "origen": "galeria"
+   }
+  },
+  {
+   "id": "capas-translucidas",
+   "nombre": "Capas translúcidas",
+   "nivel": 2,
+   "familia": [
+    "mapa"
+   ],
+   "entrada": [
+    "cruce"
+   ],
+   "funcion": [
+    "geolocalizacion"
+   ],
+   "forma": [
+    "mapa",
+    "area"
+   ],
+   "pregunta": "¿Dónde se enciman los territorios de muchos elementos?",
+   "si": "Decenas de elementos cuyos territorios se traslapan en parte.",
+   "no": "Cuando importa cuánta gente hay de cada elemento en cada lugar, o los territorios son casi iguales.",
+   "datosForma": "geo + [{id, nombre, claves: [cve]}]",
+   "fuentes": [
+    {
+     "texto": "Marco Hernández, «Assessing Australia's ecological disaster», Reuters, 2020",
+     "url": null
+    }
+   ],
+   "componente": "src/components/formas/capas-translucidas.js",
+   "receta": false,
+   "enGaleria": true,
+   "pagina": "/galeria/mapas",
+   "paginaNombre": "Mapas",
+   "ancla": "capas-translucidas",
+   "destino": "galeria/mapas#capas-translucidas",
+   "miniatura": {
+    "claro": "catalogo/miniaturas/capas-translucidas.png",
+    "oscuro": "catalogo/miniaturas/capas-translucidas-oscuro.png",
+    "ancho": 1320,
+    "alto": 1064,
+    "origen": "galeria"
+   }
+  },
+  {
+   "id": "poligono-bultos",
+   "nombre": "Polígonos con bultos",
+   "nivel": 3,
+   "familia": [
+    "tabla"
+   ],
+   "entrada": [
+    "cruce"
+   ],
+   "funcion": [
+    "comparacion"
+   ],
+   "forma": [
+    "area",
+    "linea"
+   ],
+   "pregunta": "¿Cómo es cada unidad en varias variables a la vez, cuánto vale cada una y qué tan extendida está?",
+   "si": "De 5 a 9 variables con una magnitud y un porcentaje cada una, para una rejilla de unidades con nombre.",
+   "no": "Magnitudes de órdenes muy distintos en una escala, más de nueve variables o comparar con precisión una sola variable.",
+   "datosForma": "[{unidad, valores: Map(variable → {gasto, pct})}]",
+   "fuentes": [
+    {
+     "texto": "Federica Fragapane, «A World of Drugs», 2018",
+     "url": "https://dribbble.com/shots/4507841-A-World-of-Drugs-Detail-1"
+    }
+   ],
+   "componente": "src/components/formas/poligono-bultos.js",
+   "receta": false,
+   "enGaleria": true,
+   "pagina": "/galeria/tablas",
+   "paginaNombre": "Tablas",
+   "ancla": "poligono-bultos",
+   "destino": "galeria/tablas#poligono-bultos",
+   "miniatura": {
+    "claro": "catalogo/miniaturas/poligono-bultos.png",
+    "oscuro": "catalogo/miniaturas/poligono-bultos-oscuro.png",
+    "ancho": 1320,
+    "alto": 1064,
+    "origen": "galeria"
+   }
+  },
+  {
+   "id": "voronoi-silueta",
+   "nombre": "Voronoi en silueta",
+   "nivel": 3,
+   "familia": [
+    "diagrama"
+   ],
+   "entrada": [
+    "jerarquia"
+   ],
+   "funcion": [
+    "jerarquia",
+    "parte-todo"
+   ],
+   "forma": [
+    "area",
+    "mapa"
+   ],
+   "pregunta": "¿Cuánto pesa cada elemento dentro de su grupo, y cada grupo en el total, cuando hay decenas de tamaños muy distintos?",
+   "si": "Jerarquías de dos niveles con 20 a 100 elementos y una silueta que significa algo para el tema.",
+   "no": "Valores parecidos (barras), menos de diez elementos (treemap) o cuando importa la posición geográfica (mapa).",
+   "datosForma": "[{grupo, elemento, valor}]",
+   "fuentes": [
+    {
+     "texto": "Nadieh Bremer, «Searching for Birds», Google Trends y The Data Desk",
+     "url": "https://www.visualcinnamon.com/portfolio/searching-for-birds/"
+    },
+    {
+     "texto": "Nadieh Bremer, «Highly Hazardous Pesticides», Unearthed, 2020",
+     "url": "https://www.visualcinnamon.com/portfolio/highly-hazardous-pesticides/"
+    }
+   ],
+   "componente": "src/components/formas/voronoi-silueta.js",
+   "receta": false,
+   "enGaleria": true,
+   "pagina": "/galeria/parte-todo",
+   "paginaNombre": "Parte de un todo",
+   "ancla": "voronoi-silueta",
+   "destino": "galeria/parte-todo#voronoi-silueta",
+   "miniatura": {
+    "claro": "catalogo/miniaturas/voronoi-silueta.png",
+    "oscuro": "catalogo/miniaturas/voronoi-silueta-oscuro.png",
+    "ancho": 1320,
+    "alto": 1006,
+    "origen": "galeria"
+   }
+  },
+  {
+   "id": "arbol-radial",
+   "nombre": "Árbol radial de dos escenarios",
+   "nivel": 3,
+   "familia": [
+    "diagrama"
+   ],
+   "entrada": [
+    "jerarquia",
+    "categoria-series"
+   ],
+   "funcion": [
+    "comparacion",
+    "jerarquia"
+   ],
+   "forma": [
+    "circulo",
+    "linea"
+   ],
+   "pregunta": "¿Cuánto vale cada parte de cada grupo en dos escenarios a la vez?",
+   "si": "Dos niveles con 15 a 40 hojas y dos escenarios.",
+   "no": "Comparar valores parecidos con precisión (dumbbell), más de unas 40 hojas o más de dos escenarios.",
+   "datosForma": "[{grupo, hoja, valor, referencia}]",
+   "fuentes": [
+    {
+     "texto": "Federica Fragapane, «Progetto Drawdown», The Circle, Gallerie d'Italia, Turín, 2024",
+     "url": null
+    }
+   ],
+   "componente": "src/components/formas/arbol-radial.js",
+   "receta": false,
+   "enGaleria": true,
+   "pagina": "/galeria/parte-todo",
+   "paginaNombre": "Parte de un todo",
+   "ancla": "arbol-radial",
+   "destino": "galeria/parte-todo#arbol-radial",
+   "miniatura": {
+    "claro": "catalogo/miniaturas/arbol-radial.png",
+    "oscuro": "catalogo/miniaturas/arbol-radial-oscuro.png",
+    "ancho": 1320,
+    "alto": 1064,
+    "origen": "galeria"
+   }
+  },
+  {
+   "id": "franja-densidad",
+   "nombre": "Franja de puntos por densidad",
+   "nivel": 1,
+   "familia": [
+    "trazado"
+   ],
+   "entrada": [
+    "distribucion",
+    "conteo"
+   ],
+   "funcion": [
+    "distribucion",
+    "unidades"
+   ],
+   "forma": [
+    "puntos"
+   ],
+   "pregunta": "¿A qué edades se concentra un grupo y en qué se parece a otro?",
+   "si": "Dos o tres grupos grandes sobre un eje continuo con orden, donde importa la forma.",
+   "no": "Comparar tamaños de grupos, o grupos tan chicos que quedan con menos de unos 300 puntos.",
+   "datosForma": "[{nombre, color, unidad, filas: [{x, personas}]}]",
+   "fuentes": [
+    {
+     "texto": "Lázaro Gamio y Lauren Leatherby, «How 450,000 Coronavirus Deaths Added Up», The New York Times, 2021",
+     "url": null
+    }
+   ],
+   "componente": "src/components/formas/franja-densidad.js",
+   "receta": false,
+   "enGaleria": true,
+   "pagina": "/galeria/distribucion",
+   "paginaNombre": "Distribución",
+   "ancla": "franja-densidad",
+   "destino": "galeria/distribucion#franja-densidad",
+   "miniatura": {
+    "claro": "catalogo/miniaturas/franja-densidad.png",
+    "oscuro": "catalogo/miniaturas/franja-densidad-oscuro.png",
+    "ancho": 1320,
+    "alto": 827,
+    "origen": "galeria"
+   }
+  },
+  {
+   "id": "violines-radiales",
+   "nombre": "Violines radiales",
+   "nivel": 3,
+   "familia": [
+    "trazado"
+   ],
+   "entrada": [
+    "distribucion"
+   ],
+   "funcion": [
+    "distribucion",
+    "comparacion"
+   ],
+   "forma": [
+    "puntos",
+    "area"
+   ],
+   "pregunta": "¿Cómo se reparten las unidades chicas dentro de cada unidad grande, y cuáles son parejas por dentro?",
+   "si": "Entre 10 y 40 grupos, cada uno con muchas unidades.",
+   "no": "Grupos con menos de unas 5 unidades, o comparar con precisión medianas cercanas.",
+   "datosForma": "[{grupo, valor, tamano}]",
+   "fuentes": [
+    {
+     "texto": "Nadieh Bremer, «MotiveMix», Kantar Consulting, 2019",
+     "url": null
+    }
+   ],
+   "componente": "src/components/formas/violines-radiales.js",
+   "receta": false,
+   "enGaleria": true,
+   "pagina": "/galeria/distribucion",
+   "paginaNombre": "Distribución",
+   "ancla": "violines-radiales",
+   "destino": "galeria/distribucion#violines-radiales",
+   "miniatura": {
+    "claro": "catalogo/miniaturas/violines-radiales.png",
+    "oscuro": "catalogo/miniaturas/violines-radiales-oscuro.png",
+    "ancho": 1320,
+    "alto": 1064,
+    "origen": "galeria"
+   }
+  },
+  {
+   "id": "espiral-puntos",
+   "nombre": "Espiral de puntos",
+   "nivel": 3,
+   "familia": [
+    "trazado"
+   ],
+   "entrada": [
+    "distribucion"
+   ],
+   "funcion": [
+    "distribucion"
+   ],
+   "forma": [
+    "puntos"
+   ],
+   "pregunta": "¿Cómo se reparten miles de unidades a lo largo de una medida, y de qué tipo son las que quedan arriba?",
+   "si": "Cientos o miles de unidades con una categoría.",
+   "no": "Menos de unas 200 unidades, o comparar valores cercanos: la distancia al centro es el lugar en el orden, no el valor.",
+   "datosForma": "[{valor, tamano, categoria}]",
+   "fuentes": [
+    {
+     "texto": "Shirley Wu, «Data Driven Revolutions», Data Sketches, 2016",
+     "url": null
+    }
+   ],
+   "componente": "src/components/formas/espiral-puntos.js",
+   "receta": false,
+   "enGaleria": true,
+   "pagina": "/galeria/distribucion",
+   "paginaNombre": "Distribución",
+   "ancla": "espiral-puntos",
+   "destino": "galeria/distribucion#espiral-puntos",
+   "miniatura": {
+    "claro": "catalogo/miniaturas/espiral-puntos.png",
+    "oscuro": "catalogo/miniaturas/espiral-puntos-oscuro.png",
+    "ancho": 1320,
+    "alto": 1064,
+    "origen": "galeria"
+   }
+  },
+  {
    "id": "mapa-categorias",
    "nombre": "Mapa de categorías",
    "nivel": 1,

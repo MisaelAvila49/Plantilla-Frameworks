@@ -1,0 +1,37 @@
+/* ==========================================================================
+   Estilos de las formas adaptadas del Atlante geopolitico dell'acqua que
+   agrega el agente C: círculos anidados (parte y saldo), círculo con barra y
+   minimapa (src/components/formas/circulos-anidados.js, circulo-barra.js y
+   minimapa.js).
+
+   Como src/estilo.css, esta hoja no escribe ningún color: usa las variables
+   que genera src/components/paleta.js. Las formas se dibujan completas sin
+   ella; aquí van el acomodo de las leyendas, el realce al pasar o enfocar y
+   la entrada (UNA vez y solo de opacidad, R167).
+
+   Se enlaza desde la página que usa estas formas con
+     <link rel="stylesheet" href="../formas-atlas-c.css">
+   ========================================================================== */
+
+/* ------------------------------------------------------------- leyendas */
+.ca-leyendas { display: flex; flex-wrap: wrap; align-items: flex-end; gap: 0.6rem 1.8rem; max-width: 100%; margin-bottom: 0.4rem; }
+.ca-tamanos { display: inline-flex; flex-direction: column; align-items: flex-start; gap: 0.2rem; font: 0.84rem var(--sans-serif); color: var(--tinta-2); }
+.ca-tamanos svg { overflow: visible; }
+.ca-leyenda-titulo { font: 600 0.84rem var(--sans-serif); color: var(--tinta-2); }
+.ca-colores, .cb-items { flex-direction: column; gap: 0.3rem; align-self: center; }
+@media (max-width: 560px) { .ca-colores, .cb-items { flex-direction: row; align-self: flex-start; } }
+
+/* --------------------------------------------- realce al pasar o enfocar */
+/* El contorno va en el círculo exterior; el minimapa no roba el puntero. */
+g.ca-marca.marca-viva:is(:hover, :focus-visible) > circle:first-child,
+g.cb-marca.marca-viva:is(:hover, :focus-visible) > circle:first-child { stroke: var(--tinta); stroke-width: 2px; }
+svg.minimapa { pointer-events: none; }
+
+/* ---------------------------------------------------------- la entrada */
+@keyframes ca-aparecer { from { opacity: 0; } to { opacity: 1; } }
+.seccion-cuerpo.en-vista:not(.animada) :is(.ca-marca, .cb-marca) {
+  animation: ca-aparecer 0.4s ease both; animation-delay: calc(0.1s + var(--i, 0) * 15ms);
+}
+@media (prefers-reduced-motion: reduce) {
+  .seccion-cuerpo.en-vista:not(.animada) :is(.ca-marca, .cb-marca) { animation: none; }
+}

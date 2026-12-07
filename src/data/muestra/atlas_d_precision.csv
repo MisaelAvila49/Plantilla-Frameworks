@@ -1,0 +1,199 @@
+cve_ent,entidad,region,indicador,grupo,num,den,pct,ee,casos
+01,Aguascalientes,Centro-Occidente,violencia,todas,236026,544973,43.31,1.107,3608
+01,Aguascalientes,Centro-Occidente,violencia,discapacidad,19368,40956,47.289,4.069,271
+01,Aguascalientes,Centro-Occidente,violencia,hablantes,,1090,,,5
+02,Baja California,Norte,violencia,todas,559120,1436747,38.916,1.089,3611
+02,Baja California,Norte,violencia,discapacidad,35589,101501,35.063,4.009,255
+02,Baja California,Norte,violencia,hablantes,3355,17241,19.461,9.246,33
+03,Baja California Sur,Norte,violencia,todas,134257,304880,44.036,1.09,3733
+03,Baja California Sur,Norte,violencia,discapacidad,10676,23133,46.15,3.976,283
+03,Baja California Sur,Norte,violencia,hablantes,1420,4573,31.055,8.448,54
+04,Campeche,Sur-Sureste,violencia,todas,150411,354423,42.438,1.223,2941
+04,Campeche,Sur-Sureste,violencia,discapacidad,11203,24961,44.881,4.638,207
+04,Campeche,Sur-Sureste,violencia,hablantes,13554,36151,37.492,4.149,245
+05,Coahuila,Norte,violencia,todas,543141,1200465,45.244,1.045,4086
+05,Coahuila,Norte,violencia,discapacidad,48704,94459,51.561,3.737,322
+05,Coahuila,Norte,violencia,hablantes,,2401,,,7
+06,Colima,Centro-Occidente,violencia,todas,123966,278203,44.56,1.396,2282
+06,Colima,Centro-Occidente,violencia,discapacidad,14108,27999,50.386,4.423,230
+06,Colima,Centro-Occidente,violencia,hablantes,523,1669,31.344,17.967,12
+07,Chiapas,Sur-Sureste,violencia,todas,967841,2111294,45.841,1.059,3982
+07,Chiapas,Sur-Sureste,violencia,discapacidad,77413,164069,47.183,3.81,309
+07,Chiapas,Sur-Sureste,violencia,hablantes,279465,595385,46.939,2.257,880
+08,Chihuahua,Norte,violencia,todas,479691,1425314,33.655,1.07,3509
+08,Chihuahua,Norte,violencia,discapacidad,41239,99375,41.499,4.223,245
+08,Chihuahua,Norte,violencia,hablantes,7669,39909,19.216,5.395,96
+09,Ciudad de México,Centro,violencia,todas,1334344,3509931,38.016,1.198,2956
+09,Ciudad de México,Centro,violencia,discapacidad,107638,270114,39.849,4.36,227
+09,Ciudad de México,Centro,violencia,hablantes,23809,49139,48.451,11.175,36
+10,Durango,Norte,violencia,todas,277197,697413,39.746,1.141,3313
+10,Durango,Norte,violencia,discapacidad,22390,46957,47.682,4.487,223
+10,Durango,Norte,violencia,hablantes,3699,16040,23.064,7.296,60
+11,Guanajuato,Centro-Occidente,violencia,todas,912931,2351387,38.825,1.046,3907
+11,Guanajuato,Centro-Occidente,violencia,discapacidad,54636,141405,38.638,4.261,235
+11,Guanajuato,Centro-Occidente,violencia,hablantes,,7054,,,10
+12,Guerrero,Sur-Sureste,violencia,todas,583072,1349094,43.22,1.228,2929
+12,Guerrero,Sur-Sureste,violencia,discapacidad,67025,138417,48.423,3.865,301
+12,Guerrero,Sur-Sureste,violencia,hablantes,89140,209110,42.628,3.245,418
+13,Hidalgo,Centro,violencia,todas,509804,1173788,43.432,1.137,3418
+13,Hidalgo,Centro,violencia,discapacidad,41204,90857,45.351,4.103,265
+13,Hidalgo,Centro,violencia,hablantes,57229,144376,39.639,3.43,366
+14,Jalisco,Centro-Occidente,violencia,todas,1274196,3182185,40.042,1.126,3411
+14,Jalisco,Centro-Occidente,violencia,discapacidad,126061,279203,45.15,3.861,299
+14,Jalisco,Centro-Occidente,violencia,hablantes,5210,25457,20.466,11.812,21
+15,Estado de México,Centro,violencia,todas,2665199,6474889,41.162,1.252,2779
+15,Estado de México,Centro,violencia,discapacidad,232899,508916,45.764,4.527,218
+15,Estado de México,Centro,violencia,hablantes,66790,168347,39.674,8.771,56
+16,Michoacán,Centro-Occidente,violencia,todas,593823,1810225,32.804,1.132,3094
+16,Michoacán,Centro-Occidente,violencia,discapacidad,58203,137473,42.338,4.324,235
+16,Michoacán,Centro-Occidente,violencia,hablantes,15450,63358,24.386,5.88,96
+17,Morelos,Centro,violencia,todas,378642,750767,50.434,0.994,4556
+17,Morelos,Centro,violencia,discapacidad,25946,47792,54.288,3.925,290
+17,Morelos,Centro,violencia,hablantes,6917,15015,46.067,7.211,86
+18,Nayarit,Centro-Occidente,violencia,todas,200152,472564,42.354,0.968,4686
+18,Nayarit,Centro-Occidente,violencia,discapacidad,13321,29791,44.716,3.884,295
+18,Nayarit,Centro-Occidente,violencia,hablantes,6323,14177,44.598,6.33,111
+19,Nuevo León,Norte,violencia,todas,862793,2202758,39.169,1.219,2888
+19,Nuevo León,Norte,violencia,discapacidad,67923,170214,39.904,4.4,223
+19,Nuevo León,Norte,violencia,hablantes,12109,30839,39.265,11.767,31
+20,Oaxaca,Sur-Sureste,violencia,todas,722525,1573943,45.905,1.305,2626
+20,Oaxaca,Sur-Sureste,violencia,discapacidad,69445,142029,48.895,4.356,237
+20,Oaxaca,Sur-Sureste,violencia,hablantes,186655,491070,38.01,2.352,767
+21,Puebla,Centro,violencia,todas,832196,2507638,33.186,1.02,3833
+21,Puebla,Centro,violencia,discapacidad,88551,246001,35.996,3.321,376
+21,Puebla,Centro,violencia,hablantes,62333,240733,25.893,3.624,263
+22,Querétaro,Centro,violencia,todas,277268,903207,30.698,1.199,2665
+22,Querétaro,Centro,violencia,discapacidad,25017,52422,47.723,5.383,155
+22,Querétaro,Centro,violencia,hablantes,4303,16258,26.466,10.63,31
+23,Quintana Roo,Sur-Sureste,violencia,todas,306608,708846,43.254,1.028,4183
+23,Quintana Roo,Sur-Sureste,violencia,discapacidad,24245,54716,44.31,3.708,323
+23,Quintana Roo,Sur-Sureste,violencia,hablantes,29525,78682,37.524,3.26,397
+24,San Luis Potosí,Centro-Occidente,violencia,todas,489915,1074702,45.586,1.27,2770
+24,San Luis Potosí,Centro-Occidente,violencia,discapacidad,41542,88777,46.794,4.424,229
+24,San Luis Potosí,Centro-Occidente,violencia,hablantes,33361,96723,34.491,4.487,202
+25,Sinaloa,Norte,violencia,todas,582990,1154733,50.487,1.158,3358
+25,Sinaloa,Norte,violencia,discapacidad,53816,94174,57.146,4.011,274
+25,Sinaloa,Norte,violencia,hablantes,4219,11547,36.536,12.433,27
+26,Sonora,Norte,violencia,todas,539614,1120434,48.161,1.111,3644
+26,Sonora,Norte,violencia,discapacidad,39870,86865,45.899,3.974,283
+26,Sonora,Norte,violencia,hablantes,8147,24650,33.052,8.588,54
+27,Tabasco,Sur-Sureste,violencia,todas,440767,914640,48.19,1.426,2210
+27,Tabasco,Sur-Sureste,violencia,discapacidad,41567,76733,54.171,4.915,185
+27,Tabasco,Sur-Sureste,violencia,hablantes,10831,27439,39.473,10.001,43
+28,Tamaulipas,Norte,violencia,todas,568963,1345283,42.293,1.052,3970
+28,Tamaulipas,Norte,violencia,discapacidad,53219,112318,47.383,3.682,331
+28,Tamaulipas,Norte,violencia,hablantes,2328,9417,24.719,12.068,23
+29,Tlaxcala,Centro,violencia,todas,254234,510674,49.784,1.041,4155
+29,Tlaxcala,Centro,violencia,discapacidad,21977,35497,61.912,3.832,289
+29,Tlaxcala,Centro,violencia,hablantes,6178,11235,54.992,7.759,74
+30,Veracruz,Sur-Sureste,violencia,todas,1476683,3071666,48.074,1.151,3391
+30,Veracruz,Sur-Sureste,violencia,discapacidad,133349,224090,59.507,4.19,247
+30,Veracruz,Sur-Sureste,violencia,hablantes,112271,264163,42.501,4.145,256
+31,Yucatán,Sur-Sureste,violencia,todas,271258,884152,30.68,0.919,4534
+31,Yucatán,Sur-Sureste,violencia,discapacidad,28031,70646,39.679,3.45,362
+31,Yucatán,Sur-Sureste,violencia,hablantes,52959,209544,25.273,1.79,1061
+32,Zacatecas,Centro-Occidente,violencia,todas,269366,617382,43.63,1.134,3442
+32,Zacatecas,Centro-Occidente,violencia,discapacidad,30671,58480,52.447,3.711,326
+32,Zacatecas,Centro-Occidente,violencia,hablantes,,1852,,,10
+00,Todo el país,,violencia,todas,19818993,48018600,41.274,0.269,110470
+00,Todo el país,,violencia,discapacidad,1726846,3780340,45.68,0.971,8550
+00,Todo el país,,violencia,hablantes,1105772,2912247,37.97,1.051,5799
+01,Aguascalientes,Centro-Occidente,participacion,todas,653191,1058200,61.727,0.952,5735
+01,Aguascalientes,Centro-Occidente,participacion,discapacidad,42593,95122,44.777,3.247,516
+01,Aguascalientes,Centro-Occidente,participacion,hablantes,,2116,,,11
+02,Baja California,Norte,participacion,todas,1719413,2789800,61.632,0.773,8708
+02,Baja California,Norte,participacion,discapacidad,82450,240220,34.323,2.571,750
+02,Baja California,Norte,participacion,hablantes,22872,33478,68.321,7.715,80
+03,Baja California Sur,Norte,participacion,todas,422474,592000,71.364,0.778,7426
+03,Baja California Sur,Norte,participacion,discapacidad,16381,41803,39.187,3.163,524
+03,Baja California Sur,Norte,participacion,hablantes,5096,8880,57.387,7.058,108
+04,Campeche,Sur-Sureste,participacion,todas,429780,688200,62.45,0.883,6612
+04,Campeche,Sur-Sureste,participacion,discapacidad,17251,53640,32.161,3.053,515
+04,Campeche,Sur-Sureste,participacion,hablantes,40569,70196,57.794,3.138,545
+05,Coahuila,Norte,participacion,todas,1369897,2331000,58.769,0.897,6625
+05,Coahuila,Norte,participacion,discapacidad,72655,206324,35.214,2.927,586
+05,Coahuila,Norte,participacion,hablantes,,4662,,,9
+06,Colima,Centro-Occidente,participacion,todas,311586,540200,57.68,0.889,6797
+06,Colima,Centro-Occidente,participacion,discapacidad,16346,54325,30.089,2.601,684
+06,Colima,Centro-Occidente,participacion,hablantes,2504,3241,77.261,12.69,24
+07,Chiapas,Sur-Sureste,participacion,todas,2281405,4099600,55.649,0.916,6467
+07,Chiapas,Sur-Sureste,participacion,discapacidad,123377,319879,38.57,3.213,505
+07,Chiapas,Sur-Sureste,participacion,hablantes,583944,1156087,50.51,1.919,1494
+08,Chihuahua,Norte,participacion,todas,1667490,2767600,60.25,0.871,6952
+08,Chihuahua,Norte,participacion,discapacidad,82401,193798,42.519,3.323,487
+08,Chihuahua,Norte,participacion,hablantes,42265,77493,54.541,6.112,146
+09,Ciudad de México,Centro,participacion,todas,3996031,6815400,58.632,0.994,5404
+09,Ciudad de México,Centro,participacion,discapacidad,165002,497044,33.197,3.519,394
+09,Ciudad de México,Centro,participacion,hablantes,57956,95416,60.741,9.351,60
+10,Durango,Norte,participacion,todas,849992,1354200,62.767,1.063,4549
+10,Durango,Norte,participacion,discapacidad,48817,109677,44.51,3.843,368
+10,Durango,Norte,participacion,hablantes,16188,31147,51.972,8.614,74
+11,Guanajuato,Centro-Occidente,participacion,todas,2824354,4565800,61.859,0.77,8747
+11,Guanajuato,Centro-Occidente,participacion,discapacidad,121145,382430,31.678,2.549,733
+11,Guanajuato,Centro-Occidente,participacion,hablantes,8482,13697,61.923,16.523,19
+12,Guerrero,Sur-Sureste,participacion,todas,1392630,2619600,53.162,0.859,7428
+12,Guerrero,Sur-Sureste,participacion,discapacidad,77988,239619,32.547,2.667,679
+12,Guerrero,Sur-Sureste,participacion,hablantes,196785,406038,48.465,2.394,959
+13,Hidalgo,Centro,participacion,todas,1284542,2279200,56.359,0.806,8320
+13,Hidalgo,Centro,participacion,discapacidad,60956,181301,33.621,2.723,662
+13,Hidalgo,Centro,participacion,hablantes,127802,280342,45.588,2.841,676
+14,Jalisco,Centro-Occidente,participacion,todas,3803738,6179000,61.559,0.868,6916
+14,Jalisco,Centro-Occidente,participacion,discapacidad,216326,518560,41.717,3.037,580
+14,Jalisco,Centro-Occidente,participacion,hablantes,29476,49432,59.63,11.229,42
+15,Estado de México,Centro,participacion,todas,6236356,12572600,49.603,0.924,6447
+15,Estado de México,Centro,participacion,discapacidad,336176,1004379,33.471,3.084,515
+15,Estado de México,Centro,participacion,hablantes,161651,326888,49.452,6.66,124
+16,Michoacán,Centro-Occidente,participacion,todas,2490885,3515000,70.864,0.697,9337
+16,Michoacán,Centro-Occidente,participacion,discapacidad,117736,261930,44.949,2.797,696
+16,Michoacán,Centro-Occidente,participacion,hablantes,84737,123025,68.878,4.499,233
+17,Morelos,Centro,participacion,todas,801540,1457800,54.983,0.857,7416
+17,Morelos,Centro,participacion,discapacidad,41961,116961,35.876,2.917,595
+17,Morelos,Centro,participacion,hablantes,15485,29156,53.111,7.846,89
+18,Nayarit,Centro-Occidente,participacion,todas,647954,917600,70.614,0.942,5140
+18,Nayarit,Centro-Occidente,participacion,discapacidad,31255,65922,47.413,3.856,369
+18,Nayarit,Centro-Occidente,participacion,hablantes,16247,27528,59.021,6.498,126
+19,Nuevo León,Norte,participacion,todas,2597603,4277200,60.731,1.055,4713
+19,Nuevo León,Norte,participacion,discapacidad,127354,299032,42.589,4.037,330
+19,Nuevo León,Norte,participacion,hablantes,35588,59881,59.431,10.198,51
+20,Oaxaca,Sur-Sureste,participacion,todas,1791977,3056200,58.634,0.836,7632
+20,Oaxaca,Sur-Sureste,participacion,discapacidad,68401,185390,36.896,3.326,463
+20,Oaxaca,Sur-Sureste,participacion,hablantes,461913,953534,48.442,1.519,2381
+21,Puebla,Centro,participacion,todas,3205433,4869200,65.831,0.827,7242
+21,Puebla,Centro,participacion,discapacidad,159662,378076,42.23,3.09,562
+21,Puebla,Centro,participacion,hablantes,303529,467443,64.934,3.057,536
+22,Querétaro,Centro,participacion,todas,914660,1753800,52.153,0.826,8043
+22,Querétaro,Centro,participacion,discapacidad,45148,151070,29.886,2.579,693
+22,Querétaro,Centro,participacion,hablantes,17075,31568,54.088,7.664,93
+23,Quintana Roo,Sur-Sureste,participacion,todas,843689,1376400,61.297,0.97,5545
+23,Quintana Roo,Sur-Sureste,participacion,discapacidad,30126,73551,40.96,4.24,296
+23,Quintana Roo,Sur-Sureste,participacion,hablantes,85596,152780,56.026,3.4,469
+24,San Luis Potosí,Centro-Occidente,participacion,todas,1203506,2086800,57.672,0.943,6037
+24,San Luis Potosí,Centro-Occidente,participacion,discapacidad,56594,151878,37.263,3.423,439
+24,San Luis Potosí,Centro-Occidente,participacion,hablantes,110452,187812,58.81,3.75,379
+25,Sinaloa,Norte,participacion,todas,1474042,2242200,65.741,0.893,6215
+25,Sinaloa,Norte,participacion,discapacidad,86714,208558,41.578,3.041,578
+25,Sinaloa,Norte,participacion,hablantes,13994,22422,62.414,10.263,49
+26,Sonora,Norte,participacion,todas,1162394,2175600,53.429,0.87,7225
+26,Sonora,Norte,participacion,discapacidad,44699,142985,31.261,3.155,475
+26,Sonora,Norte,participacion,hablantes,18677,47863,39.022,6.718,116
+27,Tabasco,Sur-Sureste,participacion,todas,1041830,1776000,58.662,0.991,5434
+27,Tabasco,Sur-Sureste,participacion,discapacidad,55819,132303,42.19,3.64,405
+27,Tabasco,Sur-Sureste,participacion,hablantes,36546,53280,68.592,6.061,129
+28,Tamaulipas,Norte,participacion,todas,1624561,2612200,62.191,0.906,6302
+28,Tamaulipas,Norte,participacion,discapacidad,80700,196344,41.101,3.352,474
+28,Tamaulipas,Norte,participacion,hablantes,11218,18285,61.351,12.573,33
+29,Tlaxcala,Centro,participacion,todas,619821,991600,62.507,0.875,6727
+29,Tlaxcala,Centro,participacion,discapacidad,27192,65227,41.689,3.475,443
+29,Tlaxcala,Centro,participacion,hablantes,15187,21815,69.617,7.231,89
+30,Veracruz,Sur-Sureste,participacion,todas,3973448,5964400,66.619,0.799,7666
+30,Veracruz,Sur-Sureste,participacion,discapacidad,244992,535328,45.765,2.817,688
+30,Veracruz,Sur-Sureste,participacion,hablantes,314427,512938,61.299,3.343,467
+31,Yucatán,Sur-Sureste,participacion,todas,1083584,1716800,63.116,0.963,5526
+31,Yucatán,Sur-Sureste,participacion,discapacidad,53178,155437,34.212,3.147,500
+31,Yucatán,Sur-Sureste,participacion,hablantes,243599,406882,59.87,2.231,1062
+32,Zacatecas,Centro-Occidente,participacion,todas,688369,1198800,57.421,0.965,5774
+32,Zacatecas,Centro-Occidente,participacion,discapacidad,37600,114657,32.794,2.964,552
+32,Zacatecas,Centro-Occidente,participacion,hablantes,1006,3596,27.97,19.219,12
+00,Todo el país,,participacion,todas,55408175,93240000,59.425,0.205,215107
+00,Todo el país,,participacion,discapacidad,2788995,7372770,37.828,0.714,17056
+00,Todo el país,,participacion,hablantes,3080866,5672143,54.316,0.839,10665

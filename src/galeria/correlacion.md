@@ -221,3 +221,76 @@ const ocupados = leerOcupados(await FileAttachment("../data/muestra/gC_ocupados.
   }));
 }
 ```
+
+---
+
+<h2 id="rayos-circulo" class="toc-anchor">Lenguas indígenas: dónde se hablan y cuántos las hablan</h2>
+
+<link rel="stylesheet" href="../formas-atlas-g.css">
+
+```js
+import {rayosCirculo} from "../components/formas/rayos-circulo.js";
+// Hablantes de 68 agrupaciones lingüísticas por región y en todo el país, y
+// en cuántas localidades se habla cada una (scripts/muestra_atlas_b.mjs).
+const rcLenguas = (await FileAttachment("../data/muestra/atlas_b_lenguas.csv").csv()).map((r) => ({...r, hablantes: +r.hablantes, localidades: +r.localidades}));
+// Escalas FIJAS, medidas sobre todas las regiones y no sobre la vista: la
+// lengua que más se extiende llega a 15,537 localidades y la que más
+// hablantes tiene, a 1,649,570. El largo completo del rayo son 16,000
+// localidades y el círculo más grande, 1.7 millones de hablantes; los dos
+// dominios son los mismos en todas las regiones.
+const RC_LOCALIDADES = 16000, RC_HABLANTES = 1.7e6;
+const RC_ANILLOS = [2000, 4000, 8000, 12000, 16000];
+const RC_ORDEN = {largo: "localidades donde se habla", area: "número de hablantes"};
+const rcCorto = (v) => (v >= 1e6 ? `${numero(v / 1e6, 2)}\nmillones` : v >= 1e4 ? `${entero(v / 1000)}\nmil` : entero(v));
+{
+  const filtros = panel({grupos: [
+    {leyenda: "Qué se muestra y en qué orden", campos: [
+      campo({id: "cuantas", rotulo: "Lenguas", inicial: 30, opciones: [{valor: 15, texto: "Las 15 con más hablantes"}, {valor: 30, texto: "Las 30 con más hablantes"}]}),
+      campo({id: "orden", rotulo: "Ordenadas por", inicial: "largo", opciones: [{valor: "largo", texto: "Localidades"}, {valor: "area", texto: "Hablantes"}]}),
+    ]},
+    {leyenda: "Dónde", campos: [campo({id: "region", rotulo: "Región", inicial: "Todo el país", opciones: ["Todo el país", ...REGIONES]})]},
+  ]});
+  display(analisis({
+    id: "rayos-circulo", numero: 4, titulo: "Lenguas indígenas: dónde se hablan y cuántos las hablan", panel: filtros, metodo: "m-correlacion", verifica: VERIFICA_MUESTRA, alto: reservar([1592, 1171, 1137]),
+    explica: [
+      "Cada rayo es una lengua indígena. Su largo, medido desde el círculo pequeño del centro, es el número de localidades donde se habla: los anillos punteados marcan 2,000, 4,000, 8,000, 12,000 y 16,000 localidades, y la cifra va escrita bajo el nombre. El círculo en la misma dirección, sobre el anillo de afuera, tiene un área proporcional a sus hablantes: un círculo con el doble de área son el doble de hablantes. Las dos escalas son las mismas en todas las regiones, así que en una región con pocas localidades los rayos se ven cortos.",
+      "El ángulo no mide nada. Solo reparte las lenguas alrededor del centro, de mayor a menor según el orden elegido, en el sentido de las manecillas del reloj desde arriba; con 15 lenguas van en medio círculo, de izquierda a derecha. Que dos lenguas queden juntas o separadas no dice nada de ellas. En una pantalla angosta las lenguas se acomodan en filas, con las mismas escalas. El globo de cada lengua dice qué parte de los hablantes de lengua indígena del lugar la habla.",
+    ],
+    dibujar: ({v, ancho}) => {
+      const todas = rcLenguas.filter((r) => r.region === v.region);
+      const total = d3.sum(todas, (r) => r.hablantes);
+      const filas = d3.sort(todas, (r) => -r.hablantes).slice(0, +v.cuantas);
+      const lugar = v.region === "Todo el país" ? "Todo el país" : `Región ${v.region}`;
+      const g = globo({
+        // La cifra es la parte de los hablantes de lengua indígena del lugar
+        // (R131: el porcentaje, no el conteo); las localidades van escritas
+        // bajo el nombre de cada lengua y en la tabla.
+        grupo: (d) => d.lengua, color: () => P.tonoTexto,
+        valor: (d) => (100 * d.hablantes) / total, formato: "pct",
+        personas: (d) => d.hablantes, universo: () => total, unidad: "hablantes de lengua indígena",
+      });
+      return {
+        figura: {
+          titulo: "Localidades donde se habla y hablantes de cada lengua indígena",
+          subtitulo: `${lugar} · las ${filas.length} lenguas con más hablantes · ordenadas por ${RC_ORDEN[v.orden]} · 2020`,
+          sello: MUESTRA,
+          pie: "Datos de muestra de la Plantilla · cada rayo es una lengua: su largo es el número de localidades donde se habla, y el área de su círculo, sus hablantes.",
+          cuerpo: rayosCirculo(filas, {ancho: Math.min(ancho, 980), nombre: (d) => d.lengua, orden: v.orden, textoOrden: RC_ORDEN[v.orden], unidad: "lenguas", uno: "una lengua",
+            largo: {valor: (d) => d.localidades, dominio: RC_LOCALIDADES, anillos: RC_ANILLOS, texto: (x) => `${entero(x)} ${x === 1 ? "localidad" : "localidades"}`, textoAnillo: entero, unidadAnillo: "localidades", nombre: "las localidades donde se habla",
+              leyenda: html`<strong>Largo del rayo</strong>, desde el círculo del centro: localidades donde se habla. Anillos punteados en ${RC_ANILLOS.map(entero).join(", ")} localidades.`},
+            area: {valor: (d) => d.hablantes, dominio: RC_HABLANTES, nombre: "hablantes", texto: rcCorto, referencias: [1e5, 5e5, 1.5e6], textoReferencia: (x) => (x >= 1e6 ? `${numero(x / 1e6, 1)} millones` : `${entero(x / 1000)} mil`),
+              leyenda: html`<strong>Área del círculo</strong>: hablantes, con la cifra dentro cuando cabe.`},
+            globo: g}),
+        },
+        tabla: {filas: d3.sort(filas, (r) => (v.orden === "area" ? -r.hablantes : -r.localidades)), columnas: [
+          {titulo: "Lengua", valor: (d) => d.lengua, texto: true},
+          {titulo: "Familia lingüística", valor: (d) => d.familia, texto: true},
+          {titulo: "Localidades donde se habla", valor: (d) => d.localidades, formato: "conteo"},
+          {titulo: "Hablantes", valor: (d) => d.hablantes, formato: "conteo"},
+          {titulo: "Parte de los hablantes del lugar", valor: (d) => (100 * d.hablantes) / total, formato: "pct"},
+        ]},
+      };
+    },
+  }));
+}
+```

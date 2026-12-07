@@ -13,6 +13,8 @@ toc: true
 <link rel="stylesheet" href="../formas-territorio.css">
 <link rel="stylesheet" href="../formas-gE.css">
 <link rel="stylesheet" href="../formas-gC.css">
+<link rel="stylesheet" href="../formas-atlas-c.css">
+<link rel="stylesheet" href="../formas-atlas-h.css">
 
 ```js
 import * as d3 from "npm:d3";
@@ -834,6 +836,523 @@ const crudoSubgrupos = await FileAttachment("../data/muestra/subgrupos.csv").csv
           {titulo: "Escolaridad promedio (años)", valor: (d) => d.escolaridad, formato: (x) => numero(x, 1)},
           {titulo: "Nivel de escolaridad", valor: (d) => nivel(d.escolaridad, CORTES_ESCOLARIDAD), texto: true},
           {titulo: "Casos en la muestra", valor: (d) => d.casos, formato: "conteo"},
+        ]},
+      };
+    },
+  }));
+}
+```
+
+---
+
+```js
+// Formas adaptadas del Atlante geopolitico dell'acqua (agente C): círculos
+// anidados (págs. 73, 72 y 65), círculo con barra (págs. 76 y 75) y minimapa
+// de ubicación (pág. 39). Datos de muestra de scripts/muestra_atlas_c.mjs.
+import {circulosAnidados} from "../components/formas/circulos-anidados.js";
+import {circuloBarra} from "../components/formas/circulo-barra.js";
+const numeroOVacio = (x) => (x === "" || x == null ? null : +x);
+const atlasC = (await FileAttachment("../data/muestra/atlas_c_entidades.csv").csv()).map((r) => ({
+  cve: r.cve_ent, entidad: r.entidad, region: r.region, anio: +r.anio, poblacion: +r.poblacion,
+  discapacidad: numeroOVacio(r.discapacidad), discapacidad_ee: numeroOVacio(r.discapacidad_ee), discapacidad_casos: numeroOVacio(r.discapacidad_casos),
+  hli: numeroOVacio(r.hli), hli_ee: numeroOVacio(r.hli_ee), hli_casos: numeroOVacio(r.hli_casos),
+  nacidos: +r.nacidos, llegan: +r.llegan, salen: +r.salen,
+}));
+const aniosAtlasC = conDato(atlasC, "anio").sort((a, b) => b - a);
+const signoConteo = (v) => `${v > 0 ? "+" : v < 0 ? "−" : ""}${entero(Math.abs(v))}`;
+```
+
+<h2 id="circulos-anidados" class="toc-anchor">Cada entidad en dos círculos: una parte de su población o el saldo entre dos totales</h2>
+
+```js
+{
+  // Escalas FIJAS, medidas sobre toda la muestra (los dos años): la entidad
+  // más poblada tiene 15,208,900 habitantes y la que más personas nacidas
+  // tiene, 12,422,060 (16,000,000 es el círculo mayor); lo más que llega o
+  // sale de una entidad en cinco años son 491,610 personas (500,000).
+  const TOPE_POBLACION_C = 16000000, ANCLAS_POBLACION_C = [16000000, 4000000, 1000000];
+  const TOPE_MOVIMIENTO_C = 500000, ANCLAS_MOVIMIENTO_C = [500000, 125000, 25000];
+  const GRUPOS_C = {
+    discapacidad: {texto: "Con discapacidad", parte: "personas con discapacidad"},
+    hli: {texto: "Hablantes de lengua indígena", parte: "hablantes de lengua indígena"},
+  };
+  // Rojo y azul con el significado de esta sección: la entidad que pierde
+  // población (más nacidas que residentes, más salidas que llegadas) va en
+  // rojo; la que gana, en azul.
+  const MEDIDAS_C = {
+    nacidos: {
+      texto: "Nacidas en la entidad y residentes", a: (d) => d.nacidos, b: (d) => d.poblacion,
+      nombreA: "personas nacidas en la entidad", nombreB: "residentes", tope: TOPE_POBLACION_C, anclas: ANCLAS_POBLACION_C,
+      sig: significado({rojo: "Pierde: más nacidas que residentes", azul: "Gana: más residentes que nacidas", gris: "Igual", desfavorable: "baja"}),
+    },
+    movimiento: {
+      texto: "Llegaron y se fueron en cinco años", a: (d) => d.salen, b: (d) => d.llegan,
+      nombreA: "personas que se fueron", nombreB: "personas que llegaron", tope: TOPE_MOVIMIENTO_C, anclas: ANCLAS_MOVIMIENTO_C,
+      sig: significado({rojo: "Pierde: se fueron más de las que llegaron", azul: "Gana: llegaron más de las que se fueron", gris: "Igual", desfavorable: "baja"}),
+    },
+  };
+  const filtros = panel({grupos: [
+    {leyenda: "Qué se compara", campos: [
+      campo({id: "modo", rotulo: "Qué se compara", inicial: "parte", opciones: [{valor: "parte", texto: "Una parte de la población"}, {valor: "saldo", texto: "Dos totales frente a frente"}]}),
+      campo({id: "grupo", rotulo: "Grupo", inicial: "discapacidad", opciones: Object.entries(GRUPOS_C).map(([valor, g]) => ({valor, texto: g.texto})), oculto: (v) => v.modo !== "parte"}),
+      campo({id: "medida", rotulo: "Totales", inicial: "nacidos", opciones: Object.entries(MEDIDAS_C).map(([valor, m]) => ({valor, texto: m.texto})), oculto: (v) => v.modo !== "saldo"}),
+    ]},
+    {leyenda: "Cuándo", campos: [campo({id: "anio", rotulo: "Año", inicial: 2020, opciones: aniosAtlasC})]},
+    {leyenda: "Dónde", campos: [campo({id: "region", rotulo: "Acercar a la región", inicial: "todas", opciones: opcionesRegion})]},
+  ]});
+  display(analisis({
+    id: "circulos-anidados", numero: 15, titulo: "Cada entidad en dos círculos: una parte de su población o el saldo entre dos totales", panel: filtros, metodo: "m-mapas", verifica: VERIFICA_MUESTRA, alto: reservar([690, 830, 930]),
+    explica: [
+      "Con «Una parte de la población», cada entidad lleva dos círculos. El de afuera, en gris, es toda su población de 5 años y más; el de adentro, en color, es la parte que pertenece al grupo elegido. Las áreas son proporcionales a las personas: un círculo con el doble de área tiene el doble de personas, y la escala no cambia con el año ni al acercar el mapa. Las cinco entidades más pobladas llevan escrito qué porcentaje de su población es del grupo.",
+      "Con «Dos totales frente a frente», los dos círculos son dos cuentas del mismo lugar: las personas nacidas en la entidad (vivan donde vivan) y quienes viven en ella, o las personas que llegaron y las que se fueron en cinco años. El menor va en gris, encima del mayor, y el anillo que sobresale es la diferencia: azul si la entidad gana población, rojo si pierde. Las cinco diferencias más grandes llevan la cifra escrita; un anillo muy delgado quiere decir que los dos totales son casi iguales.",
+      "El tamaño de un círculo dice cuántas personas hay, no qué tan alto es el porcentaje: para comparar porcentajes entre entidades sirven mejor el globo y la tabla. Al elegir una región, el mapa se acerca a ella y un mapa pequeño en una esquina muestra dónde queda en el país.",
+    ],
+    dibujar: ({v, ancho}) => {
+      const filas = atlasC.filter((r) => r.anio === v.anio);
+      const valores = new Map(filas.map((r) => [r.cve, r]));
+      const dentro = clavesDe(v.region);
+      const visibles = filas.filter((r) => !dentro || dentro.includes(r.cve));
+      const lugar = v.region === "todas" ? "Todo el país" : `Región ${v.region}`;
+      if (v.modo === "saldo") {
+        const m = MEDIDAS_C[v.medida];
+        const s = (d) => sentido(m.a(d), m.b(d), {umbral: 0.5});
+        const g = globo({
+          marca: (d) => d.entidad ?? nombreEntidad(d.cve), grupo: (d) => (d._sinDato ? null : m.sig.etiqueta(s(d))), color: (d) => (d._sinDato ? null : m.sig.color(s(d))),
+          valor: (d) => (d._sinDato ? null : m.b(d) - m.a(d)), formato: (x) => `${signoConteo(x)} personas`, ee: false,
+        });
+        return {
+          figura: {
+            titulo: `${m.texto}, por entidad`,
+            subtitulo: `Población de 5 años y más · ${m.nombreA} frente a ${m.nombreB} · ${lugar} · ${v.anio}`,
+            sello: MUESTRA,
+            pie: "Datos de muestra de la Plantilla · en cada entidad, el anillo que sobresale del círculo gris es la diferencia entre los dos totales: azul si gana población, rojo si pierde.",
+            cuerpo: circulosAnidados(geo, valores, {
+              ancho, modo: "saldo", a: m.a, b: m.b, nombres: {a: m.nombreA, b: m.nombreB}, colorSigno: m.sig.color, textoSigno: m.sig.etiqueta,
+              tope: m.tope, anclas: m.anclas, encuadre: dentro, textoRegion: `la región ${v.region}`, globo: g,
+            }),
+          },
+          tabla: {filas: d3.sort(visibles, (d) => -(m.b(d) - m.a(d))), columnas: [
+            {titulo: "Entidad", valor: (d) => d.entidad, texto: true},
+            {titulo: m.nombreA[0].toUpperCase() + m.nombreA.slice(1), valor: m.a, formato: "conteo"},
+            {titulo: m.nombreB[0].toUpperCase() + m.nombreB.slice(1), valor: m.b, formato: "conteo"},
+            {titulo: "Diferencia (personas)", valor: (d) => m.b(d) - m.a(d), formato: signoConteo},
+            {titulo: "Diferencia respecto al primer total", valor: (d) => 100 * (m.b(d) - m.a(d)) / m.a(d), formato: "relativo"},
+          ]},
+        };
+      }
+      const gr = GRUPOS_C[v.grupo], k = v.grupo;
+      const parteDe = (d) => d[k];
+      const pctDe = (d) => (d[k] == null ? null : 100 * d[k] / d.poblacion);
+      const g = globo({
+        marca: (d) => d.entidad ?? nombreEntidad(d.cve), grupo: gr.texto, color: () => P.tonoTexto,
+        valor: pctDe, formato: "pct", ee: (d) => d[`${k}_ee`],
+        personas: parteDe, universo: (d) => d.poblacion, unidad: "habitantes",
+        precision: (d) => ({valor: pctDe(d), ee: d[`${k}_ee`], casos: d[`${k}_casos`]}),
+      });
+      return {
+        figura: {
+          titulo: `Población de cada entidad y parte que son ${gr.parte}`,
+          subtitulo: `Población de 5 años y más · ${gr.texto} · ${lugar} · ${v.anio}`,
+          sello: MUESTRA,
+          pie: `Datos de muestra de la Plantilla · el círculo gris es la población de cada entidad y el de color, cuántas son ${gr.parte}; las áreas son proporcionales a las personas.`,
+          cuerpo: circulosAnidados(geo, valores, {
+            ancho, modo: "parte", total: (d) => d.poblacion, parte: parteDe, nombres: {total: "población de la entidad", parte: gr.parte},
+            tope: TOPE_POBLACION_C, anclas: ANCLAS_POBLACION_C, encuadre: dentro, textoRegion: `la región ${v.region}`, globo: g,
+          }),
+        },
+        tabla: {filas: d3.sort(visibles, (d) => -d.poblacion), columnas: [
+          {titulo: "Entidad", valor: (d) => d.entidad, texto: true},
+          {titulo: "Población", valor: (d) => d.poblacion, formato: "conteo"},
+          {titulo: gr.texto, valor: parteDe, formato: "conteo"},
+          {titulo: "Porcentaje", valor: pctDe, formato: "pct"},
+          {titulo: "Margen de error (95 %)", valor: (d) => d[`${k}_ee`], formato: (x) => margen(x)},
+          {titulo: "Casos en la muestra", valor: (d) => d[`${k}_casos`], formato: "conteo"},
+        ]},
+      };
+    },
+  }));
+}
+```
+
+---
+
+<h2 id="circulo-barra" class="toc-anchor">Dónde viven más personas con discapacidad y dónde son una parte mayor de la población</h2>
+
+```js
+{
+  // Escalas FIJAS, medidas sobre toda la muestra (los dos años): la entidad
+  // con más personas con discapacidad tiene 656,904 (700,000 es el círculo
+  // mayor) y el porcentaje más alto es 7.1 % (la barra llega a 8 %).
+  const TOPE_DISCAPACIDAD_C = 700000, ANCLAS_DISCAPACIDAD_C = [700000, 175000, 35000];
+  const DOMINIO_TASA_C = [0, 8];
+  const filtros = panel({grupos: [
+    {leyenda: "Qué se muestra", campos: [campo({id: "n", rotulo: "Entidades con círculo y barra", inicial: 10, opciones: [5, 10, 15].map((x) => ({valor: x, texto: `Las ${x} con más personas`}))})]},
+    {leyenda: "Cuándo", campos: [campo({id: "anio", rotulo: "Año", inicial: 2020, opciones: aniosAtlasC})]},
+    {leyenda: "Dónde", campos: [
+      campo({id: "zona", rotulo: "Región sombreada", inicial: "Centro", opciones: [{valor: "ninguna", texto: "Ninguna"}, ...REGIONES]}),
+      campo({id: "encuadre", rotulo: "Encuadre", inicial: "pais", opciones: [{valor: "pais", texto: "Todo el país"}, {valor: "region", texto: "Acercar a la región sombreada"}], oculto: (v) => v.zona === "ninguna"}),
+    ]},
+  ]});
+  display(analisis({
+    id: "circulo-barra", numero: 16, titulo: "Dónde viven más personas con discapacidad y dónde son una parte mayor de la población", panel: filtros, metodo: "m-mapas", verifica: VERIFICA_MUESTRA, alto: reservar([790, 870, 910]),
+    explica: [
+      "Cada entidad detallada lleva dos símbolos. El círculo gris dice cuántas personas con discapacidad viven en ella: su área es proporcional a las personas. La barra que sale de su centro dice qué porcentaje de la población de la entidad tiene discapacidad: más alta, porcentaje mayor, y la cifra va escrita en la punta cuando cabe. Las dos escalas, a la izquierda de la leyenda, no cambian con el año ni con la región.",
+      "Para que el mapa se lea, solo las entidades con más personas con discapacidad llevan círculo y barra (5, 10 o 15, según el filtro); las demás van como un punto, y todas tienen su cifra en el globo y en la tabla. Una entidad grande puede tener un círculo grande y una barra baja: tiene muchas personas, pero son una parte chica de su población. La región sombreada solo marca dónde queda; al acercar el mapa a ella, un mapa pequeño en una esquina muestra su ubicación en el país.",
+    ],
+    dibujar: ({v, ancho}) => {
+      const filas = atlasC.filter((r) => r.anio === v.anio);
+      const valores = new Map(filas.map((r) => [r.cve, r]));
+      const zona = v.zona === "ninguna" ? null : v.zona;
+      const dentro = zona && v.encuadre === "region" ? clavesDe(zona) : null;
+      const pctDe = (d) => (d.discapacidad == null ? null : 100 * d.discapacidad / d.poblacion);
+      const g = globo({
+        marca: (d) => d.entidad ?? nombreEntidad(d.cve), grupo: "Con discapacidad", color: () => P.tonoTexto,
+        valor: pctDe, formato: "pct", ee: (d) => d.discapacidad_ee,
+        personas: (d) => d.discapacidad, universo: (d) => d.poblacion, unidad: "habitantes",
+        precision: (d) => ({valor: pctDe(d), ee: d.discapacidad_ee, casos: d.discapacidad_casos}),
+      });
+      const cuerpo = circuloBarra(geo, valores, {
+        ancho, magnitud: (d) => d.discapacidad, tasa: pctDe, tope: TOPE_DISCAPACIDAD_C, anclas: ANCLAS_DISCAPACIDAD_C, dominioTasa: DOMINIO_TASA_C, marcasTasa: [0, 2, 4, 6, 8],
+        n: v.n, zona: zona ? (f) => POR_CVE.get(ISO_A_CVE.get(f.properties.id))?.region === zona : null, textoZona: zona ? `Región ${zona}` : "",
+        encuadre: dentro, textoRegion: `la región ${zona}`, nombres: {magnitud: "personas con discapacidad", tasa: "% con discapacidad"}, globo: g,
+      });
+      const detalladas = new Set((cuerpo.puntos ?? []).filter((p) => p.grande).map((p) => p.k));
+      const visibles = filas.filter((r) => !dentro || dentro.includes(r.cve));
+      return {
+        figura: {
+          titulo: "Personas con discapacidad y porcentaje de la población, por entidad",
+          subtitulo: `Población de 5 años y más · ${zona ? `región ${zona} sombreada` : "sin región sombreada"} · ${dentro ? `Región ${zona}` : "Todo el país"} · ${v.anio} · círculo y barra en las ${v.n} con más personas`,
+          sello: MUESTRA,
+          pie: "Datos de muestra de la Plantilla · el área del círculo es el número de personas con discapacidad y la altura de la barra, el porcentaje que son de la población.",
+          cuerpo,
+        },
+        tabla: {filas: d3.sort(visibles, (d) => -(d.discapacidad ?? 0)), columnas: [
+          {titulo: "Entidad", valor: (d) => d.entidad, texto: true},
+          {titulo: "Región", valor: (d) => d.region, texto: true},
+          {titulo: "Personas con discapacidad", valor: (d) => d.discapacidad, formato: "conteo"},
+          {titulo: "Población", valor: (d) => d.poblacion, formato: "conteo"},
+          {titulo: "Porcentaje", valor: pctDe, formato: "pct"},
+          {titulo: "Margen de error (95 %)", valor: (d) => d.discapacidad_ee, formato: (x) => margen(x)},
+          {titulo: "En la figura", valor: (d) => (detalladas.has(d.cve) ? "Círculo y barra" : "Punto"), texto: true},
+        ]},
+      };
+    },
+  }));
+}
+```
+
+---
+
+```js
+// Forma adaptada del Atlante geopolitico dell'acqua (agente H): globo
+// terráqueo (págs. 24, 37 y 38). Puntajes de muestra con la forma de PISA
+// (scripts/muestra_atlas_h.mjs) y geometría de world-atlas 110m (licencia
+// ISC), con `iso3` en cada país y una lista de países sin polígono.
+import {globoTerraqueo} from "../components/formas/globo-terraqueo.js";
+import {leyendaContinua} from "../components/formas/comun.js";
+const mundoH = await FileAttachment("../data/muestra/mundo.json").json();
+const nulo0H = (x) => (x === "" || x == null ? null : +x);
+const pisaH = (await FileAttachment("../data/muestra/atlas_h_pisa.csv").csv()).map((r) => ({
+  iso3: r.iso3, nombre: r.pais, continente: r.continente, ocde: r.ocde === "1", latam: r.latam === "1",
+  p2012: nulo0H(r.puntaje_2012), ee2012: nulo0H(r.ee_2012), p2022: nulo0H(r.puntaje_2022), ee2022: nulo0H(r.ee_2022),
+}));
+// Promedio de la OCDE: media simple de los países miembros con dato en los
+// dos ciclos (panel balanceado), uno por ciclo.
+const miembrosH = pisaH.filter((d) => d.ocde && d.p2012 != null && d.p2022 != null);
+const promedioOcdeH = {2012: d3.mean(miembrosH, (d) => d.p2012), 2022: d3.mean(miembrosH, (d) => d.p2022)};
+const signoPuntosH = (x) => `${x > 0 ? "+" : x < 0 ? "−" : ""}${entero(Math.abs(x))} puntos`;
+```
+
+<h2 id="globo-terraqueo" class="toc-anchor">El mundo en un globo: puntaje PISA en matemáticas</h2>
+
+```js
+{
+  // Dominio FIJO de la rampa, medido sobre toda la muestra (los dos ciclos):
+  // el puntaje más bajo es 335 y el más alto, 572.
+  const DOMINIO_PISA_H = [330, 580];
+  // Error de enlace entre las escalas de 2012 y 2022 (de muestra): se suma al
+  // error de los dos promedios para decidir si un cambio es claro.
+  const ENLACE_H = 2.4;
+  const CENTROS_H = {
+    america: {texto: "América", centro: [-82, 6]},
+    eurafrica: {texto: "Europa y África", centro: [15, 30]},
+    asia: {texto: "Asia y Oceanía", centro: [112, 4]},
+  };
+  const DESTACAR_H = {
+    latam: {texto: "México y América Latina", es: (d) => d.latam},
+    mexico: {texto: "Solo México", es: (d) => d.iso3 === "MEX"},
+    ninguno: {texto: "Ninguno", es: () => false},
+  };
+  const PINTA_H = {puntaje: "Puntaje del ciclo", cambio: "Cambio de 2012 a 2022", contornos: "Arriba del promedio OCDE en 2012 y en 2022"};
+  // Pie de UNA frase por lo que se pinta.
+  const PIE_H = {
+    puntaje: "Datos de muestra con la forma de PISA; mapa de world-atlas 110m (licencia ISC) · cada país se pinta por su puntaje promedio en matemáticas y los muy chicos van como punto.",
+    cambio: "Datos de muestra con la forma de PISA; mapa de world-atlas 110m (licencia ISC) · cada país se pinta por el sentido de su cambio en matemáticas de 2012 a 2022.",
+    contornos: "Datos de muestra con la forma de PISA; mapa de world-atlas 110m (licencia ISC) · cada línea rodea a los países arriba del promedio de la OCDE en un ciclo.",
+  };
+  const SIG_H = significado({rojo: "Bajó el puntaje", azul: "Subió el puntaje", gris: "Sin cambio claro", desfavorable: "baja"});
+  const eeCambioH = (d) => (d.ee2012 == null || d.ee2022 == null ? null : Math.hypot(d.ee2012, d.ee2022, ENLACE_H));
+  const sentidoH = (d) => sentido(d.p2012, d.p2022, {eeA: d.ee2012, eeB: d.ee2022 == null ? null : Math.hypot(d.ee2022, ENLACE_H)});
+  const filtros = panel({grupos: [
+    {leyenda: "Qué se pinta", campos: [campo({id: "pinta", rotulo: "Qué se pinta", inicial: "puntaje", opciones: Object.entries(PINTA_H).map(([valor, texto]) => ({valor, texto}))})]},
+    {leyenda: "Cuándo", campos: [campo({id: "ciclo", rotulo: "Ciclo", inicial: 2022, opciones: [2022, 2012], oculto: (v) => v.pinta !== "puntaje"})]},
+    {leyenda: "Dónde", campos: [
+      campo({id: "centro", rotulo: "Centro del globo", inicial: "america", opciones: Object.entries(CENTROS_H).map(([valor, c]) => ({valor, texto: c.texto}))}),
+      campo({id: "destacar", rotulo: "Destacar", inicial: "latam", opciones: Object.entries(DESTACAR_H).map(([valor, x]) => ({valor, texto: x.texto}))}),
+    ]},
+  ]});
+  display(analisis({
+    id: "globo-terraqueo", numero: 17, titulo: "El mundo en un globo: puntaje PISA en matemáticas", panel: filtros, metodo: "m-mapas", alto: reservar([737, 834, 813]),
+    verifica: {fuentes: [...VERIFICA_MUESTRA.fuentes, {id: "world-atlas", texto: "world-atlas 110m (licencia ISC)"}], pendiente: VERIFICA_MUESTRA.pendiente},
+    explica: [
+      "El globo muestra la Tierra vista desde lejos: solo se ve una cara a la vez, y el filtro «Centro del globo» elige cuál (América, Europa y África, o Asia y Oceanía). Los países de la otra cara no desaparecen: están en la tabla. Cerca del borde del globo los países se ven aplastados, así que su tamaño en el dibujo no dice nada; lo que se lee es el color.",
+      "Con «Puntaje del ciclo», cada país se pinta según el puntaje promedio de sus estudiantes de 15 años en matemáticas: más oscuro, puntaje más alto, con la misma escala en los dos ciclos. Con «Cambio de 2012 a 2022», el azul es un país que subió, el rojo uno que bajó y el gris uno cuyo cambio no supera el margen de error. Con «Arriba del promedio OCDE», la línea punteada rodea a los países que superaban el promedio de los países de la OCDE en 2012 y la línea continua, con relleno, a los que lo superan en 2022: donde las dos líneas no coinciden, un país entró o salió del grupo.",
+      "Los países destacados llevan contorno y su cifra escrita; los demás, si caben, solo su nombre en gris. Singapur, Hong Kong, Macao y Malta son demasiado chicos para el mapa y van como un punto. Un país con trama participó en el estudio pero no tiene dato en ese ciclo, y uno en gris claro no participa. La cifra exacta de cada país está en su globo y en la tabla.",
+    ],
+    dibujar: ({v, ancho}) => {
+      const c = CENTROS_H[v.centro], dest = DESTACAR_H[v.destacar];
+      const valores = new Map(pisaH.map((d) => [d.iso3, d]));
+      const escala = rampaTema(DOMINIO_PISA_H);
+      const anchoLeyenda = Math.min(280, ancho - 70);
+      let opciones, globoH, titulo, detalle;
+      if (v.pinta === "cambio") {
+        const cambio = (d) => (d.p2012 == null || d.p2022 == null ? null : d.p2022 - d.p2012);
+        globoH = globo({grupo: (d) => d.nombre, color: (d) => (cambio(d) == null ? null : SIG_H.color(sentidoH(d))), valor: cambio, formato: signoPuntosH, ee: eeCambioH});
+        opciones = {
+          tieneDato: (d) => cambio(d) != null, color: (d) => SIG_H.color(sentidoH(d)),
+          rotuloDestacado: (d) => `${d.nombre} ${cambio(d) == null ? "· Sin dato" : signoPuntosH(cambio(d)).replace(" puntos", "")}`,
+          leyenda: leyendaItems(SIG_H.leyenda("cuadro")),
+        };
+        titulo = "Cambio del puntaje en matemáticas de 2012 a 2022, por país";
+        detalle = "cambio de 2012 a 2022 en puntos";
+      } else if (v.pinta === "contornos") {
+        const arriba = (d, a) => d[`p${a}`] != null && d[`p${a}`] > promedioOcdeH[a];
+        const tonoArriba = escala.interpolar(0.38);
+        globoH = globo({grupo: (d) => d.nombre, color: (d) => (arriba(d, 2022) ? P.tonoTexto : P.tinta2), valor: (d) => d.p2022, formato: (x) => `${entero(x)} puntos`, ee: (d) => d.ee2022});
+        opciones = {
+          tieneDato: (d) => d.p2022 != null, color: (d) => (arriba(d, 2022) ? tonoArriba : P.contexto),
+          contornos: [
+            {texto: `Arriba del promedio en 2012 (${entero(promedioOcdeH[2012])} puntos)`, incluye: (d) => arriba(d, 2012), color: P.tinta2, punteada: true},
+            {texto: `Arriba del promedio en 2022 (${entero(promedioOcdeH[2022])} puntos), con relleno`, incluye: (d) => arriba(d, 2022), color: P.tonoTexto, punteada: false},
+          ],
+          rotuloDestacado: (d) => `${d.nombre} ${d.p2022 == null ? "· Sin dato" : entero(d.p2022)}`,
+          leyenda: leyendaItems([{color: P.contexto, texto: "En el promedio o abajo en 2022"}]),
+        };
+        titulo = "Países arriba del promedio de la OCDE en matemáticas, 2012 y 2022";
+        detalle = `arriba del promedio OCDE: ${entero(promedioOcdeH[2012])} puntos en 2012 y ${entero(promedioOcdeH[2022])} en 2022`;
+      } else {
+        const k = `p${v.ciclo}`;
+        globoH = globo({grupo: (d) => d.nombre, color: () => P.tonoTexto, valor: (d) => d[k], formato: (x) => `${entero(x)} puntos`, ee: (d) => d[`ee${v.ciclo}`]});
+        opciones = {
+          tieneDato: (d) => d[k] != null, color: (d) => escala(d[k]),
+          rotuloDestacado: (d) => `${d.nombre} ${d[k] == null ? "· Sin dato" : entero(d[k])}`,
+          leyenda: leyendaContinua(escala, {titulo: "Puntaje promedio en matemáticas", formato: entero, marcas: [350, 400, 450, 500, 550], ancho: anchoLeyenda, sinDato: false}),
+        };
+        titulo = `Puntaje promedio en matemáticas por país, ${v.ciclo}`;
+        detalle = `ciclo ${v.ciclo} · promedio OCDE: ${entero(promedioOcdeH[v.ciclo])} puntos`;
+      }
+      const cuerpo = globoTerraqueo(mundoH, valores, {
+        ancho, centro: c.centro, textoCentro: c.texto, destacar: dest.es, nombre: (d) => d.nombre, globo: globoH, ...opciones,
+        etiqueta: `${PINTA_H[v.pinta]}. Destacados: ${dest.texto}.`,
+      });
+      const vista = cuerpo.visibles ?? new Set();
+      return {
+        figura: {
+          titulo,
+          subtitulo: `Estudiantes de 15 años · ${detalle} · globo centrado en ${c.texto} · destacados: ${dest.texto}`,
+          sello: MUESTRA,
+          pie: PIE_H[v.pinta],
+          cuerpo,
+        },
+        tabla: {filas: d3.sort(pisaH, (d) => -(d.p2022 ?? d.p2012 ?? 0)), columnas: [
+          {titulo: "País", valor: (d) => d.nombre, texto: true},
+          {titulo: "Continente", valor: (d) => d.continente, texto: true},
+          {titulo: "Miembro de la OCDE", valor: (d) => (d.ocde ? "Sí" : "No"), texto: true},
+          {titulo: "Puntaje 2012", valor: (d) => d.p2012, formato: "conteo"},
+          {titulo: "Margen de error 2012 (95 %)", valor: (d) => d.ee2012, formato: (x) => margen(x)},
+          {titulo: "Puntaje 2022", valor: (d) => d.p2022, formato: "conteo"},
+          {titulo: "Margen de error 2022 (95 %)", valor: (d) => d.ee2022, formato: (x) => margen(x)},
+          {titulo: "Cambio (puntos)", valor: (d) => (d.p2012 == null || d.p2022 == null ? null : d.p2022 - d.p2012), formato: (x) => (x == null ? "Sin dato" : signoPuntosH(x).replace(" puntos", ""))},
+          {titulo: "Lectura del cambio", valor: (d) => (d.p2012 == null || d.p2022 == null ? null : SIG_H.etiqueta(sentidoH(d))), texto: true},
+          {titulo: "A la vista en el globo", valor: (d) => (vista.has(d.iso3) ? "Sí" : "No"), texto: true},
+        ]},
+      };
+    },
+  }));
+}
+```
+
+---
+
+<link rel="stylesheet" href="../formas-autores-o.css">
+
+```js
+// Formas adaptadas de visualizadores de referencia (agente O): casas en el
+// mosaico (Lázaro Gamio, «The Emoji States of America», y Fernando
+// Baptista, «Streams of Life») y capas translúcidas (Marco Hernández,
+// «Assessing Australia's 'ecological disaster'»). Datos de muestra de
+// scripts/muestra_autores_o.mjs.
+import {casasMosaico} from "../components/formas/casas-mosaico.js";
+import {capasTranslucidas} from "../components/formas/capas-translucidas.js";
+const nuloO = (x) => (x === "" || x == null ? null : +x);
+const viviendasO = (await FileAttachment("../data/muestra/autores_o_viviendas.csv").csv()).map((r) => {
+  const d = {cve: r.cve_ent, entidad: r.entidad, region: r.region, censo: +r.censo, grupo: r.grupo, viviendas: +r.viviendas};
+  for (const k of ["drenaje", "agua", "internet", "piso", "hacinamiento"]) {
+    d[k] = nuloO(r[k]);
+    d[`p_${k}`] = d[k] == null ? null : (100 * d[k]) / d.viviendas;
+  }
+  return d;
+});
+const lenguasO = (await FileAttachment("../data/muestra/autores_o_lenguas.csv").csv()).map((r) => ({lengua: r.lengua, familia: r.familia, cve: r.cve_ent, hablantes: +r.hablantes}));
+const poblacionO = new Map((await FileAttachment("../data/muestra/autores_o_poblacion.csv").csv()).map((r) => [r.cve_ent, {cve: r.cve_ent, entidad: r.entidad, region: r.region, poblacion: +r.poblacion}]));
+```
+
+<h2 id="casas-mosaico" class="toc-anchor">Los servicios de la vivienda en una casa por entidad</h2>
+
+```js
+{
+  // Cada rasgo de la casa es un porcentaje de viviendas con escala FIJA de
+  // 0 a 100 %. El hacinamiento va en el fondo con rangos fijos, medidos
+  // sobre los tres censos y los dos grupos: va de 6 % a 50 %.
+  const CORTES_HACINAMIENTO_O = [10, 20, 30];
+  const RASGOS_O = {
+    techo: {clave: "drenaje", texto: "Drenaje", corto: "Drenaje"},
+    ventanas: {clave: "internet", texto: "Internet", corto: "Internet"},
+    puerta: {clave: "agua", texto: "Agua entubada", corto: "Agua entubada"},
+    piso: {clave: "piso", texto: "Piso de tierra", corto: "Piso de tierra"},
+    fondo: {clave: "hacinamiento", texto: "Hacinamiento", corto: "Hacinamiento"},
+  };
+  for (const r of Object.values(RASGOS_O)) r.valor = (d) => d[`p_${r.clave}`];
+  const GRUPOS_O = {todas: "Todas las viviendas", hablantes: "Viviendas con hablantes de lengua indígena"};
+  const VISTAS_O = {mosaico: "Todas las entidades en el mapa", censos: "Una entidad, censo por censo"};
+  const CENSOS_O = conDato(viviendasO, "censo").sort((a, b) => b - a);
+  const filtros = panel({grupos: [
+    {leyenda: "Qué se muestra", campos: [campo({id: "vista", rotulo: "Vista", inicial: "mosaico", opciones: Object.entries(VISTAS_O).map(([valor, texto]) => ({valor, texto}))})]},
+    {leyenda: "Cuándo", campos: [campo({id: "censo", rotulo: "Censo", inicial: 2020, opciones: CENSOS_O, oculto: (v) => v.vista !== "mosaico"})]},
+    {leyenda: "Dónde", campos: [campo({id: "entidad", rotulo: "Entidad", inicial: "20", opciones: ENTIDADES.map((e) => ({valor: e.cve, texto: e.nombre})), oculto: (v) => v.vista !== "censos"})]},
+    {leyenda: "Entre quiénes", campos: [campo({id: "grupo", rotulo: "Viviendas", inicial: "todas", opciones: Object.entries(GRUPOS_O).map(([valor, texto]) => ({valor, texto}))})]},
+  ]});
+  display(analisis({
+    id: "casas-mosaico", numero: 18, titulo: "Los servicios de la vivienda en una casa por entidad", panel: filtros, metodo: "m-mapas", verifica: VERIFICA_MUESTRA, alto: reservar([1960, 1270, 1320]),
+    explica: [
+      "Cada casa es una entidad, puesta en el lugar que ocupa en el mapa del país. Cada parte de la casa es un porcentaje de las viviendas: el techo, las que tienen drenaje; las ventanas, las que tienen internet, y la puerta, las que tienen agua entubada. Cada parte se llena desde abajo en esa proporción: vacía es 0 % y llena es 100 %, con la misma escala en todas las casas. En el techo cuenta el área pintada, no su altura. El piso se llena de izquierda a derecha con las viviendas que tienen piso de tierra, así que ahí lo pintado es la carencia.",
+      "El fondo de cada casilla dice qué parte de las viviendas tiene hacinamiento (más de dos personas y media por cuarto), en cuatro rangos fijos: más oscuro, más hacinamiento. Un borde punteado es una parte sin dato: el censo de 2000 no preguntó por internet. La forma de la casa y su lugar en el mosaico no miden nada; la cifra exacta de cada parte está en su globo y en la tabla.",
+      "Con «Una entidad, censo por censo», la misma casa se dibuja para los censos de 2000, 2010 y 2020, de izquierda a derecha, con sus cifras escritas debajo, para ver qué parte cambió más. «Viviendas con hablantes de lengua indígena» son las viviendas donde vive al menos una persona que habla una lengua indígena.",
+    ],
+    dibujar: ({v, ancho}) => {
+      const grupo = v.grupo, universo = grupo === "hablantes" ? "viviendas con hablantes" : "viviendas";
+      const porCenso = v.vista === "censos";
+      const marca = porCenso ? (d) => String(d.censo) : (d) => d.entidad;
+      const globos = Object.fromEntries(Object.entries(RASGOS_O).map(([r, x]) => [r, globo({
+        marca, grupo: x.texto, color: () => (r === "piso" || r === "fondo" ? P.tinta2 : P.tonoTexto),
+        valor: x.valor, formato: "pct", personas: (d) => d[x.clave], universo: (d) => d.viviendas, unidad: universo,
+      })]));
+      const columnas = [
+        {titulo: "Viviendas", valor: (d) => d.viviendas, formato: "conteo"},
+        ...Object.values(RASGOS_O).map((x) => ({titulo: `${x.texto} (%)`, valor: x.valor, formato: "pct"})),
+      ];
+      if (porCenso) {
+        const e = POR_CVE.get(v.entidad);
+        const filas = viviendasO.filter((r) => r.cve === v.entidad && r.grupo === grupo).sort((a, b) => a.censo - b.censo);
+        return {
+          figura: {
+            titulo: `Los servicios de la vivienda en ${e.nombre}, censo por censo`,
+            subtitulo: `${GRUPOS_O[grupo]} · ${e.nombre} · censos de ${filas.map((r) => r.censo).join(", ")} · ${VISTAS_O.censos.toLowerCase()}`,
+            sello: MUESTRA,
+            pie: "Datos de muestra de la Plantilla · la misma casa en cada censo: cada parte se llena con el porcentaje de viviendas que tiene drenaje, internet o agua entubada, o piso de tierra.",
+            cuerpo: casasMosaico(null, {ancho, rasgos: RASGOS_O, cortes: CORTES_HACINAMIENTO_O, globos, etapas: filas.map((r) => ({etiqueta: String(r.censo), dato: r}))}),
+          },
+          tabla: {filas, columnas: [{titulo: "Censo", valor: (d) => String(d.censo), texto: true}, ...columnas]},
+        };
+      }
+      const filas = viviendasO.filter((r) => r.censo === v.censo && r.grupo === grupo);
+      const valores = new Map(filas.map((r) => [r.cve, r]));
+      return {
+        figura: {
+          titulo: `Los servicios de la vivienda por entidad, ${v.censo}`,
+          subtitulo: `${GRUPOS_O[grupo]} · censo de ${v.censo} · ${VISTAS_O.mosaico.toLowerCase()}`,
+          sello: MUESTRA,
+          pie: "Datos de muestra de la Plantilla · cada casa es una entidad: techo, ventanas y puerta se llenan con el porcentaje de viviendas con drenaje, internet y agua entubada.",
+          notas: [v.censo === 2000 ? "El censo de 2000 no preguntó por internet: las ventanas van punteadas, sin dato." : null],
+          cuerpo: casasMosaico(valores, {ancho, rasgos: RASGOS_O, cortes: CORTES_HACINAMIENTO_O, globos}),
+        },
+        tabla: {filas: d3.sort(filas, (d) => -(d.p_drenaje ?? 0)), columnas: [
+          {titulo: "Entidad", valor: (d) => d.entidad, texto: true},
+          {titulo: "Región", valor: (d) => d.region, texto: true},
+          ...columnas,
+        ]},
+      };
+    },
+  }));
+}
+```
+
+---
+
+<h2 id="capas-translucidas" class="toc-anchor">Dónde se enciman los territorios de las lenguas indígenas</h2>
+
+```js
+{
+  // Opacidad FIJA de cada capa, la misma con todos los filtros: con 0.12,
+  // una capa ya se distingue del fondo y 17 capas encimadas (el máximo con
+  // el umbral de 5 %) siguen separándose de 12.
+  const ALFA_O = 0.12;
+  const UMBRALES_O = {5: "al menos 5 % de sus hablantes", 1: "al menos 1 % de sus hablantes"};
+  // Lo que se pinta encima: entidades donde más del 20 % de la población de
+  // 3 años y más habla alguna lengua indígena (todas las lenguas, sin filtro).
+  const ENCIMA_O = {ninguna: "Ninguna", veinte: "Entidades con más de 20 % de hablantes"};
+  const nacionalO = d3.rollup(lenguasO, (l) => d3.sum(l, (d) => d.hablantes), (d) => d.lengua);
+  const familiaO = new Map(lenguasO.map((d) => [d.lengua, d.familia]));
+  const totalEntidadO = d3.rollup(lenguasO, (l) => d3.sum(l, (d) => d.hablantes), (d) => d.cve);
+  const pctIndigenaO = (cve) => (100 * (totalEntidadO.get(cve) ?? 0)) / poblacionO.get(cve).poblacion;
+  const veinteO = new Set([...poblacionO.keys()].filter((k) => pctIndigenaO(k) > 20));
+  const FAMILIAS_O = d3.sort(d3.rollups(lenguasO, (l) => d3.sum(l, (d) => d.hablantes), (d) => d.familia), (d) => -d[1]).map((d) => d[0]);
+  const filtros = panel({grupos: [
+    {leyenda: "Qué se pinta", campos: [campo({id: "umbral", rotulo: "Cada lengua ocupa las entidades con", inicial: 5, opciones: Object.entries(UMBRALES_O).map(([valor, texto]) => ({valor: +valor, texto})).sort((a, b) => b.valor - a.valor)})]},
+    {leyenda: "Qué lenguas", campos: [campo({id: "familia", rotulo: "Familia lingüística", inicial: "todas", opciones: [{valor: "todas", texto: "Todas las familias"}, ...FAMILIAS_O]})]},
+    {leyenda: "Mapa", campos: [campo({id: "encima", rotulo: "Contorno encima", inicial: "veinte", opciones: Object.entries(ENCIMA_O).map(([valor, texto]) => ({valor, texto}))})]},
+  ]});
+  display(analisis({
+    id: "capas-translucidas", numero: 19, titulo: "Dónde se enciman los territorios de las lenguas indígenas", panel: filtros, metodo: "m-mapas", verifica: VERIFICA_MUESTRA, alto: reservar([1390, 1320, 1320]),
+    explica: [
+      "Cada lengua se dibuja como una capa translúcida que cubre su territorio: las entidades donde vive al menos el 5 % (o el 1 %) de todos sus hablantes del país. Todas las capas tienen la misma transparencia, así que donde se enciman muchas el mapa se ve más oscuro. La leyenda apila de verdad 1, 5, 10 y más capas para leer cuántas hay en cada tono, y el número escrito en cada entidad es cuántas lenguas la cubren.",
+      "El tono no mide cuántas personas hablan una lengua ni qué tan grande es la entidad: cuenta cuántos territorios coinciden ahí. Una lengua con pocos hablantes pesa lo mismo que una con más de un millón. Con el 1 %, las capas llegan también a las entidades a donde migraron sus hablantes; con el 5 %, se quedan cerca de donde la lengua es de origen. Al pasar el puntero o enfocar una entidad, se marcan los contornos completos de sus lenguas, el globo dice cuántas son y el renglón bajo el mapa dice cuáles.",
+      "La línea punteada gruesa rodea, si se elige, a las entidades donde más del 20 % de la población de 3 años y más habla alguna lengua indígena, con todas las lenguas y sin importar la familia elegida.",
+    ],
+    dibujar: ({v, ancho}) => {
+      const lenguas = [...nacionalO.keys()].filter((l) => v.familia === "todas" || familiaO.get(l) === v.familia);
+      const capas = lenguas.map((l) => ({
+        id: l, nombre: l,
+        claves: lenguasO.filter((d) => d.lengua === l && (100 * d.hablantes) / nacionalO.get(l) >= v.umbral).map((d) => d.cve),
+      })).filter((c) => c.claves.length);
+      const enCapa = new Set(capas.flatMap((c) => c.claves.map((k) => `${c.nombre}|${k}`)));
+      const hablantesDe = (cve) => d3.sum(lenguasO, (d) => (d.cve === cve && enCapa.has(`${d.lengua}|${cve}`) ? d.hablantes : 0));
+      const unidades = new Map([...poblacionO].map(([k, p]) => [k, {...p, hablantes: hablantesDe(k)}]));
+      const encima = v.encima === "veinte" ? veinteO : null;
+      const g = globo({
+        marca: (d) => d.entidad, grupo: "Lenguas con territorio aquí", color: () => P.tonoTexto,
+        valor: (d) => d._n, formato: (n) => (n === 0 ? "Ninguna lengua" : n === 1 ? "1 lengua" : `${entero(n)} lenguas`), ee: false,
+        personas: (d) => (d._n ? d.hablantes : null), universo: (d) => d.poblacion, unidad: "habitantes",
+      });
+      const cuerpo = capasTranslucidas(geo, capas, {ancho, alfa: ALFA_O, unidades, encima, textoEncima: "Más de 20 % de la población habla una lengua indígena", uno: "lengua", varios: "lenguas", globo: g});
+      const porEntidad = cuerpo.porEntidad ?? new Map();
+      const filas = d3.sort([...unidades.values()], (d) => -(porEntidad.get(d.cve)?.length ?? 0), (d) => d.entidad);
+      const familiaTexto = v.familia === "todas" ? "todas las familias" : `familia ${v.familia}`;
+      return {
+        figura: {
+          titulo: "Territorio de cada lengua indígena, una capa encima de otra",
+          subtitulo: `Hablantes de 3 años y más · ${capas.length} lenguas, ${familiaTexto} · cada lengua en las entidades con ${UMBRALES_O[v.umbral]} · contorno encima: ${ENCIMA_O[v.encima].toLowerCase()}`,
+          sello: MUESTRA,
+          pie: `Datos de muestra de la Plantilla · cada capa translúcida es el territorio de una lengua: las entidades con ${UMBRALES_O[v.umbral]}; más oscuro, más capas encimadas.`,
+          cuerpo,
+        },
+        tabla: {filas, columnas: [
+          {titulo: "Entidad", valor: (d) => d.entidad, texto: true},
+          {titulo: "Lenguas con territorio aquí", valor: (d) => porEntidad.get(d.cve)?.length ?? 0, formato: "conteo"},
+          {titulo: "Cuáles", valor: (d) => (porEntidad.get(d.cve) ?? []).join(", ") || "Ninguna", texto: true},
+          {titulo: "Hablantes de esas lenguas", valor: (d) => d.hablantes, formato: "conteo"},
+          {titulo: "Población de 3 años y más", valor: (d) => d.poblacion, formato: "conteo"},
+          {titulo: "Habla una lengua indígena (%)", valor: (d) => pctIndigenaO(d.cve), formato: "pct"},
         ]},
       };
     },

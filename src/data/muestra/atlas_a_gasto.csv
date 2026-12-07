@@ -1,0 +1,82 @@
+grupo,anio,rubro,total,monto,ee,hogares,casos
+Todos los hogares,2020,"Alimentos, bebidas y tabaco",41200,16901,145,34353807,84717
+Todos los hogares,2020,Vestido y calzado,41200,1566,46,34353807,84717
+Todos los hogares,2020,Vivienda y servicios,41200,4188,75,34353807,84717
+Todos los hogares,2020,Artículos y servicios para la casa,41200,2552,58,34353807,84717
+Todos los hogares,2020,Cuidados de la salud,41200,1942,62,34353807,84717
+Todos los hogares,2020,Transporte y comunicaciones,41200,7305,119,34353807,84717
+Todos los hogares,2020,Educación y esparcimiento,41200,2713,59,34353807,84717
+Todos los hogares,2020,Cuidados personales,41200,3006,67,34353807,84717
+Todos los hogares,2020,Transferencias de gasto,41200,1027,40,34353807,84717
+Todos los hogares,2022,"Alimentos, bebidas y tabaco",44300,15775,154,35815112,83327
+Todos los hogares,2022,Vestido y calzado,44300,1898,53,35815112,83327
+Todos los hogares,2022,Vivienda y servicios,44300,4267,77,35815112,83327
+Todos los hogares,2022,Artículos y servicios para la casa,44300,2781,62,35815112,83327
+Todos los hogares,2022,Cuidados de la salud,44300,1887,56,35815112,83327
+Todos los hogares,2022,Transporte y comunicaciones,44300,9032,126,35815112,83327
+Todos los hogares,2022,Educación y esparcimiento,44300,4151,87,35815112,83327
+Todos los hogares,2022,Cuidados personales,44300,3332,79,35815112,83327
+Todos los hogares,2022,Transferencias de gasto,44300,1177,42,35815112,83327
+Todos los hogares,2024,"Alimentos, bebidas y tabaco",46100,18223,195,35696104,84185
+Todos los hogares,2024,Vestido y calzado,46100,2024,66,35696104,84185
+Todos los hogares,2024,Vivienda y servicios,46100,4127,84,35696104,84185
+Todos los hogares,2024,Artículos y servicios para la casa,46100,2684,70,35696104,84185
+Todos los hogares,2024,Cuidados de la salud,46100,1810,56,35696104,84185
+Todos los hogares,2024,Transporte y comunicaciones,46100,8565,147,35696104,84185
+Todos los hogares,2024,Educación y esparcimiento,46100,4005,80,35696104,84185
+Todos los hogares,2024,Cuidados personales,46100,3478,70,35696104,84185
+Todos los hogares,2024,Transferencias de gasto,46100,1185,41,35696104,84185
+Con personas con discapacidad,2020,"Alimentos, bebidas y tabaco",37900,15844,344,6472681,16355
+Con personas con discapacidad,2020,Vestido y calzado,37900,1303,116,6472681,16355
+Con personas con discapacidad,2020,Vivienda y servicios,37900,4111,163,6472681,16355
+Con personas con discapacidad,2020,Artículos y servicios para la casa,37900,2415,123,6472681,16355
+Con personas con discapacidad,2020,Cuidados de la salud,37900,2644,141,6472681,16355
+Con personas con discapacidad,2020,Transporte y comunicaciones,37900,6086,197,6472681,16355
+Con personas con discapacidad,2020,Educación y esparcimiento,37900,1883,110,6472681,16355
+Con personas con discapacidad,2020,Cuidados personales,37900,2839,148,6472681,16355
+Con personas con discapacidad,2020,Transferencias de gasto,37900,775,71,6472681,16355
+Con personas con discapacidad,2022,"Alimentos, bebidas y tabaco",40600,15740,391,6683511,16926
+Con personas con discapacidad,2022,Vestido y calzado,40600,1556,102,6683511,16926
+Con personas con discapacidad,2022,Vivienda y servicios,40600,4014,187,6683511,16926
+Con personas con discapacidad,2022,Artículos y servicios para la casa,40600,2399,134,6683511,16926
+Con personas con discapacidad,2022,Cuidados de la salud,40600,2788,137,6683511,16926
+Con personas con discapacidad,2022,Transporte y comunicaciones,40600,7461,216,6683511,16926
+Con personas con discapacidad,2022,Educación y esparcimiento,40600,2828,178,6683511,16926
+Con personas con discapacidad,2022,Cuidados personales,40600,3023,162,6683511,16926
+Con personas con discapacidad,2022,Transferencias de gasto,40600,790,77,6683511,16926
+Con personas con discapacidad,2024,"Alimentos, bebidas y tabaco",42500,16860,393,6515196,17790
+Con personas con discapacidad,2024,Vestido y calzado,42500,1748,124,6515196,17790
+Con personas con discapacidad,2024,Vivienda y servicios,42500,4143,180,6515196,17790
+Con personas con discapacidad,2024,Artículos y servicios para la casa,42500,2643,177,6515196,17790
+Con personas con discapacidad,2024,Cuidados de la salud,42500,2643,130,6515196,17790
+Con personas con discapacidad,2024,Transporte y comunicaciones,42500,7500,218,6515196,17790
+Con personas con discapacidad,2024,Educación y esparcimiento,42500,3025,151,6515196,17790
+Con personas con discapacidad,2024,Cuidados personales,42500,3105,160,6515196,17790
+Con personas con discapacidad,2024,Transferencias de gasto,42500,835,108,6515196,17790
+Con hablantes de lengua indígena,2020,"Alimentos, bebidas y tabaco",25300,12462,317,2809853,8068
+Con hablantes de lengua indígena,2020,Vestido y calzado,25300,1020,106,2809853,8068
+Con hablantes de lengua indígena,2020,Vivienda y servicios,25300,2215,133,2809853,8068
+Con hablantes de lengua indígena,2020,Artículos y servicios para la casa,25300,1504,117,2809853,8068
+Con hablantes de lengua indígena,2020,Cuidados de la salud,25300,1044,105,2809853,8068
+Con hablantes de lengua indígena,2020,Transporte y comunicaciones,25300,3618,194,2809853,8068
+Con hablantes de lengua indígena,2020,Educación y esparcimiento,25300,1255,113,2809853,8068
+Con hablantes de lengua indígena,2020,Cuidados personales,25300,1932,131,2809853,8068
+Con hablantes de lengua indígena,2020,Transferencias de gasto,25300,,,2809853,8068
+Con hablantes de lengua indígena,2022,"Alimentos, bebidas y tabaco",27800,12898,336,2856641,8085
+Con hablantes de lengua indígena,2022,Vestido y calzado,27800,1232,126,2856641,8085
+Con hablantes de lengua indígena,2022,Vivienda y servicios,27800,2268,141,2856641,8085
+Con hablantes de lengua indígena,2022,Artículos y servicios para la casa,27800,1563,133,2856641,8085
+Con hablantes de lengua indígena,2022,Cuidados de la salud,27800,995,95,2856641,8085
+Con hablantes de lengua indígena,2022,Transporte y comunicaciones,27800,4478,204,2856641,8085
+Con hablantes de lengua indígena,2022,Educación y esparcimiento,27800,1961,168,2856641,8085
+Con hablantes de lengua indígena,2022,Cuidados personales,27800,2115,137,2856641,8085
+Con hablantes de lengua indígena,2022,Transferencias de gasto,27800,289,58,2856641,8085
+Con hablantes de lengua indígena,2024,"Alimentos, bebidas y tabaco",29600,13645,363,2905188,8186
+Con hablantes de lengua indígena,2024,Vestido y calzado,29600,1340,143,2905188,8186
+Con hablantes de lengua indígena,2024,Vivienda y servicios,29600,2471,169,2905188,8186
+Con hablantes de lengua indígena,2024,Artículos y servicios para la casa,29600,1571,129,2905188,8186
+Con hablantes de lengua indígena,2024,Cuidados de la salud,29600,1069,101,2905188,8186
+Con hablantes de lengua indígena,2024,Transporte y comunicaciones,29600,5042,250,2905188,8186
+Con hablantes de lengua indígena,2024,Educación y esparcimiento,29600,2032,177,2905188,8186
+Con hablantes de lengua indígena,2024,Cuidados personales,29600,2145,148,2905188,8186
+Con hablantes de lengua indígena,2024,Transferencias de gasto,29600,285,54,2905188,8186

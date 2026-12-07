@@ -1,0 +1,56 @@
+/* ==========================================================================
+   Estilos de tres formas adaptadas de visualizadores de referencia que
+   agrega el agente P:
+     - flor de intervalos (src/components/formas/flor-intervalo.js), técnica
+       de Nadieh Bremer, «The Expression Agenda» (Article 19, 2017);
+     - unidades como texto (texto-unidades.js), técnica de Axios Visuals,
+       «Mass killings 2017» (Axios, 2017);
+     - diagrama causal (diagrama-causal.js), técnica de Lázaro Gamio y
+       Peter S. Goodman, «How the Supply Chain Crisis Unfolded» (NYT, 2021).
+
+   Como src/estilo.css, esta hoja no escribe ningún color: usa las variables
+   que genera src/components/paleta.js. Las formas se dibujan completas sin
+   ella; aquí van el acomodo de las leyendas, el realce al pasar o enfocar y
+   la entrada (UNA vez y solo de opacidad; quieta con prefers-reduced-motion).
+
+   Se enlaza desde cada página que usa estas formas con
+     <link rel="stylesheet" href="../formas-autores-p.css">
+   ========================================================================== */
+
+/* ------------------------------------------------- flor de intervalos */
+.fi-leyenda { display: flex; flex-wrap: wrap; align-items: center; gap: 0.6rem 1.6rem; max-width: 100%; margin-bottom: 0.4rem; }
+.fi-leyenda-flor-caja, .fi-leyenda-texto { display: flex; flex-direction: column; gap: 0.35rem; max-width: 100%; }
+.fi-leyenda-texto { gap: 0.7rem; max-width: 17rem; }
+.fi-leyenda-titulo { margin: 0; font: 600 0.84rem var(--sans-serif); color: var(--tinta-2); max-width: none; }
+.fi-leyenda-flor { flex: none; max-width: 100%; height: auto; }
+.fi-claves { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 0.45rem; font: 0.88rem/1.3 var(--sans-serif); color: var(--tinta-2); }
+.fi-claves li { display: grid; grid-template-columns: 1.6rem 1fr; gap: 0.5rem; align-items: center; margin: 0; }
+g.fi-petalo.marca-viva:is(:hover, :focus-visible) .fi-sup { stroke: var(--tinta); stroke-width: 1.6px; }
+
+/* ------------------------------------------------ unidades como texto */
+.tu-leyenda { display: flex; flex-wrap: wrap; align-items: center; gap: 0.4rem 1.6rem; margin-bottom: 0.3rem; font: 0.9rem var(--sans-serif); color: var(--tinta-2); }
+.tu-clave { margin: 0; display: flex; align-items: center; max-width: none; color: var(--tinta); }
+.tu-clave strong { display: inline-flex; align-items: center; gap: 0.3rem; }
+.tu-leyenda svg { overflow: visible; vertical-align: middle; }
+.tu-banda-muestra { display: inline-block; width: 1.4rem; height: 0.85rem; border-radius: 3px; background: var(--tono-suave); }
+g.tu-parte :is(path, circle) { vector-effect: non-scaling-stroke; }
+g.tu-parte.marca-viva > rect { stroke: none !important; }
+g.tu-parte.marca-viva:is(:hover, :focus-visible) :is(path, circle) { stroke: var(--tinta); stroke-width: 1px; }
+
+/* ------------------------------------------------------ diagrama causal */
+.dc-leyenda { margin-bottom: 0.4rem; }
+.dc-leyenda svg { overflow: visible; }
+g.dc-nodo.marca-viva { cursor: default; }
+g.dc-nodo.dc-elegido > rect:first-child { stroke: var(--tinta); stroke-width: 1.6px; }
+.diagrama-causal :is(.dc-arista, .dc-punta) { transition: stroke 0.15s ease, fill 0.15s ease; }
+.diagrama-causal g.dc-nodo :is(rect, text) { transition: fill 0.15s ease; }
+
+/* ---------------------------------------------------------- la entrada */
+@keyframes fp-aparecer { from { opacity: 0; } to { opacity: 1; } }
+.seccion-cuerpo.en-vista:not(.animada) .fi-flor { animation: fp-aparecer 0.4s ease both; animation-delay: calc(0.05s + var(--i, 0) * 18ms); }
+.seccion-cuerpo.en-vista:not(.animada) .tu-palabra { animation: fp-aparecer 0.35s ease both; animation-delay: calc(0.05s + var(--i, 0) * 9ms); }
+.seccion-cuerpo.en-vista:not(.animada) .diagrama-causal { animation: fp-aparecer 0.5s ease both; }
+@media (prefers-reduced-motion: reduce) {
+  .seccion-cuerpo.en-vista:not(.animada) :is(.fi-flor, .tu-palabra, .diagrama-causal) { animation: none; }
+  .diagrama-causal :is(.dc-arista, .dc-punta), .diagrama-causal g.dc-nodo :is(rect, text) { transition: none; }
+}

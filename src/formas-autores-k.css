@@ -1,0 +1,48 @@
+/* ==========================================================================
+   Estilos de la franja de densidad, los violines radiales y la espiral de
+   puntos (src/components/formas/franja-densidad.js, violines-radiales.js y
+   espiral-puntos.js), formas adaptadas de Lázaro Gamio y Lauren Leatherby,
+   Nadieh Bremer y Shirley Wu.
+
+   Como src/estilo.css, esta hoja no escribe ningún color: usa las variables
+   que genera src/components/paleta.js. Las formas se dibujan completas sin
+   ella; aquí solo van el foco de teclado, el realce al pasar el puntero, el
+   acomodo de la leyenda y la entrada, que se ve UNA vez y queda quieta con
+   movimiento reducido.
+
+   Se enlaza desde la página que usa estas formas con
+     <link rel="stylesheet" href="../formas-autores-k.css">
+   ========================================================================== */
+
+.fd-leyenda, .vr-leyenda, .ep-leyenda { display: flex; flex-wrap: wrap; align-items: center; gap: 0.35rem 1.2rem; font: 0.84rem var(--sans-serif); color: var(--tinta-2); }
+.fd-leyenda .leyenda-item, .vr-leyenda .leyenda-item { max-width: 34rem; }
+.vr-leyenda svg, .ep-leyenda svg { overflow: visible; }
+.ep-hitos-lista { margin: 0; font: 0.84rem var(--sans-serif); color: var(--tinta-2); max-width: none; }
+
+/* Franja: el tramo bajo el puntero se contornea (regla general de
+   .marca-viva) y su franja deja ver el resto un poco más tenue. */
+.fd-tramo { cursor: default; }
+.fd-tramo:is(:hover, :focus-visible) { stroke: var(--tinta); stroke-width: 1.6px; }
+
+/* Violines: al pasar por una entidad, las demás se atenúan. */
+.vr-rayo, .vr-fila { transition: opacity 0.15s ease; }
+.vr-svg:has(.vr-rayo:is(:hover, :focus-within)) .vr-rayo:not(:hover, :focus-within),
+.vr-svg:has(.vr-fila:is(:hover, :focus-within)) .vr-fila:not(:hover, :focus-within) { opacity: 0.4; }
+.vr-hoja:is(:hover, :focus-visible), .vr-punto:is(:hover, :focus-visible) { stroke: var(--tinta); stroke-width: 1.6px; stroke-opacity: 1; }
+
+/* Espiral: el punto bajo el puntero o con el foco se contornea encima. */
+.ep-punto:is(:hover, :focus-visible) { stroke: var(--tinta); stroke-width: 2px; stroke-opacity: 1; fill-opacity: 1; }
+
+/* Entrada: UNA vez, al dibujarse la sección por primera vez, con el mismo
+   interruptor de src/estilo.css (`.en-vista` y todavía no `.animada`). */
+@keyframes autores-k-aparecer { from { opacity: 0; } to { opacity: 1; } }
+@keyframes autores-k-crecer { from { transform: scale(0.2); opacity: 0; } to { transform: scale(1); opacity: 1; } }
+.seccion-cuerpo.en-vista:not(.animada) .fd-puntos { animation: autores-k-aparecer 0.9s ease both; }
+.seccion-cuerpo.en-vista:not(.animada) .vr-hoja { animation: autores-k-aparecer 0.8s ease both; }
+.seccion-cuerpo.en-vista:not(.animada) .ep-vivos { transform-origin: 50% 50%; transform-box: fill-box; animation: autores-k-crecer 0.9s ease-out both; }
+@media (prefers-reduced-motion: reduce) {
+  .seccion-cuerpo.en-vista:not(.animada) .fd-puntos,
+  .seccion-cuerpo.en-vista:not(.animada) .vr-hoja,
+  .seccion-cuerpo.en-vista:not(.animada) .ep-vivos { animation: none; }
+  .vr-rayo, .vr-fila { transition: none; }
+}

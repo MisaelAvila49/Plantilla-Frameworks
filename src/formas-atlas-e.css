@@ -1,0 +1,47 @@
+/* ==========================================================================
+   Estilos de los pétalos y las torres (src/components/formas/petalos.js y
+   torres.js), dos técnicas adaptadas del «Atlante geopolitico dell'acqua».
+
+   Como src/estilo.css, esta hoja no escribe ningún color: usa las variables
+   que genera src/components/paleta.js. Las formas se dibujan completas sin
+   ella; aquí solo van el acomodo de la leyenda, el contorno al pasar el
+   puntero o al enfocar, y la entrada, que cambia SOLO la opacidad, una vez.
+
+   Se enlaza desde cada página que usa estas formas con
+     <link rel="stylesheet" href="../formas-atlas-e.css">
+   ========================================================================== */
+
+/* Leyendas: qué mide el largo o el alto y qué color es cada cosa. */
+.pt-leyendas, .to-leyendas { display: flex; flex-wrap: wrap; gap: 0.35rem 1.8rem; align-items: center; max-width: 100%; font: 0.84rem var(--sans-serif); color: var(--tinta-2); }
+.pt-leyendas .leyenda-item svg { overflow: visible; }
+.to-leyendas { flex-direction: column; align-items: flex-start; gap: 0.3rem; }
+.to-claves { display: flex; flex-wrap: wrap; gap: 0.3rem 1.6rem; align-items: center; }
+.pt-forma-contenedor > svg.petalos { display: block; }
+
+/* Contorno al pasar el puntero o al enfocar: en la forma, no en la textura. */
+.pt-petalo.marca-viva:hover > .pt-forma,
+.pt-petalo.marca-viva:focus-visible > .pt-forma { stroke: var(--tinta); stroke-width: 1.8px; }
+.pt-contorno.marca-viva:hover > .pt-forma,
+.pt-contorno.marca-viva:focus-visible > .pt-forma { stroke-width: 3px; }
+.pt-petalo.marca-viva:focus-visible > .pt-forma,
+.to-gota.marca-viva:focus-visible > .to-forma,
+.to-circulo.marca-viva:focus-visible > .to-forma { stroke-width: 2.4px; }
+.to-gota.marca-viva:hover > .to-forma,
+.to-gota.marca-viva:focus-visible > .to-forma,
+.to-circulo.marca-viva:hover > .to-forma,
+.to-circulo.marca-viva:focus-visible > .to-forma { stroke: var(--tinta); stroke-width: 1.6px; }
+.pt-petalo:focus, .to-gota:focus, .to-circulo:focus { outline: none; }
+
+/* Entrada: UNA vez, al dibujarse la sección por primera vez, con el mismo
+   interruptor de src/estilo.css (`.en-vista` y todavía no `.animada`).
+   Solo opacidad: nada de transform ni de posición. */
+@keyframes atlas-e-aparecer { from { opacity: 0; } to { opacity: 1; } }
+.seccion-cuerpo.en-vista:not(.animada) .pt-petalo,
+.seccion-cuerpo.en-vista:not(.animada) .to-gota,
+.seccion-cuerpo.en-vista:not(.animada) .to-circulo { animation: atlas-e-aparecer 0.45s ease both; animation-delay: calc(0.05s + var(--i, 0) * 25ms); }
+
+@media (prefers-reduced-motion: reduce) {
+  .seccion-cuerpo.en-vista:not(.animada) .pt-petalo,
+  .seccion-cuerpo.en-vista:not(.animada) .to-gota,
+  .seccion-cuerpo.en-vista:not(.animada) .to-circulo { animation: none; }
+}

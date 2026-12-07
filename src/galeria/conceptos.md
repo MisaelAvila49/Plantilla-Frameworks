@@ -315,3 +315,115 @@ const panelBase = () => panel({grupos: [
   }));
 }
 ```
+
+---
+
+<link rel="stylesheet" href="../formas-autores-p.css">
+
+```js
+import {diagramaCausal, cadena as cadenaDe} from "../components/formas/diagrama-causal.js";
+// De las carencias a la pobreza multidimensional, según la metodología de
+// medición del CONEVAL: qué se mide en cada persona, cómo se compara con los
+// umbrales y en qué grupo queda. Las capas NO se escriben: el componente las
+// calcula por el camino más largo desde lo que se mide.
+const POBREZA_D = {
+  nodos: [
+    {id: "canasta", texto: "Valor de las canastas alimentaria y no alimentaria", tipo: "antecedente"},
+    {id: "ingreso", texto: "Ingreso corriente por persona", tipo: "medida"},
+    {id: "educacion", texto: "Rezago educativo", tipo: "medida"},
+    {id: "salud", texto: "Sin acceso a los servicios de salud", tipo: "medida"},
+    {id: "seguridad", texto: "Sin acceso a la seguridad social", tipo: "medida"},
+    {id: "vivienda", texto: "Carencia por calidad y espacios de la vivienda", tipo: "medida"},
+    {id: "servicios", texto: "Carencia por servicios básicos en la vivienda", tipo: "medida"},
+    {id: "alimentacion", texto: "Carencia por acceso a la alimentación nutritiva y de calidad", tipo: "medida"},
+    {id: "cohesion", texto: "Cohesión social del municipio o la entidad", tipo: "contexto"},
+    {id: "lineas", texto: "Ingreso frente a las líneas de pobreza", tipo: "paso"},
+    {id: "conteo", texto: "Número de carencias sociales", tipo: "paso"},
+    {id: "bajo-lp", texto: "Ingreso menor a la línea de pobreza por ingresos", tipo: "paso"},
+    {id: "sobre-lp", texto: "Ingreso igual o mayor a la línea de pobreza por ingresos", tipo: "paso"},
+    {id: "bajo-lpe", texto: "Ingreso menor a la línea de pobreza extrema por ingresos", tipo: "paso"},
+    {id: "una", texto: "Una carencia social o más", tipo: "paso"},
+    {id: "ninguna", texto: "Ninguna carencia social", tipo: "paso"},
+    {id: "tres", texto: "Tres carencias sociales o más", tipo: "paso"},
+    {id: "pobreza", texto: "Pobreza", tipo: "resultado"},
+    {id: "vul-carencias", texto: "Vulnerable por carencias sociales", tipo: "resultado"},
+    {id: "vul-ingresos", texto: "Vulnerable por ingresos", tipo: "resultado"},
+    {id: "no-pobre", texto: "No pobre y no vulnerable", tipo: "resultado"},
+    {id: "extrema", texto: "Pobreza extrema", tipo: "resultado"},
+    {id: "moderada", texto: "Pobreza moderada", tipo: "resultado"},
+  ],
+  aristas: [
+    {de: "canasta", a: "lineas"}, {de: "ingreso", a: "lineas"},
+    ...["educacion", "salud", "seguridad", "vivienda", "servicios", "alimentacion"].map((de) => ({de, a: "conteo"})),
+    {de: "lineas", a: "bajo-lp"}, {de: "lineas", a: "sobre-lp"}, {de: "lineas", a: "bajo-lpe"},
+    {de: "conteo", a: "una"}, {de: "conteo", a: "ninguna"}, {de: "conteo", a: "tres"},
+    {de: "bajo-lp", a: "pobreza"}, {de: "una", a: "pobreza"},
+    {de: "sobre-lp", a: "vul-carencias"}, {de: "una", a: "vul-carencias"},
+    {de: "bajo-lp", a: "vul-ingresos"}, {de: "ninguna", a: "vul-ingresos"},
+    {de: "sobre-lp", a: "no-pobre"}, {de: "ninguna", a: "no-pobre"},
+    {de: "pobreza", a: "extrema"}, {de: "bajo-lpe", a: "extrema"}, {de: "tres", a: "extrema"},
+    {de: "pobreza", a: "moderada"},
+    {de: "cohesion", a: "pobreza", tipo: "contexto"},
+  ],
+};
+```
+
+<h2 id="diagrama-causal" class="toc-anchor">De las carencias a la pobreza multidimensional</h2>
+
+```js
+{
+  const TIPOS_D = {
+    antecedente: {texto: "Antecedente", rotulo: "Antecedente", color: () => P.serie, antecedente: true},
+    contexto: {texto: "Contexto del territorio", rotulo: "Contexto", color: () => P.serie, antecedente: true},
+    medida: {texto: "Lo que se mide en cada persona"},
+    paso: {texto: "Comparación o umbral", fondo: () => P.fondo, borde: true},
+    resultado: {texto: "Grupo en el que queda la persona", negrita: true},
+  };
+  const TIPOS_ARISTA_D = {contexto: {texto: "Se lee junto con el resultado, sin clasificar", punteada: true}};
+  const nombreD = new Map(POBREZA_D.nodos.map((n) => [n.id, n.texto]));
+  const opcionesD = [
+    {valor: "ninguna", texto: "Ninguna"},
+    {grupo: "Grupo en el que queda la persona", opciones: POBREZA_D.nodos.filter((n) => n.tipo === "resultado").map((n) => ({valor: n.id, texto: n.texto}))},
+    {grupo: "Lo que se mide", opciones: POBREZA_D.nodos.filter((n) => ["medida", "antecedente", "contexto"].includes(n.tipo)).map((n) => ({valor: n.id, texto: n.texto}))},
+  ];
+  const filtros = panel({grupos: [
+    {leyenda: "Qué se resalta", campos: [campo({id: "cadena", rotulo: "Cadena de", inicial: "ninguna", opciones: opcionesD})]},
+  ]});
+  display(analisis({
+    id: "diagrama-causal", numero: 5, titulo: "De las carencias a la pobreza multidimensional", panel: filtros, metodo: "m-fuentes", verifica: VERIFICA_MUESTRA, alto: reservar([1481, 964, 713]),
+    entrada: "Forma experimental: un diagrama de causas y consecuencias, calculado por capas a partir de la lista de nodos y flechas.",
+    explica: ["El diagrama se lee de izquierda a derecha; en un teléfono, las cajas se apilan en el mismo orden y las flechas bajan por la derecha. A la izquierda está lo que se mide en cada persona: su ingreso y seis carencias sociales. En medio, las comparaciones: el ingreso frente a las dos líneas de pobreza y el número de carencias. A la derecha, el grupo en el que queda la persona. Una flecha dice que la caja de donde sale entra en la caja a la que llega. Por ejemplo, una persona está en pobreza si su ingreso es menor a la línea de pobreza por ingresos y tiene al menos una carencia, y en pobreza extrema si además su ingreso es menor a la línea de pobreza extrema y tiene tres carencias o más.",
+      "Las cajas y flechas en color son antecedentes: el valor de las canastas fija las líneas de pobreza, y la cohesión social se mide en el municipio o la entidad y se lee junto con la pobreza, pero no decide en qué grupo queda nadie (por eso su flecha es punteada). Al pasar el cursor o enfocar una caja se resaltan todas sus causas y todas sus consecuencias; el filtro deja una cadena resaltada.",
+      "El diagrama no tiene cifras: no dice cuántas personas hay en cada caja. El lugar de cada caja lo calcula el componente para que las flechas se crucen lo menos posible; la altura y el orden dentro de una columna no miden nada. La tabla lista cada caja con lo que entra en ella y lo que sale de ella."],
+    dibujar: ({v, ancho}) => {
+      const foco = v.cadena === "ninguna" ? null : v.cadena;
+      const ch = foco ? cadenaDe(POBREZA_D.aristas, foco) : null;
+      const g = globo({
+        marca: (d) => d.texto, grupo: (d) => d._tipo.texto, color: (d) => (d._tipo.antecedente ? d._color : P.tinta2),
+        valor: () => 1, formato: (x, d) => `${d._entradas ? `Viene de ${d._entradas}` : "Punto de partida"} · ${d._salidas ? `lleva a ${d._salidas}` : "punto de llegada"}`,
+      });
+      const filas = POBREZA_D.nodos.map((n) => ({...n,
+        viene: POBREZA_D.aristas.filter((e) => e.a === n.id).map((e) => nombreD.get(e.de)),
+        lleva: POBREZA_D.aristas.filter((e) => e.de === n.id).map((e) => nombreD.get(e.a))}));
+      const dibujo = diagramaCausal(POBREZA_D, {ancho: Math.min(ancho, 1100), tipos: TIPOS_D, tiposArista: TIPOS_ARISTA_D, foco, globo: g});
+      const paso = (n) => (dibujo.capas?.get(n.id) ?? 0) + 1;
+      return {
+        figura: {
+          titulo: "De las carencias a la pobreza multidimensional: qué se mide, cómo se compara y en qué grupo queda cada persona",
+          subtitulo: `Metodología de medición multidimensional de la pobreza del CONEVAL · ${foco ? `resaltada la cadena de «${nombreD.get(foco)}»: ${ch.antes.size} cajas antes y ${ch.despues.size} después` : "sin cadena resaltada"}`,
+          sello: MUESTRA,
+          pie: "Esquema de la Plantilla con la metodología del CONEVAL · cada caja es un concepto y cada flecha dice qué entra en qué; los antecedentes van en color.",
+          cuerpo: dibujo,
+        },
+        tabla: {filas: d3.sort(filas, paso), columnas: [
+          {titulo: "Caja", valor: (d) => d.texto, texto: true},
+          {titulo: "Tipo", valor: (d) => TIPOS_D[d.tipo].texto, texto: true},
+          {titulo: "Paso", valor: paso, formato: "conteo"},
+          {titulo: "Viene de", valor: (d) => d.viene.join("; ") || "Punto de partida", texto: true},
+          {titulo: "Lleva a", valor: (d) => d.lleva.join("; ") || "Punto de llegada", texto: true},
+        ]},
+      };
+    },
+  }));
+}
+```

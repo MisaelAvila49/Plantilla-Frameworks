@@ -11,6 +11,9 @@ toc: true
 
 <link rel="stylesheet" href="../formas-flujo.css">
 <link rel="stylesheet" href="../formas-gC.css">
+<link rel="stylesheet" href="../formas-atlas-b.css">
+<link rel="stylesheet" href="../formas-atlas-i.css">
+<link rel="stylesheet" href="../formas-autores-k.css">
 
 ```js
 import * as d3 from "npm:d3";
@@ -18,7 +21,7 @@ import {analisis} from "../components/seccion.js";
 import {panel, campo, campoUmbral, conDato} from "../components/filtros.js";
 import {globo} from "../components/globo.js";
 import {significado, sentido, P} from "../components/paleta.js";
-import {pct, entero, numero, pesos, horas, margen, pctEje} from "../components/formato.js";
+import {pct, entero, numero, pesos, horas, margen, pctEje, pctMarca} from "../components/formato.js";
 import {histograma} from "../components/formas/histograma.js";
 import {caja} from "../components/formas/caja.js";
 import {enjambrePuntos} from "../components/formas/enjambre-puntos.js";
@@ -579,6 +582,505 @@ const unidadSexo = (s) => (s === "Hombres" ? "hombres" : s === "Mujeres" ? "muje
           {titulo: "Parte acumulada de quienes cumplen", valor: (d) => d.parteAcum, formato: "pct"},
           {titulo: "Población", valor: (d) => d.den, formato: "conteo"},
           {titulo: "Casos en la muestra", valor: (d) => d.casos, formato: "conteo"},
+        ]},
+      };
+    },
+  }));
+}
+```
+
+---
+
+<h2 id="escala-nombrada" class="toc-anchor">Las lenguas indígenas por porcentaje de sus hablantes</h2>
+
+```js
+import {escalaNombrada} from "../components/formas/escala-nombrada.js";
+// Hablantes de 68 agrupaciones lingüísticas por región y en todo el país
+// (scripts/muestra_atlas_b.mjs): cuántos hablan también español, cuántos
+// tienen 60 años o más, cuántos de 3 a 14 años, y en cuántas localidades se
+// habla cada lengua.
+const enLenguas = (await FileAttachment("../data/muestra/atlas_b_lenguas.csv").csv()).map((r) => ({
+  ...r, hablantes: +r.hablantes, localidades: +r.localidades, espanol: +r.espanol, mayores: +r.mayores, ninos: +r.ninos,
+}));
+// Con menos de 30 hablantes en el lugar elegido la proporción no se publica.
+const EN_MINIMO = 30;
+// Dominios FIJOS, medidos sobre todas las regiones y no sobre la vista: el
+// bilingüismo más bajo es 63.7 %, la parte de 60 años o más más alta, 70.6 %
+// y la de 3 a 14 años, 30.7 %. El ancho completo corresponde a 16,000
+// localidades (la lengua que más se extiende llega a 15,537).
+const EN_MEDIDAS = {
+  espanol: {texto: "Hablan también español", frase: "también hablan español", dominio: [60, 100]},
+  mayores: {texto: "Tienen 60 años o más", frase: "tienen 60 años o más", dominio: [0, 75]},
+  ninos: {texto: "Tienen de 3 a 14 años", frase: "tienen de 3 a 14 años", dominio: [0, 35]},
+};
+const EN_LOCALIDADES = 16000;
+{
+  const filtros = panel({grupos: [
+    {leyenda: "Qué", campos: [
+      campo({id: "medida", rotulo: "Porcentaje de hablantes que…", inicial: "espanol", opciones: Object.entries(EN_MEDIDAS).map(([valor, m]) => ({valor, texto: m.texto}))}),
+      campo({id: "rotular", rotulo: "Lenguas con nombre", inicial: 10, opciones: [5, 10, 15, 20].map((k) => ({valor: k, texto: `Las ${k} más extendidas`}))}),
+    ]},
+    {leyenda: "Dónde", campos: [campo({id: "region", rotulo: "Región", inicial: "Todo el país", opciones: ["Todo el país", ...REGIONES]})]},
+  ]});
+  display(analisis({
+    id: "escala-nombrada", numero: 11, titulo: "Las lenguas indígenas por porcentaje de sus hablantes", panel: filtros, metodo: "m-distribucion", verifica: VERIFICA_MUESTRA, alto: reservar([823, 692, 844]),
+    explica: [
+      "Cada banda es una lengua indígena. Su altura sobre el eje es el porcentaje de sus hablantes que cumple la condición elegida: más arriba, mayor porcentaje. El eje no empieza en cero cuando todos los valores son altos; las cifras del eje dicen dónde empieza.",
+      "El ancho de la banda es el número de localidades donde se habla la lengua, en escala lineal: una banda del doble de ancho son el doble de localidades. Las lenguas que se hablan en pocas localidades se ven como un punto. La posición de izquierda a derecha no significa nada: solo reparte las bandas para que no se encimen.",
+      "Llevan nombre las lenguas que se hablan en más localidades, con la línea que las une a su banda. Las demás tienen su globo al pasar el puntero. Las lenguas con menos de 30 hablantes en el lugar elegido van en el renglón «Sin dato», abajo del eje, y no en cero.",
+    ],
+    dibujar: ({v, ancho}) => {
+      const m = EN_MEDIDAS[v.medida];
+      const filas = enLenguas.filter((r) => r.region === v.region).map((r) => ({...r, num: r[v.medida], pct: r.hablantes >= EN_MINIMO ? 100 * r[v.medida] / r.hablantes : null}));
+      const conDato = filas.filter((r) => r.pct != null).length;
+      const g = globo({
+        marca: (d) => d.lengua, grupo: m.texto, color: () => P.tonoTexto,
+        valor: (d) => d.pct, formato: "pct",
+        personas: (d) => d.num, universo: (d) => d.hablantes, unidad: "hablantes",
+      });
+      return {
+        figura: {
+          titulo: `Porcentaje de hablantes que ${m.frase}, por lengua indígena`,
+          subtitulo: `${m.texto} · ${v.region === "Todo el país" ? "todo el país" : `región ${v.region}`} · ${conDato} lenguas con dato · llevan nombre las ${Math.min(v.rotular, conDato)} que se hablan en más localidades · 2020`,
+          sello: MUESTRA,
+          pie: "Datos de muestra de la Plantilla · cada banda es una lengua: su altura es el porcentaje de sus hablantes y su ancho, el número de localidades donde se habla.",
+          cuerpo: escalaNombrada(filas, {ancho, nombre: (d) => d.lengua, valor: (d) => d.pct, magnitud: (d) => d.localidades, dominio: m.dominio, dominioMagnitud: EN_LOCALIDADES,
+            rotular: v.rotular, textoMagnitud: (k) => `${entero(k)} ${k === 1 ? "localidad" : "localidades"}`, nombreMagnitud: "localidades donde se habla",
+            marcasMagnitud: [1000, 5000, 15000], motivoSinDato: "menos de 30 hablantes", unidad: "lenguas", globo: g}),
+        },
+        tabla: {filas: [...filas].sort((a, b) => (b.pct ?? -1) - (a.pct ?? -1)), columnas: [
+          {titulo: "Lengua", valor: (d) => d.lengua, texto: true},
+          {titulo: "Familia lingüística", valor: (d) => d.familia, texto: true},
+          {titulo: "Porcentaje", valor: (d) => d.pct, formato: "pct"},
+          {titulo: `Hablantes que ${m.frase}`, valor: (d) => d.num, formato: "conteo"},
+          {titulo: "Hablantes", valor: (d) => d.hablantes, formato: "conteo"},
+          {titulo: "Localidades donde se habla", valor: (d) => d.localidades, formato: "conteo"},
+        ]},
+      };
+    },
+  }));
+}
+```
+
+---
+
+<h2 id="rosa-radial" class="toc-anchor">Las 32 entidades alrededor de un círculo</h2>
+
+```js
+import {rosaRadial} from "../components/formas/rosa-radial.js";
+// Población de 5 años y más por entidad, con discapacidad y hablante de
+// lengua indígena, 2010 y 2020 (scripts/muestra_atlas_c.mjs).
+const rrNumero = (x) => (x === "" || x == null ? null : +x);
+const rrEntidades = (await FileAttachment("../data/muestra/atlas_c_entidades.csv").csv()).map((r) => ({
+  cve: r.cve_ent, entidad: r.entidad, region: r.region, anio: +r.anio, poblacion: +r.poblacion,
+  discapacidad: rrNumero(r.discapacidad), discapacidad_ee: rrNumero(r.discapacidad_ee), discapacidad_casos: rrNumero(r.discapacidad_casos),
+  hli: rrNumero(r.hli), hli_ee: rrNumero(r.hli_ee), hli_casos: rrNumero(r.hli_casos),
+}));
+const RR_CORTO = new Map(ENTIDADES.map((e) => [e.cve, e.corto]));
+// Escalas FIJAS por indicador y vista, medidas sobre los dos años: la entidad
+// con más discapacidad llega a 7.1 % (escala hasta 8 %) y la de más hablantes
+// a 33.1 % (hasta 40 %). En el reparto por región, la región con más personas
+// con discapacidad tiene 31.3 % del total (hasta 40 %) y la de más hablantes,
+// 65.9 % (hasta 80 %).
+const RR_INDICADORES = {
+  discapacidad: {texto: "Con discapacidad", frase: "tiene discapacidad", quienes: "personas con discapacidad",
+    entidades: {dominio: [0, 8], anillos: [2, 4, 6, 8]}, regiones: {dominio: [0, 40], anillos: [10, 20, 30, 40]}},
+  hli: {texto: "Hablan una lengua indígena", frase: "habla una lengua indígena", quienes: "hablantes de lengua indígena",
+    entidades: {dominio: [0, 40], anillos: [10, 20, 30, 40]}, regiones: {dominio: [0, 80], anillos: [20, 40, 60, 80]}},
+};
+{
+  const filtros = panel({grupos: [
+    {leyenda: "Qué se mide", campos: [
+      campo({id: "indicador", rotulo: "Indicador", inicial: "discapacidad", opciones: Object.entries(RR_INDICADORES).map(([valor, m]) => ({valor, texto: m.texto}))}),
+    ]},
+    {leyenda: "Qué se compara", campos: [
+      campo({id: "vista", rotulo: "Cada pétalo es", inicial: "entidades", opciones: [{valor: "entidades", texto: "Una entidad: su porcentaje"}, {valor: "regiones", texto: "Una región: su parte del total"}]}),
+      campo({id: "referencia", rotulo: "Referencia", inicial: "con", opciones: [{valor: "con", texto: "Con el promedio nacional"}, {valor: "sin", texto: "Sin referencia"}], oculto: (v) => v.vista !== "entidades"}),
+    ]},
+    {leyenda: "Cuándo", campos: [campo({id: "anio", rotulo: "Año", inicial: 2020, opciones: [2020, 2010]})]},
+  ]});
+  display(analisis({
+    id: "rosa-radial", numero: 12, titulo: "Las 32 entidades alrededor de un círculo", panel: filtros, metodo: "m-indicador", verifica: VERIFICA_MUESTRA, alto: reservar([700, 955, 960]),
+    explica: [
+      "Cada pétalo es una entidad. Su largo, contado desde el círculo interior, es el porcentaje de su población de 5 años y más que cumple la condición elegida. La escala es fija: el círculo interior vale 0 % y cada anillo punteado lleva su valor escrito arriba, en el hueco del círculo. Un pétalo del doble de largo, contado desde el círculo interior, es el doble del porcentaje.",
+      "El ángulo no mide nada: solo reparte las entidades alrededor del círculo, de la de mayor porcentaje (a la derecha del hueco) a la de menor, en el sentido de las manecillas del reloj. La cifra y el nombre de cada entidad van en el borde, unidos a la punta de su pétalo con una línea punteada; en pantallas angostas solo los llevan las 10 mayores y las demás tienen su globo.",
+      "El anillo de trazo discontinuo es el promedio nacional: el porcentaje de todo el país junto, que pesa a cada entidad por su población. Una entidad sin dato va al final como un punto gris con su rótulo.",
+      "Con «Una región: su parte del total», cada pétalo es una región y su largo es la parte de las personas del país que vive en ella; las cuatro partes suman 100 %.",
+    ],
+    dibujar: ({v, ancho}) => {
+      const m = RR_INDICADORES[v.indicador];
+      const delAnio = rrEntidades.filter((r) => r.anio === v.anio);
+      const conDato = delAnio.filter((r) => r[v.indicador] != null);
+      const totalNum = d3.sum(conDato, (r) => r[v.indicador]), totalPob = d3.sum(conDato, (r) => r.poblacion);
+      if (v.vista === "regiones") {
+        const escala = m.regiones;
+        const filas = REGIONES.map((region) => {
+          const rs = conDato.filter((r) => r.region === region);
+          const num = d3.sum(rs, (r) => r[v.indicador]);
+          return {region, num, total: totalNum, pct: 100 * num / totalNum, entidades: rs.length};
+        });
+        const g = globo({marca: (d) => d.region, grupo: m.texto, color: () => P.tonoTexto, valor: (d) => d.pct, formato: "pct", ee: false,
+          personas: (d) => d.num, universo: (d) => d.total, unidad: m.quienes});
+        return {
+          figura: {
+            titulo: `Parte de las ${m.quienes} del país que vive en cada región`,
+            subtitulo: `${m.texto} · ${v.anio} · cada pétalo es una región; las cuatro partes suman 100 %`,
+            sello: MUESTRA,
+            pie: "Datos de muestra de la Plantilla · cada pétalo es una región; su largo desde el círculo interior es la parte del total del país que vive en ella.",
+            cuerpo: rosaRadial(filas, {ancho, modo: "composicion", nombre: (d) => d.region, valor: (d) => d.pct, dominio: escala.dominio, anillos: escala.anillos,
+              unidad: "regiones", textoLargo: `la parte de las ${m.quienes} del país`, globo: g}),
+          },
+          tabla: {filas: [...filas].sort((a, b) => b.pct - a.pct), columnas: [
+            {titulo: "Región", valor: (d) => d.region, texto: true},
+            {titulo: "Parte del total", valor: (d) => d.pct, formato: "pct"},
+            {titulo: `${m.texto}`, valor: (d) => d.num, formato: "conteo"},
+            {titulo: "Total del país", valor: (d) => d.total, formato: "conteo"},
+            {titulo: "Entidades con dato", valor: (d) => d.entidades, formato: "conteo"},
+          ]},
+        };
+      }
+      const escala = m.entidades;
+      const nacional = 100 * totalNum / totalPob;
+      const filas = delAnio.map((r) => {
+        const num = r[v.indicador];
+        return {...r, num, pct: num == null ? null : 100 * num / r.poblacion, ee: r[`${v.indicador}_ee`], casos: r[`${v.indicador}_casos`]};
+      });
+      const g = globo({marca: (d) => d.entidad, grupo: m.texto, color: () => P.tonoTexto, valor: (d) => d.pct, formato: "pct", ee: (d) => d.ee,
+        personas: (d) => d.num, universo: (d) => d.poblacion, unidad: "habitantes", precision: (d) => ({valor: d.pct, ee: d.ee, casos: d.casos})});
+      const angosto = ancho < 640, nConDato = conDato.length;
+      return {
+        figura: {
+          titulo: `Porcentaje de la población que ${m.frase}, por entidad`,
+          subtitulo: `Población ${UNIVERSO} · ${m.texto} · ${v.anio} · ${nConDato} entidades con dato, de mayor a menor${v.referencia === "con" ? ` · con el promedio nacional (${pct(nacional)})` : " · sin referencia"}${angosto ? " · con nombre las 10 mayores" : ""}`,
+          sello: MUESTRA,
+          pie: "Datos de muestra de la Plantilla · cada pétalo es una entidad; su largo desde el círculo interior es el porcentaje, sobre una escala fija con anillos rotulados.",
+          cuerpo: rosaRadial(filas, {ancho, nombre: (d) => d.entidad, corto: (d) => RR_CORTO.get(d.cve), valor: (d) => d.pct, dominio: escala.dominio, anillos: escala.anillos,
+            referencia: v.referencia === "con" ? {valor: nacional, texto: "Promedio nacional"} : null, unidad: "entidades",
+            textoLargo: `el porcentaje que ${m.frase}`, globo: g}),
+        },
+        tabla: {filas: [...filas].sort((a, b) => (b.pct ?? -1) - (a.pct ?? -1)), columnas: [
+          {titulo: "Entidad", valor: (d) => d.entidad, texto: true},
+          {titulo: "Región", valor: (d) => d.region, texto: true},
+          {titulo: "Porcentaje", valor: (d) => d.pct, formato: "pct"},
+          {titulo: "Margen (95 %)", valor: (d) => d.ee, formato: (x) => margen(x)},
+          {titulo: m.texto, valor: (d) => d.num, formato: "conteo"},
+          {titulo: `Población ${UNIVERSO}`, valor: (d) => d.poblacion, formato: "conteo"},
+          {titulo: "Casos en la muestra", valor: (d) => d.casos, formato: "conteo"},
+        ]},
+      };
+    },
+  }));
+}
+```
+
+---
+
+<h2 id="cuencos" class="toc-anchor">Qué parte de cada grupo</h2>
+
+```js
+import {cuencos} from "../components/formas/cuencos.js";
+// Población por condición de discapacidad y tipo de dificultad, por sexo y
+// grupo de edad, en todo el país (scripts/muestra_atlas_i.mjs).
+const cuFilas = (await FileAttachment("../data/muestra/atlas_i_dificultad.csv").csv()).map((r) => ({
+  ...r, personas: +r.personas, base: +r.base, ee: r.ee === "" ? null : +r.ee, casos: +r.casos,
+}));
+// Orden fijo de las categorías (el mismo lugar con cualquier filtro) y su pictograma.
+const CU_TIPOS = [
+  {nombre: "Caminar o moverse", icono: "caminar"}, {nombre: "Ver", icono: "ojo"}, {nombre: "Oír", icono: "oido"},
+  {nombre: "Recordar o concentrarse", icono: "memoria"}, {nombre: "Bañarse, vestirse o comer", icono: "cuidado"},
+  {nombre: "Hablar o comunicarse", icono: "habla"}, {nombre: "Condición mental", icono: "mente"},
+];
+const CU_CONDICIONES = [
+  {nombre: "Sin discapacidad ni limitación", icono: "persona"}, {nombre: "Con limitación", icono: "baston"},
+  {nombre: "Con discapacidad", icono: "silla"}, {nombre: "Sin dato", icono: "interrogacion"},
+];
+const CU_MEDIDAS = {
+  disc: {texto: "Dificultades de quienes tienen discapacidad", condicion: "Con discapacidad", quienes: "personas con discapacidad"},
+  lim: {texto: "Dificultades de quienes tienen limitación", condicion: "Con limitación", quienes: "personas con limitación"},
+  cond: {texto: "Toda la población, por condición", partes: true},
+};
+// Escala FIJA de los cuencos de dificultades: el porcentaje más alto en
+// cualquier sexo y edad es 65.0 % (caminar, 60 años o más); el cuenco mayor
+// posible vale 70 %. En el reparto por condición, el mayor posible es 100 %.
+const CU_MAXIMO = 70;
+const CU_EDADES = ["Todas las edades", "0 a 14 años", "15 a 29 años", "30 a 59 años", "60 años o más"];
+{
+  const filtros = panel({grupos: [
+    {leyenda: "Qué se mide", campos: [
+      campo({id: "medida", rotulo: "Medida", inicial: "disc", opciones: Object.entries(CU_MEDIDAS).map(([valor, m]) => ({valor, texto: m.texto}))}),
+    ]},
+    {leyenda: "Entre quiénes", campos: [
+      campo({id: "sexo", rotulo: "Sexo", inicial: "Total", opciones: OPCIONES_SEXO}),
+      campo({id: "edad", rotulo: "Grupo de edad", inicial: "Todas las edades", opciones: CU_EDADES}),
+    ]},
+  ]});
+  display(analisis({
+    id: "cuencos", numero: 13, titulo: "Qué parte de cada grupo", panel: filtros, metodo: "m-indicador", verifica: VERIFICA_MUESTRA, alto: reservar([911, 405, 387]),
+    explica: [
+      "Cada cuenco es una categoría. Su área es el porcentaje: un cuenco del doble de área es el doble del porcentaje, así que el radio crece con la raíz de la cifra. La escala es la misma con cualquier filtro y la cifra escrita debajo de cada cuenco es el valor exacto. Los arcos finos dentro del cuenco y el dibujo de arriba solo ayudan a reconocerlo: no miden nada.",
+      "En las dos medidas de dificultades, cada cuenco es el porcentaje de las personas con esa condición que tiene ese tipo de dificultad. Una persona puede tener varias dificultades a la vez, así que los porcentajes se traslapan y no suman 100. La condición mental solo se capta entre las personas con discapacidad: entre las personas con limitación su cuenco va punteado y en gris, como «Sin dato».",
+      "En «Toda la población, por condición», cada cuenco es una parte de la población y las cuatro partes suman 100; van de la mayor a la menor, una junto a otra.",
+    ],
+    dibujar: ({v, ancho}) => {
+      const m = CU_MEDIDAS[v.medida];
+      const delGrupo = cuFilas.filter((r) => r.sexo === v.sexo && r.edad === v.edad);
+      const entre = `${v.sexo === "Total" ? "mujeres y hombres" : quienes(v.sexo)} · ${v.edad === "Todas las edades" ? "todas las edades" : v.edad}`;
+      if (m.partes) {
+        const filas = CU_CONDICIONES.map((c) => {
+          const r = delGrupo.find((x) => x.condicion === c.nombre && x.tipo === "");
+          return {...c, num: r?.personas ?? null, base: r?.base ?? null, pct: r ? 100 * r.personas / r.base : null, ee: r?.ee ?? null, casos: r?.casos ?? null};
+        });
+        const g = globo({grupo: (d) => d.nombre, color: () => P.tonoTexto, valor: (d) => d.pct, formato: "pct", ee: (d) => d.ee,
+          personas: (d) => d.num, universo: (d) => d.base, unidad: "habitantes", precision: (d) => ({valor: d.pct, ee: d.ee, casos: d.casos})});
+        return {
+          figura: {
+            titulo: "Cómo se reparte la población por condición de discapacidad",
+            subtitulo: `${m.texto} · ${entre} · 2020 · las cuatro partes suman 100 %`,
+            sello: MUESTRA,
+            pie: "Datos de muestra de la Plantilla · cada cuenco es una parte de la población; su área es el porcentaje y la cifra escrita debajo, el valor exacto.",
+            cuerpo: cuencos(filas, {ancho, modo: "partes", nombre: (d) => d.nombre, valor: (d) => d.pct, icono: (d) => d.icono,
+              textoTamano: "la parte de la población", unidad: "condiciones", globo: g}),
+          },
+          tabla: {filas: [...filas].sort((a, b) => (b.pct ?? -1) - (a.pct ?? -1)), columnas: [
+            {titulo: "Condición", valor: (d) => d.nombre, texto: true},
+            {titulo: "Porcentaje", valor: (d) => d.pct, formato: "pct"},
+            {titulo: "Margen (95 %)", valor: (d) => d.ee, formato: (x) => margen(x)},
+            {titulo: "Personas", valor: (d) => d.num, formato: "conteo"},
+            {titulo: "Población del grupo", valor: (d) => d.base, formato: "conteo"},
+            {titulo: "Casos en la muestra", valor: (d) => d.casos, formato: "conteo"},
+          ]},
+        };
+      }
+      const total = delGrupo.find((r) => r.condicion === m.condicion && r.tipo === "");
+      const filas = CU_TIPOS.map((t) => {
+        const r = delGrupo.find((x) => x.condicion === m.condicion && x.tipo === t.nombre);
+        return {...t, num: r?.personas ?? null, base: total?.personas ?? null, pct: r ? 100 * r.personas / r.base : null, ee: r?.ee ?? null, casos: r?.casos ?? null};
+      });
+      const g = globo({grupo: (d) => d.nombre, color: () => P.tonoTexto, valor: (d) => d.pct, formato: "pct", ee: (d) => d.ee,
+        personas: (d) => d.num, universo: (d) => d.base, unidad: m.quienes, precision: (d) => ({valor: d.pct, ee: d.ee, casos: d.casos})});
+      return {
+        figura: {
+          titulo: `Porcentaje de las ${m.quienes} que tiene cada tipo de dificultad`,
+          subtitulo: `${m.texto} · ${entre} · 2020 · se traslapan: una persona puede tener varias`,
+          sello: MUESTRA,
+          pie: "Datos de muestra de la Plantilla · cada cuenco es un tipo de dificultad; su área es el porcentaje y la cifra escrita debajo, el valor exacto.",
+          cuerpo: cuencos(filas, {ancho, nombre: (d) => d.nombre, valor: (d) => d.pct, icono: (d) => d.icono, maximo: CU_MAXIMO,
+            textoTamano: `el porcentaje de las ${m.quienes}`, unidad: "tipos de dificultad", globo: g}),
+        },
+        tabla: {filas, columnas: [
+          {titulo: "Tipo de dificultad", valor: (d) => d.nombre, texto: true},
+          {titulo: "Porcentaje", valor: (d) => d.pct, formato: "pct"},
+          {titulo: "Margen (95 %)", valor: (d) => d.ee, formato: (x) => margen(x)},
+          {titulo: "Personas con esa dificultad", valor: (d) => d.num, formato: "conteo"},
+          {titulo: m.quienes[0].toUpperCase() + m.quienes.slice(1), valor: (d) => d.base, formato: "conteo"},
+          {titulo: "Casos en la muestra", valor: (d) => d.casos, formato: "conteo"},
+        ]},
+      };
+    },
+  }));
+}
+```
+
+---
+
+<h2 id="franja-densidad" class="toc-anchor">A qué edades se concentra cada grupo</h2>
+
+```js
+import {franjaDensidad} from "../components/formas/franja-densidad.js";
+// Personas por edad cumplida y sexo: hablantes de diez lenguas, la población
+// de 3 años y más, y la de 5 años y más con y sin discapacidad
+// (scripts/muestra_autores_k.mjs).
+const fdEdades = (await FileAttachment("../data/muestra/autores_k_edades.csv").csv()).map((r) => ({grupo: r.grupo, clase: r.clase, sexo: r.sexo, x: +r.edad, personas: +r.personas}));
+const FD_LENGUAS = [...new Set(fdEdades.filter((r) => r.clase === "lengua").map((r) => r.grupo))];
+const FD_COMPARAR = {
+  lengua: {texto: "Hablantes de una lengua y toda la población"},
+  tres: {texto: "Tres lenguas: náhuatl, maya y tseltal"},
+  discapacidad: {texto: "Personas con y sin discapacidad"},
+};
+// Suma por edad del grupo, en el sexo elegido.
+const fdFilas = (grupo, sexo) => d3.rollups(fdEdades.filter((r) => r.grupo === grupo && (sexo === "Total" || r.sexo === sexo)), (rs) => d3.sum(rs, (r) => r.personas), (r) => r.x)
+  .map(([x, personas]) => ({x, personas})).sort((a, b) => a.x - b.x);
+const fdMinuscula = (t) => t.toLowerCase();
+{
+  const filtros = panel({grupos: [
+    {leyenda: "Qué se compara", campos: [
+      campo({id: "comparar", rotulo: "Grupos", inicial: "lengua", opciones: Object.entries(FD_COMPARAR).map(([valor, m]) => ({valor, texto: m.texto}))}),
+      campo({id: "lengua", rotulo: "Lengua", inicial: "Maya", opciones: FD_LENGUAS, oculto: (v) => v.comparar !== "lengua"}),
+    ]},
+    {leyenda: "Entre quiénes", campos: [campo({id: "sexo", rotulo: "Sexo", inicial: "Total", opciones: OPCIONES_SEXO})]},
+  ]});
+  display(analisis({
+    id: "franja-densidad", numero: 14, titulo: "A qué edades se concentra cada grupo", panel: filtros, metodo: "m-distribucion", verifica: VERIFICA_MUESTRA, alto: reservar([731, 512, 486]),
+    explica: [
+      "Cada franja es un grupo de personas y cada punto vale un número fijo de ellas, escrito junto al nombre de la franja. Los puntos se colocan según la edad de las personas que representan, de izquierda a derecha, y al azar dentro de su año de edad y a lo alto de la franja: la altura de un punto no significa nada. Donde la franja se ve más oscura hay más personas de esa edad.",
+      "Las rayas verticales marcan la edad bajo la que queda una cuarta parte del grupo, la mitad y tres cuartas partes, y su rótulo da la cifra. Una raya de la mitad más a la derecha quiere decir un grupo de más edad.",
+      "Cada franja tiene su propia equivalencia para que todas tengan un número parecido de puntos: comparan la forma de la distribución por edad, no cuántas personas hay. El total de cada grupo va escrito junto a su nombre. Al pasar el puntero por un tramo de edad, el globo dice qué parte del grupo cae ahí.",
+    ],
+    dibujar: ({v, ancho}) => {
+      const grupos = v.comparar === "discapacidad"
+        ? [{nombre: "Con discapacidad", filas: fdFilas("Con discapacidad", v.sexo), color: P.serie, unidad: "personas", quienes: "personas con discapacidad"},
+           {nombre: "Sin discapacidad", filas: fdFilas("Sin discapacidad", v.sexo), color: P.comparacion, unidad: "personas", quienes: "personas sin discapacidad"}]
+        : v.comparar === "tres"
+          ? ["Náhuatl", "Maya", "Tseltal"].map((l, k) => ({nombre: `Hablantes de ${fdMinuscula(l)}`, filas: fdFilas(l, v.sexo), color: P.categorias[k], unidad: "hablantes", quienes: `hablantes de ${fdMinuscula(l)}`}))
+          : [{nombre: `Hablantes de ${fdMinuscula(v.lengua)}`, filas: fdFilas(v.lengua, v.sexo), color: P.serie, unidad: "hablantes", quienes: `hablantes de ${fdMinuscula(v.lengua)}`},
+             {nombre: "Toda la población de 3 años y más", filas: fdFilas("Toda la población", v.sexo), color: P.comparacion, unidad: "personas", quienes: "personas"}];
+      const g = globo({marca: (d) => d.tramo, grupo: (d) => d.grupo, color: (d) => d.color, valor: (d) => d.pct, formato: "pct",
+        personas: (d) => d.num, universo: (d) => d.total, unidad: (d) => d.quienes});
+      const dibujo = franjaDensidad(grupos, {ancho, dominio: [0, 100], tramos: [0, 15, 30, 45, 60, 75], unidad: "personas", globo: g});
+      const desde = v.comparar === "discapacidad" ? "5 años y más" : "3 años y más";
+      return {
+        figura: {
+          titulo: "Cómo se reparten por edad las personas de cada grupo",
+          subtitulo: `${FD_COMPARAR[v.comparar].texto}${v.comparar === "lengua" ? ` · ${v.lengua}` : ""} · ${v.sexo === "Total" ? "mujeres y hombres" : quienes(v.sexo)} · población de ${desde} · 2020`,
+          sello: MUESTRA,
+          pie: "Datos de muestra de la Plantilla · cada punto vale un número fijo de personas y cae al azar dentro de su año de edad; las rayas marcan los cuartiles.",
+          cuerpo: dibujo,
+        },
+        tabla: {filas: dibujo.filas ?? [], columnas: [
+          {titulo: "Grupo", valor: (d) => d.grupo, texto: true},
+          {titulo: "Tramo de edad", valor: (d) => d.tramo, texto: true},
+          {titulo: "Parte del grupo", valor: (d) => d.pct, formato: "pct"},
+          {titulo: "Personas en el tramo", valor: (d) => d.num, formato: "conteo"},
+          {titulo: "Total del grupo", valor: (d) => d.total, formato: "conteo"},
+        ]},
+      };
+    },
+  }));
+}
+```
+
+---
+
+<h2 id="violines-radiales" class="toc-anchor">Cómo se reparten los municipios dentro de cada entidad</h2>
+
+```js
+import {violinesRadiales} from "../components/formas/violines-radiales.js";
+// Municipios con su población de 5 años y más, sus hablantes de lengua
+// indígena y sus personas con discapacidad, 2020 (scripts/muestra_autores_k.mjs).
+// Lo usan los violines radiales y la espiral.
+const akMunicipios = (await FileAttachment("../data/muestra/autores_k_municipios.csv").csv()).map((r) => ({
+  cve: r.cve_ent, entidad: r.entidad, region: r.region, cveMun: r.cve_mun, nombre: r.nombre, tipo: r.tipo,
+  poblacion: +r.poblacion, hablantes: +r.hablantes, discapacidad: +r.discapacidad,
+}));
+const AK_ENTIDAD = new Map(ENTIDADES.map((e) => [e.cve, e]));
+// Escalas FIJAS, medidas sobre todos los municipios: el porcentaje de
+// hablantes va de 0 a 98.9 % (escala de 0 a 100) y el de discapacidad, de 2.3
+// a 15.2 % (escala de 0 a 16). El punto mayor posible vale 2.6 millones de
+// personas (el municipio mayor de la muestra tiene 2.58 millones).
+const AK_MEDIDAS = {
+  hablantes: {texto: "Hablan una lengua indígena", frase: "habla una lengua indígena", dominio: [0, 100], anillos: [25, 50, 75, 100], centro: "Hablantes de\nlengua indígena", hitos: [1, 10, 40, 70]},
+  discapacidad: {texto: "Tienen discapacidad", frase: "tiene discapacidad", dominio: [0, 16], anillos: [4, 8, 12, 16], centro: "Personas con\ndiscapacidad", hitos: [4, 6, 8, 10]},
+};
+const AK_TAMANO = 2600000;
+const AK_REFERENCIAS = [1e4, 1e5, 1e6];
+const akTextoTamano = (v) => (v >= 1e6 ? `${numero(v / 1e6, 0)} millón` : `${numero(v / 1e3, 0)} mil`);
+const akConPct = (medida) => akMunicipios.map((r) => ({...r, num: r[medida], pct: r.poblacion > 0 ? 100 * r[medida] / r.poblacion : null}));
+{
+  const filtros = panel({grupos: [
+    {leyenda: "Qué se mide", campos: [
+      campo({id: "medida", rotulo: "Porcentaje de la población que…", inicial: "hablantes", opciones: Object.entries(AK_MEDIDAS).map(([valor, m]) => ({valor, texto: m.texto}))}),
+      campo({id: "orden", rotulo: "Orden de las entidades", inicial: "mediana", opciones: [{valor: "mediana", texto: "De mayor a menor mediana"}, {valor: "region", texto: "Por región"}]}),
+    ]},
+  ]});
+  display(analisis({
+    id: "violines-radiales", numero: 15, titulo: "Cómo se reparten los municipios dentro de cada entidad", panel: filtros, metodo: "m-distribucion", verifica: VERIFICA_MUESTRA, alto: reservar([1206, 1095, 1117]),
+    explica: [
+      "Cada rayo es una entidad y cada punto, uno de sus municipios. La distancia del punto al círculo interior es el porcentaje de la población del municipio que cumple la condición, en una escala fija: el círculo interior vale 0 y cada anillo punteado lleva su valor escrito arriba. El área del punto es la población del municipio.",
+      "La hoja translúcida detrás de los puntos cuenta municipios: es ancha donde se juntan muchos y delgada donde hay pocos. Una hoja corta y gorda es una entidad cuyos municipios se parecen entre sí; una larga y delgada, una entidad con municipios muy distintos. La raya que atraviesa la hoja es la mediana: la mitad de los municipios de la entidad queda abajo y la otra mitad arriba. Su cifra va escrita junto al nombre de la entidad.",
+      "El ángulo no mide nada: solo reparte las entidades, de mayor a menor mediana en el sentido de las manecillas del reloj, o agrupadas por región. En pantallas angostas cada entidad es una fila con la misma escala. Con el teclado, cada entidad es una parada y las flechas recorren sus municipios. La tabla da, por entidad, el mínimo, los cuartiles, la mediana y el máximo; la cifra de cada municipio está en su globo y en la tabla de la sección siguiente.",
+    ],
+    dibujar: ({v, ancho}) => {
+      const m = AK_MEDIDAS[v.medida];
+      const filas = akConPct(v.medida);
+      const g = globo({marca: (d) => d.nombre, grupo: m.texto, color: () => P.tonoTexto, valor: (d) => d.pct, formato: "pct",
+        personas: (d) => d.num, universo: (d) => d.poblacion, unidad: "habitantes"});
+      const gH = globo({marca: (d) => d.nombre, grupo: (d) => `Mediana de sus ${entero(d.n)} municipios`, color: () => P.tonoTexto, valor: (d) => d.mediana, formato: "pct"});
+      const dibujo = violinesRadiales(filas, {ancho, grupo: (d) => d.cve, nombreGrupo: (c) => AK_ENTIDAD.get(c).nombre, corto: (c) => AK_ENTIDAD.get(c).corto,
+        regionDe: (c) => AK_ENTIDAD.get(c).region, regiones: REGIONES, valor: (d) => d.pct, tamano: (d) => d.poblacion, tamanoMax: AK_TAMANO,
+        dominio: m.dominio, anillos: m.anillos, referencias: AK_REFERENCIAS, textoTamano: akTextoTamano, orden: v.orden, centro: m.centro,
+        textoMedida: `porcentaje que ${m.frase}`, globo: g, globoGrupo: gH});
+      // La tabla resume cada entidad con los mismos cortes que dibuja la
+      // hoja; cada municipio, con su cifra, está en su globo y en la tabla
+      // de la espiral, abajo.
+      const resumenes = (dibujo.filas ?? []).map((x) => ({...x, poblacion: d3.sum(x.filas, (d) => d.poblacion), num: d3.sum(x.filas, (d) => d.num)}));
+      return {
+        figura: {
+          titulo: `Porcentaje de la población que ${m.frase} en cada municipio, por entidad`,
+          subtitulo: `Población ${UNIVERSO} · ${m.texto} · ${v.orden === "region" ? "entidades agrupadas por región" : "entidades de mayor a menor mediana"} · ${entero(filas.length)} municipios · 2020`,
+          sello: MUESTRA,
+          pie: "Datos de muestra de la Plantilla · cada punto es un municipio, a una distancia del centro que es su porcentaje; la hoja cuenta los municipios de la entidad y la raya es su mediana.",
+          cuerpo: dibujo,
+        },
+        tabla: {filas: resumenes.sort((a, b) => b.mediana - a.mediana), columnas: [
+          {titulo: "Entidad", valor: (d) => d.nombre, texto: true},
+          {titulo: "Región", valor: (d) => d.region, texto: true},
+          {titulo: "Municipios", valor: (d) => d.n, formato: "conteo"},
+          {titulo: "Mínimo", valor: (d) => d.min, formato: "pct"},
+          {titulo: "Cuartil inferior", valor: (d) => d.q1, formato: "pct"},
+          {titulo: "Mediana", valor: (d) => d.mediana, formato: "pct"},
+          {titulo: "Cuartil superior", valor: (d) => d.q3, formato: "pct"},
+          {titulo: "Máximo", valor: (d) => d.max, formato: "pct"},
+          {titulo: `Población que ${m.frase}`, valor: (d) => d.num, formato: "conteo"},
+          {titulo: `Población ${UNIVERSO}`, valor: (d) => d.poblacion, formato: "conteo"},
+        ]},
+      };
+    },
+  }));
+}
+```
+
+---
+
+<h2 id="espiral-puntos" class="toc-anchor">Todos los municipios en una espiral, de menor a mayor</h2>
+
+```js
+import {espiralPuntos} from "../components/formas/espiral-puntos.js";
+import {categorias} from "../components/paleta.js";
+const EP_COLOR = {
+  tipo: {texto: "Tipo de municipio", nombres: ["Rural", "Semiurbano", "Urbano"], de: (d) => d.tipo},
+  region: {texto: "Región", nombres: ["Sur-Sureste", "Centro", "Centro-Occidente", "Norte"], de: (d) => d.region},
+};
+{
+  const filtros = panel({grupos: [
+    {leyenda: "Qué se mide", campos: [
+      campo({id: "medida", rotulo: "Porcentaje de la población que…", inicial: "hablantes", opciones: Object.entries(AK_MEDIDAS).map(([valor, m]) => ({valor, texto: m.texto}))}),
+      campo({id: "color", rotulo: "Color según", inicial: "tipo", opciones: Object.entries(EP_COLOR).map(([valor, c]) => ({valor, texto: c.texto}))}),
+    ]},
+    {leyenda: "Dónde", campos: [campo({id: "entidad", rotulo: "Entidad que se destaca", inicial: "Todas", opciones: [{valor: "Todas", texto: "Ninguna: todas igual"}, ...ENTIDADES.map((e) => ({valor: e.cve, texto: e.nombre}))]})]},
+  ]});
+  display(analisis({
+    id: "espiral-puntos", numero: 16, titulo: "Todos los municipios en una espiral, de menor a mayor", panel: filtros, metodo: "m-distribucion", verifica: VERIFICA_MUESTRA, alto: reservar([730, 1079, 1059]),
+    explica: [
+      "Cada punto es un municipio. Están ordenados de menor a mayor porcentaje y ensartados en una espiral que empieza en el centro: el municipio con el porcentaje más bajo queda en el centro y el más alto, al final de la vuelta de afuera. Cada punto queda a la misma distancia del anterior a lo largo del hilo, así que la posición dice el lugar en el orden, no el porcentaje: la distancia al centro no es el valor.",
+      "Las rayas salen de la espiral donde empieza cada porcentaje de referencia: el punto con el anillo es el primer municipio que llega a esa cifra, y el rótulo de afuera dice cuántos municipios la alcanzan o la pasan. El inicio y el final llevan escrito su porcentaje.",
+      "El color es el tipo de municipio (según dónde vive la mayoría de su población: en localidades de menos de 2,500 habitantes, de 2,500 a 14,999 o de 15,000 y más) o su región; la región Norte va en gris porque solo hay tres tonos. El área del punto es la población del municipio; los más chicos se dibujan con un tamaño mínimo para que se vean. Al elegir una entidad, sus municipios se destacan con borde y los demás quedan tenues, sin moverse de lugar.",
+    ],
+    dibujar: ({v, ancho}) => {
+      const m = AK_MEDIDAS[v.medida], c = EP_COLOR[v.color];
+      const colorDe = categorias(c.nombres);
+      const filas = akConPct(v.medida);
+      const elegida = v.entidad === "Todas" ? null : AK_ENTIDAD.get(v.entidad);
+      const g = globo({marca: (d) => d.nombre, grupo: (d) => c.de(d), color: (d) => colorDe(c.de(d)), valor: (d) => d.pct, formato: "pct",
+        personas: (d) => d.num, universo: (d) => d.poblacion, unidad: "habitantes"});
+      const dibujo = espiralPuntos(filas, {ancho, valor: (d) => d.pct, tamano: (d) => d.poblacion, tamanoMax: AK_TAMANO,
+        color: (d) => colorDe(c.de(d)), categorias: c.nombres.map((t) => ({texto: t, color: colorDe(t)})),
+        destacado: (d) => (elegida ? d.cve === elegida.cve : null), hitos: m.hitos, textoValor: (x) => pct(x), textoMarca: (x) => pctMarca(x),
+        referencias: AK_REFERENCIAS, textoTamano: akTextoTamano, textoDestacado: elegida ? `Municipios de ${elegida.nombre}` : null, globo: g});
+      return {
+        figura: {
+          titulo: `Los ${entero(filas.length)} municipios, de menor a mayor porcentaje de la población que ${m.frase}`,
+          subtitulo: `Población ${UNIVERSO} · ${m.texto} · color según ${c.texto.toLowerCase()} · ${elegida ? `se destaca ${elegida.nombre}` : "ninguna entidad destacada"} · 2020`,
+          sello: MUESTRA,
+          pie: "Datos de muestra de la Plantilla · cada punto es un municipio, en orden de menor a mayor porcentaje a lo largo de la espiral; su área es la población.",
+          cuerpo: dibujo,
+        },
+        tabla: {filas: [...filas].sort((a, b) => (elegida ? (b.cve === elegida.cve) - (a.cve === elegida.cve) : 0) || b.pct - a.pct), columnas: [
+          {titulo: "Municipio", valor: (d) => d.nombre, texto: true},
+          {titulo: "Entidad", valor: (d) => d.entidad, texto: true},
+          {titulo: c.texto, valor: (d) => c.de(d), texto: true},
+          {titulo: "Porcentaje", valor: (d) => d.pct, formato: "pct"},
+          {titulo: `Población que ${m.frase}`, valor: (d) => d.num, formato: "conteo"},
+          {titulo: `Población ${UNIVERSO}`, valor: (d) => d.poblacion, formato: "conteo"},
         ]},
       };
     },

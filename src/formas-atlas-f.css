@@ -1,0 +1,55 @@
+/* ==========================================================================
+   Estilos de las formas radiales adaptadas del Atlante geopolitico dell'acqua
+   que agrega el agente F: abanico de una serie, abanico de líneas y rueda de
+   figuras (src/components/formas/abanico-serie.js, abanico-lineas.js y
+   rueda-isotipos.js).
+
+   Como src/estilo.css, esta hoja no escribe ningún color: usa las variables
+   que genera src/components/paleta.js. Las formas se dibujan completas sin
+   ella; aquí van la rejilla de pequeños múltiplos, el acomodo de las
+   leyendas, el realce al pasar o enfocar y la entrada (UNA vez y solo de
+   opacidad, sin movimiento continuo; quieta con prefers-reduced-motion).
+
+   Se enlaza desde la página que usa estas formas con
+     <link rel="stylesheet" href="../formas-atlas-f.css">
+   ========================================================================== */
+
+/* ------------------------------------------------------------- leyendas */
+.af-leyendas, .al-leyendas, .ri-leyendas { display: flex; flex-wrap: wrap; align-items: center; gap: 0.5rem 1.8rem; max-width: 100%; margin-bottom: 0.6rem; }
+.af-leyenda-texto, .al-leyenda-texto { display: flex; flex-direction: column; gap: 0.45rem; }
+.af-llave, .al-llave { flex: none; max-width: 100%; height: auto; }
+.af-extra .leyenda-item svg, .al-leyendas .leyenda-item svg { overflow: visible; }
+
+/* ------------------------------------------- rejilla de pequeños múltiplos */
+.af-rejilla, .al-rejilla { display: grid; grid-template-columns: repeat(var(--af-columnas, 4), minmax(0, 1fr)); gap: 0.4rem 0; max-width: 100%; }
+.al-rejilla { grid-template-columns: repeat(var(--al-columnas, 4), minmax(0, 1fr)); gap: 0.9rem 0; }
+.af-celda svg, .al-celda svg { display: block; margin: 0 auto; }
+
+/* --------------------------------------------- realce al pasar o enfocar */
+g.af-petalo.marca-viva { cursor: default; outline: none; }
+g.af-petalo.marca-viva:is(:hover, :focus-visible) > :last-child { stroke: var(--tinta); stroke-width: 1.4px; }
+g.al-abanico.marca-viva { outline: none; }
+g.al-abanico.marca-viva:is(:hover, :focus-visible) .al-cuarto { stroke: var(--tinta); stroke-width: 1.4px; stroke-dasharray: none; }
+g.ri-figura.marca-viva { outline: none; }
+g.ri-figura.marca-viva:is(:hover, :focus-visible) > :last-child { stroke: var(--tinta); stroke-width: 1.6px; }
+
+/* ---------------------------------------------------------- la entrada */
+@keyframes af-aparecer { from { opacity: 0; } to { opacity: 1; } }
+.seccion-cuerpo.en-vista:not(.animada) .af-petalo { animation: af-aparecer 0.35s ease both; animation-delay: calc(0.05s + var(--c, 0) * 12ms + var(--i, 0) * 18ms); }
+.seccion-cuerpo.en-vista:not(.animada) .al-abanico { animation: af-aparecer 0.4s ease both; animation-delay: calc(0.05s + var(--i, 0) * 20ms); }
+.seccion-cuerpo.en-vista:not(.animada) .ri-figura { animation: af-aparecer 0.3s ease both; animation-delay: calc(0.05s + var(--i, 0) * 6ms); }
+@media (prefers-reduced-motion: reduce) {
+  .seccion-cuerpo.en-vista:not(.animada) :is(.af-petalo, .al-abanico, .ri-figura) { animation: none; }
+}
+
+/* ------------------------------------------------------ rueda de figuras */
+.ri-cuerpo { display: flex; flex-wrap: wrap; align-items: center; gap: 1rem 2.4rem; max-width: 100%; }
+.ri-cuerpo > svg { flex: none; }
+.ri-leyenda { display: flex; flex-direction: column; gap: 0.55rem; font: 0.92rem var(--sans-serif); color: var(--tinta-2); min-width: 14rem; }
+.ri-leyenda p { margin: 0; max-width: none; display: grid; grid-template-columns: 1.4rem auto; column-gap: 0.4rem; align-items: center; }
+.ri-leyenda .ri-clave { display: flex; gap: 0.4rem; color: var(--tinta-2); font-size: 0.84rem; }
+.ri-item svg { grid-row: span 3; }
+.ri-cat { color: var(--tinta); }
+.ri-cifra { grid-column: 2; font: 700 1.25rem/1.2 var(--sans-serif); color: var(--tinta); }
+.ri-pct { grid-column: 2; font-size: 0.84rem; color: var(--tinta-2); }
+g.ri-figura :is(path, circle) { vector-effect: non-scaling-stroke; }

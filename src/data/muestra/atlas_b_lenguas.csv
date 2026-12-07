@@ -1,0 +1,334 @@
+region,lengua,familia,origen,hablantes,localidades,espanol,mayores,ninos
+Todo el país,Náhuatl,Yuto-nahua,Centro,1649570,15537,1528767,264819,298310
+Norte,Náhuatl,Yuto-nahua,Centro,29791,822,29195,2284,3277
+Centro-Occidente,Náhuatl,Yuto-nahua,Centro,22291,643,21845,2091,1974
+Centro,Náhuatl,Yuto-nahua,Centro,1567817,13252,1448649,258061,290346
+Sur-Sureste,Náhuatl,Yuto-nahua,Centro,29671,820,29078,2383,2713
+Todo el país,Maya,Maya,Sur-Sureste,773501,3681,742477,164149,140651
+Norte,Maya,Maya,Sur-Sureste,7363,116,7271,744,624
+Centro-Occidente,Maya,Maya,Sur-Sureste,3704,65,3658,401,250
+Centro,Maya,Maya,Sur-Sureste,11174,166,11034,1470,1199
+Sur-Sureste,Maya,Maya,Sur-Sureste,751260,3334,720514,161534,138578
+Todo el país,Tseltal,Maya,Sur-Sureste,588000,4045,390289,35990,162214
+Norte,Tseltal,Maya,Sur-Sureste,19188,340,17461,851,2054
+Centro-Occidente,Tseltal,Maya,Sur-Sureste,7919,160,7206,324,912
+Centro,Tseltal,Maya,Sur-Sureste,29870,495,27182,1289,3757
+Sur-Sureste,Tseltal,Maya,Sur-Sureste,531023,3050,338440,33526,155491
+Todo el país,Tsotsil,Maya,Sur-Sureste,552459,3645,384181,27186,161009
+Norte,Tsotsil,Maya,Sur-Sureste,14023,247,12831,588,1723
+Centro-Occidente,Tsotsil,Maya,Sur-Sureste,7511,146,6873,298,929
+Centro,Tsotsil,Maya,Sur-Sureste,29822,470,27287,948,4543
+Sur-Sureste,Tsotsil,Maya,Sur-Sureste,501103,2782,337190,25352,153814
+Todo el país,Mixteco,Oto-mangue,Sur-Sureste,526578,4335,452599,76309,117324
+Norte,Mixteco,Oto-mangue,Sur-Sureste,14988,326,14426,1288,1688
+Centro-Occidente,Mixteco,Oto-mangue,Sur-Sureste,6874,168,6616,529,614
+Centro,Mixteco,Oto-mangue,Sur-Sureste,24552,496,23631,1708,3004
+Sur-Sureste,Mixteco,Oto-mangue,Sur-Sureste,480164,3345,407926,72784,112018
+Todo el país,Zapoteco,Oto-mangue,Sur-Sureste,488929,3859,447882,100483,81140
+Norte,Zapoteco,Oto-mangue,Sur-Sureste,21059,396,20533,2877,1732
+Centro-Occidente,Zapoteco,Oto-mangue,Sur-Sureste,11927,244,11629,1330,1025
+Centro,Zapoteco,Oto-mangue,Sur-Sureste,37932,654,36984,5125,2726
+Sur-Sureste,Zapoteco,Oto-mangue,Sur-Sureste,418011,2565,378736,91151,75657
+Todo el país,Otomí,Oto-mangue,Centro,298691,3057,282317,61981,49152
+Norte,Otomí,Oto-mangue,Centro,6862,194,6776,868,651
+Centro-Occidente,Otomí,Oto-mangue,Centro,4825,144,4765,485,411
+Centro,Otomí,Oto-mangue,Centro,277082,2453,260978,59224,47114
+Sur-Sureste,Otomí,Oto-mangue,Centro,9922,266,9798,1404,976
+Todo el país,Totonaco,Totonaco-tepehua,Sur-Sureste,257230,1762,226639,44116,44134
+Norte,Totonaco,Totonaco-tepehua,Sur-Sureste,6074,113,5861,671,596
+Centro-Occidente,Totonaco,Totonaco-tepehua,Sur-Sureste,3142,65,3032,338,200
+Centro,Totonaco,Totonaco-tepehua,Sur-Sureste,13361,221,12893,1416,1143
+Sur-Sureste,Totonaco,Totonaco-tepehua,Sur-Sureste,234653,1363,204853,41691,42195
+Todo el país,Ch'ol,Maya,Sur-Sureste,255125,1898,195120,16591,66745
+Norte,Ch'ol,Maya,Sur-Sureste,7656,146,7178,342,1215
+Centro-Occidente,Ch'ol,Maya,Sur-Sureste,3727,79,3494,172,450
+Centro,Ch'ol,Maya,Sur-Sureste,18226,306,17087,821,2862
+Sur-Sureste,Ch'ol,Maya,Sur-Sureste,225516,1367,167361,15256,62218
+Todo el país,Mazateco,Oto-mangue,Sur-Sureste,236999,1375,194286,28564,52932
+Norte,Mazateco,Oto-mangue,Sur-Sureste,7722,113,7336,534,872
+Centro-Occidente,Mazateco,Oto-mangue,Sur-Sureste,4748,75,4511,313,654
+Centro,Mazateco,Oto-mangue,Sur-Sureste,16377,214,15558,1284,2134
+Sur-Sureste,Mazateco,Oto-mangue,Sur-Sureste,208152,973,166881,26433,49272
+Todo el país,Huasteco,Maya,Centro-Occidente,168674,1297,155602,27954,30568
+Norte,Huasteco,Maya,Centro-Occidente,10470,181,10261,1142,885
+Centro-Occidente,Huasteco,Maya,Centro-Occidente,143617,854,131046,25527,28429
+Centro,Huasteco,Maya,Centro-Occidente,10709,184,10495,912,883
+Sur-Sureste,Huasteco,Maya,Centro-Occidente,3878,78,3800,373,371
+Todo el país,Mazahua,Oto-mangue,Centro,153890,908,150377,33188,31022
+Norte,Mazahua,Oto-mangue,Centro,3094,52,3079,436,340
+Centro-Occidente,Mazahua,Oto-mangue,Centro,2267,40,2256,265,269
+Centro,Mazahua,Oto-mangue,Centro,144743,754,141275,31956,29993
+Sur-Sureste,Mazahua,Oto-mangue,Centro,3786,62,3767,531,420
+Todo el país,Tlapaneco,Oto-mangue,Sur-Sureste,147446,807,108570,10628,40050
+Norte,Tlapaneco,Oto-mangue,Sur-Sureste,2960,46,2753,110,481
+Centro-Occidente,Tlapaneco,Oto-mangue,Sur-Sureste,1359,24,1264,51,174
+Centro,Tlapaneco,Oto-mangue,Sur-Sureste,4926,71,4581,212,748
+Sur-Sureste,Tlapaneco,Oto-mangue,Sur-Sureste,138201,666,99972,10255,38647
+Todo el país,Chinanteco,Oto-mangue,Sur-Sureste,144281,897,125015,19627,28212
+Norte,Chinanteco,Oto-mangue,Sur-Sureste,2251,42,2167,188,200
+Centro-Occidente,Chinanteco,Oto-mangue,Sur-Sureste,1255,26,1208,95,105
+Centro,Chinanteco,Oto-mangue,Sur-Sureste,3821,66,3678,273,422
+Sur-Sureste,Chinanteco,Oto-mangue,Sur-Sureste,136954,763,117962,19071,27485
+Todo el país,Purépecha,Tarasca,Centro-Occidente,142909,652,131914,22650,29903
+Norte,Purépecha,Tarasca,Centro-Occidente,10510,105,10300,1129,1254
+Centro-Occidente,Purépecha,Tarasca,Centro-Occidente,121730,430,111158,20623,27408
+Centro,Purépecha,Tarasca,Centro-Occidente,7297,77,7151,599,854
+Sur-Sureste,Purépecha,Tarasca,Centro-Occidente,3372,40,3305,299,387
+Todo el país,Mixe,Mixe-zoque,Sur-Sureste,139684,680,114908,14925,35060
+Norte,Mixe,Mixe-zoque,Sur-Sureste,1247,20,1191,73,151
+Centro-Occidente,Mixe,Mixe-zoque,Sur-Sureste,695,12,664,47,80
+Centro,Mixe,Mixe-zoque,Sur-Sureste,2385,35,2278,156,220
+Sur-Sureste,Mixe,Mixe-zoque,Sur-Sureste,135357,613,110775,14649,34609
+Todo el país,Tarahumara,Yuto-nahua,Norte,91445,4093,66992,9295,22389
+Norte,Tarahumara,Yuto-nahua,Norte,78348,2726,54878,8678,20765
+Centro-Occidente,Tarahumara,Yuto-nahua,Norte,4572,476,4229,228,427
+Centro,Tarahumara,Yuto-nahua,Norte,5462,553,5052,239,832
+Sur-Sureste,Tarahumara,Yuto-nahua,Norte,3063,338,2833,150,365
+Todo el país,Zoque,Mixe-zoque,Sur-Sureste,75254,668,68741,12763,12612
+Norte,Zoque,Mixe-zoque,Sur-Sureste,3553,73,3464,356,294
+Centro-Occidente,Zoque,Mixe-zoque,Sur-Sureste,1738,40,1695,189,158
+Centro,Zoque,Mixe-zoque,Sur-Sureste,6716,125,6548,777,613
+Sur-Sureste,Zoque,Mixe-zoque,Sur-Sureste,63247,430,57034,11441,11547
+Todo el país,Tojolabal,Maya,Sur-Sureste,67361,459,56627,5294,17878
+Norte,Tojolabal,Maya,Sur-Sureste,1213,24,1158,66,145
+Centro-Occidente,Tojolabal,Maya,Sur-Sureste,711,15,679,37,107
+Centro,Tojolabal,Maya,Sur-Sureste,2646,46,2527,151,352
+Sur-Sureste,Tojolabal,Maya,Sur-Sureste,62791,374,52263,5040,17274
+Todo el país,Huichol,Yuto-nahua,Centro-Occidente,60762,993,47444,4464,15954
+Norte,Huichol,Yuto-nahua,Centro-Occidente,4086,146,3831,162,513
+Centro-Occidente,Huichol,Yuto-nahua,Centro-Occidente,50787,629,38092,4089,14697
+Centro,Huichol,Yuto-nahua,Centro-Occidente,4277,152,4010,153,482
+Sur-Sureste,Huichol,Yuto-nahua,Centro-Occidente,1612,66,1511,60,262
+Todo el país,Amuzgo,Oto-mangue,Sur-Sureste,59779,259,42250,5394,16280
+Norte,Amuzgo,Oto-mangue,Sur-Sureste,1113,14,1030,63,146
+Centro-Occidente,Amuzgo,Oto-mangue,Sur-Sureste,512,7,474,32,71
+Centro,Amuzgo,Oto-mangue,Sur-Sureste,1662,20,1537,88,231
+Sur-Sureste,Amuzgo,Oto-mangue,Sur-Sureste,56492,218,39209,5211,15832
+Todo el país,Chatino,Oto-mangue,Sur-Sureste,52479,392,41860,4621,12927
+Norte,Chatino,Oto-mangue,Sur-Sureste,1244,25,1176,65,168
+Centro-Occidente,Chatino,Oto-mangue,Sur-Sureste,581,13,549,34,78
+Centro,Chatino,Oto-mangue,Sur-Sureste,2250,42,2126,129,246
+Sur-Sureste,Chatino,Oto-mangue,Sur-Sureste,48404,312,38009,4393,12435
+Todo el país,Tepehuano del sur,Yuto-nahua,Norte,44385,684,30431,3229,12394
+Norte,Tepehuano del sur,Yuto-nahua,Norte,42864,610,29033,3168,12169
+Centro-Occidente,Tepehuano del sur,Yuto-nahua,Norte,494,24,454,22,54
+Centro,Tepehuano del sur,Yuto-nahua,Norte,682,32,627,25,115
+Sur-Sureste,Tepehuano del sur,Yuto-nahua,Norte,345,18,317,14,56
+Todo el país,Popoluca de la Sierra,Mixe-zoque,Sur-Sureste,41039,215,36026,4503,10449
+Norte,Popoluca de la Sierra,Mixe-zoque,Sur-Sureste,1067,15,1027,65,162
+Centro-Occidente,Popoluca de la Sierra,Mixe-zoque,Sur-Sureste,536,8,516,40,78
+Centro,Popoluca de la Sierra,Mixe-zoque,Sur-Sureste,1765,23,1699,115,229
+Sur-Sureste,Popoluca de la Sierra,Mixe-zoque,Sur-Sureste,37671,169,32784,4283,9980
+Todo el país,Mayo,Yuto-nahua,Norte,38385,528,37683,11259,4774
+Norte,Mayo,Yuto-nahua,Norte,35595,423,34901,10841,4602
+Centro-Occidente,Mayo,Yuto-nahua,Norte,1149,42,1146,155,59
+Centro,Mayo,Yuto-nahua,Norte,1003,37,1000,169,71
+Sur-Sureste,Mayo,Yuto-nahua,Norte,638,26,636,94,42
+Todo el país,Cora,Yuto-nahua,Centro-Occidente,32572,396,26718,2690,8021
+Norte,Cora,Yuto-nahua,Centro-Occidente,1938,54,1841,91,209
+Centro-Occidente,Cora,Yuto-nahua,Centro-Occidente,28153,269,22520,2491,7521
+Centro,Cora,Yuto-nahua,Centro-Occidente,1774,50,1685,73,201
+Sur-Sureste,Cora,Yuto-nahua,Centro-Occidente,707,23,672,35,90
+Todo el país,Triqui,Oto-mangue,Sur-Sureste,32752,157,26727,2875,8384
+Norte,Triqui,Oto-mangue,Sur-Sureste,357,6,341,14,34
+Centro-Occidente,Triqui,Oto-mangue,Sur-Sureste,167,3,159,7,19
+Centro,Triqui,Oto-mangue,Sur-Sureste,581,8,555,30,55
+Sur-Sureste,Triqui,Oto-mangue,Sur-Sureste,31647,140,25672,2824,8276
+Todo el país,Chontal de Tabasco,Maya,Sur-Sureste,30148,131,29775,9620,2256
+Norte,Chontal de Tabasco,Maya,Sur-Sureste,1500,15,1496,290,73
+Centro-Occidente,Chontal de Tabasco,Maya,Sur-Sureste,681,8,679,124,24
+Centro,Chontal de Tabasco,Maya,Sur-Sureste,2648,24,2641,523,109
+Sur-Sureste,Chontal de Tabasco,Maya,Sur-Sureste,25319,84,24959,8683,2050
+Todo el país,Huave,Huave,Sur-Sureste,19731,30,17373,2265,4267
+Norte,Huave,Huave,Sur-Sureste,320,1,310,18,31
+Centro-Occidente,Huave,Huave,Sur-Sureste,193,1,187,11,17
+Centro,Huave,Huave,Sur-Sureste,663,3,643,50,74
+Sur-Sureste,Huave,Huave,Sur-Sureste,18555,25,16233,2186,4145
+Todo el país,Yaqui,Yuto-nahua,Norte,19305,167,18691,2517,3762
+Norte,Yaqui,Yuto-nahua,Norte,17354,124,16754,2376,3588
+Centro-Occidente,Yaqui,Yuto-nahua,Norte,724,16,719,49,70
+Centro,Yaqui,Yuto-nahua,Norte,761,16,755,56,59
+Sur-Sureste,Yaqui,Yuto-nahua,Norte,466,11,463,36,45
+Todo el país,Popoloca,Oto-mangue,Centro,16439,69,15912,4253,2468
+Norte,Popoloca,Oto-mangue,Centro,196,3,194,30,15
+Centro-Occidente,Popoloca,Oto-mangue,Centro,133,2,132,18,12
+Centro,Popoloca,Oto-mangue,Centro,15894,61,15372,4177,2429
+Sur-Sureste,Popoloca,Oto-mangue,Centro,216,3,214,28,12
+Todo el país,Cuicateco,Oto-mangue,Sur-Sureste,13017,116,12416,3548,1513
+Norte,Cuicateco,Oto-mangue,Sur-Sureste,433,10,428,56,24
+Centro-Occidente,Cuicateco,Oto-mangue,Sur-Sureste,194,5,192,29,14
+Centro,Cuicateco,Oto-mangue,Sur-Sureste,758,16,749,130,39
+Sur-Sureste,Cuicateco,Oto-mangue,Sur-Sureste,11632,85,11047,3333,1436
+Todo el país,Pame,Oto-mangue,Centro-Occidente,11816,193,10904,1833,2494
+Norte,Pame,Oto-mangue,Centro-Occidente,405,17,397,32,34
+Centro-Occidente,Pame,Oto-mangue,Centro-Occidente,10850,151,9957,1757,2408
+Centro,Pame,Oto-mangue,Centro-Occidente,423,18,415,33,38
+Sur-Sureste,Pame,Oto-mangue,Centro-Occidente,138,7,135,11,14
+Todo el país,Mam,Maya,Sur-Sureste,11430,138,11016,2649,1669
+Norte,Mam,Maya,Sur-Sureste,143,5,142,18,13
+Centro-Occidente,Mam,Maya,Sur-Sureste,57,2,57,7,5
+Centro,Mam,Maya,Sur-Sureste,251,9,249,36,16
+Sur-Sureste,Mam,Maya,Sur-Sureste,10979,122,10568,2588,1635
+Todo el país,Q'anjob'al,Maya,Sur-Sureste,10851,92,9312,1250,2237
+Norte,Q'anjob'al,Maya,Sur-Sureste,327,7,315,25,34
+Centro-Occidente,Q'anjob'al,Maya,Sur-Sureste,182,4,175,14,22
+Centro,Q'anjob'al,Maya,Sur-Sureste,515,11,496,40,54
+Sur-Sureste,Q'anjob'al,Maya,Sur-Sureste,9827,70,8326,1171,2127
+Todo el país,Tepehuano del norte,Yuto-nahua,Norte,9225,289,8075,799,2332
+Norte,Tepehuano del norte,Yuto-nahua,Norte,7808,188,6711,728,2159
+Centro-Occidente,Tepehuano del norte,Yuto-nahua,Norte,489,35,471,27,57
+Centro,Tepehuano del norte,Yuto-nahua,Norte,591,41,569,28,63
+Sur-Sureste,Tepehuano del norte,Yuto-nahua,Norte,337,25,324,16,53
+Todo el país,Tepehua,Totonaco-tepehua,Centro,8881,41,8227,2013,1609
+Norte,Tepehua,Totonaco-tepehua,Centro,252,3,248,27,25
+Centro-Occidente,Tepehua,Totonaco-tepehua,Centro,200,3,197,21,17
+Centro,Tepehua,Totonaco-tepehua,Centro,8174,32,7531,1934,1550
+Sur-Sureste,Tepehua,Totonaco-tepehua,Centro,255,3,251,31,17
+Todo el país,Chontal de Oaxaca,Chontal de Oaxaca,Sur-Sureste,3507,30,3468,1375,145
+Norte,Chontal de Oaxaca,Chontal de Oaxaca,Sur-Sureste,34,1,34,7,1
+Centro-Occidente,Chontal de Oaxaca,Chontal de Oaxaca,Sur-Sureste,16,1,16,4,0
+Centro,Chontal de Oaxaca,Chontal de Oaxaca,Sur-Sureste,69,2,69,15,1
+Sur-Sureste,Chontal de Oaxaca,Chontal de Oaxaca,Sur-Sureste,3388,26,3349,1349,143
+Todo el país,Chuj,Maya,Sur-Sureste,3025,41,2457,357,731
+Norte,Chuj,Maya,Sur-Sureste,80,3,76,5,9
+Centro-Occidente,Chuj,Maya,Sur-Sureste,33,1,31,2,3
+Centro,Chuj,Maya,Sur-Sureste,144,5,137,10,13
+Sur-Sureste,Chuj,Maya,Sur-Sureste,2768,32,2213,340,706
+Todo el país,Chichimeco jonaz,Oto-mangue,Centro-Occidente,2300,10,2129,310,599
+Norte,Chichimeco jonaz,Oto-mangue,Centro-Occidente,70,1,69,5,8
+Centro-Occidente,Chichimeco jonaz,Oto-mangue,Centro-Occidente,2152,7,1983,298,580
+Centro,Chichimeco jonaz,Oto-mangue,Centro-Occidente,56,1,55,5,8
+Sur-Sureste,Chichimeco jonaz,Oto-mangue,Centro-Occidente,22,1,22,2,3
+Todo el país,Guarijío,Yuto-nahua,Norte,2088,61,1905,222,522
+Norte,Guarijío,Yuto-nahua,Norte,1919,48,1740,211,498
+Centro-Occidente,Guarijío,Yuto-nahua,Norte,55,4,54,4,8
+Centro,Guarijío,Yuto-nahua,Norte,64,5,62,4,10
+Sur-Sureste,Guarijío,Yuto-nahua,Norte,50,4,49,3,6
+Todo el país,Sayulteco,Mixe-zoque,Sur-Sureste,1806,7,1797,821,5
+Norte,Sayulteco,Mixe-zoque,Sur-Sureste,48,1,48,11,0
+Centro-Occidente,Sayulteco,Mixe-zoque,Sur-Sureste,23,1,23,5,0
+Centro,Sayulteco,Mixe-zoque,Sur-Sureste,87,1,87,25,0
+Sur-Sureste,Sayulteco,Mixe-zoque,Sur-Sureste,1648,4,1639,780,5
+Todo el país,Q'eqchí',Maya,Sur-Sureste,1499,25,1147,168,359
+Norte,Q'eqchí',Maya,Sur-Sureste,36,2,34,2,4
+Centro-Occidente,Q'eqchí',Maya,Sur-Sureste,16,1,15,1,2
+Centro,Q'eqchí',Maya,Sur-Sureste,54,2,51,4,8
+Sur-Sureste,Q'eqchí',Maya,Sur-Sureste,1393,20,1047,161,345
+Todo el país,Matlatzinca,Oto-mangue,Centro,1197,6,1197,527,50
+Norte,Matlatzinca,Oto-mangue,Centro,19,1,19,4,0
+Centro-Occidente,Matlatzinca,Oto-mangue,Centro,11,1,11,2,0
+Centro,Matlatzinca,Oto-mangue,Centro,1149,3,1149,517,50
+Sur-Sureste,Matlatzinca,Oto-mangue,Centro,18,1,18,4,0
+Todo el país,Akateko,Maya,Sur-Sureste,1200,19,1079,138,255
+Norte,Akateko,Maya,Sur-Sureste,27,1,26,2,3
+Centro-Occidente,Akateko,Maya,Sur-Sureste,13,1,13,1,2
+Centro,Akateko,Maya,Sur-Sureste,41,2,40,3,5
+Sur-Sureste,Akateko,Maya,Sur-Sureste,1119,15,1000,132,245
+Todo el país,Pima,Yuto-nahua,Norte,802,23,787,224,107
+Norte,Pima,Yuto-nahua,Norte,717,17,702,210,102
+Centro-Occidente,Pima,Yuto-nahua,Norte,26,2,26,4,2
+Centro,Pima,Yuto-nahua,Norte,35,2,35,6,2
+Sur-Sureste,Pima,Yuto-nahua,Norte,24,2,24,4,1
+Todo el país,Chocholteco,Oto-mangue,Sur-Sureste,792,13,792,423,2
+Norte,Chocholteco,Oto-mangue,Sur-Sureste,37,1,37,11,0
+Centro-Occidente,Chocholteco,Oto-mangue,Sur-Sureste,16,1,16,6,0
+Centro,Chocholteco,Oto-mangue,Sur-Sureste,54,2,54,16,0
+Sur-Sureste,Chocholteco,Oto-mangue,Sur-Sureste,685,9,685,390,2
+Todo el país,Tlahuica,Oto-mangue,Centro,704,5,693,238,61
+Norte,Tlahuica,Oto-mangue,Centro,26,1,26,5,1
+Centro-Occidente,Tlahuica,Oto-mangue,Centro,18,1,18,4,1
+Centro,Tlahuica,Oto-mangue,Centro,634,2,623,225,58
+Sur-Sureste,Tlahuica,Oto-mangue,Centro,26,1,26,4,1
+Todo el país,Lacandón,Maya,Sur-Sureste,702,6,621,88,173
+Norte,Lacandón,Maya,Sur-Sureste,11,1,11,1,1
+Centro-Occidente,Lacandón,Maya,Sur-Sureste,4,1,4,0,1
+Centro,Lacandón,Maya,Sur-Sureste,21,1,20,1,2
+Sur-Sureste,Lacandón,Maya,Sur-Sureste,666,3,586,86,169
+Todo el país,Seri,Seri,Norte,702,5,607,66,189
+Norte,Seri,Seri,Norte,612,2,520,61,175
+Centro-Occidente,Seri,Seri,Norte,31,1,30,2,5
+Centro,Seri,Seri,Norte,37,1,36,2,5
+Sur-Sureste,Seri,Seri,Norte,22,1,21,1,4
+Todo el país,Jakalteko,Maya,Sur-Sureste,707,15,684,200,100
+Norte,Jakalteko,Maya,Sur-Sureste,23,1,23,4,2
+Centro-Occidente,Jakalteko,Maya,Sur-Sureste,10,1,10,1,1
+Centro,Jakalteko,Maya,Sur-Sureste,40,2,40,6,3
+Sur-Sureste,Jakalteko,Maya,Sur-Sureste,634,11,611,189,94
+Todo el país,K'iche',Maya,Sur-Sureste,600,17,581,208,72
+Norte,K'iche',Maya,Sur-Sureste,12,1,12,3,1
+Centro-Occidente,K'iche',Maya,Sur-Sureste,7,1,7,1,1
+Centro,K'iche',Maya,Sur-Sureste,25,2,25,5,2
+Sur-Sureste,K'iche',Maya,Sur-Sureste,556,13,537,199,68
+Todo el país,Kickapoo,Álgica,Norte,401,5,283,39,104
+Norte,Kickapoo,Álgica,Norte,381,2,265,39,102
+Centro-Occidente,Kickapoo,Álgica,Norte,7,1,6,0,1
+Centro,Kickapoo,Álgica,Norte,8,1,7,0,1
+Sur-Sureste,Kickapoo,Álgica,Norte,5,1,5,0,0
+Todo el país,Kumiai,Yumano,Norte,303,7,298,112,24
+Norte,Kumiai,Yumano,Norte,253,4,248,101,22
+Centro-Occidente,Kumiai,Yumano,Norte,18,1,18,4,1
+Centro,Kumiai,Yumano,Norte,20,1,20,5,1
+Sur-Sureste,Kumiai,Yumano,Norte,12,1,12,2,0
+Todo el país,Texistepequeño,Mixe-zoque,Sur-Sureste,299,5,299,159,1
+Norte,Texistepequeño,Mixe-zoque,Sur-Sureste,6,1,6,2,0
+Centro-Occidente,Texistepequeño,Mixe-zoque,Sur-Sureste,3,1,3,1,0
+Centro,Texistepequeño,Mixe-zoque,Sur-Sureste,12,1,12,3,0
+Sur-Sureste,Texistepequeño,Mixe-zoque,Sur-Sureste,278,2,278,153,1
+Todo el país,Ixcateco,Oto-mangue,Sur-Sureste,202,4,202,131,1
+Norte,Ixcateco,Oto-mangue,Sur-Sureste,10,1,10,4,0
+Centro-Occidente,Ixcateco,Oto-mangue,Sur-Sureste,4,1,4,1,0
+Centro,Ixcateco,Oto-mangue,Sur-Sureste,18,1,18,6,0
+Sur-Sureste,Ixcateco,Oto-mangue,Sur-Sureste,170,1,170,120,1
+Todo el país,Paipai,Yumano,Norte,202,6,194,57,24
+Norte,Paipai,Yumano,Norte,177,3,169,54,22
+Centro-Occidente,Paipai,Yumano,Norte,9,1,9,1,1
+Centro,Paipai,Yumano,Norte,10,1,10,1,1
+Sur-Sureste,Paipai,Yumano,Norte,6,1,6,1,0
+Todo el país,Pápago,Yuto-nahua,Norte,199,10,196,78,10
+Norte,Pápago,Yuto-nahua,Norte,187,7,184,75,10
+Centro-Occidente,Pápago,Yuto-nahua,Norte,4,1,4,1,0
+Centro,Pápago,Yuto-nahua,Norte,5,1,5,1,0
+Sur-Sureste,Pápago,Yuto-nahua,Norte,3,1,3,1,0
+Todo el país,Kaqchikel,Maya,Sur-Sureste,201,8,197,74,11
+Norte,Kaqchikel,Maya,Sur-Sureste,7,1,7,1,0
+Centro-Occidente,Kaqchikel,Maya,Sur-Sureste,4,1,4,1,0
+Centro,Kaqchikel,Maya,Sur-Sureste,17,1,17,3,0
+Sur-Sureste,Kaqchikel,Maya,Sur-Sureste,173,5,169,69,11
+Todo el país,Cucapá,Yumano,Norte,150,5,150,55,11
+Norte,Cucapá,Yumano,Norte,136,2,136,52,11
+Centro-Occidente,Cucapá,Yumano,Norte,5,1,5,1,0
+Centro,Cucapá,Yumano,Norte,6,1,6,1,0
+Sur-Sureste,Cucapá,Yumano,Norte,3,1,3,1,0
+Todo el país,Qato'k,Maya,Sur-Sureste,100,6,99,37,7
+Norte,Qato'k,Maya,Sur-Sureste,3,1,3,1,0
+Centro-Occidente,Qato'k,Maya,Sur-Sureste,1,1,1,0,0
+Centro,Qato'k,Maya,Sur-Sureste,7,1,7,1,0
+Sur-Sureste,Qato'k,Maya,Sur-Sureste,89,3,88,35,7
+Todo el país,Ixil,Maya,Sur-Sureste,101,7,97,25,15
+Norte,Ixil,Maya,Sur-Sureste,2,1,2,0,0
+Centro-Occidente,Ixil,Maya,Sur-Sureste,1,1,1,0,0
+Centro,Ixil,Maya,Sur-Sureste,4,1,4,1,0
+Sur-Sureste,Ixil,Maya,Sur-Sureste,94,4,90,24,15
+Todo el país,Teko,Maya,Sur-Sureste,60,5,60,19,7
+Norte,Teko,Maya,Sur-Sureste,2,1,2,0,0
+Centro-Occidente,Teko,Maya,Sur-Sureste,1,1,1,0,0
+Centro,Teko,Maya,Sur-Sureste,4,1,4,1,0
+Sur-Sureste,Teko,Maya,Sur-Sureste,53,2,53,18,7
+Todo el país,Oluteco,Mixe-zoque,Sur-Sureste,50,4,50,31,0
+Norte,Oluteco,Mixe-zoque,Sur-Sureste,1,1,1,0,0
+Centro,Oluteco,Mixe-zoque,Sur-Sureste,1,1,1,0,0
+Sur-Sureste,Oluteco,Mixe-zoque,Sur-Sureste,48,2,48,31,0
+Todo el país,Kiliwa,Yumano,Norte,40,4,40,23,0
+Norte,Kiliwa,Yumano,Norte,35,1,35,21,0
+Centro-Occidente,Kiliwa,Yumano,Norte,2,1,2,1,0
+Centro,Kiliwa,Yumano,Norte,2,1,2,1,0
+Sur-Sureste,Kiliwa,Yumano,Norte,1,1,1,0,0
+Todo el país,Awakateko,Maya,Sur-Sureste,23,4,23,7,2
+Norte,Awakateko,Maya,Sur-Sureste,1,1,1,0,0
+Centro,Awakateko,Maya,Sur-Sureste,1,1,1,0,0
+Sur-Sureste,Awakateko,Maya,Sur-Sureste,21,2,21,7,2
+Todo el país,Ayapaneco,Mixe-zoque,Sur-Sureste,14,2,14,9,0
+Centro,Ayapaneco,Mixe-zoque,Sur-Sureste,1,1,1,0,0
+Sur-Sureste,Ayapaneco,Mixe-zoque,Sur-Sureste,13,1,13,9,0
+Todo el país,Ku'ahl,Yumano,Norte,8,1,8,5,0
+Norte,Ku'ahl,Yumano,Norte,8,1,8,5,0

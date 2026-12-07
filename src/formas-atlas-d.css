@@ -1,0 +1,30 @@
+/* ==========================================================================
+   Estilos de los cuadrados de intervalo (src/components/formas/
+   cuadrados-intervalo.js).
+
+   Como src/estilo.css, esta hoja no escribe ningún color: usa las variables
+   que genera src/components/paleta.js. La forma se dibuja completa sin ella;
+   aquí solo van el acomodo de la leyenda, el realce al pasar el puntero y el
+   foco de teclado.
+
+   Se enlaza desde cada página que usa la forma con
+     <link rel="stylesheet" href="../formas-atlas-d.css">
+   ========================================================================== */
+
+/* Leyenda: el ejemplo dibujado a la izquierda y las claves a la derecha; en
+   un teléfono, una debajo de la otra. */
+.ci-leyendas { display: flex; flex-wrap: wrap; gap: 0.6rem 2rem; align-items: flex-start; max-width: 100%; margin-bottom: 0.6rem; }
+.ci-ejemplo { min-width: 0; max-width: 100%; }
+.ci-ejemplo svg { display: block; font-family: var(--sans-serif); }
+.ci-claves { display: flex; flex-direction: column; gap: 0.5rem; min-width: 0; max-width: 100%; }
+.ci-marcas { flex-direction: column; gap: 0.35rem; }
+.ci-marcas .leyenda-item { align-items: flex-start; max-width: 30rem; }
+.ci-marcas .leyenda-item svg { flex: none; margin-top: 0.1rem; }
+.ci-nota { margin: 0.25rem 0 0; max-width: 34rem; font: 0.8rem/1.35 var(--sans-serif); color: var(--tinta-2); }
+.ci-lienzo { max-width: 100%; }
+.ci-lienzo svg { display: block; overflow: visible; }
+
+/* Casilla señalada: el borde de la casilla en tinta, más grueso (la regla
+   general de estilo.css ya lo pinta en el primer rect; aquí se engruesa). */
+.cuadrados-intervalo g.marca-viva:hover > rect:first-child,
+.cuadrados-intervalo g.marca-viva:focus-visible > rect:first-child { stroke: var(--tinta); stroke-width: 2px; }

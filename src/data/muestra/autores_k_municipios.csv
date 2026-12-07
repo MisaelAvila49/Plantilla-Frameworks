@@ -1,0 +1,2471 @@
+cve_ent,entidad,region,cve_mun,nombre,tipo,poblacion,hablantes,discapacidad
+01,Aguascalientes,Centro-Occidente,01001,Municipio 1 de Aguascalientes,Urbano,386746,264,18136
+01,Aguascalientes,Centro-Occidente,01002,Municipio 2 de Aguascalientes,Urbano,188358,2942,8476
+01,Aguascalientes,Centro-Occidente,01003,Municipio 3 de Aguascalientes,Semiurbano,60254,375,2306
+01,Aguascalientes,Centro-Occidente,01004,Municipio 4 de Aguascalientes,Urbano,50081,18,1980
+01,Aguascalientes,Centro-Occidente,01005,Municipio 5 de Aguascalientes,Urbano,49713,46,3099
+01,Aguascalientes,Centro-Occidente,01006,Municipio 6 de Aguascalientes,Semiurbano,47827,10,2586
+01,Aguascalientes,Centro-Occidente,01007,Municipio 7 de Aguascalientes,Urbano,43495,9,1982
+01,Aguascalientes,Centro-Occidente,01008,Municipio 8 de Aguascalientes,Semiurbano,17313,79,808
+01,Aguascalientes,Centro-Occidente,01009,Municipio 9 de Aguascalientes,Urbano,332044,1285,13214
+01,Aguascalientes,Centro-Occidente,01010,Municipio 10 de Aguascalientes,Semiurbano,44622,9,2225
+01,Aguascalientes,Centro-Occidente,01011,Municipio 11 de Aguascalientes,Urbano,100747,28,4326
+02,Baja California,Norte,02001,Municipio 1 de Baja California,Urbano,1514845,2985,53028
+02,Baja California,Norte,02002,Municipio 2 de Baja California,Urbano,504470,18644,24750
+02,Baja California,Norte,02003,Municipio 3 de Baja California,Urbano,505131,9725,27728
+02,Baja California,Norte,02004,Municipio 4 de Baja California,Urbano,517305,6561,25252
+02,Baja California,Norte,02005,Municipio 5 de Baja California,Urbano,55395,2173,2871
+02,Baja California,Norte,02006,Municipio 6 de Baja California,Urbano,414155,7246,22202
+03,Baja California Sur,Norte,03001,Municipio 1 de Baja California Sur,Urbano,131620,2004,6047
+03,Baja California Sur,Norte,03002,Municipio 2 de Baja California Sur,Semiurbano,20500,2018,743
+03,Baja California Sur,Norte,03003,Municipio 3 de Baja California Sur,Rural,32232,131,1593
+03,Baja California Sur,Norte,03004,Municipio 4 de Baja California Sur,Urbano,317844,583,15448
+03,Baja California Sur,Norte,03005,Municipio 5 de Baja California Sur,Urbano,272384,11019,12348
+04,Campeche,Sur-Sureste,04001,Municipio 1 de Campeche,Semiurbano,25442,97,1740
+04,Campeche,Sur-Sureste,04002,Municipio 2 de Campeche,Semiurbano,231798,57598,8269
+04,Campeche,Sur-Sureste,04003,Municipio 3 de Campeche,Semiurbano,39394,189,1863
+04,Campeche,Sur-Sureste,04004,Municipio 4 de Campeche,Urbano,71551,2682,3674
+04,Campeche,Sur-Sureste,04005,Municipio 5 de Campeche,Rural,13837,63,796
+04,Campeche,Sur-Sureste,04006,Municipio 6 de Campeche,Urbano,96432,702,5161
+04,Campeche,Sur-Sureste,04007,Municipio 7 de Campeche,Urbano,91631,1678,6986
+04,Campeche,Sur-Sureste,04008,Municipio 8 de Campeche,Semiurbano,44393,292,2539
+04,Campeche,Sur-Sureste,04009,Municipio 9 de Campeche,Semiurbano,65090,253,5611
+04,Campeche,Sur-Sureste,04010,Municipio 10 de Campeche,Rural,5990,128,424
+04,Campeche,Sur-Sureste,04011,Municipio 11 de Campeche,Semiurbano,35548,9087,2593
+04,Campeche,Sur-Sureste,04012,Municipio 12 de Campeche,Semiurbano,27281,1295,1679
+04,Campeche,Sur-Sureste,04013,Municipio 13 de Campeche,Urbano,86572,46,4190
+05,Coahuila,Norte,05001,Municipio 1 de Coahuila,Urbano,584352,621,18666
+05,Coahuila,Norte,05002,Municipio 2 de Coahuila,Semiurbano,25210,121,1715
+05,Coahuila,Norte,05003,Municipio 3 de Coahuila,Urbano,97061,823,5492
+05,Coahuila,Norte,05004,Municipio 4 de Coahuila,Semiurbano,35740,43,1745
+05,Coahuila,Norte,05005,Municipio 5 de Coahuila,Urbano,114293,592,5435
+05,Coahuila,Norte,05006,Municipio 6 de Coahuila,Semiurbano,20823,228,1122
+05,Coahuila,Norte,05007,Municipio 7 de Coahuila,Urbano,124602,751,4237
+05,Coahuila,Norte,05008,Municipio 8 de Coahuila,Rural,11320,104,534
+05,Coahuila,Norte,05009,Municipio 9 de Coahuila,Rural,8611,17,475
+05,Coahuila,Norte,05010,Municipio 10 de Coahuila,Rural,3565,8,216
+05,Coahuila,Norte,05011,Municipio 11 de Coahuila,Urbano,167158,2730,7033
+05,Coahuila,Norte,05012,Municipio 12 de Coahuila,Urbano,160195,656,7022
+05,Coahuila,Norte,05013,Municipio 13 de Coahuila,Semiurbano,6634,39,511
+05,Coahuila,Norte,05014,Municipio 14 de Coahuila,Urbano,89641,323,4533
+05,Coahuila,Norte,05015,Municipio 15 de Coahuila,Urbano,159354,1615,8917
+05,Coahuila,Norte,05016,Municipio 16 de Coahuila,Urbano,34962,44,1938
+05,Coahuila,Norte,05017,Municipio 17 de Coahuila,Urbano,77822,42,3638
+05,Coahuila,Norte,05018,Municipio 18 de Coahuila,Urbano,123130,326,7120
+05,Coahuila,Norte,05019,Municipio 19 de Coahuila,Urbano,65836,466,3753
+05,Coahuila,Norte,05020,Municipio 20 de Coahuila,Rural,4006,25,221
+05,Coahuila,Norte,05021,Municipio 21 de Coahuila,Urbano,92446,178,4238
+05,Coahuila,Norte,05022,Municipio 22 de Coahuila,Urbano,40512,258,1651
+05,Coahuila,Norte,05023,Municipio 23 de Coahuila,Semiurbano,17974,311,991
+05,Coahuila,Norte,05024,Municipio 24 de Coahuila,Urbano,29570,389,1462
+05,Coahuila,Norte,05025,Municipio 25 de Coahuila,Rural,3927,249,243
+05,Coahuila,Norte,05026,Municipio 26 de Coahuila,Rural,19878,756,1073
+05,Coahuila,Norte,05027,Municipio 27 de Coahuila,Urbano,198410,287,7438
+05,Coahuila,Norte,05028,Municipio 28 de Coahuila,Rural,49090,76,2832
+05,Coahuila,Norte,05029,Municipio 29 de Coahuila,Urbano,66433,102,2021
+05,Coahuila,Norte,05030,Municipio 30 de Coahuila,Urbano,126242,50,6120
+05,Coahuila,Norte,05031,Municipio 31 de Coahuila,Semiurbano,31249,11,1971
+05,Coahuila,Norte,05032,Municipio 32 de Coahuila,Semiurbano,50788,397,3155
+05,Coahuila,Norte,05033,Municipio 33 de Coahuila,Semiurbano,19702,182,1000
+05,Coahuila,Norte,05034,Municipio 34 de Coahuila,Rural,11790,7,578
+05,Coahuila,Norte,05035,Municipio 35 de Coahuila,Urbano,52468,261,2462
+05,Coahuila,Norte,05036,Municipio 36 de Coahuila,Urbano,160345,95,10088
+05,Coahuila,Norte,05037,Municipio 37 de Coahuila,Urbano,77771,127,3264
+05,Coahuila,Norte,05038,Municipio 38 de Coahuila,Semiurbano,27371,38,1418
+06,Colima,Centro-Occidente,06001,Municipio 1 de Colima,Urbano,257399,51,17148
+06,Colima,Centro-Occidente,06002,Municipio 2 de Colima,Urbano,129367,233,8791
+06,Colima,Centro-Occidente,06003,Municipio 3 de Colima,Rural,7194,71,461
+06,Colima,Centro-Occidente,06004,Municipio 4 de Colima,Semiurbano,6845,4,803
+06,Colima,Centro-Occidente,06005,Municipio 5 de Colima,Rural,1489,105,101
+06,Colima,Centro-Occidente,06006,Municipio 6 de Colima,Rural,1621,13,142
+06,Colima,Centro-Occidente,06007,Municipio 7 de Colima,Urbano,76186,1699,2126
+06,Colima,Centro-Occidente,06008,Municipio 8 de Colima,Rural,8941,16,599
+06,Colima,Centro-Occidente,06009,Municipio 9 de Colima,Urbano,82676,629,4971
+06,Colima,Centro-Occidente,06010,Municipio 10 de Colima,Urbano,111381,22,7436
+07,Chiapas,Sur-Sureste,07001,Municipio 1 de Chiapas,Urbano,1390796,319278,54929
+07,Chiapas,Sur-Sureste,07002,Municipio 2 de Chiapas,Urbano,76696,811,2926
+07,Chiapas,Sur-Sureste,07003,Municipio 3 de Chiapas,Semiurbano,17945,17000,765
+07,Chiapas,Sur-Sureste,07004,Municipio 4 de Chiapas,Rural,8178,6472,487
+07,Chiapas,Sur-Sureste,07005,Municipio 5 de Chiapas,Rural,13751,3057,597
+07,Chiapas,Sur-Sureste,07006,Municipio 6 de Chiapas,Urbano,36093,356,1388
+07,Chiapas,Sur-Sureste,07007,Municipio 7 de Chiapas,Urbano,27159,3514,1062
+07,Chiapas,Sur-Sureste,07008,Municipio 8 de Chiapas,Semiurbano,27766,10699,1504
+07,Chiapas,Sur-Sureste,07009,Municipio 9 de Chiapas,Semiurbano,6043,1955,339
+07,Chiapas,Sur-Sureste,07010,Municipio 10 de Chiapas,Rural,16916,1915,832
+07,Chiapas,Sur-Sureste,07011,Municipio 11 de Chiapas,Rural,1309,587,77
+07,Chiapas,Sur-Sureste,07012,Municipio 12 de Chiapas,Urbano,101832,47392,3685
+07,Chiapas,Sur-Sureste,07013,Municipio 13 de Chiapas,Semiurbano,31781,940,1552
+07,Chiapas,Sur-Sureste,07014,Municipio 14 de Chiapas,Rural,11512,409,719
+07,Chiapas,Sur-Sureste,07015,Municipio 15 de Chiapas,Semiurbano,60237,15275,3019
+07,Chiapas,Sur-Sureste,07016,Municipio 16 de Chiapas,Urbano,111296,87925,6032
+07,Chiapas,Sur-Sureste,07017,Municipio 17 de Chiapas,Semiurbano,14610,3639,718
+07,Chiapas,Sur-Sureste,07018,Municipio 18 de Chiapas,Urbano,86316,1247,2779
+07,Chiapas,Sur-Sureste,07019,Municipio 19 de Chiapas,Rural,4523,144,236
+07,Chiapas,Sur-Sureste,07020,Municipio 20 de Chiapas,Urbano,36738,16579,1339
+07,Chiapas,Sur-Sureste,07021,Municipio 21 de Chiapas,Rural,2159,1909,131
+07,Chiapas,Sur-Sureste,07022,Municipio 22 de Chiapas,Rural,1960,141,120
+07,Chiapas,Sur-Sureste,07023,Municipio 23 de Chiapas,Semiurbano,31220,8488,1347
+07,Chiapas,Sur-Sureste,07024,Municipio 24 de Chiapas,Semiurbano,48222,943,1647
+07,Chiapas,Sur-Sureste,07025,Municipio 25 de Chiapas,Urbano,32223,7114,1397
+07,Chiapas,Sur-Sureste,07026,Municipio 26 de Chiapas,Rural,10883,2890,569
+07,Chiapas,Sur-Sureste,07027,Municipio 27 de Chiapas,Semiurbano,13678,2478,892
+07,Chiapas,Sur-Sureste,07028,Municipio 28 de Chiapas,Rural,11517,3663,359
+07,Chiapas,Sur-Sureste,07029,Municipio 29 de Chiapas,Rural,2525,204,102
+07,Chiapas,Sur-Sureste,07030,Municipio 30 de Chiapas,Urbano,92707,78172,2794
+07,Chiapas,Sur-Sureste,07031,Municipio 31 de Chiapas,Semiurbano,29628,4766,1030
+07,Chiapas,Sur-Sureste,07032,Municipio 32 de Chiapas,Rural,4562,1059,123
+07,Chiapas,Sur-Sureste,07033,Municipio 33 de Chiapas,Rural,14273,391,644
+07,Chiapas,Sur-Sureste,07034,Municipio 34 de Chiapas,Rural,1053,945,39
+07,Chiapas,Sur-Sureste,07035,Municipio 35 de Chiapas,Semiurbano,8864,7817,544
+07,Chiapas,Sur-Sureste,07036,Municipio 36 de Chiapas,Rural,3523,1867,165
+07,Chiapas,Sur-Sureste,07037,Municipio 37 de Chiapas,Semiurbano,21694,12344,1025
+07,Chiapas,Sur-Sureste,07038,Municipio 38 de Chiapas,Semiurbano,10189,5760,410
+07,Chiapas,Sur-Sureste,07039,Municipio 39 de Chiapas,Semiurbano,47727,3132,4039
+07,Chiapas,Sur-Sureste,07040,Municipio 40 de Chiapas,Urbano,94731,47260,4241
+07,Chiapas,Sur-Sureste,07041,Municipio 41 de Chiapas,Semiurbano,44340,22117,2005
+07,Chiapas,Sur-Sureste,07042,Municipio 42 de Chiapas,Rural,7499,4123,256
+07,Chiapas,Sur-Sureste,07043,Municipio 43 de Chiapas,Semiurbano,97204,6358,4013
+07,Chiapas,Sur-Sureste,07044,Municipio 44 de Chiapas,Semiurbano,31406,29574,1153
+07,Chiapas,Sur-Sureste,07045,Municipio 45 de Chiapas,Semiurbano,45134,15832,1605
+07,Chiapas,Sur-Sureste,07046,Municipio 46 de Chiapas,Urbano,95813,30395,3999
+07,Chiapas,Sur-Sureste,07047,Municipio 47 de Chiapas,Urbano,173981,13101,4852
+07,Chiapas,Sur-Sureste,07048,Municipio 48 de Chiapas,Semiurbano,20231,17124,1010
+07,Chiapas,Sur-Sureste,07049,Municipio 49 de Chiapas,Rural,1182,44,48
+07,Chiapas,Sur-Sureste,07050,Municipio 50 de Chiapas,Rural,3532,971,293
+07,Chiapas,Sur-Sureste,07051,Municipio 51 de Chiapas,Semiurbano,29542,1302,1615
+07,Chiapas,Sur-Sureste,07052,Municipio 52 de Chiapas,Rural,4546,195,292
+07,Chiapas,Sur-Sureste,07053,Municipio 53 de Chiapas,Semiurbano,41826,1317,1741
+07,Chiapas,Sur-Sureste,07054,Municipio 54 de Chiapas,Semiurbano,8636,8367,258
+07,Chiapas,Sur-Sureste,07055,Municipio 55 de Chiapas,Urbano,287518,212570,12539
+07,Chiapas,Sur-Sureste,07056,Municipio 56 de Chiapas,Semiurbano,50252,287,2761
+07,Chiapas,Sur-Sureste,07057,Municipio 57 de Chiapas,Rural,18421,12751,807
+07,Chiapas,Sur-Sureste,07058,Municipio 58 de Chiapas,Rural,4291,321,124
+07,Chiapas,Sur-Sureste,07059,Municipio 59 de Chiapas,Semiurbano,32937,2294,1832
+07,Chiapas,Sur-Sureste,07060,Municipio 60 de Chiapas,Semiurbano,7767,315,374
+07,Chiapas,Sur-Sureste,07061,Municipio 61 de Chiapas,Urbano,88824,8239,3209
+07,Chiapas,Sur-Sureste,07062,Municipio 62 de Chiapas,Semiurbano,26431,3536,1112
+07,Chiapas,Sur-Sureste,07063,Municipio 63 de Chiapas,Rural,5442,631,188
+07,Chiapas,Sur-Sureste,07064,Municipio 64 de Chiapas,Rural,17101,1111,1087
+07,Chiapas,Sur-Sureste,07065,Municipio 65 de Chiapas,Semiurbano,27719,297,1962
+07,Chiapas,Sur-Sureste,07066,Municipio 66 de Chiapas,Semiurbano,25810,7650,1138
+07,Chiapas,Sur-Sureste,07067,Municipio 67 de Chiapas,Rural,4231,2260,195
+07,Chiapas,Sur-Sureste,07068,Municipio 68 de Chiapas,Rural,5839,242,325
+07,Chiapas,Sur-Sureste,07069,Municipio 69 de Chiapas,Rural,13607,842,612
+07,Chiapas,Sur-Sureste,07070,Municipio 70 de Chiapas,Semiurbano,108330,237,4820
+07,Chiapas,Sur-Sureste,07071,Municipio 71 de Chiapas,Rural,5078,4132,250
+07,Chiapas,Sur-Sureste,07072,Municipio 72 de Chiapas,Rural,4552,2389,286
+07,Chiapas,Sur-Sureste,07073,Municipio 73 de Chiapas,Semiurbano,47380,14745,1086
+07,Chiapas,Sur-Sureste,07074,Municipio 74 de Chiapas,Semiurbano,9292,432,332
+07,Chiapas,Sur-Sureste,07075,Municipio 75 de Chiapas,Semiurbano,11734,2931,536
+07,Chiapas,Sur-Sureste,07076,Municipio 76 de Chiapas,Semiurbano,9436,2610,543
+07,Chiapas,Sur-Sureste,07077,Municipio 77 de Chiapas,Semiurbano,9202,964,454
+07,Chiapas,Sur-Sureste,07078,Municipio 78 de Chiapas,Rural,7428,5568,341
+07,Chiapas,Sur-Sureste,07079,Municipio 79 de Chiapas,Rural,3115,169,176
+07,Chiapas,Sur-Sureste,07080,Municipio 80 de Chiapas,Rural,14587,3654,636
+07,Chiapas,Sur-Sureste,07081,Municipio 81 de Chiapas,Urbano,95342,28995,4808
+07,Chiapas,Sur-Sureste,07082,Municipio 82 de Chiapas,Rural,6330,406,248
+07,Chiapas,Sur-Sureste,07083,Municipio 83 de Chiapas,Semiurbano,38207,21402,1348
+07,Chiapas,Sur-Sureste,07084,Municipio 84 de Chiapas,Urbano,25446,289,1327
+07,Chiapas,Sur-Sureste,07085,Municipio 85 de Chiapas,Rural,8610,4839,307
+07,Chiapas,Sur-Sureste,07086,Municipio 86 de Chiapas,Semiurbano,28519,2623,1395
+07,Chiapas,Sur-Sureste,07087,Municipio 87 de Chiapas,Urbano,34090,1683,1650
+07,Chiapas,Sur-Sureste,07088,Municipio 88 de Chiapas,Semiurbano,38715,20932,2346
+07,Chiapas,Sur-Sureste,07089,Municipio 89 de Chiapas,Semiurbano,38472,894,1117
+07,Chiapas,Sur-Sureste,07090,Municipio 90 de Chiapas,Rural,2626,284,168
+07,Chiapas,Sur-Sureste,07091,Municipio 91 de Chiapas,Urbano,133541,61765,4818
+07,Chiapas,Sur-Sureste,07092,Municipio 92 de Chiapas,Semiurbano,24264,22513,611
+07,Chiapas,Sur-Sureste,07093,Municipio 93 de Chiapas,Semiurbano,14387,152,677
+07,Chiapas,Sur-Sureste,07094,Municipio 94 de Chiapas,Semiurbano,16771,1303,720
+07,Chiapas,Sur-Sureste,07095,Municipio 95 de Chiapas,Semiurbano,34678,6567,1944
+07,Chiapas,Sur-Sureste,07096,Municipio 96 de Chiapas,Semiurbano,47912,2735,1967
+07,Chiapas,Sur-Sureste,07097,Municipio 97 de Chiapas,Semiurbano,31435,4068,2249
+07,Chiapas,Sur-Sureste,07098,Municipio 98 de Chiapas,Rural,1597,1325,90
+07,Chiapas,Sur-Sureste,07099,Municipio 99 de Chiapas,Rural,6683,5654,380
+07,Chiapas,Sur-Sureste,07100,Municipio 100 de Chiapas,Rural,4344,404,167
+07,Chiapas,Sur-Sureste,07101,Municipio 101 de Chiapas,Rural,339,78,22
+07,Chiapas,Sur-Sureste,07102,Municipio 102 de Chiapas,Rural,5474,34,228
+07,Chiapas,Sur-Sureste,07103,Municipio 103 de Chiapas,Rural,4831,3496,343
+07,Chiapas,Sur-Sureste,07104,Municipio 104 de Chiapas,Semiurbano,43766,1406,1291
+07,Chiapas,Sur-Sureste,07105,Municipio 105 de Chiapas,Rural,11702,1186,534
+07,Chiapas,Sur-Sureste,07106,Municipio 106 de Chiapas,Semiurbano,16850,11925,893
+07,Chiapas,Sur-Sureste,07107,Municipio 107 de Chiapas,Semiurbano,32898,15586,1006
+07,Chiapas,Sur-Sureste,07108,Municipio 108 de Chiapas,Urbano,114226,6351,5114
+07,Chiapas,Sur-Sureste,07109,Municipio 109 de Chiapas,Semiurbano,30126,129,1281
+07,Chiapas,Sur-Sureste,07110,Municipio 110 de Chiapas,Urbano,58410,23109,3497
+07,Chiapas,Sur-Sureste,07111,Municipio 111 de Chiapas,Semiurbano,34831,2737,1803
+07,Chiapas,Sur-Sureste,07112,Municipio 112 de Chiapas,Semiurbano,103861,14784,5334
+07,Chiapas,Sur-Sureste,07113,Municipio 113 de Chiapas,Semiurbano,25546,14072,1165
+07,Chiapas,Sur-Sureste,07114,Municipio 114 de Chiapas,Semiurbano,32548,129,1431
+07,Chiapas,Sur-Sureste,07115,Municipio 115 de Chiapas,Rural,916,745,67
+07,Chiapas,Sur-Sureste,07116,Municipio 116 de Chiapas,Rural,3849,294,165
+07,Chiapas,Sur-Sureste,07117,Municipio 117 de Chiapas,Semiurbano,29670,14317,1426
+07,Chiapas,Sur-Sureste,07118,Municipio 118 de Chiapas,Semiurbano,6751,218,336
+07,Chiapas,Sur-Sureste,07119,Municipio 119 de Chiapas,Semiurbano,35480,517,1297
+07,Chiapas,Sur-Sureste,07120,Municipio 120 de Chiapas,Semiurbano,12126,5390,584
+07,Chiapas,Sur-Sureste,07121,Municipio 121 de Chiapas,Semiurbano,21919,1469,1118
+07,Chiapas,Sur-Sureste,07122,Municipio 122 de Chiapas,Rural,3748,326,226
+07,Chiapas,Sur-Sureste,07123,Municipio 123 de Chiapas,Semiurbano,79719,5416,2884
+07,Chiapas,Sur-Sureste,07124,Municipio 124 de Chiapas,Semiurbano,41183,37912,2185
+08,Chihuahua,Norte,08001,Municipio 1 de Chihuahua,Semiurbano,13040,601,942
+08,Chihuahua,Norte,08002,Municipio 2 de Chihuahua,Semiurbano,34039,4034,1551
+08,Chihuahua,Norte,08003,Municipio 3 de Chihuahua,Semiurbano,78610,851,3117
+08,Chihuahua,Norte,08004,Municipio 4 de Chihuahua,Rural,21389,64,1727
+08,Chihuahua,Norte,08005,Municipio 5 de Chihuahua,Semiurbano,13633,530,1115
+08,Chihuahua,Norte,08006,Municipio 6 de Chihuahua,Semiurbano,48456,146,1495
+08,Chihuahua,Norte,08007,Municipio 7 de Chihuahua,Rural,2823,265,171
+08,Chihuahua,Norte,08008,Municipio 8 de Chihuahua,Urbano,82334,3080,3752
+08,Chihuahua,Norte,08009,Municipio 9 de Chihuahua,Urbano,125263,636,7021
+08,Chihuahua,Norte,08010,Municipio 10 de Chihuahua,Rural,4625,330,246
+08,Chihuahua,Norte,08011,Municipio 11 de Chihuahua,Semiurbano,4777,688,362
+08,Chihuahua,Norte,08012,Municipio 12 de Chihuahua,Urbano,145863,34,8109
+08,Chihuahua,Norte,08013,Municipio 13 de Chihuahua,Urbano,59746,3524,4204
+08,Chihuahua,Norte,08014,Municipio 14 de Chihuahua,Rural,2303,10,149
+08,Chihuahua,Norte,08015,Municipio 15 de Chihuahua,Semiurbano,20695,66,1055
+08,Chihuahua,Norte,08016,Municipio 16 de Chihuahua,Semiurbano,76669,557,5207
+08,Chihuahua,Norte,08017,Municipio 17 de Chihuahua,Rural,5143,73,266
+08,Chihuahua,Norte,08018,Municipio 18 de Chihuahua,Rural,4633,32,292
+08,Chihuahua,Norte,08019,Municipio 19 de Chihuahua,Rural,12413,2174,1059
+08,Chihuahua,Norte,08020,Municipio 20 de Chihuahua,Urbano,333197,28506,17222
+08,Chihuahua,Norte,08021,Municipio 21 de Chihuahua,Semiurbano,25676,3245,974
+08,Chihuahua,Norte,08022,Municipio 22 de Chihuahua,Urbano,214468,2775,15922
+08,Chihuahua,Norte,08023,Municipio 23 de Chihuahua,Semiurbano,41083,2659,2090
+08,Chihuahua,Norte,08024,Municipio 24 de Chihuahua,Semiurbano,19904,151,1352
+08,Chihuahua,Norte,08025,Municipio 25 de Chihuahua,Semiurbano,49509,2195,3215
+08,Chihuahua,Norte,08026,Municipio 26 de Chihuahua,Urbano,49183,338,2747
+08,Chihuahua,Norte,08027,Municipio 27 de Chihuahua,Urbano,212422,14467,10763
+08,Chihuahua,Norte,08028,Municipio 28 de Chihuahua,Urbano,130667,300,7379
+08,Chihuahua,Norte,08029,Municipio 29 de Chihuahua,Rural,1803,111,119
+08,Chihuahua,Norte,08030,Municipio 30 de Chihuahua,Urbano,63093,500,3009
+08,Chihuahua,Norte,08031,Municipio 31 de Chihuahua,Semiurbano,22535,86,1296
+08,Chihuahua,Norte,08032,Municipio 32 de Chihuahua,Semiurbano,91642,229,5424
+08,Chihuahua,Norte,08033,Municipio 33 de Chihuahua,Semiurbano,56240,303,2559
+08,Chihuahua,Norte,08034,Municipio 34 de Chihuahua,Semiurbano,22850,127,1558
+08,Chihuahua,Norte,08035,Municipio 35 de Chihuahua,Semiurbano,30838,54,1735
+08,Chihuahua,Norte,08036,Municipio 36 de Chihuahua,Rural,6543,88,536
+08,Chihuahua,Norte,08037,Municipio 37 de Chihuahua,Rural,5231,840,364
+08,Chihuahua,Norte,08038,Municipio 38 de Chihuahua,Rural,4885,245,340
+08,Chihuahua,Norte,08039,Municipio 39 de Chihuahua,Semiurbano,5878,1514,326
+08,Chihuahua,Norte,08040,Municipio 40 de Chihuahua,Rural,16736,201,825
+08,Chihuahua,Norte,08041,Municipio 41 de Chihuahua,Urbano,30795,1268,2101
+08,Chihuahua,Norte,08042,Municipio 42 de Chihuahua,Rural,3852,872,310
+08,Chihuahua,Norte,08043,Municipio 43 de Chihuahua,Semiurbano,36836,484,1792
+08,Chihuahua,Norte,08044,Municipio 44 de Chihuahua,Semiurbano,83353,270,3942
+08,Chihuahua,Norte,08045,Municipio 45 de Chihuahua,Urbano,86604,133,3243
+08,Chihuahua,Norte,08046,Municipio 46 de Chihuahua,Urbano,69867,248,3659
+08,Chihuahua,Norte,08047,Municipio 47 de Chihuahua,Semiurbano,80482,594,3228
+08,Chihuahua,Norte,08048,Municipio 48 de Chihuahua,Rural,19142,1468,1217
+08,Chihuahua,Norte,08049,Municipio 49 de Chihuahua,Semiurbano,37180,540,1537
+08,Chihuahua,Norte,08050,Municipio 50 de Chihuahua,Semiurbano,38755,572,2143
+08,Chihuahua,Norte,08051,Municipio 51 de Chihuahua,Semiurbano,51230,677,2740
+08,Chihuahua,Norte,08052,Municipio 52 de Chihuahua,Semiurbano,19854,374,1869
+08,Chihuahua,Norte,08053,Municipio 53 de Chihuahua,Semiurbano,27419,11650,1013
+08,Chihuahua,Norte,08054,Municipio 54 de Chihuahua,Rural,13518,3946,758
+08,Chihuahua,Norte,08055,Municipio 55 de Chihuahua,Urbano,35724,411,2136
+08,Chihuahua,Norte,08056,Municipio 56 de Chihuahua,Semiurbano,49690,235,2406
+08,Chihuahua,Norte,08057,Municipio 57 de Chihuahua,Rural,1481,293,107
+08,Chihuahua,Norte,08058,Municipio 58 de Chihuahua,Rural,7010,725,602
+08,Chihuahua,Norte,08059,Municipio 59 de Chihuahua,Urbano,89158,257,4342
+08,Chihuahua,Norte,08060,Municipio 60 de Chihuahua,Rural,2016,122,152
+08,Chihuahua,Norte,08061,Municipio 61 de Chihuahua,Semiurbano,18340,1694,971
+08,Chihuahua,Norte,08062,Municipio 62 de Chihuahua,Urbano,557067,1031,29432
+08,Chihuahua,Norte,08063,Municipio 63 de Chihuahua,Rural,11168,628,716
+08,Chihuahua,Norte,08064,Municipio 64 de Chihuahua,Semiurbano,29749,189,2214
+08,Chihuahua,Norte,08065,Municipio 65 de Chihuahua,Semiurbano,28866,1540,1456
+08,Chihuahua,Norte,08066,Municipio 66 de Chihuahua,Rural,2247,153,139
+08,Chihuahua,Norte,08067,Municipio 67 de Chihuahua,Urbano,93820,1628,5448
+09,Ciudad de México,Centro,09001,Municipio 1 de Ciudad de México,Urbano,1601268,2886,77050
+09,Ciudad de México,Centro,09002,Municipio 2 de Ciudad de México,Urbano,375552,249,17549
+09,Ciudad de México,Centro,09003,Municipio 3 de Ciudad de México,Urbano,712428,3519,51178
+09,Ciudad de México,Centro,09004,Municipio 4 de Ciudad de México,Urbano,234913,229,14602
+09,Ciudad de México,Centro,09005,Municipio 5 de Ciudad de México,Urbano,277160,444,11705
+09,Ciudad de México,Centro,09006,Municipio 6 de Ciudad de México,Urbano,596916,600,35781
+09,Ciudad de México,Centro,09007,Municipio 7 de Ciudad de México,Urbano,479386,455,20956
+09,Ciudad de México,Centro,09008,Municipio 8 de Ciudad de México,Urbano,326729,229,9906
+09,Ciudad de México,Centro,09009,Municipio 9 de Ciudad de México,Urbano,644643,11023,25116
+09,Ciudad de México,Centro,09010,Municipio 10 de Ciudad de México,Urbano,235014,580,12289
+09,Ciudad de México,Centro,09011,Municipio 11 de Ciudad de México,Urbano,443842,6445,28021
+09,Ciudad de México,Centro,09012,Municipio 12 de Ciudad de México,Urbano,249314,7620,12097
+09,Ciudad de México,Centro,09013,Municipio 13 de Ciudad de México,Urbano,663261,198,38157
+09,Ciudad de México,Centro,09014,Municipio 14 de Ciudad de México,Urbano,549608,5274,34163
+09,Ciudad de México,Centro,09015,Municipio 15 de Ciudad de México,Urbano,570194,298,29973
+09,Ciudad de México,Centro,09016,Municipio 16 de Ciudad de México,Urbano,701532,84938,38138
+10,Durango,Norte,10001,Municipio 1 de Durango,Semiurbano,16921,149,1454
+10,Durango,Norte,10002,Municipio 2 de Durango,Rural,4207,7,405
+10,Durango,Norte,10003,Municipio 3 de Durango,Urbano,225545,167,10382
+10,Durango,Norte,10004,Municipio 4 de Durango,Urbano,56161,619,3514
+10,Durango,Norte,10005,Municipio 5 de Durango,Rural,3670,18,374
+10,Durango,Norte,10006,Municipio 6 de Durango,Rural,6868,200,475
+10,Durango,Norte,10007,Municipio 7 de Durango,Semiurbano,9406,21,662
+10,Durango,Norte,10008,Municipio 8 de Durango,Rural,7373,27,413
+10,Durango,Norte,10009,Municipio 9 de Durango,Semiurbano,26972,1375,1750
+10,Durango,Norte,10010,Municipio 10 de Durango,Urbano,82323,7151,5277
+10,Durango,Norte,10011,Municipio 11 de Durango,Rural,2009,258,162
+10,Durango,Norte,10012,Municipio 12 de Durango,Semiurbano,3401,19,278
+10,Durango,Norte,10013,Municipio 13 de Durango,Semiurbano,10605,91,941
+10,Durango,Norte,10014,Municipio 14 de Durango,Semiurbano,40987,695,2203
+10,Durango,Norte,10015,Municipio 15 de Durango,Semiurbano,21977,111,1470
+10,Durango,Norte,10016,Municipio 16 de Durango,Urbano,66983,82,4694
+10,Durango,Norte,10017,Municipio 17 de Durango,Semiurbano,80833,1416,3055
+10,Durango,Norte,10018,Municipio 18 de Durango,Semiurbano,14288,392,1014
+10,Durango,Norte,10019,Municipio 19 de Durango,Rural,6257,63,948
+10,Durango,Norte,10020,Municipio 20 de Durango,Semiurbano,19860,191,1548
+10,Durango,Norte,10021,Municipio 21 de Durango,Semiurbano,20390,118,1246
+10,Durango,Norte,10022,Municipio 22 de Durango,Rural,665,6,62
+10,Durango,Norte,10023,Municipio 23 de Durango,Rural,5592,65,493
+10,Durango,Norte,10024,Municipio 24 de Durango,Semiurbano,25010,2779,1930
+10,Durango,Norte,10025,Municipio 25 de Durango,Urbano,70892,529,4728
+10,Durango,Norte,10026,Municipio 26 de Durango,Rural,4008,10,233
+10,Durango,Norte,10027,Municipio 27 de Durango,Rural,2364,669,171
+10,Durango,Norte,10028,Municipio 28 de Durango,Semiurbano,29064,269,2507
+10,Durango,Norte,10029,Municipio 29 de Durango,Semiurbano,21156,3093,1964
+10,Durango,Norte,10030,Municipio 30 de Durango,Rural,17073,926,1609
+10,Durango,Norte,10031,Municipio 31 de Durango,Urbano,172908,954,11181
+10,Durango,Norte,10032,Municipio 32 de Durango,Rural,8928,518,679
+10,Durango,Norte,10033,Municipio 33 de Durango,Rural,2510,302,222
+10,Durango,Norte,10034,Municipio 34 de Durango,Rural,16472,103,1066
+10,Durango,Norte,10035,Municipio 35 de Durango,Urbano,92451,3826,6335
+10,Durango,Norte,10036,Municipio 36 de Durango,Rural,8074,1126,533
+10,Durango,Norte,10037,Municipio 37 de Durango,Semiurbano,25403,335,1154
+10,Durango,Norte,10038,Municipio 38 de Durango,Semiurbano,40590,127,3834
+10,Durango,Norte,10039,Municipio 39 de Durango,Urbano,424781,5366,24888
+11,Guanajuato,Centro-Occidente,11001,Municipio 1 de Guanajuato,Urbano,228136,245,7794
+11,Guanajuato,Centro-Occidente,11002,Municipio 2 de Guanajuato,Semiurbano,133194,37,5533
+11,Guanajuato,Centro-Occidente,11003,Municipio 3 de Guanajuato,Urbano,317083,147,15131
+11,Guanajuato,Centro-Occidente,11004,Municipio 4 de Guanajuato,Urbano,61837,12,2393
+11,Guanajuato,Centro-Occidente,11005,Municipio 5 de Guanajuato,Semiurbano,18291,36,1006
+11,Guanajuato,Centro-Occidente,11006,Municipio 6 de Guanajuato,Urbano,115417,25,5140
+11,Guanajuato,Centro-Occidente,11007,Municipio 7 de Guanajuato,Urbano,106873,39,6986
+11,Guanajuato,Centro-Occidente,11008,Municipio 8 de Guanajuato,Urbano,74448,810,3216
+11,Guanajuato,Centro-Occidente,11009,Municipio 9 de Guanajuato,Urbano,295514,521,16755
+11,Guanajuato,Centro-Occidente,11010,Municipio 10 de Guanajuato,Semiurbano,14752,51,733
+11,Guanajuato,Centro-Occidente,11011,Municipio 11 de Guanajuato,Urbano,178223,64,9411
+11,Guanajuato,Centro-Occidente,11012,Municipio 12 de Guanajuato,Rural,24324,185,1773
+11,Guanajuato,Centro-Occidente,11013,Municipio 13 de Guanajuato,Semiurbano,33763,22,2060
+11,Guanajuato,Centro-Occidente,11014,Municipio 14 de Guanajuato,Semiurbano,28971,6,1889
+11,Guanajuato,Centro-Occidente,11015,Municipio 15 de Guanajuato,Urbano,146729,1457,9726
+11,Guanajuato,Centro-Occidente,11016,Municipio 16 de Guanajuato,Semiurbano,29243,164,1364
+11,Guanajuato,Centro-Occidente,11017,Municipio 17 de Guanajuato,Urbano,429116,1812,19003
+11,Guanajuato,Centro-Occidente,11018,Municipio 18 de Guanajuato,Urbano,217588,56,9462
+11,Guanajuato,Centro-Occidente,11019,Municipio 19 de Guanajuato,Rural,2919,13,178
+11,Guanajuato,Centro-Occidente,11020,Municipio 20 de Guanajuato,Rural,24449,40,1456
+11,Guanajuato,Centro-Occidente,11021,Municipio 21 de Guanajuato,Urbano,67942,144,3275
+11,Guanajuato,Centro-Occidente,11022,Municipio 22 de Guanajuato,Urbano,203975,105,9553
+11,Guanajuato,Centro-Occidente,11023,Municipio 23 de Guanajuato,Semiurbano,16364,320,1145
+11,Guanajuato,Centro-Occidente,11024,Municipio 24 de Guanajuato,Semiurbano,35168,4448,1929
+11,Guanajuato,Centro-Occidente,11025,Municipio 25 de Guanajuato,Semiurbano,32780,97,2190
+11,Guanajuato,Centro-Occidente,11026,Municipio 26 de Guanajuato,Urbano,97059,677,5690
+11,Guanajuato,Centro-Occidente,11027,Municipio 27 de Guanajuato,Semiurbano,39833,16,1501
+11,Guanajuato,Centro-Occidente,11028,Municipio 28 de Guanajuato,Rural,23854,338,1102
+11,Guanajuato,Centro-Occidente,11029,Municipio 29 de Guanajuato,Urbano,48239,176,1541
+11,Guanajuato,Centro-Occidente,11030,Municipio 30 de Guanajuato,Urbano,43350,98,2157
+11,Guanajuato,Centro-Occidente,11031,Municipio 31 de Guanajuato,Semiurbano,78175,22,5270
+11,Guanajuato,Centro-Occidente,11032,Municipio 32 de Guanajuato,Urbano,75740,150,4517
+11,Guanajuato,Centro-Occidente,11033,Municipio 33 de Guanajuato,Urbano,59435,52,3624
+11,Guanajuato,Centro-Occidente,11034,Municipio 34 de Guanajuato,Urbano,293560,59,18198
+11,Guanajuato,Centro-Occidente,11035,Municipio 35 de Guanajuato,Urbano,231456,186,11475
+11,Guanajuato,Centro-Occidente,11036,Municipio 36 de Guanajuato,Urbano,153245,1869,6568
+11,Guanajuato,Centro-Occidente,11037,Municipio 37 de Guanajuato,Urbano,78848,335,4584
+11,Guanajuato,Centro-Occidente,11038,Municipio 38 de Guanajuato,Urbano,106647,1835,4927
+11,Guanajuato,Centro-Occidente,11039,Municipio 39 de Guanajuato,Urbano,281764,356,16673
+11,Guanajuato,Centro-Occidente,11040,Municipio 40 de Guanajuato,Urbano,86986,490,3754
+11,Guanajuato,Centro-Occidente,11041,Municipio 41 de Guanajuato,Semiurbano,13814,208,795
+11,Guanajuato,Centro-Occidente,11042,Municipio 42 de Guanajuato,Urbano,372074,2830,19155
+11,Guanajuato,Centro-Occidente,11043,Municipio 43 de Guanajuato,Semiurbano,20547,34,1243
+11,Guanajuato,Centro-Occidente,11044,Municipio 44 de Guanajuato,Rural,6665,20,395
+11,Guanajuato,Centro-Occidente,11045,Municipio 45 de Guanajuato,Urbano,505570,101,26489
+11,Guanajuato,Centro-Occidente,11046,Municipio 46 de Guanajuato,Urbano,39676,345,2799
+12,Guerrero,Sur-Sureste,12001,Municipio 1 de Guerrero,Urbano,332114,1480,13343
+12,Guerrero,Sur-Sureste,12002,Municipio 2 de Guerrero,Semiurbano,27793,622,1393
+12,Guerrero,Sur-Sureste,12003,Municipio 3 de Guerrero,Rural,4406,705,319
+12,Guerrero,Sur-Sureste,12004,Municipio 4 de Guerrero,Semiurbano,85582,43943,5941
+12,Guerrero,Sur-Sureste,12005,Municipio 5 de Guerrero,Semiurbano,16355,2980,904
+12,Guerrero,Sur-Sureste,12006,Municipio 6 de Guerrero,Rural,27174,1715,1194
+12,Guerrero,Sur-Sureste,12007,Municipio 7 de Guerrero,Urbano,48866,1979,4019
+12,Guerrero,Sur-Sureste,12008,Municipio 8 de Guerrero,Semiurbano,22255,2015,1079
+12,Guerrero,Sur-Sureste,12009,Municipio 9 de Guerrero,Semiurbano,38918,31951,2729
+12,Guerrero,Sur-Sureste,12010,Municipio 10 de Guerrero,Semiurbano,32116,9131,2478
+12,Guerrero,Sur-Sureste,12011,Municipio 11 de Guerrero,Rural,1215,415,50
+12,Guerrero,Sur-Sureste,12012,Municipio 12 de Guerrero,Urbano,47330,5119,1888
+12,Guerrero,Sur-Sureste,12013,Municipio 13 de Guerrero,Urbano,53645,977,4047
+12,Guerrero,Sur-Sureste,12014,Municipio 14 de Guerrero,Semiurbano,82216,6256,5898
+12,Guerrero,Sur-Sureste,12015,Municipio 15 de Guerrero,Rural,1359,274,118
+12,Guerrero,Sur-Sureste,12016,Municipio 16 de Guerrero,Semiurbano,11171,958,598
+12,Guerrero,Sur-Sureste,12017,Municipio 17 de Guerrero,Semiurbano,34909,2260,1701
+12,Guerrero,Sur-Sureste,12018,Municipio 18 de Guerrero,Urbano,20207,980,1444
+12,Guerrero,Sur-Sureste,12019,Municipio 19 de Guerrero,Rural,2286,1119,140
+12,Guerrero,Sur-Sureste,12020,Municipio 20 de Guerrero,Semiurbano,10483,6370,667
+12,Guerrero,Sur-Sureste,12021,Municipio 21 de Guerrero,Rural,2150,351,222
+12,Guerrero,Sur-Sureste,12022,Municipio 22 de Guerrero,Semiurbano,16038,318,1139
+12,Guerrero,Sur-Sureste,12023,Municipio 23 de Guerrero,Urbano,100350,693,3609
+12,Guerrero,Sur-Sureste,12024,Municipio 24 de Guerrero,Semiurbano,11349,1967,1088
+12,Guerrero,Sur-Sureste,12025,Municipio 25 de Guerrero,Urbano,569219,399,34741
+12,Guerrero,Sur-Sureste,12026,Municipio 26 de Guerrero,Semiurbano,14717,2307,923
+12,Guerrero,Sur-Sureste,12027,Municipio 27 de Guerrero,Rural,4068,1432,365
+12,Guerrero,Sur-Sureste,12028,Municipio 28 de Guerrero,Semiurbano,87431,22533,4301
+12,Guerrero,Sur-Sureste,12029,Municipio 29 de Guerrero,Semiurbano,34985,1681,2049
+12,Guerrero,Sur-Sureste,12030,Municipio 30 de Guerrero,Rural,2014,271,213
+12,Guerrero,Sur-Sureste,12031,Municipio 31 de Guerrero,Semiurbano,17727,3521,1403
+12,Guerrero,Sur-Sureste,12032,Municipio 32 de Guerrero,Semiurbano,6885,1600,558
+12,Guerrero,Sur-Sureste,12033,Municipio 33 de Guerrero,Rural,366,327,22
+12,Guerrero,Sur-Sureste,12034,Municipio 34 de Guerrero,Semiurbano,12698,1177,700
+12,Guerrero,Sur-Sureste,12035,Municipio 35 de Guerrero,Urbano,122750,316,7894
+12,Guerrero,Sur-Sureste,12036,Municipio 36 de Guerrero,Rural,8049,5916,593
+12,Guerrero,Sur-Sureste,12037,Municipio 37 de Guerrero,Urbano,130009,547,7074
+12,Guerrero,Sur-Sureste,12038,Municipio 38 de Guerrero,Semiurbano,16850,227,775
+12,Guerrero,Sur-Sureste,12039,Municipio 39 de Guerrero,Rural,11038,1695,486
+12,Guerrero,Sur-Sureste,12040,Municipio 40 de Guerrero,Rural,6179,3200,448
+12,Guerrero,Sur-Sureste,12041,Municipio 41 de Guerrero,Urbano,101518,37572,4398
+12,Guerrero,Sur-Sureste,12042,Municipio 42 de Guerrero,Semiurbano,15421,473,1266
+12,Guerrero,Sur-Sureste,12043,Municipio 43 de Guerrero,Semiurbano,33214,8015,3287
+12,Guerrero,Sur-Sureste,12044,Municipio 44 de Guerrero,Rural,5317,225,542
+12,Guerrero,Sur-Sureste,12045,Municipio 45 de Guerrero,Semiurbano,21538,3017,998
+12,Guerrero,Sur-Sureste,12046,Municipio 46 de Guerrero,Semiurbano,30151,20476,1794
+12,Guerrero,Sur-Sureste,12047,Municipio 47 de Guerrero,Semiurbano,55253,1653,3626
+12,Guerrero,Sur-Sureste,12048,Municipio 48 de Guerrero,Rural,2136,1071,119
+12,Guerrero,Sur-Sureste,12049,Municipio 49 de Guerrero,Rural,1790,170,70
+12,Guerrero,Sur-Sureste,12050,Municipio 50 de Guerrero,Rural,1209,995,117
+12,Guerrero,Sur-Sureste,12051,Municipio 51 de Guerrero,Semiurbano,18557,7700,890
+12,Guerrero,Sur-Sureste,12052,Municipio 52 de Guerrero,Semiurbano,23582,1130,1573
+12,Guerrero,Sur-Sureste,12053,Municipio 53 de Guerrero,Semiurbano,18339,943,1081
+12,Guerrero,Sur-Sureste,12054,Municipio 54 de Guerrero,Semiurbano,100093,37797,5030
+12,Guerrero,Sur-Sureste,12055,Municipio 55 de Guerrero,Rural,10101,7530,754
+12,Guerrero,Sur-Sureste,12056,Municipio 56 de Guerrero,Rural,9254,294,575
+12,Guerrero,Sur-Sureste,12057,Municipio 57 de Guerrero,Urbano,36358,2697,2359
+12,Guerrero,Sur-Sureste,12058,Municipio 58 de Guerrero,Urbano,65104,113,4004
+12,Guerrero,Sur-Sureste,12059,Municipio 59 de Guerrero,Semiurbano,17356,164,931
+12,Guerrero,Sur-Sureste,12060,Municipio 60 de Guerrero,Urbano,53459,2862,3796
+12,Guerrero,Sur-Sureste,12061,Municipio 61 de Guerrero,Semiurbano,18253,11555,1011
+12,Guerrero,Sur-Sureste,12062,Municipio 62 de Guerrero,Rural,14469,319,1011
+12,Guerrero,Sur-Sureste,12063,Municipio 63 de Guerrero,Rural,8565,5699,615
+12,Guerrero,Sur-Sureste,12064,Municipio 64 de Guerrero,Urbano,100277,42244,6992
+12,Guerrero,Sur-Sureste,12065,Municipio 65 de Guerrero,Semiurbano,20016,6255,1406
+12,Guerrero,Sur-Sureste,12066,Municipio 66 de Guerrero,Semiurbano,36349,3791,1532
+12,Guerrero,Sur-Sureste,12067,Municipio 67 de Guerrero,Urbano,46115,464,3317
+12,Guerrero,Sur-Sureste,12068,Municipio 68 de Guerrero,Semiurbano,87535,23662,4980
+12,Guerrero,Sur-Sureste,12069,Municipio 69 de Guerrero,Urbano,83860,231,3327
+12,Guerrero,Sur-Sureste,12070,Municipio 70 de Guerrero,Semiurbano,21460,5820,814
+12,Guerrero,Sur-Sureste,12071,Municipio 71 de Guerrero,Semiurbano,13360,11314,842
+12,Guerrero,Sur-Sureste,12072,Municipio 72 de Guerrero,Rural,32100,415,1707
+12,Guerrero,Sur-Sureste,12073,Municipio 73 de Guerrero,Rural,5599,5163,359
+12,Guerrero,Sur-Sureste,12074,Municipio 74 de Guerrero,Semiurbano,45267,26486,1788
+12,Guerrero,Sur-Sureste,12075,Municipio 75 de Guerrero,Semiurbano,19007,17073,1359
+12,Guerrero,Sur-Sureste,12076,Municipio 76 de Guerrero,Semiurbano,40361,3619,2983
+12,Guerrero,Sur-Sureste,12077,Municipio 77 de Guerrero,Semiurbano,32711,1432,1462
+12,Guerrero,Sur-Sureste,12078,Municipio 78 de Guerrero,Rural,10568,4171,568
+12,Guerrero,Sur-Sureste,12079,Municipio 79 de Guerrero,Rural,15643,5520,1316
+12,Guerrero,Sur-Sureste,12080,Municipio 80 de Guerrero,Rural,2132,993,153
+12,Guerrero,Sur-Sureste,12081,Municipio 81 de Guerrero,Semiurbano,30159,274,1599
+13,Hidalgo,Centro,13001,Municipio 1 de Hidalgo,Urbano,493355,86214,24326
+13,Hidalgo,Centro,13002,Municipio 2 de Hidalgo,Rural,6551,27,470
+13,Hidalgo,Centro,13003,Municipio 3 de Hidalgo,Semiurbano,28166,4454,1366
+13,Hidalgo,Centro,13004,Municipio 4 de Hidalgo,Urbano,47406,4798,2149
+13,Hidalgo,Centro,13005,Municipio 5 de Hidalgo,Rural,7024,193,411
+13,Hidalgo,Centro,13006,Municipio 6 de Hidalgo,Rural,5650,331,520
+13,Hidalgo,Centro,13007,Municipio 7 de Hidalgo,Urbano,79194,2736,4780
+13,Hidalgo,Centro,13008,Municipio 8 de Hidalgo,Rural,7091,6412,503
+13,Hidalgo,Centro,13009,Municipio 9 de Hidalgo,Rural,1000,12,59
+13,Hidalgo,Centro,13010,Municipio 10 de Hidalgo,Rural,7201,552,317
+13,Hidalgo,Centro,13011,Municipio 11 de Hidalgo,Rural,2330,280,222
+13,Hidalgo,Centro,13012,Municipio 12 de Hidalgo,Rural,17590,86,1065
+13,Hidalgo,Centro,13013,Municipio 13 de Hidalgo,Rural,8574,283,444
+13,Hidalgo,Centro,13014,Municipio 14 de Hidalgo,Semiurbano,35242,3595,1954
+13,Hidalgo,Centro,13015,Municipio 15 de Hidalgo,Urbano,46142,1582,1781
+13,Hidalgo,Centro,13016,Municipio 16 de Hidalgo,Rural,3846,1811,305
+13,Hidalgo,Centro,13017,Municipio 17 de Hidalgo,Rural,3041,2030,136
+13,Hidalgo,Centro,13018,Municipio 18 de Hidalgo,Semiurbano,33159,3655,1434
+13,Hidalgo,Centro,13019,Municipio 19 de Hidalgo,Semiurbano,18007,1032,970
+13,Hidalgo,Centro,13020,Municipio 20 de Hidalgo,Urbano,115245,4572,5208
+13,Hidalgo,Centro,13021,Municipio 21 de Hidalgo,Urbano,98302,5700,4275
+13,Hidalgo,Centro,13022,Municipio 22 de Hidalgo,Rural,7101,117,354
+13,Hidalgo,Centro,13023,Municipio 23 de Hidalgo,Rural,14860,1713,747
+13,Hidalgo,Centro,13024,Municipio 24 de Hidalgo,Rural,2806,867,159
+13,Hidalgo,Centro,13025,Municipio 25 de Hidalgo,Rural,7288,298,409
+13,Hidalgo,Centro,13026,Municipio 26 de Hidalgo,Urbano,101174,5058,6837
+13,Hidalgo,Centro,13027,Municipio 27 de Hidalgo,Semiurbano,18816,2693,959
+13,Hidalgo,Centro,13028,Municipio 28 de Hidalgo,Rural,3718,1891,279
+13,Hidalgo,Centro,13029,Municipio 29 de Hidalgo,Semiurbano,43840,5483,2708
+13,Hidalgo,Centro,13030,Municipio 30 de Hidalgo,Semiurbano,17872,555,1205
+13,Hidalgo,Centro,13031,Municipio 31 de Hidalgo,Semiurbano,59728,53298,4122
+13,Hidalgo,Centro,13032,Municipio 32 de Hidalgo,Rural,14475,12641,1171
+13,Hidalgo,Centro,13033,Municipio 33 de Hidalgo,Semiurbano,32334,19421,1540
+13,Hidalgo,Centro,13034,Municipio 34 de Hidalgo,Semiurbano,6778,115,383
+13,Hidalgo,Centro,13035,Municipio 35 de Hidalgo,Semiurbano,27690,650,1154
+13,Hidalgo,Centro,13036,Municipio 36 de Hidalgo,Semiurbano,60809,637,3577
+13,Hidalgo,Centro,13037,Municipio 37 de Hidalgo,Urbano,25417,13345,1559
+13,Hidalgo,Centro,13038,Municipio 38 de Hidalgo,Semiurbano,28375,1544,1381
+13,Hidalgo,Centro,13039,Municipio 39 de Hidalgo,Rural,8198,1042,584
+13,Hidalgo,Centro,13040,Municipio 40 de Hidalgo,Rural,3290,138,309
+13,Hidalgo,Centro,13041,Municipio 41 de Hidalgo,Semiurbano,18542,5753,1365
+13,Hidalgo,Centro,13042,Municipio 42 de Hidalgo,Semiurbano,32134,2593,2134
+13,Hidalgo,Centro,13043,Municipio 43 de Hidalgo,Urbano,60725,12625,3416
+13,Hidalgo,Centro,13044,Municipio 44 de Hidalgo,Rural,8771,601,318
+13,Hidalgo,Centro,13045,Municipio 45 de Hidalgo,Rural,8911,377,776
+13,Hidalgo,Centro,13046,Municipio 46 de Hidalgo,Rural,7570,6493,351
+13,Hidalgo,Centro,13047,Municipio 47 de Hidalgo,Semiurbano,18174,755,954
+13,Hidalgo,Centro,13048,Municipio 48 de Hidalgo,Semiurbano,37308,19277,3091
+13,Hidalgo,Centro,13049,Municipio 49 de Hidalgo,Rural,7692,2377,496
+13,Hidalgo,Centro,13050,Municipio 50 de Hidalgo,Urbano,131773,1235,6255
+13,Hidalgo,Centro,13051,Municipio 51 de Hidalgo,Rural,1267,169,92
+13,Hidalgo,Centro,13052,Municipio 52 de Hidalgo,Rural,7523,218,394
+13,Hidalgo,Centro,13053,Municipio 53 de Hidalgo,Rural,2362,38,192
+13,Hidalgo,Centro,13054,Municipio 54 de Hidalgo,Semiurbano,3664,175,312
+13,Hidalgo,Centro,13055,Municipio 55 de Hidalgo,Urbano,16640,1688,1087
+13,Hidalgo,Centro,13056,Municipio 56 de Hidalgo,Rural,4847,849,329
+13,Hidalgo,Centro,13057,Municipio 57 de Hidalgo,Urbano,207067,267,12726
+13,Hidalgo,Centro,13058,Municipio 58 de Hidalgo,Rural,6289,91,405
+13,Hidalgo,Centro,13059,Municipio 59 de Hidalgo,Semiurbano,27906,15,1660
+13,Hidalgo,Centro,13060,Municipio 60 de Hidalgo,Rural,8037,347,405
+13,Hidalgo,Centro,13061,Municipio 61 de Hidalgo,Rural,2298,14,133
+13,Hidalgo,Centro,13062,Municipio 62 de Hidalgo,Semiurbano,28046,12380,2287
+13,Hidalgo,Centro,13063,Municipio 63 de Hidalgo,Rural,15039,3165,909
+13,Hidalgo,Centro,13064,Municipio 64 de Hidalgo,Semiurbano,13232,1333,867
+13,Hidalgo,Centro,13065,Municipio 65 de Hidalgo,Semiurbano,14110,2010,880
+13,Hidalgo,Centro,13066,Municipio 66 de Hidalgo,Rural,2613,1423,280
+13,Hidalgo,Centro,13067,Municipio 67 de Hidalgo,Urbano,56669,1038,3008
+13,Hidalgo,Centro,13068,Municipio 68 de Hidalgo,Semiurbano,15953,168,1107
+13,Hidalgo,Centro,13069,Municipio 69 de Hidalgo,Rural,7839,708,633
+13,Hidalgo,Centro,13070,Municipio 70 de Hidalgo,Semiurbano,14334,2561,597
+13,Hidalgo,Centro,13071,Municipio 71 de Hidalgo,Rural,1194,12,69
+13,Hidalgo,Centro,13072,Municipio 72 de Hidalgo,Rural,6127,32,365
+13,Hidalgo,Centro,13073,Municipio 73 de Hidalgo,Rural,5244,630,328
+13,Hidalgo,Centro,13074,Municipio 74 de Hidalgo,Rural,4229,835,314
+13,Hidalgo,Centro,13075,Municipio 75 de Hidalgo,Semiurbano,12165,6254,456
+13,Hidalgo,Centro,13076,Municipio 76 de Hidalgo,Rural,1481,18,130
+13,Hidalgo,Centro,13077,Municipio 77 de Hidalgo,Urbano,53568,2250,3103
+13,Hidalgo,Centro,13078,Municipio 78 de Hidalgo,Semiurbano,8764,231,733
+13,Hidalgo,Centro,13079,Municipio 79 de Hidalgo,Urbano,162089,14477,7418
+13,Hidalgo,Centro,13080,Municipio 80 de Hidalgo,Urbano,137678,3896,7307
+13,Hidalgo,Centro,13081,Municipio 81 de Hidalgo,Semiurbano,34873,1375,2720
+13,Hidalgo,Centro,13082,Municipio 82 de Hidalgo,Urbano,33220,338,1914
+13,Hidalgo,Centro,13083,Municipio 83 de Hidalgo,Semiurbano,29084,5976,934
+13,Hidalgo,Centro,13084,Municipio 84 de Hidalgo,Urbano,45955,589,2526
+14,Jalisco,Centro-Occidente,14001,Municipio 1 de Jalisco,Urbano,729681,1908,41647
+14,Jalisco,Centro-Occidente,14002,Municipio 2 de Jalisco,Urbano,58410,923,3589
+14,Jalisco,Centro-Occidente,14003,Municipio 3 de Jalisco,Semiurbano,20556,842,1243
+14,Jalisco,Centro-Occidente,14004,Municipio 4 de Jalisco,Semiurbano,21273,23,1060
+14,Jalisco,Centro-Occidente,14005,Municipio 5 de Jalisco,Urbano,57369,99,2806
+14,Jalisco,Centro-Occidente,14006,Municipio 6 de Jalisco,Semiurbano,30010,22,1571
+14,Jalisco,Centro-Occidente,14007,Municipio 7 de Jalisco,Urbano,90475,1799,4326
+14,Jalisco,Centro-Occidente,14008,Municipio 8 de Jalisco,Rural,15487,4,481
+14,Jalisco,Centro-Occidente,14009,Municipio 9 de Jalisco,Urbano,223573,45,16704
+14,Jalisco,Centro-Occidente,14010,Municipio 10 de Jalisco,Semiurbano,5906,21,319
+14,Jalisco,Centro-Occidente,14011,Municipio 11 de Jalisco,Urbano,293895,471,13457
+14,Jalisco,Centro-Occidente,14012,Municipio 12 de Jalisco,Rural,2857,23,140
+14,Jalisco,Centro-Occidente,14013,Municipio 13 de Jalisco,Semiurbano,46665,50,1517
+14,Jalisco,Centro-Occidente,14014,Municipio 14 de Jalisco,Urbano,48469,136,1524
+14,Jalisco,Centro-Occidente,14015,Municipio 15 de Jalisco,Semiurbano,16616,382,908
+14,Jalisco,Centro-Occidente,14016,Municipio 16 de Jalisco,Semiurbano,55807,32,1983
+14,Jalisco,Centro-Occidente,14017,Municipio 17 de Jalisco,Semiurbano,20974,119,1169
+14,Jalisco,Centro-Occidente,14018,Municipio 18 de Jalisco,Rural,12933,63,681
+14,Jalisco,Centro-Occidente,14019,Municipio 19 de Jalisco,Semiurbano,56204,75,2532
+14,Jalisco,Centro-Occidente,14020,Municipio 20 de Jalisco,Urbano,104870,5278,4172
+14,Jalisco,Centro-Occidente,14021,Municipio 21 de Jalisco,Semiurbano,10729,55,506
+14,Jalisco,Centro-Occidente,14022,Municipio 22 de Jalisco,Semiurbano,72243,155,2915
+14,Jalisco,Centro-Occidente,14023,Municipio 23 de Jalisco,Rural,7948,176,372
+14,Jalisco,Centro-Occidente,14024,Municipio 24 de Jalisco,Semiurbano,21995,4,775
+14,Jalisco,Centro-Occidente,14025,Municipio 25 de Jalisco,Semiurbano,28809,12,1088
+14,Jalisco,Centro-Occidente,14026,Municipio 26 de Jalisco,Semiurbano,42151,431,2668
+14,Jalisco,Centro-Occidente,14027,Municipio 27 de Jalisco,Semiurbano,10896,3975,636
+14,Jalisco,Centro-Occidente,14028,Municipio 28 de Jalisco,Semiurbano,23560,84,1014
+14,Jalisco,Centro-Occidente,14029,Municipio 29 de Jalisco,Rural,11147,163,488
+14,Jalisco,Centro-Occidente,14030,Municipio 30 de Jalisco,Semiurbano,37542,40,2284
+14,Jalisco,Centro-Occidente,14031,Municipio 31 de Jalisco,Semiurbano,23237,283,1431
+14,Jalisco,Centro-Occidente,14032,Municipio 32 de Jalisco,Rural,8631,410,649
+14,Jalisco,Centro-Occidente,14033,Municipio 33 de Jalisco,Urbano,94424,47,4724
+14,Jalisco,Centro-Occidente,14034,Municipio 34 de Jalisco,Semiurbano,12164,25,677
+14,Jalisco,Centro-Occidente,14035,Municipio 35 de Jalisco,Semiurbano,13804,7,1159
+14,Jalisco,Centro-Occidente,14036,Municipio 36 de Jalisco,Urbano,55289,68,2398
+14,Jalisco,Centro-Occidente,14037,Municipio 37 de Jalisco,Rural,15452,154,827
+14,Jalisco,Centro-Occidente,14038,Municipio 38 de Jalisco,Semiurbano,29030,549,1353
+14,Jalisco,Centro-Occidente,14039,Municipio 39 de Jalisco,Semiurbano,12683,15,591
+14,Jalisco,Centro-Occidente,14040,Municipio 40 de Jalisco,Semiurbano,11524,27,586
+14,Jalisco,Centro-Occidente,14041,Municipio 41 de Jalisco,Rural,2512,18,132
+14,Jalisco,Centro-Occidente,14042,Municipio 42 de Jalisco,Semiurbano,5517,16,247
+14,Jalisco,Centro-Occidente,14043,Municipio 43 de Jalisco,Urbano,36705,129,1529
+14,Jalisco,Centro-Occidente,14044,Municipio 44 de Jalisco,Urbano,1008049,824,27527
+14,Jalisco,Centro-Occidente,14045,Municipio 45 de Jalisco,Urbano,149023,126,9929
+14,Jalisco,Centro-Occidente,14046,Municipio 46 de Jalisco,Rural,5256,39,364
+14,Jalisco,Centro-Occidente,14047,Municipio 47 de Jalisco,Urbano,108455,85,3624
+14,Jalisco,Centro-Occidente,14048,Municipio 48 de Jalisco,Semiurbano,16209,33,531
+14,Jalisco,Centro-Occidente,14049,Municipio 49 de Jalisco,Urbano,109168,91,4458
+14,Jalisco,Centro-Occidente,14050,Municipio 50 de Jalisco,Urbano,289836,554,10799
+14,Jalisco,Centro-Occidente,14051,Municipio 51 de Jalisco,Rural,22447,281,1688
+14,Jalisco,Centro-Occidente,14052,Municipio 52 de Jalisco,Semiurbano,38952,573,2045
+14,Jalisco,Centro-Occidente,14053,Municipio 53 de Jalisco,Rural,2385,649,115
+14,Jalisco,Centro-Occidente,14054,Municipio 54 de Jalisco,Semiurbano,30724,496,1180
+14,Jalisco,Centro-Occidente,14055,Municipio 55 de Jalisco,Semiurbano,20179,24,1205
+14,Jalisco,Centro-Occidente,14056,Municipio 56 de Jalisco,Rural,1890,32,110
+14,Jalisco,Centro-Occidente,14057,Municipio 57 de Jalisco,Semiurbano,39440,8,2770
+14,Jalisco,Centro-Occidente,14058,Municipio 58 de Jalisco,Rural,24928,59,1048
+14,Jalisco,Centro-Occidente,14059,Municipio 59 de Jalisco,Urbano,218906,355,7382
+14,Jalisco,Centro-Occidente,14060,Municipio 60 de Jalisco,Semiurbano,39484,66,2001
+14,Jalisco,Centro-Occidente,14061,Municipio 61 de Jalisco,Semiurbano,23361,22,1168
+14,Jalisco,Centro-Occidente,14062,Municipio 62 de Jalisco,Semiurbano,16680,26,691
+14,Jalisco,Centro-Occidente,14063,Municipio 63 de Jalisco,Semiurbano,15361,271,836
+14,Jalisco,Centro-Occidente,14064,Municipio 64 de Jalisco,Semiurbano,29857,7,1974
+14,Jalisco,Centro-Occidente,14065,Municipio 65 de Jalisco,Rural,793,1,47
+14,Jalisco,Centro-Occidente,14066,Municipio 66 de Jalisco,Semiurbano,50350,379,4588
+14,Jalisco,Centro-Occidente,14067,Municipio 67 de Jalisco,Semiurbano,43367,846,2126
+14,Jalisco,Centro-Occidente,14068,Municipio 68 de Jalisco,Rural,5641,159,362
+14,Jalisco,Centro-Occidente,14069,Municipio 69 de Jalisco,Urbano,193068,284,7267
+14,Jalisco,Centro-Occidente,14070,Municipio 70 de Jalisco,Semiurbano,46120,163,2171
+14,Jalisco,Centro-Occidente,14071,Municipio 71 de Jalisco,Rural,5123,18,322
+14,Jalisco,Centro-Occidente,14072,Municipio 72 de Jalisco,Semiurbano,35238,2910,1115
+14,Jalisco,Centro-Occidente,14073,Municipio 73 de Jalisco,Semiurbano,16270,301,940
+14,Jalisco,Centro-Occidente,14074,Municipio 74 de Jalisco,Urbano,38925,268,1900
+14,Jalisco,Centro-Occidente,14075,Municipio 75 de Jalisco,Semiurbano,33914,19,2491
+14,Jalisco,Centro-Occidente,14076,Municipio 76 de Jalisco,Semiurbano,15018,288,800
+14,Jalisco,Centro-Occidente,14077,Municipio 77 de Jalisco,Urbano,23460,1732,1147
+14,Jalisco,Centro-Occidente,14078,Municipio 78 de Jalisco,Urbano,228167,716,11329
+14,Jalisco,Centro-Occidente,14079,Municipio 79 de Jalisco,Semiurbano,95757,1917,5520
+14,Jalisco,Centro-Occidente,14080,Municipio 80 de Jalisco,Semiurbano,46553,253,2643
+14,Jalisco,Centro-Occidente,14081,Municipio 81 de Jalisco,Urbano,61097,1241,3701
+14,Jalisco,Centro-Occidente,14082,Municipio 82 de Jalisco,Urbano,124923,441,6606
+14,Jalisco,Centro-Occidente,14083,Municipio 83 de Jalisco,Semiurbano,16924,51,566
+14,Jalisco,Centro-Occidente,14084,Municipio 84 de Jalisco,Semiurbano,39453,155,1623
+14,Jalisco,Centro-Occidente,14085,Municipio 85 de Jalisco,Semiurbano,9999,13,515
+14,Jalisco,Centro-Occidente,14086,Municipio 86 de Jalisco,Urbano,45715,9,2259
+14,Jalisco,Centro-Occidente,14087,Municipio 87 de Jalisco,Urbano,183028,287,11006
+14,Jalisco,Centro-Occidente,14088,Municipio 88 de Jalisco,Semiurbano,29637,131,1656
+14,Jalisco,Centro-Occidente,14089,Municipio 89 de Jalisco,Semiurbano,61007,151,2373
+14,Jalisco,Centro-Occidente,14090,Municipio 90 de Jalisco,Semiurbano,12998,192,666
+14,Jalisco,Centro-Occidente,14091,Municipio 91 de Jalisco,Semiurbano,16577,89,617
+14,Jalisco,Centro-Occidente,14092,Municipio 92 de Jalisco,Urbano,154107,457,6258
+14,Jalisco,Centro-Occidente,14093,Municipio 93 de Jalisco,Semiurbano,34720,172,1193
+14,Jalisco,Centro-Occidente,14094,Municipio 94 de Jalisco,Rural,2708,76,144
+14,Jalisco,Centro-Occidente,14095,Municipio 95 de Jalisco,Rural,43452,291,1854
+14,Jalisco,Centro-Occidente,14096,Municipio 96 de Jalisco,Semiurbano,10051,195,467
+14,Jalisco,Centro-Occidente,14097,Municipio 97 de Jalisco,Rural,3656,10,171
+14,Jalisco,Centro-Occidente,14098,Municipio 98 de Jalisco,Semiurbano,9973,277,737
+14,Jalisco,Centro-Occidente,14099,Municipio 99 de Jalisco,Semiurbano,25296,383,1669
+14,Jalisco,Centro-Occidente,14100,Municipio 100 de Jalisco,Semiurbano,14922,176,1120
+14,Jalisco,Centro-Occidente,14101,Municipio 101 de Jalisco,Urbano,126728,133,7202
+14,Jalisco,Centro-Occidente,14102,Municipio 102 de Jalisco,Semiurbano,9931,7,682
+14,Jalisco,Centro-Occidente,14103,Municipio 103 de Jalisco,Semiurbano,20651,755,1161
+14,Jalisco,Centro-Occidente,14104,Municipio 104 de Jalisco,Rural,17687,112,969
+14,Jalisco,Centro-Occidente,14105,Municipio 105 de Jalisco,Semiurbano,68223,827,3259
+14,Jalisco,Centro-Occidente,14106,Municipio 106 de Jalisco,Semiurbano,12704,215,823
+14,Jalisco,Centro-Occidente,14107,Municipio 107 de Jalisco,Rural,7422,266,506
+14,Jalisco,Centro-Occidente,14108,Municipio 108 de Jalisco,Urbano,73973,169,3257
+14,Jalisco,Centro-Occidente,14109,Municipio 109 de Jalisco,Urbano,131560,243,6258
+14,Jalisco,Centro-Occidente,14110,Municipio 110 de Jalisco,Semiurbano,25434,107,1394
+14,Jalisco,Centro-Occidente,14111,Municipio 111 de Jalisco,Rural,11181,76,625
+14,Jalisco,Centro-Occidente,14112,Municipio 112 de Jalisco,Urbano,170192,186,7818
+14,Jalisco,Centro-Occidente,14113,Municipio 113 de Jalisco,Urbano,63357,178,3694
+14,Jalisco,Centro-Occidente,14114,Municipio 114 de Jalisco,Urbano,109594,11609,4785
+14,Jalisco,Centro-Occidente,14115,Municipio 115 de Jalisco,Semiurbano,12084,4,879
+14,Jalisco,Centro-Occidente,14116,Municipio 116 de Jalisco,Urbano,91032,59,5170
+14,Jalisco,Centro-Occidente,14117,Municipio 117 de Jalisco,Semiurbano,11635,18,834
+14,Jalisco,Centro-Occidente,14118,Municipio 118 de Jalisco,Rural,3320,108,225
+14,Jalisco,Centro-Occidente,14119,Municipio 119 de Jalisco,Urbano,80152,1085,5831
+14,Jalisco,Centro-Occidente,14120,Municipio 120 de Jalisco,Urbano,51094,1205,2990
+14,Jalisco,Centro-Occidente,14121,Municipio 121 de Jalisco,Rural,12657,188,727
+14,Jalisco,Centro-Occidente,14122,Municipio 122 de Jalisco,Rural,15370,410,729
+14,Jalisco,Centro-Occidente,14123,Municipio 123 de Jalisco,Semiurbano,53251,11,2529
+14,Jalisco,Centro-Occidente,14124,Municipio 124 de Jalisco,Urbano,39777,187,2709
+14,Jalisco,Centro-Occidente,14125,Municipio 125 de Jalisco,Semiurbano,28541,122,1300
+15,Estado de México,Centro,15001,Municipio 1 de Estado de México,Urbano,1241824,12250,62646
+15,Estado de México,Centro,15002,Municipio 2 de Estado de México,Rural,13499,42,736
+15,Estado de México,Centro,15003,Municipio 3 de Estado de México,Urbano,90979,1906,6398
+15,Estado de México,Centro,15004,Municipio 4 de Estado de México,Urbano,604785,3945,17675
+15,Estado de México,Centro,15005,Municipio 5 de Estado de México,Urbano,419622,393,14615
+15,Estado de México,Centro,15006,Municipio 6 de Estado de México,Semiurbano,21893,377,1018
+15,Estado de México,Centro,15007,Municipio 7 de Estado de México,Semiurbano,48065,401,1789
+15,Estado de México,Centro,15008,Municipio 8 de Estado de México,Urbano,2583095,850,70670
+15,Estado de México,Centro,15009,Municipio 9 de Estado de México,Urbano,143714,1523,7258
+15,Estado de México,Centro,15010,Municipio 10 de Estado de México,Rural,5393,398,243
+15,Estado de México,Centro,15011,Municipio 11 de Estado de México,Urbano,181520,5764,9551
+15,Estado de México,Centro,15012,Municipio 12 de Estado de México,Rural,35583,1399,1962
+15,Estado de México,Centro,15013,Municipio 13 de Estado de México,Semiurbano,7149,94,665
+15,Estado de México,Centro,15014,Municipio 14 de Estado de México,Rural,14121,4542,834
+15,Estado de México,Centro,15015,Municipio 15 de Estado de México,Semiurbano,61593,1064,3541
+15,Estado de México,Centro,15016,Municipio 16 de Estado de México,Urbano,290805,188,7400
+15,Estado de México,Centro,15017,Municipio 17 de Estado de México,Urbano,272875,1118,10806
+15,Estado de México,Centro,15018,Municipio 18 de Estado de México,Urbano,112563,12307,4961
+15,Estado de México,Centro,15019,Municipio 19 de Estado de México,Urbano,66646,2566,4576
+15,Estado de México,Centro,15020,Municipio 20 de Estado de México,Urbano,115578,312,5055
+15,Estado de México,Centro,15021,Municipio 21 de Estado de México,Semiurbano,6915,622,381
+15,Estado de México,Centro,15022,Municipio 22 de Estado de México,Urbano,705318,483,30139
+15,Estado de México,Centro,15023,Municipio 23 de Estado de México,Semiurbano,20035,311,1831
+15,Estado de México,Centro,15024,Municipio 24 de Estado de México,Semiurbano,24074,4607,1423
+15,Estado de México,Centro,15025,Municipio 25 de Estado de México,Semiurbano,74212,10796,4366
+15,Estado de México,Centro,15026,Municipio 26 de Estado de México,Semiurbano,155486,4971,5881
+15,Estado de México,Centro,15027,Municipio 27 de Estado de México,Semiurbano,32774,2931,2045
+15,Estado de México,Centro,15028,Municipio 28 de Estado de México,Urbano,70562,255,3584
+15,Estado de México,Centro,15029,Municipio 29 de Estado de México,Rural,9576,71,453
+15,Estado de México,Centro,15030,Municipio 30 de Estado de México,Rural,11803,568,764
+15,Estado de México,Centro,15031,Municipio 31 de Estado de México,Urbano,252192,24192,8428
+15,Estado de México,Centro,15032,Municipio 32 de Estado de México,Rural,6753,1084,312
+15,Estado de México,Centro,15033,Municipio 33 de Estado de México,Rural,2950,831,287
+15,Estado de México,Centro,15034,Municipio 34 de Estado de México,Urbano,125127,557,4765
+15,Estado de México,Centro,15035,Municipio 35 de Estado de México,Rural,14559,3046,978
+15,Estado de México,Centro,15036,Municipio 36 de Estado de México,Urbano,33605,230,2483
+15,Estado de México,Centro,15037,Municipio 37 de Estado de México,Rural,28810,801,2734
+15,Estado de México,Centro,15038,Municipio 38 de Estado de México,Semiurbano,26429,107,1017
+15,Estado de México,Centro,15039,Municipio 39 de Estado de México,Urbano,304168,69865,18492
+15,Estado de México,Centro,15040,Municipio 40 de Estado de México,Rural,2392,53,163
+15,Estado de México,Centro,15041,Municipio 41 de Estado de México,Urbano,174153,650,8939
+15,Estado de México,Centro,15042,Municipio 42 de Estado de México,Semiurbano,52069,2019,3074
+15,Estado de México,Centro,15043,Municipio 43 de Estado de México,Semiurbano,14639,5389,835
+15,Estado de México,Centro,15044,Municipio 44 de Estado de México,Semiurbano,55618,5464,2808
+15,Estado de México,Centro,15045,Municipio 45 de Estado de México,Urbano,145016,211,4924
+15,Estado de México,Centro,15046,Municipio 46 de Estado de México,Semiurbano,70650,1013,3044
+15,Estado de México,Centro,15047,Municipio 47 de Estado de México,Urbano,83750,1104,3704
+15,Estado de México,Centro,15048,Municipio 48 de Estado de México,Urbano,137801,5464,7174
+15,Estado de México,Centro,15049,Municipio 49 de Estado de México,Semiurbano,24932,5779,1410
+15,Estado de México,Centro,15050,Municipio 50 de Estado de México,Semiurbano,39798,451,1402
+15,Estado de México,Centro,15051,Municipio 51 de Estado de México,Semiurbano,52366,61,1638
+15,Estado de México,Centro,15052,Municipio 52 de Estado de México,Urbano,200161,2042,10762
+15,Estado de México,Centro,15053,Municipio 53 de Estado de México,Semiurbano,80986,2442,4264
+15,Estado de México,Centro,15054,Municipio 54 de Estado de México,Urbano,155554,4942,6481
+15,Estado de México,Centro,15055,Municipio 55 de Estado de México,Semiurbano,10263,78,531
+15,Estado de México,Centro,15056,Municipio 56 de Estado de México,Urbano,59952,710,2779
+15,Estado de México,Centro,15057,Municipio 57 de Estado de México,Rural,2148,1059,110
+15,Estado de México,Centro,15058,Municipio 58 de Estado de México,Urbano,28332,2482,1471
+15,Estado de México,Centro,15059,Municipio 59 de Estado de México,Rural,19001,146,1040
+15,Estado de México,Centro,15060,Municipio 60 de Estado de México,Semiurbano,96259,30472,5519
+15,Estado de México,Centro,15061,Municipio 61 de Estado de México,Urbano,190035,14363,6870
+15,Estado de México,Centro,15062,Municipio 62 de Estado de México,Semiurbano,41024,1669,2242
+15,Estado de México,Centro,15063,Municipio 63 de Estado de México,Semiurbano,12244,5959,570
+15,Estado de México,Centro,15064,Municipio 64 de Estado de México,Urbano,204141,5861,10702
+15,Estado de México,Centro,15065,Municipio 65 de Estado de México,Urbano,406712,264,18521
+15,Estado de México,Centro,15066,Municipio 66 de Estado de México,Semiurbano,38110,551,2646
+15,Estado de México,Centro,15067,Municipio 67 de Estado de México,Semiurbano,28025,10216,1488
+15,Estado de México,Centro,15068,Municipio 68 de Estado de México,Semiurbano,30936,27,2052
+15,Estado de México,Centro,15069,Municipio 69 de Estado de México,Semiurbano,27427,2063,1613
+15,Estado de México,Centro,15070,Municipio 70 de Estado de México,Rural,4701,66,327
+15,Estado de México,Centro,15071,Municipio 71 de Estado de México,Urbano,123421,206,5299
+15,Estado de México,Centro,15072,Municipio 72 de Estado de México,Urbano,57185,4746,3686
+15,Estado de México,Centro,15073,Municipio 73 de Estado de México,Urbano,168912,1752,8330
+15,Estado de México,Centro,15074,Municipio 74 de Estado de México,Semiurbano,16164,88,1259
+15,Estado de México,Centro,15075,Municipio 75 de Estado de México,Urbano,158447,4028,8179
+15,Estado de México,Centro,15076,Municipio 76 de Estado de México,Semiurbano,22247,178,1011
+15,Estado de México,Centro,15077,Municipio 77 de Estado de México,Semiurbano,27012,2595,1263
+15,Estado de México,Centro,15078,Municipio 78 de Estado de México,Urbano,59415,633,2629
+15,Estado de México,Centro,15079,Municipio 79 de Estado de México,Urbano,172000,7018,6673
+15,Estado de México,Centro,15080,Municipio 80 de Estado de México,Urbano,152366,3850,7184
+15,Estado de México,Centro,15081,Municipio 81 de Estado de México,Semiurbano,21282,9184,1140
+15,Estado de México,Centro,15082,Municipio 82 de Estado de México,Urbano,220391,6436,11058
+15,Estado de México,Centro,15083,Municipio 83 de Estado de México,Urbano,76512,133,5166
+15,Estado de México,Centro,15084,Municipio 84 de Estado de México,Urbano,171173,5829,5330
+15,Estado de México,Centro,15085,Municipio 85 de Estado de México,Semiurbano,15911,60,789
+15,Estado de México,Centro,15086,Municipio 86 de Estado de México,Urbano,125643,14033,8237
+15,Estado de México,Centro,15087,Municipio 87 de Estado de México,Semiurbano,7362,738,481
+15,Estado de México,Centro,15088,Municipio 88 de Estado de México,Rural,3624,98,229
+15,Estado de México,Centro,15089,Municipio 89 de Estado de México,Urbano,47452,215,2952
+15,Estado de México,Centro,15090,Municipio 90 de Estado de México,Semiurbano,17575,1242,1121
+15,Estado de México,Centro,15091,Municipio 91 de Estado de México,Semiurbano,19558,368,1097
+15,Estado de México,Centro,15092,Municipio 92 de Estado de México,Semiurbano,39771,800,1640
+15,Estado de México,Centro,15093,Municipio 93 de Estado de México,Urbano,27412,501,1053
+15,Estado de México,Centro,15094,Municipio 94 de Estado de México,Rural,3835,39,260
+15,Estado de México,Centro,15095,Municipio 95 de Estado de México,Semiurbano,11570,38,703
+15,Estado de México,Centro,15096,Municipio 96 de Estado de México,Urbano,256539,95,8309
+15,Estado de México,Centro,15097,Municipio 97 de Estado de México,Urbano,66868,17196,3718
+15,Estado de México,Centro,15098,Municipio 98 de Estado de México,Urbano,192965,1031,7742
+15,Estado de México,Centro,15099,Municipio 99 de Estado de México,Semiurbano,36579,13857,1887
+15,Estado de México,Centro,15100,Municipio 100 de Estado de México,Urbano,164612,1659,10492
+15,Estado de México,Centro,15101,Municipio 101 de Estado de México,Urbano,93842,2906,4721
+15,Estado de México,Centro,15102,Municipio 102 de Estado de México,Urbano,56600,4286,3207
+15,Estado de México,Centro,15103,Municipio 103 de Estado de México,Semiurbano,95906,975,6179
+15,Estado de México,Centro,15104,Municipio 104 de Estado de México,Urbano,45090,2203,2008
+15,Estado de México,Centro,15105,Municipio 105 de Estado de México,Rural,8037,571,501
+15,Estado de México,Centro,15106,Municipio 106 de Estado de México,Urbano,111711,5844,3677
+15,Estado de México,Centro,15107,Municipio 107 de Estado de México,Semiurbano,106774,406,4205
+15,Estado de México,Centro,15108,Municipio 108 de Estado de México,Urbano,66366,38687,2457
+15,Estado de México,Centro,15109,Municipio 109 de Estado de México,Rural,6917,161,485
+15,Estado de México,Centro,15110,Municipio 110 de Estado de México,Rural,9522,88,403
+15,Estado de México,Centro,15111,Municipio 111 de Estado de México,Rural,9230,548,391
+15,Estado de México,Centro,15112,Municipio 112 de Estado de México,Semiurbano,24510,1347,1409
+15,Estado de México,Centro,15113,Municipio 113 de Estado de México,Urbano,233974,6191,11724
+15,Estado de México,Centro,15114,Municipio 114 de Estado de México,Urbano,52169,3643,2351
+15,Estado de México,Centro,15115,Municipio 115 de Estado de México,Urbano,164820,181,6898
+15,Estado de México,Centro,15116,Municipio 116 de Estado de México,Urbano,41307,3341,2008
+15,Estado de México,Centro,15117,Municipio 117 de Estado de México,Urbano,26907,289,1440
+15,Estado de México,Centro,15118,Municipio 118 de Estado de México,Urbano,74283,1247,3614
+15,Estado de México,Centro,15119,Municipio 119 de Estado de México,Rural,8803,4271,388
+15,Estado de México,Centro,15120,Municipio 120 de Estado de México,Semiurbano,7762,41,605
+15,Estado de México,Centro,15121,Municipio 121 de Estado de México,Semiurbano,38884,376,1707
+15,Estado de México,Centro,15122,Municipio 122 de Estado de México,Urbano,103772,165,4839
+15,Estado de México,Centro,15123,Municipio 123 de Estado de México,Semiurbano,20893,3154,1218
+15,Estado de México,Centro,15124,Municipio 124 de Estado de México,Urbano,322043,170,19212
+15,Estado de México,Centro,15125,Municipio 125 de Estado de México,Urbano,269131,10225,10475
+16,Michoacán,Centro-Occidente,16001,Municipio 1 de Michoacán,Urbano,206711,8552,13253
+16,Michoacán,Centro-Occidente,16002,Municipio 2 de Michoacán,Rural,14980,2863,891
+16,Michoacán,Centro-Occidente,16003,Municipio 3 de Michoacán,Semiurbano,20934,1356,1378
+16,Michoacán,Centro-Occidente,16004,Municipio 4 de Michoacán,Rural,9726,498,478
+16,Michoacán,Centro-Occidente,16005,Municipio 5 de Michoacán,Rural,2429,214,164
+16,Michoacán,Centro-Occidente,16006,Municipio 6 de Michoacán,Rural,8208,868,398
+16,Michoacán,Centro-Occidente,16007,Municipio 7 de Michoacán,Rural,5304,23,502
+16,Michoacán,Centro-Occidente,16008,Municipio 8 de Michoacán,Urbano,91223,2555,6471
+16,Michoacán,Centro-Occidente,16009,Municipio 9 de Michoacán,Rural,1069,4,62
+16,Michoacán,Centro-Occidente,16010,Municipio 10 de Michoacán,Urbano,119147,4001,6702
+16,Michoacán,Centro-Occidente,16011,Municipio 11 de Michoacán,Rural,26664,180,2188
+16,Michoacán,Centro-Occidente,16012,Municipio 12 de Michoacán,Urbano,217174,1280,13765
+16,Michoacán,Centro-Occidente,16013,Municipio 13 de Michoacán,Urbano,176851,3414,12110
+16,Michoacán,Centro-Occidente,16014,Municipio 14 de Michoacán,Semiurbano,33550,3086,3115
+16,Michoacán,Centro-Occidente,16015,Municipio 15 de Michoacán,Urbano,117322,577,10212
+16,Michoacán,Centro-Occidente,16016,Municipio 16 de Michoacán,Rural,4694,38,536
+16,Michoacán,Centro-Occidente,16017,Municipio 17 de Michoacán,Semiurbano,12139,193,915
+16,Michoacán,Centro-Occidente,16018,Municipio 18 de Michoacán,Rural,16896,2521,1017
+16,Michoacán,Centro-Occidente,16019,Municipio 19 de Michoacán,Rural,16715,33,1607
+16,Michoacán,Centro-Occidente,16020,Municipio 20 de Michoacán,Rural,6517,306,462
+16,Michoacán,Centro-Occidente,16021,Municipio 21 de Michoacán,Semiurbano,20170,41,1658
+16,Michoacán,Centro-Occidente,16022,Municipio 22 de Michoacán,Semiurbano,19914,55,1138
+16,Michoacán,Centro-Occidente,16023,Municipio 23 de Michoacán,Urbano,257566,4069,14625
+16,Michoacán,Centro-Occidente,16024,Municipio 24 de Michoacán,Rural,1537,76,115
+16,Michoacán,Centro-Occidente,16025,Municipio 25 de Michoacán,Semiurbano,13810,3375,745
+16,Michoacán,Centro-Occidente,16026,Municipio 26 de Michoacán,Semiurbano,31805,193,2402
+16,Michoacán,Centro-Occidente,16027,Municipio 27 de Michoacán,Rural,4480,24,351
+16,Michoacán,Centro-Occidente,16028,Municipio 28 de Michoacán,Urbano,75033,371,6221
+16,Michoacán,Centro-Occidente,16029,Municipio 29 de Michoacán,Rural,18396,71,1931
+16,Michoacán,Centro-Occidente,16030,Municipio 30 de Michoacán,Semiurbano,9727,1130,965
+16,Michoacán,Centro-Occidente,16031,Municipio 31 de Michoacán,Semiurbano,25314,651,2342
+16,Michoacán,Centro-Occidente,16032,Municipio 32 de Michoacán,Semiurbano,14383,666,830
+16,Michoacán,Centro-Occidente,16033,Municipio 33 de Michoacán,Rural,13875,152,1365
+16,Michoacán,Centro-Occidente,16034,Municipio 34 de Michoacán,Semiurbano,85262,16374,4362
+16,Michoacán,Centro-Occidente,16035,Municipio 35 de Michoacán,Rural,9724,29,628
+16,Michoacán,Centro-Occidente,16036,Municipio 36 de Michoacán,Semiurbano,80236,1013,4847
+16,Michoacán,Centro-Occidente,16037,Municipio 37 de Michoacán,Rural,4312,254,224
+16,Michoacán,Centro-Occidente,16038,Municipio 38 de Michoacán,Semiurbano,13680,66,729
+16,Michoacán,Centro-Occidente,16039,Municipio 39 de Michoacán,Semiurbano,59161,2751,2164
+16,Michoacán,Centro-Occidente,16040,Municipio 40 de Michoacán,Semiurbano,22509,593,1653
+16,Michoacán,Centro-Occidente,16041,Municipio 41 de Michoacán,Semiurbano,19109,1851,1165
+16,Michoacán,Centro-Occidente,16042,Municipio 42 de Michoacán,Semiurbano,28336,89,2266
+16,Michoacán,Centro-Occidente,16043,Municipio 43 de Michoacán,Semiurbano,8807,7,595
+16,Michoacán,Centro-Occidente,16044,Municipio 44 de Michoacán,Semiurbano,26903,25,1719
+16,Michoacán,Centro-Occidente,16045,Municipio 45 de Michoacán,Rural,19827,238,1461
+16,Michoacán,Centro-Occidente,16046,Municipio 46 de Michoacán,Rural,10785,840,907
+16,Michoacán,Centro-Occidente,16047,Municipio 47 de Michoacán,Semiurbano,95753,2119,6075
+16,Michoacán,Centro-Occidente,16048,Municipio 48 de Michoacán,Semiurbano,86970,777,4598
+16,Michoacán,Centro-Occidente,16049,Municipio 49 de Michoacán,Semiurbano,50068,7002,2616
+16,Michoacán,Centro-Occidente,16050,Municipio 50 de Michoacán,Semiurbano,14840,1524,724
+16,Michoacán,Centro-Occidente,16051,Municipio 51 de Michoacán,Urbano,27614,2421,1813
+16,Michoacán,Centro-Occidente,16052,Municipio 52 de Michoacán,Semiurbano,8685,2920,641
+16,Michoacán,Centro-Occidente,16053,Municipio 53 de Michoacán,Urbano,14726,1006,965
+16,Michoacán,Centro-Occidente,16054,Municipio 54 de Michoacán,Semiurbano,6449,1849,270
+16,Michoacán,Centro-Occidente,16055,Municipio 55 de Michoacán,Semiurbano,39667,8,2770
+16,Michoacán,Centro-Occidente,16056,Municipio 56 de Michoacán,Semiurbano,21545,1172,1630
+16,Michoacán,Centro-Occidente,16057,Municipio 57 de Michoacán,Semiurbano,26193,136,1465
+16,Michoacán,Centro-Occidente,16058,Municipio 58 de Michoacán,Semiurbano,24154,2215,1646
+16,Michoacán,Centro-Occidente,16059,Municipio 59 de Michoacán,Urbano,75085,117,6285
+16,Michoacán,Centro-Occidente,16060,Municipio 60 de Michoacán,Rural,11771,355,1171
+16,Michoacán,Centro-Occidente,16061,Municipio 61 de Michoacán,Semiurbano,30186,429,2362
+16,Michoacán,Centro-Occidente,16062,Municipio 62 de Michoacán,Semiurbano,77925,128,4594
+16,Michoacán,Centro-Occidente,16063,Municipio 63 de Michoacán,Semiurbano,55477,6018,2707
+16,Michoacán,Centro-Occidente,16064,Municipio 64 de Michoacán,Rural,3960,134,422
+16,Michoacán,Centro-Occidente,16065,Municipio 65 de Michoacán,Rural,3527,246,296
+16,Michoacán,Centro-Occidente,16066,Municipio 66 de Michoacán,Semiurbano,23603,1137,1801
+16,Michoacán,Centro-Occidente,16067,Municipio 67 de Michoacán,Urbano,79853,1402,4252
+16,Michoacán,Centro-Occidente,16068,Municipio 68 de Michoacán,Urbano,42208,15,2215
+16,Michoacán,Centro-Occidente,16069,Municipio 69 de Michoacán,Urbano,125879,293,6221
+16,Michoacán,Centro-Occidente,16070,Municipio 70 de Michoacán,Semiurbano,38989,1318,1966
+16,Michoacán,Centro-Occidente,16071,Municipio 71 de Michoacán,Urbano,247124,1114,15083
+16,Michoacán,Centro-Occidente,16072,Municipio 72 de Michoacán,Urbano,65923,691,3677
+16,Michoacán,Centro-Occidente,16073,Municipio 73 de Michoacán,Semiurbano,8560,23,613
+16,Michoacán,Centro-Occidente,16074,Municipio 74 de Michoacán,Urbano,382026,548,26405
+16,Michoacán,Centro-Occidente,16075,Municipio 75 de Michoacán,Rural,6211,371,581
+16,Michoacán,Centro-Occidente,16076,Municipio 76 de Michoacán,Rural,1613,46,140
+16,Michoacán,Centro-Occidente,16077,Municipio 77 de Michoacán,Rural,3441,268,290
+16,Michoacán,Centro-Occidente,16078,Municipio 78 de Michoacán,Rural,4870,109,325
+16,Michoacán,Centro-Occidente,16079,Municipio 79 de Michoacán,Urbano,26697,138,1672
+16,Michoacán,Centro-Occidente,16080,Municipio 80 de Michoacán,Rural,2540,71,155
+16,Michoacán,Centro-Occidente,16081,Municipio 81 de Michoacán,Semiurbano,22929,221,1121
+16,Michoacán,Centro-Occidente,16082,Municipio 82 de Michoacán,Semiurbano,16836,727,1092
+16,Michoacán,Centro-Occidente,16083,Municipio 83 de Michoacán,Urbano,48521,3895,3367
+16,Michoacán,Centro-Occidente,16084,Municipio 84 de Michoacán,Rural,2905,577,236
+16,Michoacán,Centro-Occidente,16085,Municipio 85 de Michoacán,Semiurbano,29227,696,2308
+16,Michoacán,Centro-Occidente,16086,Municipio 86 de Michoacán,Semiurbano,25440,298,1420
+16,Michoacán,Centro-Occidente,16087,Municipio 87 de Michoacán,Semiurbano,23024,84,2455
+16,Michoacán,Centro-Occidente,16088,Municipio 88 de Michoacán,Semiurbano,27241,33,1642
+16,Michoacán,Centro-Occidente,16089,Municipio 89 de Michoacán,Semiurbano,6857,102,450
+16,Michoacán,Centro-Occidente,16090,Municipio 90 de Michoacán,Rural,7447,132,411
+16,Michoacán,Centro-Occidente,16091,Municipio 91 de Michoacán,Rural,9339,893,643
+16,Michoacán,Centro-Occidente,16092,Municipio 92 de Michoacán,Urbano,50523,2268,4356
+16,Michoacán,Centro-Occidente,16093,Municipio 93 de Michoacán,Urbano,90137,221,5515
+16,Michoacán,Centro-Occidente,16094,Municipio 94 de Michoacán,Semiurbano,15723,49,975
+16,Michoacán,Centro-Occidente,16095,Municipio 95 de Michoacán,Semiurbano,23963,300,1658
+16,Michoacán,Centro-Occidente,16096,Municipio 96 de Michoacán,Semiurbano,23118,31,1666
+16,Michoacán,Centro-Occidente,16097,Municipio 97 de Michoacán,Semiurbano,25180,105,1776
+16,Michoacán,Centro-Occidente,16098,Municipio 98 de Michoacán,Semiurbano,21098,247,1135
+16,Michoacán,Centro-Occidente,16099,Municipio 99 de Michoacán,Rural,2411,51,209
+16,Michoacán,Centro-Occidente,16100,Municipio 100 de Michoacán,Semiurbano,31250,109,1920
+16,Michoacán,Centro-Occidente,16101,Municipio 101 de Michoacán,Urbano,120592,256,8335
+16,Michoacán,Centro-Occidente,16102,Municipio 102 de Michoacán,Semiurbano,11123,204,752
+16,Michoacán,Centro-Occidente,16103,Municipio 103 de Michoacán,Semiurbano,15027,3984,1056
+16,Michoacán,Centro-Occidente,16104,Municipio 104 de Michoacán,Rural,3745,36,215
+16,Michoacán,Centro-Occidente,16105,Municipio 105 de Michoacán,Rural,1172,3,116
+16,Michoacán,Centro-Occidente,16106,Municipio 106 de Michoacán,Semiurbano,17729,3395,1088
+16,Michoacán,Centro-Occidente,16107,Municipio 107 de Michoacán,Semiurbano,30929,32,2784
+16,Michoacán,Centro-Occidente,16108,Municipio 108 de Michoacán,Rural,2541,18,158
+16,Michoacán,Centro-Occidente,16109,Municipio 109 de Michoacán,Semiurbano,26532,1594,1300
+16,Michoacán,Centro-Occidente,16110,Municipio 110 de Michoacán,Rural,1718,35,101
+16,Michoacán,Centro-Occidente,16111,Municipio 111 de Michoacán,Semiurbano,10406,16,616
+16,Michoacán,Centro-Occidente,16112,Municipio 112 de Michoacán,Rural,11850,55,822
+16,Michoacán,Centro-Occidente,16113,Municipio 113 de Michoacán,Semiurbano,23622,152,1223
+17,Morelos,Centro,17001,Municipio 1 de Morelos,Urbano,63350,69,3079
+17,Morelos,Centro,17002,Municipio 2 de Morelos,Urbano,121548,142,5507
+17,Morelos,Centro,17003,Municipio 3 de Morelos,Urbano,82123,717,3165
+17,Morelos,Centro,17004,Municipio 4 de Morelos,Semiurbano,30376,2462,1470
+17,Morelos,Centro,17005,Municipio 5 de Morelos,Rural,18301,5854,757
+17,Morelos,Centro,17006,Municipio 6 de Morelos,Semiurbano,10077,107,459
+17,Morelos,Centro,17007,Municipio 7 de Morelos,Urbano,96721,49,5120
+17,Morelos,Centro,17008,Municipio 8 de Morelos,Urbano,47574,1325,1744
+17,Morelos,Centro,17009,Municipio 9 de Morelos,Semiurbano,23447,4917,1375
+17,Morelos,Centro,17010,Municipio 10 de Morelos,Semiurbano,10178,166,876
+17,Morelos,Centro,17011,Municipio 11 de Morelos,Rural,13098,1710,562
+17,Morelos,Centro,17012,Municipio 12 de Morelos,Rural,4271,834,231
+17,Morelos,Centro,17013,Municipio 13 de Morelos,Rural,5342,1181,414
+17,Morelos,Centro,17014,Municipio 14 de Morelos,Rural,6227,13,251
+17,Morelos,Centro,17015,Municipio 15 de Morelos,Rural,6771,20,353
+17,Morelos,Centro,17016,Municipio 16 de Morelos,Urbano,261798,4578,12307
+17,Morelos,Centro,17017,Municipio 17 de Morelos,Semiurbano,6330,500,401
+17,Morelos,Centro,17018,Municipio 18 de Morelos,Semiurbano,17122,1108,822
+17,Morelos,Centro,17019,Municipio 19 de Morelos,Semiurbano,15970,257,817
+17,Morelos,Centro,17020,Municipio 20 de Morelos,Semiurbano,50064,303,2267
+17,Morelos,Centro,17021,Municipio 21 de Morelos,Urbano,132272,170,8416
+17,Morelos,Centro,17022,Municipio 22 de Morelos,Semiurbano,69117,1028,5058
+17,Morelos,Centro,17023,Municipio 23 de Morelos,Semiurbano,46552,435,3192
+17,Morelos,Centro,17024,Municipio 24 de Morelos,Rural,6602,255,400
+17,Morelos,Centro,17025,Municipio 25 de Morelos,Semiurbano,26384,47,1883
+17,Morelos,Centro,17026,Municipio 26 de Morelos,Rural,1781,22,144
+17,Morelos,Centro,17027,Municipio 27 de Morelos,Urbano,191659,619,8012
+17,Morelos,Centro,17028,Municipio 28 de Morelos,Semiurbano,47437,147,2876
+17,Morelos,Centro,17029,Municipio 29 de Morelos,Semiurbano,55498,24,3593
+17,Morelos,Centro,17030,Municipio 30 de Morelos,Semiurbano,22080,411,1206
+17,Morelos,Centro,17031,Municipio 31 de Morelos,Urbano,87474,427,4443
+17,Morelos,Centro,17032,Municipio 32 de Morelos,Semiurbano,40198,848,2065
+17,Morelos,Centro,17033,Municipio 33 de Morelos,Semiurbano,27256,76,2626
+17,Morelos,Centro,17034,Municipio 34 de Morelos,Urbano,135981,132,9715
+17,Morelos,Centro,17035,Municipio 35 de Morelos,Semiurbano,40343,7494,1994
+17,Morelos,Centro,17036,Municipio 36 de Morelos,Semiurbano,35717,106,1581
+18,Nayarit,Centro-Occidente,18001,Municipio 1 de Nayarit,Urbano,337929,3825,19617
+18,Nayarit,Centro-Occidente,18002,Municipio 2 de Nayarit,Semiurbano,11815,789,1060
+18,Nayarit,Centro-Occidente,18003,Municipio 3 de Nayarit,Semiurbano,10684,120,952
+18,Nayarit,Centro-Occidente,18004,Municipio 4 de Nayarit,Semiurbano,54824,28123,4295
+18,Nayarit,Centro-Occidente,18005,Municipio 5 de Nayarit,Semiurbano,37011,13622,2179
+18,Nayarit,Centro-Occidente,18006,Municipio 6 de Nayarit,Semiurbano,29136,51,1771
+18,Nayarit,Centro-Occidente,18007,Municipio 7 de Nayarit,Semiurbano,13755,31,1006
+18,Nayarit,Centro-Occidente,18008,Municipio 8 de Nayarit,Rural,3590,39,386
+18,Nayarit,Centro-Occidente,18009,Municipio 9 de Nayarit,Semiurbano,27834,108,2014
+18,Nayarit,Centro-Occidente,18010,Municipio 10 de Nayarit,Semiurbano,16525,1700,930
+18,Nayarit,Centro-Occidente,18011,Municipio 11 de Nayarit,Semiurbano,49436,5913,4769
+18,Nayarit,Centro-Occidente,18012,Municipio 12 de Nayarit,Rural,12203,972,1000
+18,Nayarit,Centro-Occidente,18013,Municipio 13 de Nayarit,Semiurbano,31866,152,1824
+18,Nayarit,Centro-Occidente,18014,Municipio 14 de Nayarit,Urbano,222877,1727,13952
+18,Nayarit,Centro-Occidente,18015,Municipio 15 de Nayarit,Rural,11745,40,587
+18,Nayarit,Centro-Occidente,18016,Municipio 16 de Nayarit,Semiurbano,26527,72,2219
+18,Nayarit,Centro-Occidente,18017,Municipio 17 de Nayarit,Rural,8111,267,653
+18,Nayarit,Centro-Occidente,18018,Municipio 18 de Nayarit,Urbano,180051,270,12075
+18,Nayarit,Centro-Occidente,18019,Municipio 19 de Nayarit,Urbano,36294,381,2438
+18,Nayarit,Centro-Occidente,18020,Municipio 20 de Nayarit,Semiurbano,14708,261,1583
+19,Nuevo León,Norte,19001,Municipio 1 de Nuevo León,Urbano,193038,95,9950
+19,Nuevo León,Norte,19002,Municipio 2 de Nuevo León,Urbano,52904,379,2627
+19,Nuevo León,Norte,19003,Municipio 3 de Nuevo León,Semiurbano,10452,130,415
+19,Nuevo León,Norte,19004,Municipio 4 de Nuevo León,Urbano,115723,23,4581
+19,Nuevo León,Norte,19005,Municipio 5 de Nuevo León,Semiurbano,79457,52,4818
+19,Nuevo León,Norte,19006,Municipio 6 de Nuevo León,Urbano,109476,206,3823
+19,Nuevo León,Norte,19007,Municipio 7 de Nuevo León,Semiurbano,42559,75,2311
+19,Nuevo León,Norte,19008,Municipio 8 de Nuevo León,Urbano,315362,75,13248
+19,Nuevo León,Norte,19009,Municipio 9 de Nuevo León,Urbano,84152,30,3661
+19,Nuevo León,Norte,19010,Municipio 10 de Nuevo León,Urbano,110445,247,3104
+19,Nuevo León,Norte,19011,Municipio 11 de Nuevo León,Semiurbano,16009,373,534
+19,Nuevo León,Norte,19012,Municipio 12 de Nuevo León,Urbano,151272,148,4078
+19,Nuevo León,Norte,19013,Municipio 13 de Nuevo León,Semiurbano,39196,118,1716
+19,Nuevo León,Norte,19014,Municipio 14 de Nuevo León,Semiurbano,15879,107,679
+19,Nuevo León,Norte,19015,Municipio 15 de Nuevo León,Urbano,303096,61,12184
+19,Nuevo León,Norte,19016,Municipio 16 de Nuevo León,Urbano,100345,89,4322
+19,Nuevo León,Norte,19017,Municipio 17 de Nuevo León,Rural,17868,227,868
+19,Nuevo León,Norte,19018,Municipio 18 de Nuevo León,Urbano,102567,126,3727
+19,Nuevo León,Norte,19019,Municipio 19 de Nuevo León,Urbano,326584,726,12678
+19,Nuevo León,Norte,19020,Municipio 20 de Nuevo León,Urbano,111231,466,2949
+19,Nuevo León,Norte,19021,Municipio 21 de Nuevo León,Urbano,271769,128,12038
+19,Nuevo León,Norte,19022,Municipio 22 de Nuevo León,Semiurbano,39704,417,1276
+19,Nuevo León,Norte,19023,Municipio 23 de Nuevo León,Semiurbano,32690,1150,1314
+19,Nuevo León,Norte,19024,Municipio 24 de Nuevo León,Urbano,528690,396,30930
+19,Nuevo León,Norte,19025,Municipio 25 de Nuevo León,Semiurbano,38575,14,2377
+19,Nuevo León,Norte,19026,Municipio 26 de Nuevo León,Rural,11590,175,704
+19,Nuevo León,Norte,19027,Municipio 27 de Nuevo León,Rural,816,7,42
+19,Nuevo León,Norte,19028,Municipio 28 de Nuevo León,Semiurbano,9422,392,455
+19,Nuevo León,Norte,19029,Municipio 29 de Nuevo León,Urbano,284709,8649,14144
+19,Nuevo León,Norte,19030,Municipio 30 de Nuevo León,Urbano,13593,66,692
+19,Nuevo León,Norte,19031,Municipio 31 de Nuevo León,Urbano,59363,432,2220
+19,Nuevo León,Norte,19032,Municipio 32 de Nuevo León,Urbano,152407,1058,7606
+19,Nuevo León,Norte,19033,Municipio 33 de Nuevo León,Urbano,126305,30,6708
+19,Nuevo León,Norte,19034,Municipio 34 de Nuevo León,Rural,7190,5,438
+19,Nuevo León,Norte,19035,Municipio 35 de Nuevo León,Urbano,82626,64,2275
+19,Nuevo León,Norte,19036,Municipio 36 de Nuevo León,Urbano,30345,205,1545
+19,Nuevo León,Norte,19037,Municipio 37 de Nuevo León,Semiurbano,9837,10,345
+19,Nuevo León,Norte,19038,Municipio 38 de Nuevo León,Semiurbano,44249,50,2289
+19,Nuevo León,Norte,19039,Municipio 39 de Nuevo León,Rural,14057,110,747
+19,Nuevo León,Norte,19040,Municipio 40 de Nuevo León,Semiurbano,40495,163,2300
+19,Nuevo León,Norte,19041,Municipio 41 de Nuevo León,Rural,6214,20,269
+19,Nuevo León,Norte,19042,Municipio 42 de Nuevo León,Urbano,51351,10,3366
+19,Nuevo León,Norte,19043,Municipio 43 de Nuevo León,Urbano,116201,48,3297
+19,Nuevo León,Norte,19044,Municipio 44 de Nuevo León,Urbano,145432,360,4052
+19,Nuevo León,Norte,19045,Municipio 45 de Nuevo León,Urbano,123690,218,5907
+19,Nuevo León,Norte,19046,Municipio 46 de Nuevo León,Urbano,294520,569,6737
+19,Nuevo León,Norte,19047,Municipio 47 de Nuevo León,Semiurbano,38867,611,2195
+19,Nuevo León,Norte,19048,Municipio 48 de Nuevo León,Urbano,239043,327,6772
+19,Nuevo León,Norte,19049,Municipio 49 de Nuevo León,Semiurbano,32683,12,2001
+19,Nuevo León,Norte,19050,Municipio 50 de Nuevo León,Semiurbano,31592,163,1254
+19,Nuevo León,Norte,19051,Municipio 51 de Nuevo León,Urbano,197180,1840,6010
+20,Oaxaca,Sur-Sureste,20001,Municipio 1 de Oaxaca,Urbano,64101,34845,2306
+20,Oaxaca,Sur-Sureste,20002,Municipio 2 de Oaxaca,Rural,743,252,52
+20,Oaxaca,Sur-Sureste,20003,Municipio 3 de Oaxaca,Semiurbano,15833,13395,1187
+20,Oaxaca,Sur-Sureste,20004,Municipio 4 de Oaxaca,Rural,25025,5642,1486
+20,Oaxaca,Sur-Sureste,20005,Municipio 5 de Oaxaca,Rural,10242,7339,678
+20,Oaxaca,Sur-Sureste,20006,Municipio 6 de Oaxaca,Rural,529,346,39
+20,Oaxaca,Sur-Sureste,20007,Municipio 7 de Oaxaca,Rural,300,111,29
+20,Oaxaca,Sur-Sureste,20008,Municipio 8 de Oaxaca,Rural,9313,158,590
+20,Oaxaca,Sur-Sureste,20009,Municipio 9 de Oaxaca,Rural,22636,18323,1399
+20,Oaxaca,Sur-Sureste,20010,Municipio 10 de Oaxaca,Rural,557,533,42
+20,Oaxaca,Sur-Sureste,20011,Municipio 11 de Oaxaca,Rural,1919,46,178
+20,Oaxaca,Sur-Sureste,20012,Municipio 12 de Oaxaca,Rural,1279,1225,102
+20,Oaxaca,Sur-Sureste,20013,Municipio 13 de Oaxaca,Rural,3542,3040,275
+20,Oaxaca,Sur-Sureste,20014,Municipio 14 de Oaxaca,Rural,17579,13939,1113
+20,Oaxaca,Sur-Sureste,20015,Municipio 15 de Oaxaca,Rural,3445,413,224
+20,Oaxaca,Sur-Sureste,20016,Municipio 16 de Oaxaca,Rural,1977,119,175
+20,Oaxaca,Sur-Sureste,20017,Municipio 17 de Oaxaca,Rural,3230,829,251
+20,Oaxaca,Sur-Sureste,20018,Municipio 18 de Oaxaca,Rural,3625,101,197
+20,Oaxaca,Sur-Sureste,20019,Municipio 19 de Oaxaca,Semiurbano,8152,1198,527
+20,Oaxaca,Sur-Sureste,20020,Municipio 20 de Oaxaca,Rural,2783,325,154
+20,Oaxaca,Sur-Sureste,20021,Municipio 21 de Oaxaca,Rural,3141,367,206
+20,Oaxaca,Sur-Sureste,20022,Municipio 22 de Oaxaca,Semiurbano,6468,270,470
+20,Oaxaca,Sur-Sureste,20023,Municipio 23 de Oaxaca,Semiurbano,14689,86,1208
+20,Oaxaca,Sur-Sureste,20024,Municipio 24 de Oaxaca,Rural,1245,1136,100
+20,Oaxaca,Sur-Sureste,20025,Municipio 25 de Oaxaca,Rural,2057,1151,143
+20,Oaxaca,Sur-Sureste,20026,Municipio 26 de Oaxaca,Rural,3601,2300,171
+20,Oaxaca,Sur-Sureste,20027,Municipio 27 de Oaxaca,Rural,6033,116,281
+20,Oaxaca,Sur-Sureste,20028,Municipio 28 de Oaxaca,Rural,3115,29,151
+20,Oaxaca,Sur-Sureste,20029,Municipio 29 de Oaxaca,Rural,2358,2267,111
+20,Oaxaca,Sur-Sureste,20030,Municipio 30 de Oaxaca,Rural,3638,844,269
+20,Oaxaca,Sur-Sureste,20031,Municipio 31 de Oaxaca,Rural,745,220,63
+20,Oaxaca,Sur-Sureste,20032,Municipio 32 de Oaxaca,Rural,867,591,96
+20,Oaxaca,Sur-Sureste,20033,Municipio 33 de Oaxaca,Rural,1829,739,158
+20,Oaxaca,Sur-Sureste,20034,Municipio 34 de Oaxaca,Rural,3512,895,210
+20,Oaxaca,Sur-Sureste,20035,Municipio 35 de Oaxaca,Semiurbano,16859,6336,1329
+20,Oaxaca,Sur-Sureste,20036,Municipio 36 de Oaxaca,Rural,1097,116,101
+20,Oaxaca,Sur-Sureste,20037,Municipio 37 de Oaxaca,Rural,2441,1752,137
+20,Oaxaca,Sur-Sureste,20038,Municipio 38 de Oaxaca,Semiurbano,10378,2152,602
+20,Oaxaca,Sur-Sureste,20039,Municipio 39 de Oaxaca,Rural,6967,4700,478
+20,Oaxaca,Sur-Sureste,20040,Municipio 40 de Oaxaca,Rural,894,203,98
+20,Oaxaca,Sur-Sureste,20041,Municipio 41 de Oaxaca,Rural,439,68,28
+20,Oaxaca,Sur-Sureste,20042,Municipio 42 de Oaxaca,Rural,1163,802,95
+20,Oaxaca,Sur-Sureste,20043,Municipio 43 de Oaxaca,Rural,6111,21,599
+20,Oaxaca,Sur-Sureste,20044,Municipio 44 de Oaxaca,Rural,4299,172,361
+20,Oaxaca,Sur-Sureste,20045,Municipio 45 de Oaxaca,Rural,1533,8,100
+20,Oaxaca,Sur-Sureste,20046,Municipio 46 de Oaxaca,Rural,3692,174,218
+20,Oaxaca,Sur-Sureste,20047,Municipio 47 de Oaxaca,Rural,6302,5711,327
+20,Oaxaca,Sur-Sureste,20048,Municipio 48 de Oaxaca,Rural,21229,685,1126
+20,Oaxaca,Sur-Sureste,20049,Municipio 49 de Oaxaca,Rural,6748,54,526
+20,Oaxaca,Sur-Sureste,20050,Municipio 50 de Oaxaca,Rural,4057,2476,239
+20,Oaxaca,Sur-Sureste,20051,Municipio 51 de Oaxaca,Semiurbano,25527,1478,1865
+20,Oaxaca,Sur-Sureste,20052,Municipio 52 de Oaxaca,Rural,2452,1333,178
+20,Oaxaca,Sur-Sureste,20053,Municipio 53 de Oaxaca,Rural,1292,56,71
+20,Oaxaca,Sur-Sureste,20054,Municipio 54 de Oaxaca,Rural,4225,551,245
+20,Oaxaca,Sur-Sureste,20055,Municipio 55 de Oaxaca,Rural,3181,434,460
+20,Oaxaca,Sur-Sureste,20056,Municipio 56 de Oaxaca,Semiurbano,8694,1492,436
+20,Oaxaca,Sur-Sureste,20057,Municipio 57 de Oaxaca,Rural,358,86,36
+20,Oaxaca,Sur-Sureste,20058,Municipio 58 de Oaxaca,Rural,326,160,19
+20,Oaxaca,Sur-Sureste,20059,Municipio 59 de Oaxaca,Rural,300,208,31
+20,Oaxaca,Sur-Sureste,20060,Municipio 60 de Oaxaca,Rural,1447,482,155
+20,Oaxaca,Sur-Sureste,20061,Municipio 61 de Oaxaca,Rural,1172,105,137
+20,Oaxaca,Sur-Sureste,20062,Municipio 62 de Oaxaca,Rural,875,133,74
+20,Oaxaca,Sur-Sureste,20063,Municipio 63 de Oaxaca,Rural,2816,494,206
+20,Oaxaca,Sur-Sureste,20064,Municipio 64 de Oaxaca,Semiurbano,22197,6002,1774
+20,Oaxaca,Sur-Sureste,20065,Municipio 65 de Oaxaca,Rural,1513,1355,111
+20,Oaxaca,Sur-Sureste,20066,Municipio 66 de Oaxaca,Rural,1376,567,102
+20,Oaxaca,Sur-Sureste,20067,Municipio 67 de Oaxaca,Rural,2884,479,268
+20,Oaxaca,Sur-Sureste,20068,Municipio 68 de Oaxaca,Semiurbano,20719,5327,1165
+20,Oaxaca,Sur-Sureste,20069,Municipio 69 de Oaxaca,Rural,3259,95,164
+20,Oaxaca,Sur-Sureste,20070,Municipio 70 de Oaxaca,Rural,5933,654,686
+20,Oaxaca,Sur-Sureste,20071,Municipio 71 de Oaxaca,Rural,5099,656,323
+20,Oaxaca,Sur-Sureste,20072,Municipio 72 de Oaxaca,Rural,4299,3432,320
+20,Oaxaca,Sur-Sureste,20073,Municipio 73 de Oaxaca,Rural,5504,1181,428
+20,Oaxaca,Sur-Sureste,20074,Municipio 74 de Oaxaca,Rural,4115,1193,347
+20,Oaxaca,Sur-Sureste,20075,Municipio 75 de Oaxaca,Rural,3117,250,206
+20,Oaxaca,Sur-Sureste,20076,Municipio 76 de Oaxaca,Semiurbano,29025,3975,2312
+20,Oaxaca,Sur-Sureste,20077,Municipio 77 de Oaxaca,Rural,1406,939,113
+20,Oaxaca,Sur-Sureste,20078,Municipio 78 de Oaxaca,Rural,7848,1622,399
+20,Oaxaca,Sur-Sureste,20079,Municipio 79 de Oaxaca,Rural,5261,4189,420
+20,Oaxaca,Sur-Sureste,20080,Municipio 80 de Oaxaca,Rural,3464,2215,215
+20,Oaxaca,Sur-Sureste,20081,Municipio 81 de Oaxaca,Rural,8884,5590,760
+20,Oaxaca,Sur-Sureste,20082,Municipio 82 de Oaxaca,Rural,1389,1082,89
+20,Oaxaca,Sur-Sureste,20083,Municipio 83 de Oaxaca,Semiurbano,25425,5482,2212
+20,Oaxaca,Sur-Sureste,20084,Municipio 84 de Oaxaca,Semiurbano,6632,1398,328
+20,Oaxaca,Sur-Sureste,20085,Municipio 85 de Oaxaca,Rural,707,420,57
+20,Oaxaca,Sur-Sureste,20086,Municipio 86 de Oaxaca,Rural,686,44,77
+20,Oaxaca,Sur-Sureste,20087,Municipio 87 de Oaxaca,Rural,1925,126,110
+20,Oaxaca,Sur-Sureste,20088,Municipio 88 de Oaxaca,Rural,4419,1064,410
+20,Oaxaca,Sur-Sureste,20089,Municipio 89 de Oaxaca,Rural,5572,187,352
+20,Oaxaca,Sur-Sureste,20090,Municipio 90 de Oaxaca,Semiurbano,12152,230,610
+20,Oaxaca,Sur-Sureste,20091,Municipio 91 de Oaxaca,Rural,7832,1179,317
+20,Oaxaca,Sur-Sureste,20092,Municipio 92 de Oaxaca,Rural,4502,120,215
+20,Oaxaca,Sur-Sureste,20093,Municipio 93 de Oaxaca,Semiurbano,13446,12842,795
+20,Oaxaca,Sur-Sureste,20094,Municipio 94 de Oaxaca,Rural,1585,1427,158
+20,Oaxaca,Sur-Sureste,20095,Municipio 95 de Oaxaca,Semiurbano,20106,4589,1331
+20,Oaxaca,Sur-Sureste,20096,Municipio 96 de Oaxaca,Rural,8576,446,453
+20,Oaxaca,Sur-Sureste,20097,Municipio 97 de Oaxaca,Rural,1191,746,74
+20,Oaxaca,Sur-Sureste,20098,Municipio 98 de Oaxaca,Rural,2161,22,81
+20,Oaxaca,Sur-Sureste,20099,Municipio 99 de Oaxaca,Rural,4058,1944,273
+20,Oaxaca,Sur-Sureste,20100,Municipio 100 de Oaxaca,Rural,969,527,79
+20,Oaxaca,Sur-Sureste,20101,Municipio 101 de Oaxaca,Rural,2861,405,196
+20,Oaxaca,Sur-Sureste,20102,Municipio 102 de Oaxaca,Semiurbano,6223,216,492
+20,Oaxaca,Sur-Sureste,20103,Municipio 103 de Oaxaca,Rural,7076,145,473
+20,Oaxaca,Sur-Sureste,20104,Municipio 104 de Oaxaca,Rural,6662,170,398
+20,Oaxaca,Sur-Sureste,20105,Municipio 105 de Oaxaca,Rural,2072,979,162
+20,Oaxaca,Sur-Sureste,20106,Municipio 106 de Oaxaca,Rural,4508,1863,383
+20,Oaxaca,Sur-Sureste,20107,Municipio 107 de Oaxaca,Rural,3590,3037,186
+20,Oaxaca,Sur-Sureste,20108,Municipio 108 de Oaxaca,Rural,6708,2096,529
+20,Oaxaca,Sur-Sureste,20109,Municipio 109 de Oaxaca,Semiurbano,11302,5706,809
+20,Oaxaca,Sur-Sureste,20110,Municipio 110 de Oaxaca,Rural,9757,1038,735
+20,Oaxaca,Sur-Sureste,20111,Municipio 111 de Oaxaca,Semiurbano,19518,18171,1260
+20,Oaxaca,Sur-Sureste,20112,Municipio 112 de Oaxaca,Rural,13303,800,1049
+20,Oaxaca,Sur-Sureste,20113,Municipio 113 de Oaxaca,Semiurbano,17194,5486,1062
+20,Oaxaca,Sur-Sureste,20114,Municipio 114 de Oaxaca,Rural,5174,1009,353
+20,Oaxaca,Sur-Sureste,20115,Municipio 115 de Oaxaca,Rural,3191,724,214
+20,Oaxaca,Sur-Sureste,20116,Municipio 116 de Oaxaca,Semiurbano,7079,1854,596
+20,Oaxaca,Sur-Sureste,20117,Municipio 117 de Oaxaca,Rural,650,197,60
+20,Oaxaca,Sur-Sureste,20118,Municipio 118 de Oaxaca,Semiurbano,19599,6567,1156
+20,Oaxaca,Sur-Sureste,20119,Municipio 119 de Oaxaca,Rural,2272,2106,134
+20,Oaxaca,Sur-Sureste,20120,Municipio 120 de Oaxaca,Rural,1724,917,147
+20,Oaxaca,Sur-Sureste,20121,Municipio 121 de Oaxaca,Rural,1575,129,105
+20,Oaxaca,Sur-Sureste,20122,Municipio 122 de Oaxaca,Rural,3638,1096,266
+20,Oaxaca,Sur-Sureste,20123,Municipio 123 de Oaxaca,Rural,7274,10,442
+20,Oaxaca,Sur-Sureste,20124,Municipio 124 de Oaxaca,Rural,4880,372,390
+20,Oaxaca,Sur-Sureste,20125,Municipio 125 de Oaxaca,Rural,2249,1987,137
+20,Oaxaca,Sur-Sureste,20126,Municipio 126 de Oaxaca,Rural,1499,474,81
+20,Oaxaca,Sur-Sureste,20127,Municipio 127 de Oaxaca,Rural,1195,31,77
+20,Oaxaca,Sur-Sureste,20128,Municipio 128 de Oaxaca,Rural,1121,30,119
+20,Oaxaca,Sur-Sureste,20129,Municipio 129 de Oaxaca,Rural,13499,811,1304
+20,Oaxaca,Sur-Sureste,20130,Municipio 130 de Oaxaca,Rural,1902,1325,195
+20,Oaxaca,Sur-Sureste,20131,Municipio 131 de Oaxaca,Rural,2854,342,202
+20,Oaxaca,Sur-Sureste,20132,Municipio 132 de Oaxaca,Rural,4758,78,354
+20,Oaxaca,Sur-Sureste,20133,Municipio 133 de Oaxaca,Rural,3459,275,192
+20,Oaxaca,Sur-Sureste,20134,Municipio 134 de Oaxaca,Rural,2100,532,157
+20,Oaxaca,Sur-Sureste,20135,Municipio 135 de Oaxaca,Rural,3738,272,209
+20,Oaxaca,Sur-Sureste,20136,Municipio 136 de Oaxaca,Rural,11558,9954,529
+20,Oaxaca,Sur-Sureste,20137,Municipio 137 de Oaxaca,Rural,6844,51,374
+20,Oaxaca,Sur-Sureste,20138,Municipio 138 de Oaxaca,Rural,3043,2708,207
+20,Oaxaca,Sur-Sureste,20139,Municipio 139 de Oaxaca,Rural,3126,27,256
+20,Oaxaca,Sur-Sureste,20140,Municipio 140 de Oaxaca,Rural,4599,195,285
+20,Oaxaca,Sur-Sureste,20141,Municipio 141 de Oaxaca,Rural,3551,312,173
+20,Oaxaca,Sur-Sureste,20142,Municipio 142 de Oaxaca,Rural,1193,572,91
+20,Oaxaca,Sur-Sureste,20143,Municipio 143 de Oaxaca,Rural,6895,197,525
+20,Oaxaca,Sur-Sureste,20144,Municipio 144 de Oaxaca,Rural,7447,3134,745
+20,Oaxaca,Sur-Sureste,20145,Municipio 145 de Oaxaca,Rural,2934,202,199
+20,Oaxaca,Sur-Sureste,20146,Municipio 146 de Oaxaca,Rural,591,66,57
+20,Oaxaca,Sur-Sureste,20147,Municipio 147 de Oaxaca,Rural,3689,3528,267
+20,Oaxaca,Sur-Sureste,20148,Municipio 148 de Oaxaca,Rural,2203,1186,174
+20,Oaxaca,Sur-Sureste,20149,Municipio 149 de Oaxaca,Urbano,36299,2387,2691
+20,Oaxaca,Sur-Sureste,20150,Municipio 150 de Oaxaca,Rural,2681,572,254
+20,Oaxaca,Sur-Sureste,20151,Municipio 151 de Oaxaca,Rural,3731,67,188
+20,Oaxaca,Sur-Sureste,20152,Municipio 152 de Oaxaca,Rural,10787,5620,793
+20,Oaxaca,Sur-Sureste,20153,Municipio 153 de Oaxaca,Rural,2738,149,131
+20,Oaxaca,Sur-Sureste,20154,Municipio 154 de Oaxaca,Rural,451,416,25
+20,Oaxaca,Sur-Sureste,20155,Municipio 155 de Oaxaca,Rural,1373,165,90
+20,Oaxaca,Sur-Sureste,20156,Municipio 156 de Oaxaca,Rural,6427,5035,398
+20,Oaxaca,Sur-Sureste,20157,Municipio 157 de Oaxaca,Rural,5098,1417,315
+20,Oaxaca,Sur-Sureste,20158,Municipio 158 de Oaxaca,Rural,994,915,103
+20,Oaxaca,Sur-Sureste,20159,Municipio 159 de Oaxaca,Rural,2655,29,162
+20,Oaxaca,Sur-Sureste,20160,Municipio 160 de Oaxaca,Rural,6665,4668,367
+20,Oaxaca,Sur-Sureste,20161,Municipio 161 de Oaxaca,Rural,2888,262,218
+20,Oaxaca,Sur-Sureste,20162,Municipio 162 de Oaxaca,Semiurbano,13802,1017,1103
+20,Oaxaca,Sur-Sureste,20163,Municipio 163 de Oaxaca,Rural,1489,255,106
+20,Oaxaca,Sur-Sureste,20164,Municipio 164 de Oaxaca,Rural,1171,6,75
+20,Oaxaca,Sur-Sureste,20165,Municipio 165 de Oaxaca,Rural,3217,3094,372
+20,Oaxaca,Sur-Sureste,20166,Municipio 166 de Oaxaca,Semiurbano,12419,356,880
+20,Oaxaca,Sur-Sureste,20167,Municipio 167 de Oaxaca,Rural,528,522,41
+20,Oaxaca,Sur-Sureste,20168,Municipio 168 de Oaxaca,Rural,3070,472,282
+20,Oaxaca,Sur-Sureste,20169,Municipio 169 de Oaxaca,Rural,3848,84,312
+20,Oaxaca,Sur-Sureste,20170,Municipio 170 de Oaxaca,Rural,6309,1832,500
+20,Oaxaca,Sur-Sureste,20171,Municipio 171 de Oaxaca,Rural,1827,88,156
+20,Oaxaca,Sur-Sureste,20172,Municipio 172 de Oaxaca,Rural,1792,1230,144
+20,Oaxaca,Sur-Sureste,20173,Municipio 173 de Oaxaca,Rural,3684,2194,321
+20,Oaxaca,Sur-Sureste,20174,Municipio 174 de Oaxaca,Semiurbano,7965,451,526
+20,Oaxaca,Sur-Sureste,20175,Municipio 175 de Oaxaca,Rural,2757,2556,230
+20,Oaxaca,Sur-Sureste,20176,Municipio 176 de Oaxaca,Semiurbano,7403,933,505
+20,Oaxaca,Sur-Sureste,20177,Municipio 177 de Oaxaca,Rural,11558,2338,619
+20,Oaxaca,Sur-Sureste,20178,Municipio 178 de Oaxaca,Rural,14745,13514,759
+20,Oaxaca,Sur-Sureste,20179,Municipio 179 de Oaxaca,Semiurbano,7662,1446,500
+20,Oaxaca,Sur-Sureste,20180,Municipio 180 de Oaxaca,Rural,4672,4031,429
+20,Oaxaca,Sur-Sureste,20181,Municipio 181 de Oaxaca,Rural,710,210,45
+20,Oaxaca,Sur-Sureste,20182,Municipio 182 de Oaxaca,Rural,5154,29,351
+20,Oaxaca,Sur-Sureste,20183,Municipio 183 de Oaxaca,Rural,14007,125,994
+20,Oaxaca,Sur-Sureste,20184,Municipio 184 de Oaxaca,Rural,1592,447,101
+20,Oaxaca,Sur-Sureste,20185,Municipio 185 de Oaxaca,Rural,8469,2413,776
+20,Oaxaca,Sur-Sureste,20186,Municipio 186 de Oaxaca,Rural,2226,1872,108
+20,Oaxaca,Sur-Sureste,20187,Municipio 187 de Oaxaca,Rural,5956,4847,404
+20,Oaxaca,Sur-Sureste,20188,Municipio 188 de Oaxaca,Rural,300,7,23
+20,Oaxaca,Sur-Sureste,20189,Municipio 189 de Oaxaca,Rural,2282,1812,144
+20,Oaxaca,Sur-Sureste,20190,Municipio 190 de Oaxaca,Rural,1494,368,90
+20,Oaxaca,Sur-Sureste,20191,Municipio 191 de Oaxaca,Semiurbano,11983,1108,506
+20,Oaxaca,Sur-Sureste,20192,Municipio 192 de Oaxaca,Rural,6026,300,336
+20,Oaxaca,Sur-Sureste,20193,Municipio 193 de Oaxaca,Semiurbano,22243,1430,1505
+20,Oaxaca,Sur-Sureste,20194,Municipio 194 de Oaxaca,Rural,925,13,61
+20,Oaxaca,Sur-Sureste,20195,Municipio 195 de Oaxaca,Rural,1524,1300,65
+20,Oaxaca,Sur-Sureste,20196,Municipio 196 de Oaxaca,Semiurbano,11254,5372,509
+20,Oaxaca,Sur-Sureste,20197,Municipio 197 de Oaxaca,Semiurbano,10667,4827,482
+20,Oaxaca,Sur-Sureste,20198,Municipio 198 de Oaxaca,Rural,7625,376,637
+20,Oaxaca,Sur-Sureste,20199,Municipio 199 de Oaxaca,Rural,1106,982,113
+20,Oaxaca,Sur-Sureste,20200,Municipio 200 de Oaxaca,Rural,2332,160,168
+20,Oaxaca,Sur-Sureste,20201,Municipio 201 de Oaxaca,Rural,3947,398,222
+20,Oaxaca,Sur-Sureste,20202,Municipio 202 de Oaxaca,Rural,2606,20,159
+20,Oaxaca,Sur-Sureste,20203,Municipio 203 de Oaxaca,Rural,3546,154,209
+20,Oaxaca,Sur-Sureste,20204,Municipio 204 de Oaxaca,Rural,7554,2339,598
+20,Oaxaca,Sur-Sureste,20205,Municipio 205 de Oaxaca,Rural,10182,3847,558
+20,Oaxaca,Sur-Sureste,20206,Municipio 206 de Oaxaca,Rural,560,85,53
+20,Oaxaca,Sur-Sureste,20207,Municipio 207 de Oaxaca,Rural,11585,4919,518
+20,Oaxaca,Sur-Sureste,20208,Municipio 208 de Oaxaca,Semiurbano,9458,940,455
+20,Oaxaca,Sur-Sureste,20209,Municipio 209 de Oaxaca,Rural,1185,28,90
+20,Oaxaca,Sur-Sureste,20210,Municipio 210 de Oaxaca,Semiurbano,41834,1417,2942
+20,Oaxaca,Sur-Sureste,20211,Municipio 211 de Oaxaca,Rural,2367,258,242
+20,Oaxaca,Sur-Sureste,20212,Municipio 212 de Oaxaca,Semiurbano,8882,6883,724
+20,Oaxaca,Sur-Sureste,20213,Municipio 213 de Oaxaca,Rural,2758,2461,180
+20,Oaxaca,Sur-Sureste,20214,Municipio 214 de Oaxaca,Semiurbano,17029,11438,993
+20,Oaxaca,Sur-Sureste,20215,Municipio 215 de Oaxaca,Rural,5364,3957,275
+20,Oaxaca,Sur-Sureste,20216,Municipio 216 de Oaxaca,Rural,2227,1454,140
+20,Oaxaca,Sur-Sureste,20217,Municipio 217 de Oaxaca,Rural,3039,324,223
+20,Oaxaca,Sur-Sureste,20218,Municipio 218 de Oaxaca,Rural,1154,1138,60
+20,Oaxaca,Sur-Sureste,20219,Municipio 219 de Oaxaca,Rural,899,105,73
+20,Oaxaca,Sur-Sureste,20220,Municipio 220 de Oaxaca,Rural,4152,173,326
+20,Oaxaca,Sur-Sureste,20221,Municipio 221 de Oaxaca,Rural,5779,148,320
+20,Oaxaca,Sur-Sureste,20222,Municipio 222 de Oaxaca,Rural,5224,286,403
+20,Oaxaca,Sur-Sureste,20223,Municipio 223 de Oaxaca,Semiurbano,4206,1160,322
+20,Oaxaca,Sur-Sureste,20224,Municipio 224 de Oaxaca,Rural,934,368,89
+20,Oaxaca,Sur-Sureste,20225,Municipio 225 de Oaxaca,Rural,1792,1564,102
+20,Oaxaca,Sur-Sureste,20226,Municipio 226 de Oaxaca,Rural,2371,1183,235
+20,Oaxaca,Sur-Sureste,20227,Municipio 227 de Oaxaca,Rural,1847,1263,148
+20,Oaxaca,Sur-Sureste,20228,Municipio 228 de Oaxaca,Rural,1092,202,79
+20,Oaxaca,Sur-Sureste,20229,Municipio 229 de Oaxaca,Rural,1702,659,161
+20,Oaxaca,Sur-Sureste,20230,Municipio 230 de Oaxaca,Rural,1361,832,81
+20,Oaxaca,Sur-Sureste,20231,Municipio 231 de Oaxaca,Semiurbano,14520,1742,906
+20,Oaxaca,Sur-Sureste,20232,Municipio 232 de Oaxaca,Rural,1456,962,82
+20,Oaxaca,Sur-Sureste,20233,Municipio 233 de Oaxaca,Rural,2271,739,140
+20,Oaxaca,Sur-Sureste,20234,Municipio 234 de Oaxaca,Semiurbano,9516,4594,625
+20,Oaxaca,Sur-Sureste,20235,Municipio 235 de Oaxaca,Rural,1773,801,114
+20,Oaxaca,Sur-Sureste,20236,Municipio 236 de Oaxaca,Rural,3258,2973,230
+20,Oaxaca,Sur-Sureste,20237,Municipio 237 de Oaxaca,Rural,4371,1220,214
+20,Oaxaca,Sur-Sureste,20238,Municipio 238 de Oaxaca,Rural,1359,333,108
+20,Oaxaca,Sur-Sureste,20239,Municipio 239 de Oaxaca,Rural,5368,119,328
+20,Oaxaca,Sur-Sureste,20240,Municipio 240 de Oaxaca,Rural,4405,393,240
+20,Oaxaca,Sur-Sureste,20241,Municipio 241 de Oaxaca,Rural,1922,1771,152
+20,Oaxaca,Sur-Sureste,20242,Municipio 242 de Oaxaca,Rural,6515,165,420
+20,Oaxaca,Sur-Sureste,20243,Municipio 243 de Oaxaca,Rural,4647,2616,344
+20,Oaxaca,Sur-Sureste,20244,Municipio 244 de Oaxaca,Rural,1703,1487,106
+20,Oaxaca,Sur-Sureste,20245,Municipio 245 de Oaxaca,Rural,1801,60,152
+20,Oaxaca,Sur-Sureste,20246,Municipio 246 de Oaxaca,Rural,13250,2633,1032
+20,Oaxaca,Sur-Sureste,20247,Municipio 247 de Oaxaca,Rural,6472,376,393
+20,Oaxaca,Sur-Sureste,20248,Municipio 248 de Oaxaca,Rural,2888,156,171
+20,Oaxaca,Sur-Sureste,20249,Municipio 249 de Oaxaca,Rural,5093,106,352
+20,Oaxaca,Sur-Sureste,20250,Municipio 250 de Oaxaca,Semiurbano,5079,752,397
+20,Oaxaca,Sur-Sureste,20251,Municipio 251 de Oaxaca,Rural,587,487,33
+20,Oaxaca,Sur-Sureste,20252,Municipio 252 de Oaxaca,Rural,914,839,66
+20,Oaxaca,Sur-Sureste,20253,Municipio 253 de Oaxaca,Semiurbano,22023,405,1149
+20,Oaxaca,Sur-Sureste,20254,Municipio 254 de Oaxaca,Rural,2901,25,182
+20,Oaxaca,Sur-Sureste,20255,Municipio 255 de Oaxaca,Rural,1783,7,96
+20,Oaxaca,Sur-Sureste,20256,Municipio 256 de Oaxaca,Rural,887,624,63
+20,Oaxaca,Sur-Sureste,20257,Municipio 257 de Oaxaca,Rural,12937,4011,696
+20,Oaxaca,Sur-Sureste,20258,Municipio 258 de Oaxaca,Rural,1571,669,110
+20,Oaxaca,Sur-Sureste,20259,Municipio 259 de Oaxaca,Rural,1606,425,224
+20,Oaxaca,Sur-Sureste,20260,Municipio 260 de Oaxaca,Rural,1974,717,119
+20,Oaxaca,Sur-Sureste,20261,Municipio 261 de Oaxaca,Rural,2331,138,168
+20,Oaxaca,Sur-Sureste,20262,Municipio 262 de Oaxaca,Rural,3864,1878,257
+20,Oaxaca,Sur-Sureste,20263,Municipio 263 de Oaxaca,Rural,6663,2746,323
+20,Oaxaca,Sur-Sureste,20264,Municipio 264 de Oaxaca,Rural,2249,80,132
+20,Oaxaca,Sur-Sureste,20265,Municipio 265 de Oaxaca,Semiurbano,12063,3440,790
+20,Oaxaca,Sur-Sureste,20266,Municipio 266 de Oaxaca,Semiurbano,6382,6164,261
+20,Oaxaca,Sur-Sureste,20267,Municipio 267 de Oaxaca,Rural,1118,988,85
+20,Oaxaca,Sur-Sureste,20268,Municipio 268 de Oaxaca,Semiurbano,6288,532,441
+20,Oaxaca,Sur-Sureste,20269,Municipio 269 de Oaxaca,Rural,8472,3615,574
+20,Oaxaca,Sur-Sureste,20270,Municipio 270 de Oaxaca,Rural,7599,6276,676
+20,Oaxaca,Sur-Sureste,20271,Municipio 271 de Oaxaca,Rural,3229,703,195
+20,Oaxaca,Sur-Sureste,20272,Municipio 272 de Oaxaca,Rural,6459,2282,338
+20,Oaxaca,Sur-Sureste,20273,Municipio 273 de Oaxaca,Rural,1792,1690,95
+20,Oaxaca,Sur-Sureste,20274,Municipio 274 de Oaxaca,Rural,9712,1070,583
+20,Oaxaca,Sur-Sureste,20275,Municipio 275 de Oaxaca,Rural,4976,3298,473
+20,Oaxaca,Sur-Sureste,20276,Municipio 276 de Oaxaca,Rural,816,260,61
+20,Oaxaca,Sur-Sureste,20277,Municipio 277 de Oaxaca,Rural,4864,3304,260
+20,Oaxaca,Sur-Sureste,20278,Municipio 278 de Oaxaca,Rural,1155,705,94
+20,Oaxaca,Sur-Sureste,20279,Municipio 279 de Oaxaca,Rural,5131,523,444
+20,Oaxaca,Sur-Sureste,20280,Municipio 280 de Oaxaca,Rural,1065,327,49
+20,Oaxaca,Sur-Sureste,20281,Municipio 281 de Oaxaca,Semiurbano,17171,272,1300
+20,Oaxaca,Sur-Sureste,20282,Municipio 282 de Oaxaca,Rural,1542,575,84
+20,Oaxaca,Sur-Sureste,20283,Municipio 283 de Oaxaca,Rural,2470,521,160
+20,Oaxaca,Sur-Sureste,20284,Municipio 284 de Oaxaca,Semiurbano,3634,3175,270
+20,Oaxaca,Sur-Sureste,20285,Municipio 285 de Oaxaca,Rural,6853,4326,436
+20,Oaxaca,Sur-Sureste,20286,Municipio 286 de Oaxaca,Rural,2148,1498,207
+20,Oaxaca,Sur-Sureste,20287,Municipio 287 de Oaxaca,Rural,7117,2698,295
+20,Oaxaca,Sur-Sureste,20288,Municipio 288 de Oaxaca,Rural,1203,25,76
+20,Oaxaca,Sur-Sureste,20289,Municipio 289 de Oaxaca,Rural,769,707,79
+20,Oaxaca,Sur-Sureste,20290,Municipio 290 de Oaxaca,Rural,2669,2596,171
+20,Oaxaca,Sur-Sureste,20291,Municipio 291 de Oaxaca,Rural,2851,2675,222
+20,Oaxaca,Sur-Sureste,20292,Municipio 292 de Oaxaca,Rural,5392,4201,283
+20,Oaxaca,Sur-Sureste,20293,Municipio 293 de Oaxaca,Semiurbano,6562,6462,324
+20,Oaxaca,Sur-Sureste,20294,Municipio 294 de Oaxaca,Rural,8272,2714,542
+20,Oaxaca,Sur-Sureste,20295,Municipio 295 de Oaxaca,Rural,2465,399,257
+20,Oaxaca,Sur-Sureste,20296,Municipio 296 de Oaxaca,Rural,386,101,26
+20,Oaxaca,Sur-Sureste,20297,Municipio 297 de Oaxaca,Rural,1422,509,149
+20,Oaxaca,Sur-Sureste,20298,Municipio 298 de Oaxaca,Rural,975,221,62
+20,Oaxaca,Sur-Sureste,20299,Municipio 299 de Oaxaca,Rural,1040,350,57
+20,Oaxaca,Sur-Sureste,20300,Municipio 300 de Oaxaca,Urbano,42320,3173,2118
+20,Oaxaca,Sur-Sureste,20301,Municipio 301 de Oaxaca,Rural,727,149,52
+20,Oaxaca,Sur-Sureste,20302,Municipio 302 de Oaxaca,Semiurbano,15148,435,946
+20,Oaxaca,Sur-Sureste,20303,Municipio 303 de Oaxaca,Rural,2452,350,205
+20,Oaxaca,Sur-Sureste,20304,Municipio 304 de Oaxaca,Semiurbano,15133,7704,1252
+20,Oaxaca,Sur-Sureste,20305,Municipio 305 de Oaxaca,Rural,5456,1805,377
+20,Oaxaca,Sur-Sureste,20306,Municipio 306 de Oaxaca,Rural,1183,1074,76
+20,Oaxaca,Sur-Sureste,20307,Municipio 307 de Oaxaca,Rural,545,178,37
+20,Oaxaca,Sur-Sureste,20308,Municipio 308 de Oaxaca,Rural,1122,972,62
+20,Oaxaca,Sur-Sureste,20309,Municipio 309 de Oaxaca,Rural,4328,4275,203
+20,Oaxaca,Sur-Sureste,20310,Municipio 310 de Oaxaca,Rural,898,196,90
+20,Oaxaca,Sur-Sureste,20311,Municipio 311 de Oaxaca,Rural,2453,1389,212
+20,Oaxaca,Sur-Sureste,20312,Municipio 312 de Oaxaca,Semiurbano,8002,914,483
+20,Oaxaca,Sur-Sureste,20313,Municipio 313 de Oaxaca,Rural,361,37,30
+20,Oaxaca,Sur-Sureste,20314,Municipio 314 de Oaxaca,Semiurbano,9671,5647,553
+20,Oaxaca,Sur-Sureste,20315,Municipio 315 de Oaxaca,Semiurbano,13680,4860,1075
+20,Oaxaca,Sur-Sureste,20316,Municipio 316 de Oaxaca,Rural,3118,2784,181
+20,Oaxaca,Sur-Sureste,20317,Municipio 317 de Oaxaca,Rural,973,653,65
+20,Oaxaca,Sur-Sureste,20318,Municipio 318 de Oaxaca,Rural,2136,215,177
+20,Oaxaca,Sur-Sureste,20319,Municipio 319 de Oaxaca,Semiurbano,32791,6613,1715
+20,Oaxaca,Sur-Sureste,20320,Municipio 320 de Oaxaca,Rural,527,509,43
+20,Oaxaca,Sur-Sureste,20321,Municipio 321 de Oaxaca,Rural,1338,690,99
+20,Oaxaca,Sur-Sureste,20322,Municipio 322 de Oaxaca,Semiurbano,9755,1261,840
+20,Oaxaca,Sur-Sureste,20323,Municipio 323 de Oaxaca,Semiurbano,3105,1121,245
+20,Oaxaca,Sur-Sureste,20324,Municipio 324 de Oaxaca,Semiurbano,25504,1772,1691
+20,Oaxaca,Sur-Sureste,20325,Municipio 325 de Oaxaca,Semiurbano,5311,1253,387
+20,Oaxaca,Sur-Sureste,20326,Municipio 326 de Oaxaca,Rural,4278,456,377
+20,Oaxaca,Sur-Sureste,20327,Municipio 327 de Oaxaca,Rural,609,448,74
+20,Oaxaca,Sur-Sureste,20328,Municipio 328 de Oaxaca,Rural,1932,407,150
+20,Oaxaca,Sur-Sureste,20329,Municipio 329 de Oaxaca,Semiurbano,8393,3319,573
+20,Oaxaca,Sur-Sureste,20330,Municipio 330 de Oaxaca,Rural,3865,146,210
+20,Oaxaca,Sur-Sureste,20331,Municipio 331 de Oaxaca,Rural,6105,2817,510
+20,Oaxaca,Sur-Sureste,20332,Municipio 332 de Oaxaca,Rural,7412,992,477
+20,Oaxaca,Sur-Sureste,20333,Municipio 333 de Oaxaca,Semiurbano,17520,6497,1122
+20,Oaxaca,Sur-Sureste,20334,Municipio 334 de Oaxaca,Rural,1884,1605,170
+20,Oaxaca,Sur-Sureste,20335,Municipio 335 de Oaxaca,Rural,2605,1654,175
+20,Oaxaca,Sur-Sureste,20336,Municipio 336 de Oaxaca,Rural,3800,725,285
+20,Oaxaca,Sur-Sureste,20337,Municipio 337 de Oaxaca,Rural,4510,788,334
+20,Oaxaca,Sur-Sureste,20338,Municipio 338 de Oaxaca,Rural,419,14,25
+20,Oaxaca,Sur-Sureste,20339,Municipio 339 de Oaxaca,Rural,802,703,55
+20,Oaxaca,Sur-Sureste,20340,Municipio 340 de Oaxaca,Rural,3281,467,269
+20,Oaxaca,Sur-Sureste,20341,Municipio 341 de Oaxaca,Semiurbano,5632,113,495
+20,Oaxaca,Sur-Sureste,20342,Municipio 342 de Oaxaca,Semiurbano,12632,10095,753
+20,Oaxaca,Sur-Sureste,20343,Municipio 343 de Oaxaca,Rural,9530,2167,732
+20,Oaxaca,Sur-Sureste,20344,Municipio 344 de Oaxaca,Rural,471,30,29
+20,Oaxaca,Sur-Sureste,20345,Municipio 345 de Oaxaca,Rural,2950,5,241
+20,Oaxaca,Sur-Sureste,20346,Municipio 346 de Oaxaca,Rural,1050,235,73
+20,Oaxaca,Sur-Sureste,20347,Municipio 347 de Oaxaca,Rural,7224,6357,521
+20,Oaxaca,Sur-Sureste,20348,Municipio 348 de Oaxaca,Rural,7023,302,379
+20,Oaxaca,Sur-Sureste,20349,Municipio 349 de Oaxaca,Rural,4419,1305,257
+20,Oaxaca,Sur-Sureste,20350,Municipio 350 de Oaxaca,Rural,3709,585,313
+20,Oaxaca,Sur-Sureste,20351,Municipio 351 de Oaxaca,Semiurbano,5077,229,386
+20,Oaxaca,Sur-Sureste,20352,Municipio 352 de Oaxaca,Rural,4535,3276,244
+20,Oaxaca,Sur-Sureste,20353,Municipio 353 de Oaxaca,Rural,5409,2319,425
+20,Oaxaca,Sur-Sureste,20354,Municipio 354 de Oaxaca,Semiurbano,11306,10925,561
+20,Oaxaca,Sur-Sureste,20355,Municipio 355 de Oaxaca,Semiurbano,5117,726,409
+20,Oaxaca,Sur-Sureste,20356,Municipio 356 de Oaxaca,Rural,2369,2322,110
+20,Oaxaca,Sur-Sureste,20357,Municipio 357 de Oaxaca,Rural,1573,430,164
+20,Oaxaca,Sur-Sureste,20358,Municipio 358 de Oaxaca,Rural,2086,558,144
+20,Oaxaca,Sur-Sureste,20359,Municipio 359 de Oaxaca,Rural,4765,62,291
+20,Oaxaca,Sur-Sureste,20360,Municipio 360 de Oaxaca,Rural,1282,287,104
+20,Oaxaca,Sur-Sureste,20361,Municipio 361 de Oaxaca,Rural,1625,1560,144
+20,Oaxaca,Sur-Sureste,20362,Municipio 362 de Oaxaca,Rural,13169,2151,591
+20,Oaxaca,Sur-Sureste,20363,Municipio 363 de Oaxaca,Semiurbano,25443,686,1028
+20,Oaxaca,Sur-Sureste,20364,Municipio 364 de Oaxaca,Rural,7327,798,468
+20,Oaxaca,Sur-Sureste,20365,Municipio 365 de Oaxaca,Rural,1883,250,127
+20,Oaxaca,Sur-Sureste,20366,Municipio 366 de Oaxaca,Rural,1465,451,159
+20,Oaxaca,Sur-Sureste,20367,Municipio 367 de Oaxaca,Rural,2367,1873,216
+20,Oaxaca,Sur-Sureste,20368,Municipio 368 de Oaxaca,Rural,9127,457,599
+20,Oaxaca,Sur-Sureste,20369,Municipio 369 de Oaxaca,Rural,5202,4810,485
+20,Oaxaca,Sur-Sureste,20370,Municipio 370 de Oaxaca,Rural,3465,1478,237
+20,Oaxaca,Sur-Sureste,20371,Municipio 371 de Oaxaca,Rural,690,134,47
+20,Oaxaca,Sur-Sureste,20372,Municipio 372 de Oaxaca,Rural,483,185,23
+20,Oaxaca,Sur-Sureste,20373,Municipio 373 de Oaxaca,Rural,5369,1168,303
+20,Oaxaca,Sur-Sureste,20374,Municipio 374 de Oaxaca,Rural,1206,129,73
+20,Oaxaca,Sur-Sureste,20375,Municipio 375 de Oaxaca,Urbano,120243,4099,6706
+20,Oaxaca,Sur-Sureste,20376,Municipio 376 de Oaxaca,Semiurbano,19351,9941,1190
+20,Oaxaca,Sur-Sureste,20377,Municipio 377 de Oaxaca,Rural,3091,831,281
+20,Oaxaca,Sur-Sureste,20378,Municipio 378 de Oaxaca,Rural,3756,3464,226
+20,Oaxaca,Sur-Sureste,20379,Municipio 379 de Oaxaca,Rural,1461,1273,87
+20,Oaxaca,Sur-Sureste,20380,Municipio 380 de Oaxaca,Rural,945,190,73
+20,Oaxaca,Sur-Sureste,20381,Municipio 381 de Oaxaca,Rural,3550,3440,218
+20,Oaxaca,Sur-Sureste,20382,Municipio 382 de Oaxaca,Rural,3831,788,314
+20,Oaxaca,Sur-Sureste,20383,Municipio 383 de Oaxaca,Rural,4870,1728,266
+20,Oaxaca,Sur-Sureste,20384,Municipio 384 de Oaxaca,Rural,1738,1248,129
+20,Oaxaca,Sur-Sureste,20385,Municipio 385 de Oaxaca,Rural,2073,317,131
+20,Oaxaca,Sur-Sureste,20386,Municipio 386 de Oaxaca,Rural,2354,1350,209
+20,Oaxaca,Sur-Sureste,20387,Municipio 387 de Oaxaca,Rural,3642,185,239
+20,Oaxaca,Sur-Sureste,20388,Municipio 388 de Oaxaca,Semiurbano,18826,8732,1000
+20,Oaxaca,Sur-Sureste,20389,Municipio 389 de Oaxaca,Rural,3109,1714,203
+20,Oaxaca,Sur-Sureste,20390,Municipio 390 de Oaxaca,Rural,3096,634,256
+20,Oaxaca,Sur-Sureste,20391,Municipio 391 de Oaxaca,Rural,3399,62,234
+20,Oaxaca,Sur-Sureste,20392,Municipio 392 de Oaxaca,Rural,12353,6500,671
+20,Oaxaca,Sur-Sureste,20393,Municipio 393 de Oaxaca,Rural,1579,169,123
+20,Oaxaca,Sur-Sureste,20394,Municipio 394 de Oaxaca,Rural,975,133,56
+20,Oaxaca,Sur-Sureste,20395,Municipio 395 de Oaxaca,Rural,1107,579,98
+20,Oaxaca,Sur-Sureste,20396,Municipio 396 de Oaxaca,Rural,2442,182,181
+20,Oaxaca,Sur-Sureste,20397,Municipio 397 de Oaxaca,Rural,1754,1608,114
+20,Oaxaca,Sur-Sureste,20398,Municipio 398 de Oaxaca,Rural,1770,1630,112
+20,Oaxaca,Sur-Sureste,20399,Municipio 399 de Oaxaca,Rural,1443,1405,88
+20,Oaxaca,Sur-Sureste,20400,Municipio 400 de Oaxaca,Rural,4653,300,190
+20,Oaxaca,Sur-Sureste,20401,Municipio 401 de Oaxaca,Rural,856,729,60
+20,Oaxaca,Sur-Sureste,20402,Municipio 402 de Oaxaca,Rural,3037,482,224
+20,Oaxaca,Sur-Sureste,20403,Municipio 403 de Oaxaca,Semiurbano,16634,71,1126
+20,Oaxaca,Sur-Sureste,20404,Municipio 404 de Oaxaca,Rural,2928,1397,261
+20,Oaxaca,Sur-Sureste,20405,Municipio 405 de Oaxaca,Rural,6051,232,249
+20,Oaxaca,Sur-Sureste,20406,Municipio 406 de Oaxaca,Rural,3229,1682,259
+20,Oaxaca,Sur-Sureste,20407,Municipio 407 de Oaxaca,Rural,2288,111,182
+20,Oaxaca,Sur-Sureste,20408,Municipio 408 de Oaxaca,Rural,2235,265,132
+20,Oaxaca,Sur-Sureste,20409,Municipio 409 de Oaxaca,Semiurbano,9611,362,563
+20,Oaxaca,Sur-Sureste,20410,Municipio 410 de Oaxaca,Semiurbano,21872,9421,1065
+20,Oaxaca,Sur-Sureste,20411,Municipio 411 de Oaxaca,Rural,1197,657,115
+20,Oaxaca,Sur-Sureste,20412,Municipio 412 de Oaxaca,Rural,2238,260,136
+20,Oaxaca,Sur-Sureste,20413,Municipio 413 de Oaxaca,Rural,300,245,26
+20,Oaxaca,Sur-Sureste,20414,Municipio 414 de Oaxaca,Semiurbano,7665,689,348
+20,Oaxaca,Sur-Sureste,20415,Municipio 415 de Oaxaca,Rural,2062,440,178
+20,Oaxaca,Sur-Sureste,20416,Municipio 416 de Oaxaca,Rural,5161,1962,424
+20,Oaxaca,Sur-Sureste,20417,Municipio 417 de Oaxaca,Rural,3067,1249,210
+20,Oaxaca,Sur-Sureste,20418,Municipio 418 de Oaxaca,Rural,838,41,87
+20,Oaxaca,Sur-Sureste,20419,Municipio 419 de Oaxaca,Rural,498,479,39
+20,Oaxaca,Sur-Sureste,20420,Municipio 420 de Oaxaca,Rural,8218,7351,722
+20,Oaxaca,Sur-Sureste,20421,Municipio 421 de Oaxaca,Rural,11129,10030,1063
+20,Oaxaca,Sur-Sureste,20422,Municipio 422 de Oaxaca,Semiurbano,20337,351,1894
+20,Oaxaca,Sur-Sureste,20423,Municipio 423 de Oaxaca,Rural,7698,229,285
+20,Oaxaca,Sur-Sureste,20424,Municipio 424 de Oaxaca,Rural,9962,863,904
+20,Oaxaca,Sur-Sureste,20425,Municipio 425 de Oaxaca,Urbano,112110,1866,6512
+20,Oaxaca,Sur-Sureste,20426,Municipio 426 de Oaxaca,Rural,3470,1265,255
+20,Oaxaca,Sur-Sureste,20427,Municipio 427 de Oaxaca,Rural,1554,5,110
+20,Oaxaca,Sur-Sureste,20428,Municipio 428 de Oaxaca,Rural,3826,358,176
+20,Oaxaca,Sur-Sureste,20429,Municipio 429 de Oaxaca,Rural,300,295,22
+20,Oaxaca,Sur-Sureste,20430,Municipio 430 de Oaxaca,Rural,1108,610,71
+20,Oaxaca,Sur-Sureste,20431,Municipio 431 de Oaxaca,Rural,4626,2241,263
+20,Oaxaca,Sur-Sureste,20432,Municipio 432 de Oaxaca,Rural,2592,32,204
+20,Oaxaca,Sur-Sureste,20433,Municipio 433 de Oaxaca,Rural,1343,472,121
+20,Oaxaca,Sur-Sureste,20434,Municipio 434 de Oaxaca,Semiurbano,11937,466,836
+20,Oaxaca,Sur-Sureste,20435,Municipio 435 de Oaxaca,Rural,6766,738,610
+20,Oaxaca,Sur-Sureste,20436,Municipio 436 de Oaxaca,Rural,7934,2621,647
+20,Oaxaca,Sur-Sureste,20437,Municipio 437 de Oaxaca,Rural,1316,97,105
+20,Oaxaca,Sur-Sureste,20438,Municipio 438 de Oaxaca,Semiurbano,23859,20622,1700
+20,Oaxaca,Sur-Sureste,20439,Municipio 439 de Oaxaca,Rural,848,34,75
+20,Oaxaca,Sur-Sureste,20440,Municipio 440 de Oaxaca,Rural,2622,67,258
+20,Oaxaca,Sur-Sureste,20441,Municipio 441 de Oaxaca,Rural,7480,7241,646
+20,Oaxaca,Sur-Sureste,20442,Municipio 442 de Oaxaca,Rural,7231,6372,496
+20,Oaxaca,Sur-Sureste,20443,Municipio 443 de Oaxaca,Rural,9791,2738,505
+20,Oaxaca,Sur-Sureste,20444,Municipio 444 de Oaxaca,Rural,482,219,34
+20,Oaxaca,Sur-Sureste,20445,Municipio 445 de Oaxaca,Semiurbano,10310,181,639
+20,Oaxaca,Sur-Sureste,20446,Municipio 446 de Oaxaca,Semiurbano,3427,2013,254
+20,Oaxaca,Sur-Sureste,20447,Municipio 447 de Oaxaca,Rural,4142,301,309
+20,Oaxaca,Sur-Sureste,20448,Municipio 448 de Oaxaca,Semiurbano,2491,45,167
+20,Oaxaca,Sur-Sureste,20449,Municipio 449 de Oaxaca,Rural,1555,1018,104
+20,Oaxaca,Sur-Sureste,20450,Municipio 450 de Oaxaca,Semiurbano,18523,472,1275
+20,Oaxaca,Sur-Sureste,20451,Municipio 451 de Oaxaca,Semiurbano,6859,3386,617
+20,Oaxaca,Sur-Sureste,20452,Municipio 452 de Oaxaca,Rural,1753,464,148
+20,Oaxaca,Sur-Sureste,20453,Municipio 453 de Oaxaca,Urbano,30532,23771,3013
+20,Oaxaca,Sur-Sureste,20454,Municipio 454 de Oaxaca,Rural,3302,2462,170
+20,Oaxaca,Sur-Sureste,20455,Municipio 455 de Oaxaca,Rural,3324,426,209
+20,Oaxaca,Sur-Sureste,20456,Municipio 456 de Oaxaca,Semiurbano,4499,1658,318
+20,Oaxaca,Sur-Sureste,20457,Municipio 457 de Oaxaca,Rural,715,493,65
+20,Oaxaca,Sur-Sureste,20458,Municipio 458 de Oaxaca,Rural,2685,21,186
+20,Oaxaca,Sur-Sureste,20459,Municipio 459 de Oaxaca,Rural,1865,756,179
+20,Oaxaca,Sur-Sureste,20460,Municipio 460 de Oaxaca,Rural,7465,27,418
+20,Oaxaca,Sur-Sureste,20461,Municipio 461 de Oaxaca,Rural,1828,601,169
+20,Oaxaca,Sur-Sureste,20462,Municipio 462 de Oaxaca,Rural,697,195,54
+20,Oaxaca,Sur-Sureste,20463,Municipio 463 de Oaxaca,Semiurbano,21267,6614,1394
+20,Oaxaca,Sur-Sureste,20464,Municipio 464 de Oaxaca,Rural,4711,300,293
+20,Oaxaca,Sur-Sureste,20465,Municipio 465 de Oaxaca,Rural,300,196,27
+20,Oaxaca,Sur-Sureste,20466,Municipio 466 de Oaxaca,Semiurbano,8230,6235,589
+20,Oaxaca,Sur-Sureste,20467,Municipio 467 de Oaxaca,Rural,1162,1077,84
+20,Oaxaca,Sur-Sureste,20468,Municipio 468 de Oaxaca,Urbano,24767,1229,1697
+20,Oaxaca,Sur-Sureste,20469,Municipio 469 de Oaxaca,Rural,1347,451,104
+20,Oaxaca,Sur-Sureste,20470,Municipio 470 de Oaxaca,Rural,1131,71,73
+20,Oaxaca,Sur-Sureste,20471,Municipio 471 de Oaxaca,Rural,2494,830,171
+20,Oaxaca,Sur-Sureste,20472,Municipio 472 de Oaxaca,Semiurbano,16299,9425,769
+20,Oaxaca,Sur-Sureste,20473,Municipio 473 de Oaxaca,Rural,3563,86,171
+20,Oaxaca,Sur-Sureste,20474,Municipio 474 de Oaxaca,Rural,3492,481,305
+20,Oaxaca,Sur-Sureste,20475,Municipio 475 de Oaxaca,Rural,2594,1678,134
+20,Oaxaca,Sur-Sureste,20476,Municipio 476 de Oaxaca,Rural,7416,5363,540
+20,Oaxaca,Sur-Sureste,20477,Municipio 477 de Oaxaca,Rural,2939,19,144
+20,Oaxaca,Sur-Sureste,20478,Municipio 478 de Oaxaca,Urbano,93873,150,6017
+20,Oaxaca,Sur-Sureste,20479,Municipio 479 de Oaxaca,Semiurbano,13181,5434,1125
+20,Oaxaca,Sur-Sureste,20480,Municipio 480 de Oaxaca,Rural,4327,60,349
+20,Oaxaca,Sur-Sureste,20481,Municipio 481 de Oaxaca,Rural,1792,163,157
+20,Oaxaca,Sur-Sureste,20482,Municipio 482 de Oaxaca,Rural,4129,1446,220
+20,Oaxaca,Sur-Sureste,20483,Municipio 483 de Oaxaca,Semiurbano,13402,8761,829
+20,Oaxaca,Sur-Sureste,20484,Municipio 484 de Oaxaca,Rural,9692,1607,454
+20,Oaxaca,Sur-Sureste,20485,Municipio 485 de Oaxaca,Rural,2136,105,162
+20,Oaxaca,Sur-Sureste,20486,Municipio 486 de Oaxaca,Rural,4681,1940,291
+20,Oaxaca,Sur-Sureste,20487,Municipio 487 de Oaxaca,Rural,6497,743,492
+20,Oaxaca,Sur-Sureste,20488,Municipio 488 de Oaxaca,Rural,2481,446,176
+20,Oaxaca,Sur-Sureste,20489,Municipio 489 de Oaxaca,Rural,5860,2171,469
+20,Oaxaca,Sur-Sureste,20490,Municipio 490 de Oaxaca,Semiurbano,22549,17252,966
+20,Oaxaca,Sur-Sureste,20491,Municipio 491 de Oaxaca,Rural,1190,971,122
+20,Oaxaca,Sur-Sureste,20492,Municipio 492 de Oaxaca,Rural,3408,842,186
+20,Oaxaca,Sur-Sureste,20493,Municipio 493 de Oaxaca,Rural,2372,226,124
+20,Oaxaca,Sur-Sureste,20494,Municipio 494 de Oaxaca,Rural,2662,40,161
+20,Oaxaca,Sur-Sureste,20495,Municipio 495 de Oaxaca,Rural,2156,27,189
+20,Oaxaca,Sur-Sureste,20496,Municipio 496 de Oaxaca,Rural,4528,2703,241
+20,Oaxaca,Sur-Sureste,20497,Municipio 497 de Oaxaca,Rural,3694,817,369
+20,Oaxaca,Sur-Sureste,20498,Municipio 498 de Oaxaca,Rural,1968,1558,137
+20,Oaxaca,Sur-Sureste,20499,Municipio 499 de Oaxaca,Rural,6553,1127,392
+20,Oaxaca,Sur-Sureste,20500,Municipio 500 de Oaxaca,Semiurbano,16332,359,666
+20,Oaxaca,Sur-Sureste,20501,Municipio 501 de Oaxaca,Rural,5171,3264,308
+20,Oaxaca,Sur-Sureste,20502,Municipio 502 de Oaxaca,Rural,346,19,27
+20,Oaxaca,Sur-Sureste,20503,Municipio 503 de Oaxaca,Rural,4243,3981,353
+20,Oaxaca,Sur-Sureste,20504,Municipio 504 de Oaxaca,Rural,1312,156,108
+20,Oaxaca,Sur-Sureste,20505,Municipio 505 de Oaxaca,Rural,2985,393,177
+20,Oaxaca,Sur-Sureste,20506,Municipio 506 de Oaxaca,Rural,3605,2567,271
+20,Oaxaca,Sur-Sureste,20507,Municipio 507 de Oaxaca,Rural,4689,4166,227
+20,Oaxaca,Sur-Sureste,20508,Municipio 508 de Oaxaca,Rural,686,104,98
+20,Oaxaca,Sur-Sureste,20509,Municipio 509 de Oaxaca,Rural,6079,1352,465
+20,Oaxaca,Sur-Sureste,20510,Municipio 510 de Oaxaca,Rural,1406,430,145
+20,Oaxaca,Sur-Sureste,20511,Municipio 511 de Oaxaca,Rural,8015,4546,561
+20,Oaxaca,Sur-Sureste,20512,Municipio 512 de Oaxaca,Rural,625,261,46
+20,Oaxaca,Sur-Sureste,20513,Municipio 513 de Oaxaca,Rural,8496,6161,626
+20,Oaxaca,Sur-Sureste,20514,Municipio 514 de Oaxaca,Rural,1699,1272,154
+20,Oaxaca,Sur-Sureste,20515,Municipio 515 de Oaxaca,Rural,674,74,54
+20,Oaxaca,Sur-Sureste,20516,Municipio 516 de Oaxaca,Rural,421,199,41
+20,Oaxaca,Sur-Sureste,20517,Municipio 517 de Oaxaca,Rural,3780,995,333
+20,Oaxaca,Sur-Sureste,20518,Municipio 518 de Oaxaca,Rural,16753,307,1015
+20,Oaxaca,Sur-Sureste,20519,Municipio 519 de Oaxaca,Rural,1351,1299,76
+20,Oaxaca,Sur-Sureste,20520,Municipio 520 de Oaxaca,Rural,619,7,41
+20,Oaxaca,Sur-Sureste,20521,Municipio 521 de Oaxaca,Rural,5987,1211,435
+20,Oaxaca,Sur-Sureste,20522,Municipio 522 de Oaxaca,Rural,7709,911,441
+20,Oaxaca,Sur-Sureste,20523,Municipio 523 de Oaxaca,Rural,648,20,40
+20,Oaxaca,Sur-Sureste,20524,Municipio 524 de Oaxaca,Rural,6715,2589,377
+20,Oaxaca,Sur-Sureste,20525,Municipio 525 de Oaxaca,Rural,17066,351,1382
+20,Oaxaca,Sur-Sureste,20526,Municipio 526 de Oaxaca,Rural,876,433,62
+20,Oaxaca,Sur-Sureste,20527,Municipio 527 de Oaxaca,Rural,507,474,35
+20,Oaxaca,Sur-Sureste,20528,Municipio 528 de Oaxaca,Rural,3383,1927,414
+20,Oaxaca,Sur-Sureste,20529,Municipio 529 de Oaxaca,Rural,4639,3586,322
+20,Oaxaca,Sur-Sureste,20530,Municipio 530 de Oaxaca,Rural,1409,525,114
+20,Oaxaca,Sur-Sureste,20531,Municipio 531 de Oaxaca,Semiurbano,31511,4399,2849
+20,Oaxaca,Sur-Sureste,20532,Municipio 532 de Oaxaca,Semiurbano,6791,237,647
+20,Oaxaca,Sur-Sureste,20533,Municipio 533 de Oaxaca,Rural,1935,1070,130
+20,Oaxaca,Sur-Sureste,20534,Municipio 534 de Oaxaca,Rural,2228,235,190
+20,Oaxaca,Sur-Sureste,20535,Municipio 535 de Oaxaca,Rural,842,613,78
+20,Oaxaca,Sur-Sureste,20536,Municipio 536 de Oaxaca,Rural,2840,1242,207
+20,Oaxaca,Sur-Sureste,20537,Municipio 537 de Oaxaca,Rural,855,620,83
+20,Oaxaca,Sur-Sureste,20538,Municipio 538 de Oaxaca,Rural,5718,221,424
+20,Oaxaca,Sur-Sureste,20539,Municipio 539 de Oaxaca,Rural,2533,1693,213
+20,Oaxaca,Sur-Sureste,20540,Municipio 540 de Oaxaca,Rural,1655,192,115
+20,Oaxaca,Sur-Sureste,20541,Municipio 541 de Oaxaca,Semiurbano,21238,946,1184
+20,Oaxaca,Sur-Sureste,20542,Municipio 542 de Oaxaca,Semiurbano,11728,3643,768
+20,Oaxaca,Sur-Sureste,20543,Municipio 543 de Oaxaca,Rural,2214,1256,195
+20,Oaxaca,Sur-Sureste,20544,Municipio 544 de Oaxaca,Semiurbano,6479,40,511
+20,Oaxaca,Sur-Sureste,20545,Municipio 545 de Oaxaca,Rural,7044,349,347
+20,Oaxaca,Sur-Sureste,20546,Municipio 546 de Oaxaca,Semiurbano,21235,3573,1390
+20,Oaxaca,Sur-Sureste,20547,Municipio 547 de Oaxaca,Rural,2772,451,175
+20,Oaxaca,Sur-Sureste,20548,Municipio 548 de Oaxaca,Semiurbano,12583,7398,826
+20,Oaxaca,Sur-Sureste,20549,Municipio 549 de Oaxaca,Semiurbano,8811,2931,481
+20,Oaxaca,Sur-Sureste,20550,Municipio 550 de Oaxaca,Rural,5270,15,302
+20,Oaxaca,Sur-Sureste,20551,Municipio 551 de Oaxaca,Rural,2350,2010,130
+20,Oaxaca,Sur-Sureste,20552,Municipio 552 de Oaxaca,Rural,5280,2707,270
+20,Oaxaca,Sur-Sureste,20553,Municipio 553 de Oaxaca,Semiurbano,13686,257,1650
+20,Oaxaca,Sur-Sureste,20554,Municipio 554 de Oaxaca,Semiurbano,16482,217,918
+20,Oaxaca,Sur-Sureste,20555,Municipio 555 de Oaxaca,Rural,2164,479,135
+20,Oaxaca,Sur-Sureste,20556,Municipio 556 de Oaxaca,Rural,3835,466,248
+20,Oaxaca,Sur-Sureste,20557,Municipio 557 de Oaxaca,Rural,4451,977,253
+20,Oaxaca,Sur-Sureste,20558,Municipio 558 de Oaxaca,Rural,1436,149,109
+20,Oaxaca,Sur-Sureste,20559,Municipio 559 de Oaxaca,Rural,4316,179,205
+20,Oaxaca,Sur-Sureste,20560,Municipio 560 de Oaxaca,Rural,4204,3199,250
+20,Oaxaca,Sur-Sureste,20561,Municipio 561 de Oaxaca,Rural,6372,4732,368
+20,Oaxaca,Sur-Sureste,20562,Municipio 562 de Oaxaca,Semiurbano,16905,12583,971
+20,Oaxaca,Sur-Sureste,20563,Municipio 563 de Oaxaca,Urbano,24951,139,849
+20,Oaxaca,Sur-Sureste,20564,Municipio 564 de Oaxaca,Urbano,43146,889,1856
+20,Oaxaca,Sur-Sureste,20565,Municipio 565 de Oaxaca,Rural,2525,688,200
+20,Oaxaca,Sur-Sureste,20566,Municipio 566 de Oaxaca,Semiurbano,41724,341,1998
+20,Oaxaca,Sur-Sureste,20567,Municipio 567 de Oaxaca,Rural,1901,1535,151
+20,Oaxaca,Sur-Sureste,20568,Municipio 568 de Oaxaca,Rural,1221,705,85
+20,Oaxaca,Sur-Sureste,20569,Municipio 569 de Oaxaca,Urbano,56495,948,4655
+20,Oaxaca,Sur-Sureste,20570,Municipio 570 de Oaxaca,Rural,739,544,85
+21,Puebla,Centro,21001,Municipio 1 de Puebla,Semiurbano,13551,320,938
+21,Puebla,Centro,21002,Municipio 2 de Puebla,Urbano,66647,562,2352
+21,Puebla,Centro,21003,Municipio 3 de Puebla,Semiurbano,19664,750,859
+21,Puebla,Centro,21004,Municipio 4 de Puebla,Semiurbano,30568,72,1077
+21,Puebla,Centro,21005,Municipio 5 de Puebla,Rural,1635,16,96
+21,Puebla,Centro,21006,Municipio 6 de Puebla,Semiurbano,26717,3600,1840
+21,Puebla,Centro,21007,Municipio 7 de Puebla,Semiurbano,26673,347,1323
+21,Puebla,Centro,21008,Municipio 8 de Puebla,Semiurbano,47870,1161,1426
+21,Puebla,Centro,21009,Municipio 9 de Puebla,Semiurbano,14098,246,524
+21,Puebla,Centro,21010,Municipio 10 de Puebla,Urbano,60330,10847,2513
+21,Puebla,Centro,21011,Municipio 11 de Puebla,Rural,4007,1263,225
+21,Puebla,Centro,21012,Municipio 12 de Puebla,Semiurbano,32186,6081,1605
+21,Puebla,Centro,21013,Municipio 13 de Puebla,Semiurbano,23392,4622,1284
+21,Puebla,Centro,21014,Municipio 14 de Puebla,Rural,5676,815,427
+21,Puebla,Centro,21015,Municipio 15 de Puebla,Rural,9028,1280,577
+21,Puebla,Centro,21016,Municipio 16 de Puebla,Semiurbano,22456,189,1290
+21,Puebla,Centro,21017,Municipio 17 de Puebla,Urbano,42236,1607,2294
+21,Puebla,Centro,21018,Municipio 18 de Puebla,Semiurbano,70554,2502,4568
+21,Puebla,Centro,21019,Municipio 19 de Puebla,Semiurbano,8625,1327,544
+21,Puebla,Centro,21020,Municipio 20 de Puebla,Rural,4313,84,319
+21,Puebla,Centro,21021,Municipio 21 de Puebla,Rural,13462,277,752
+21,Puebla,Centro,21022,Municipio 22 de Puebla,Rural,1650,71,123
+21,Puebla,Centro,21023,Municipio 23 de Puebla,Urbano,250113,2234,9772
+21,Puebla,Centro,21024,Municipio 24 de Puebla,Rural,6809,34,377
+21,Puebla,Centro,21025,Municipio 25 de Puebla,Urbano,92108,877,4180
+21,Puebla,Centro,21026,Municipio 26 de Puebla,Semiurbano,19370,5381,981
+21,Puebla,Centro,21027,Municipio 27 de Puebla,Semiurbano,26172,5844,1895
+21,Puebla,Centro,21028,Municipio 28 de Puebla,Rural,1538,61,129
+21,Puebla,Centro,21029,Municipio 29 de Puebla,Urbano,151683,374,10996
+21,Puebla,Centro,21030,Municipio 30 de Puebla,Urbano,34412,62,1830
+21,Puebla,Centro,21031,Municipio 31 de Puebla,Rural,2626,5,238
+21,Puebla,Centro,21032,Municipio 32 de Puebla,Rural,10516,417,822
+21,Puebla,Centro,21033,Municipio 33 de Puebla,Semiurbano,7246,19,597
+21,Puebla,Centro,21034,Municipio 34 de Puebla,Urbano,66412,164,5207
+21,Puebla,Centro,21035,Municipio 35 de Puebla,Rural,3074,337,314
+21,Puebla,Centro,21036,Municipio 36 de Puebla,Urbano,120803,12575,5061
+21,Puebla,Centro,21037,Municipio 37 de Puebla,Rural,7650,217,481
+21,Puebla,Centro,21038,Municipio 38 de Puebla,Rural,3336,404,324
+21,Puebla,Centro,21039,Municipio 39 de Puebla,Rural,7185,699,462
+21,Puebla,Centro,21040,Municipio 40 de Puebla,Rural,634,411,40
+21,Puebla,Centro,21041,Municipio 41 de Puebla,Semiurbano,37944,14257,1766
+21,Puebla,Centro,21042,Municipio 42 de Puebla,Rural,11061,759,925
+21,Puebla,Centro,21043,Municipio 43 de Puebla,Rural,7874,213,533
+21,Puebla,Centro,21044,Municipio 44 de Puebla,Rural,12191,151,569
+21,Puebla,Centro,21045,Municipio 45 de Puebla,Semiurbano,26029,15023,1597
+21,Puebla,Centro,21046,Municipio 46 de Puebla,Semiurbano,6679,1571,368
+21,Puebla,Centro,21047,Municipio 47 de Puebla,Urbano,73440,1090,3304
+21,Puebla,Centro,21048,Municipio 48 de Puebla,Semiurbano,18326,43,1226
+21,Puebla,Centro,21049,Municipio 49 de Puebla,Urbano,243837,973,16512
+21,Puebla,Centro,21050,Municipio 50 de Puebla,Rural,4105,3535,332
+21,Puebla,Centro,21051,Municipio 51 de Puebla,Rural,4703,999,307
+21,Puebla,Centro,21052,Municipio 52 de Puebla,Rural,846,82,92
+21,Puebla,Centro,21053,Municipio 53 de Puebla,Semiurbano,20276,532,782
+21,Puebla,Centro,21054,Municipio 54 de Puebla,Rural,10514,460,519
+21,Puebla,Centro,21055,Municipio 55 de Puebla,Rural,6587,3158,424
+21,Puebla,Centro,21056,Municipio 56 de Puebla,Semiurbano,22183,719,1014
+21,Puebla,Centro,21057,Municipio 57 de Puebla,Semiurbano,13692,418,722
+21,Puebla,Centro,21058,Municipio 58 de Puebla,Semiurbano,10275,167,505
+21,Puebla,Centro,21059,Municipio 59 de Puebla,Semiurbano,29633,1970,2734
+21,Puebla,Centro,21060,Municipio 60 de Puebla,Semiurbano,14832,632,932
+21,Puebla,Centro,21061,Municipio 61 de Puebla,Semiurbano,14112,76,1137
+21,Puebla,Centro,21062,Municipio 62 de Puebla,Semiurbano,26316,425,1405
+21,Puebla,Centro,21063,Municipio 63 de Puebla,Rural,4374,796,299
+21,Puebla,Centro,21064,Municipio 64 de Puebla,Rural,17708,264,987
+21,Puebla,Centro,21065,Municipio 65 de Puebla,Semiurbano,27202,21683,1292
+21,Puebla,Centro,21066,Municipio 66 de Puebla,Rural,10868,59,775
+21,Puebla,Centro,21067,Municipio 67 de Puebla,Rural,14506,1770,750
+21,Puebla,Centro,21068,Municipio 68 de Puebla,Semiurbano,37212,83,1805
+21,Puebla,Centro,21069,Municipio 69 de Puebla,Urbano,34974,11651,2112
+21,Puebla,Centro,21070,Municipio 70 de Puebla,Rural,1924,461,92
+21,Puebla,Centro,21071,Municipio 71 de Puebla,Urbano,43688,77,1811
+21,Puebla,Centro,21072,Municipio 72 de Puebla,Rural,1228,978,90
+21,Puebla,Centro,21073,Municipio 73 de Puebla,Rural,3863,2,253
+21,Puebla,Centro,21074,Municipio 74 de Puebla,Semiurbano,66678,857,3655
+21,Puebla,Centro,21075,Municipio 75 de Puebla,Semiurbano,47899,13615,3797
+21,Puebla,Centro,21076,Municipio 76 de Puebla,Rural,6610,637,427
+21,Puebla,Centro,21077,Municipio 77 de Puebla,Semiurbano,4908,388,314
+21,Puebla,Centro,21078,Municipio 78 de Puebla,Semiurbano,12571,45,737
+21,Puebla,Centro,21079,Municipio 79 de Puebla,Rural,7906,209,606
+21,Puebla,Centro,21080,Municipio 80 de Puebla,Rural,511,13,24
+21,Puebla,Centro,21081,Municipio 81 de Puebla,Rural,5331,532,263
+21,Puebla,Centro,21082,Municipio 82 de Puebla,Rural,1417,1244,127
+21,Puebla,Centro,21083,Municipio 83 de Puebla,Rural,2007,709,167
+21,Puebla,Centro,21084,Municipio 84 de Puebla,Rural,17622,157,1170
+21,Puebla,Centro,21085,Municipio 85 de Puebla,Rural,3375,74,217
+21,Puebla,Centro,21086,Municipio 86 de Puebla,Semiurbano,21171,1286,1277
+21,Puebla,Centro,21087,Municipio 87 de Puebla,Rural,7803,871,456
+21,Puebla,Centro,21088,Municipio 88 de Puebla,Rural,5361,239,506
+21,Puebla,Centro,21089,Municipio 89 de Puebla,Rural,8943,129,887
+21,Puebla,Centro,21090,Municipio 90 de Puebla,Semiurbano,7530,49,408
+21,Puebla,Centro,21091,Municipio 91 de Puebla,Urbano,73431,12503,3109
+21,Puebla,Centro,21092,Municipio 92 de Puebla,Rural,3213,47,213
+21,Puebla,Centro,21093,Municipio 93 de Puebla,Rural,5256,8,364
+21,Puebla,Centro,21094,Municipio 94 de Puebla,Rural,11983,4980,1075
+21,Puebla,Centro,21095,Municipio 95 de Puebla,Semiurbano,10142,436,711
+21,Puebla,Centro,21096,Municipio 96 de Puebla,Rural,754,95,65
+21,Puebla,Centro,21097,Municipio 97 de Puebla,Rural,1232,39,79
+21,Puebla,Centro,21098,Municipio 98 de Puebla,Semiurbano,13431,2801,701
+21,Puebla,Centro,21099,Municipio 99 de Puebla,Urbano,392231,12943,14463
+21,Puebla,Centro,21100,Municipio 100 de Puebla,Rural,7234,2100,601
+21,Puebla,Centro,21101,Municipio 101 de Puebla,Rural,600,9,36
+21,Puebla,Centro,21102,Municipio 102 de Puebla,Rural,4324,525,306
+21,Puebla,Centro,21103,Municipio 103 de Puebla,Semiurbano,6803,5554,528
+21,Puebla,Centro,21104,Municipio 104 de Puebla,Urbano,58825,412,3299
+21,Puebla,Centro,21105,Municipio 105 de Puebla,Rural,8821,430,478
+21,Puebla,Centro,21106,Municipio 106 de Puebla,Urbano,82984,35,6085
+21,Puebla,Centro,21107,Municipio 107 de Puebla,Rural,20063,3589,1362
+21,Puebla,Centro,21108,Municipio 108 de Puebla,Urbano,49176,266,2710
+21,Puebla,Centro,21109,Municipio 109 de Puebla,Semiurbano,12805,129,956
+21,Puebla,Centro,21110,Municipio 110 de Puebla,Semiurbano,20265,132,1053
+21,Puebla,Centro,21111,Municipio 111 de Puebla,Rural,13922,166,832
+21,Puebla,Centro,21112,Municipio 112 de Puebla,Rural,22993,6598,1195
+21,Puebla,Centro,21113,Municipio 113 de Puebla,Rural,858,9,79
+21,Puebla,Centro,21114,Municipio 114 de Puebla,Semiurbano,22915,1155,1621
+21,Puebla,Centro,21115,Municipio 115 de Puebla,Rural,5957,2730,576
+21,Puebla,Centro,21116,Municipio 116 de Puebla,Rural,836,14,75
+21,Puebla,Centro,21117,Municipio 117 de Puebla,Semiurbano,16662,129,998
+21,Puebla,Centro,21118,Municipio 118 de Puebla,Semiurbano,34258,567,1946
+21,Puebla,Centro,21119,Municipio 119 de Puebla,Semiurbano,22179,1939,840
+21,Puebla,Centro,21120,Municipio 120 de Puebla,Semiurbano,108315,1483,5019
+21,Puebla,Centro,21121,Municipio 121 de Puebla,Urbano,21224,29,897
+21,Puebla,Centro,21122,Municipio 122 de Puebla,Rural,2663,188,170
+21,Puebla,Centro,21123,Municipio 123 de Puebla,Semiurbano,15884,502,958
+21,Puebla,Centro,21124,Municipio 124 de Puebla,Semiurbano,19620,31,961
+21,Puebla,Centro,21125,Municipio 125 de Puebla,Semiurbano,32923,1926,1448
+21,Puebla,Centro,21126,Municipio 126 de Puebla,Rural,2844,1302,116
+21,Puebla,Centro,21127,Municipio 127 de Puebla,Semiurbano,38323,24997,2359
+21,Puebla,Centro,21128,Municipio 128 de Puebla,Rural,15733,13128,1075
+21,Puebla,Centro,21129,Municipio 129 de Puebla,Rural,9543,83,631
+21,Puebla,Centro,21130,Municipio 130 de Puebla,Semiurbano,37941,452,2527
+21,Puebla,Centro,21131,Municipio 131 de Puebla,Rural,1628,631,127
+21,Puebla,Centro,21132,Municipio 132 de Puebla,Semiurbano,35418,545,1742
+21,Puebla,Centro,21133,Municipio 133 de Puebla,Rural,4649,347,341
+21,Puebla,Centro,21134,Municipio 134 de Puebla,Semiurbano,91168,1866,4820
+21,Puebla,Centro,21135,Municipio 135 de Puebla,Semiurbano,13633,860,681
+21,Puebla,Centro,21136,Municipio 136 de Puebla,Semiurbano,24673,12781,1239
+21,Puebla,Centro,21137,Municipio 137 de Puebla,Rural,3064,430,353
+21,Puebla,Centro,21138,Municipio 138 de Puebla,Semiurbano,14908,145,849
+21,Puebla,Centro,21139,Municipio 139 de Puebla,Semiurbano,55094,1095,2961
+21,Puebla,Centro,21140,Municipio 140 de Puebla,Semiurbano,27868,834,1664
+21,Puebla,Centro,21141,Municipio 141 de Puebla,Rural,6901,56,466
+21,Puebla,Centro,21142,Municipio 142 de Puebla,Semiurbano,52799,5408,3024
+21,Puebla,Centro,21143,Municipio 143 de Puebla,Semiurbano,26343,287,1706
+21,Puebla,Centro,21144,Municipio 144 de Puebla,Rural,10250,635,706
+21,Puebla,Centro,21145,Municipio 145 de Puebla,Semiurbano,16485,172,1041
+21,Puebla,Centro,21146,Municipio 146 de Puebla,Rural,25021,553,1369
+21,Puebla,Centro,21147,Municipio 147 de Puebla,Semiurbano,11850,455,924
+21,Puebla,Centro,21148,Municipio 148 de Puebla,Semiurbano,8049,613,403
+21,Puebla,Centro,21149,Municipio 149 de Puebla,Rural,9507,1304,472
+21,Puebla,Centro,21150,Municipio 150 de Puebla,Rural,4860,639,270
+21,Puebla,Centro,21151,Municipio 151 de Puebla,Semiurbano,16660,209,925
+21,Puebla,Centro,21152,Municipio 152 de Puebla,Rural,8276,144,581
+21,Puebla,Centro,21153,Municipio 153 de Puebla,Semiurbano,32014,153,2406
+21,Puebla,Centro,21154,Municipio 154 de Puebla,Rural,1081,18,70
+21,Puebla,Centro,21155,Municipio 155 de Puebla,Semiurbano,70026,627,3687
+21,Puebla,Centro,21156,Municipio 156 de Puebla,Semiurbano,19956,129,1732
+21,Puebla,Centro,21157,Municipio 157 de Puebla,Rural,1859,85,111
+21,Puebla,Centro,21158,Municipio 158 de Puebla,Rural,9066,2,577
+21,Puebla,Centro,21159,Municipio 159 de Puebla,Semiurbano,6083,259,347
+21,Puebla,Centro,21160,Municipio 160 de Puebla,Rural,6781,65,362
+21,Puebla,Centro,21161,Municipio 161 de Puebla,Urbano,52967,13792,3903
+21,Puebla,Centro,21162,Municipio 162 de Puebla,Rural,9108,167,468
+21,Puebla,Centro,21163,Municipio 163 de Puebla,Semiurbano,41999,1215,2396
+21,Puebla,Centro,21164,Municipio 164 de Puebla,Rural,10191,469,724
+21,Puebla,Centro,21165,Municipio 165 de Puebla,Urbano,162338,2805,9287
+21,Puebla,Centro,21166,Municipio 166 de Puebla,Rural,3896,667,318
+21,Puebla,Centro,21167,Municipio 167 de Puebla,Rural,8244,644,556
+21,Puebla,Centro,21168,Municipio 168 de Puebla,Rural,4119,2255,225
+21,Puebla,Centro,21169,Municipio 169 de Puebla,Semiurbano,24060,64,2034
+21,Puebla,Centro,21170,Municipio 170 de Puebla,Semiurbano,34585,4314,2022
+21,Puebla,Centro,21171,Municipio 171 de Puebla,Rural,12819,1416,859
+21,Puebla,Centro,21172,Municipio 172 de Puebla,Urbano,26566,1216,2107
+21,Puebla,Centro,21173,Municipio 173 de Puebla,Rural,14765,2690,1267
+21,Puebla,Centro,21174,Municipio 174 de Puebla,Semiurbano,21646,681,1449
+21,Puebla,Centro,21175,Municipio 175 de Puebla,Rural,15627,4433,887
+21,Puebla,Centro,21176,Municipio 176 de Puebla,Urbano,79598,10600,3966
+21,Puebla,Centro,21177,Municipio 177 de Puebla,Semiurbano,27681,1888,1631
+21,Puebla,Centro,21178,Municipio 178 de Puebla,Rural,8796,448,640
+21,Puebla,Centro,21179,Municipio 179 de Puebla,Semiurbano,26476,104,1852
+21,Puebla,Centro,21180,Municipio 180 de Puebla,Semiurbano,44906,895,3246
+21,Puebla,Centro,21181,Municipio 181 de Puebla,Rural,10448,4,636
+21,Puebla,Centro,21182,Municipio 182 de Puebla,Semiurbano,15470,228,842
+21,Puebla,Centro,21183,Municipio 183 de Puebla,Urbano,184323,19520,10400
+21,Puebla,Centro,21184,Municipio 184 de Puebla,Rural,4201,97,320
+21,Puebla,Centro,21185,Municipio 185 de Puebla,Semiurbano,22563,1585,1431
+21,Puebla,Centro,21186,Municipio 186 de Puebla,Urbano,404839,114809,17571
+21,Puebla,Centro,21187,Municipio 187 de Puebla,Semiurbano,24523,213,1216
+21,Puebla,Centro,21188,Municipio 188 de Puebla,Rural,10138,985,600
+21,Puebla,Centro,21189,Municipio 189 de Puebla,Semiurbano,13130,1066,1025
+21,Puebla,Centro,21190,Municipio 190 de Puebla,Semiurbano,23860,215,1916
+21,Puebla,Centro,21191,Municipio 191 de Puebla,Rural,9676,361,744
+21,Puebla,Centro,21192,Municipio 192 de Puebla,Rural,4849,1374,424
+21,Puebla,Centro,21193,Municipio 193 de Puebla,Semiurbano,24813,2875,1424
+21,Puebla,Centro,21194,Municipio 194 de Puebla,Urbano,43392,235,2330
+21,Puebla,Centro,21195,Municipio 195 de Puebla,Semiurbano,20348,8651,1071
+21,Puebla,Centro,21196,Municipio 196 de Puebla,Semiurbano,25035,68,1570
+21,Puebla,Centro,21197,Municipio 197 de Puebla,Rural,3258,728,282
+21,Puebla,Centro,21198,Municipio 198 de Puebla,Rural,13840,407,668
+21,Puebla,Centro,21199,Municipio 199 de Puebla,Semiurbano,37508,24816,2834
+21,Puebla,Centro,21200,Municipio 200 de Puebla,Rural,5239,300,323
+21,Puebla,Centro,21201,Municipio 201 de Puebla,Semiurbano,38833,705,1729
+21,Puebla,Centro,21202,Municipio 202 de Puebla,Urbano,52744,286,4086
+21,Puebla,Centro,21203,Municipio 203 de Puebla,Rural,7235,10,351
+21,Puebla,Centro,21204,Municipio 204 de Puebla,Rural,5715,2200,409
+21,Puebla,Centro,21205,Municipio 205 de Puebla,Rural,11566,779,645
+21,Puebla,Centro,21206,Municipio 206 de Puebla,Semiurbano,20404,10860,1156
+21,Puebla,Centro,21207,Municipio 207 de Puebla,Rural,4691,2337,388
+21,Puebla,Centro,21208,Municipio 208 de Puebla,Rural,13863,37,865
+21,Puebla,Centro,21209,Municipio 209 de Puebla,Urbano,127197,2449,7025
+21,Puebla,Centro,21210,Municipio 210 de Puebla,Semiurbano,7932,526,563
+21,Puebla,Centro,21211,Municipio 211 de Puebla,Semiurbano,11467,5509,480
+21,Puebla,Centro,21212,Municipio 212 de Puebla,Rural,11746,1140,644
+21,Puebla,Centro,21213,Municipio 213 de Puebla,Rural,9188,2977,700
+21,Puebla,Centro,21214,Municipio 214 de Puebla,Semiurbano,39295,44,1602
+21,Puebla,Centro,21215,Municipio 215 de Puebla,Semiurbano,31005,16178,1697
+21,Puebla,Centro,21216,Municipio 216 de Puebla,Semiurbano,11207,2597,483
+21,Puebla,Centro,21217,Municipio 217 de Puebla,Rural,3966,1223,213
+22,Querétaro,Centro,22001,Municipio 1 de Querétaro,Urbano,793992,1735,40536
+22,Querétaro,Centro,22002,Municipio 2 de Querétaro,Rural,10317,24,521
+22,Querétaro,Centro,22003,Municipio 3 de Querétaro,Semiurbano,42882,481,2837
+22,Querétaro,Centro,22004,Municipio 4 de Querétaro,Urbano,571482,5612,27708
+22,Querétaro,Centro,22005,Municipio 5 de Querétaro,Semiurbano,17358,1018,574
+22,Querétaro,Centro,22006,Municipio 6 de Querétaro,Rural,33838,18672,2255
+22,Querétaro,Centro,22007,Municipio 7 de Querétaro,Rural,3326,152,220
+22,Querétaro,Centro,22008,Municipio 8 de Querétaro,Rural,34105,2098,1665
+22,Querétaro,Centro,22009,Municipio 9 de Querétaro,Urbano,111592,117,5310
+22,Querétaro,Centro,22010,Municipio 10 de Querétaro,Semiurbano,25804,1631,1116
+22,Querétaro,Centro,22011,Municipio 11 de Querétaro,Rural,2478,355,166
+22,Querétaro,Centro,22012,Municipio 12 de Querétaro,Semiurbano,13641,51,547
+22,Querétaro,Centro,22013,Municipio 13 de Querétaro,Semiurbano,15976,718,861
+22,Querétaro,Centro,22014,Municipio 14 de Querétaro,Urbano,352101,355,13545
+22,Querétaro,Centro,22015,Municipio 15 de Querétaro,Semiurbano,62723,41,4095
+22,Querétaro,Centro,22016,Municipio 16 de Querétaro,Urbano,30505,53,1081
+22,Querétaro,Centro,22017,Municipio 17 de Querétaro,Semiurbano,19777,240,1179
+22,Querétaro,Centro,22018,Municipio 18 de Querétaro,Rural,27881,478,1808
+23,Quintana Roo,Sur-Sureste,23001,Municipio 1 de Quintana Roo,Urbano,492690,10279,15402
+23,Quintana Roo,Sur-Sureste,23002,Municipio 2 de Quintana Roo,Semiurbano,109824,72964,3581
+23,Quintana Roo,Sur-Sureste,23003,Municipio 3 de Quintana Roo,Rural,5552,1606,323
+23,Quintana Roo,Sur-Sureste,23004,Municipio 4 de Quintana Roo,Urbano,51308,49989,3281
+23,Quintana Roo,Sur-Sureste,23005,Municipio 5 de Quintana Roo,Urbano,595975,29361,21698
+23,Quintana Roo,Sur-Sureste,23006,Municipio 6 de Quintana Roo,Urbano,208042,2897,8662
+23,Quintana Roo,Sur-Sureste,23007,Municipio 7 de Quintana Roo,Semiurbano,68824,17579,2235
+23,Quintana Roo,Sur-Sureste,23008,Municipio 8 de Quintana Roo,Semiurbano,43625,3044,1224
+23,Quintana Roo,Sur-Sureste,23009,Municipio 9 de Quintana Roo,Rural,20625,372,904
+23,Quintana Roo,Sur-Sureste,23010,Municipio 10 de Quintana Roo,Urbano,29279,995,1312
+23,Quintana Roo,Sur-Sureste,23011,Municipio 11 de Quintana Roo,Urbano,138966,13756,9354
+24,San Luis Potosí,Centro-Occidente,24001,Municipio 1 de San Luis Potosí,Semiurbano,21968,287,1121
+24,San Luis Potosí,Centro-Occidente,24002,Municipio 2 de San Luis Potosí,Semiurbano,7600,1106,523
+24,San Luis Potosí,Centro-Occidente,24003,Municipio 3 de San Luis Potosí,Urbano,40812,507,2480
+24,San Luis Potosí,Centro-Occidente,24004,Municipio 4 de San Luis Potosí,Rural,6799,1769,497
+24,San Luis Potosí,Centro-Occidente,24005,Municipio 5 de San Luis Potosí,Urbano,44197,1792,2873
+24,San Luis Potosí,Centro-Occidente,24006,Municipio 6 de San Luis Potosí,Rural,2183,518,194
+24,San Luis Potosí,Centro-Occidente,24007,Municipio 7 de San Luis Potosí,Semiurbano,31406,3179,1503
+24,San Luis Potosí,Centro-Occidente,24008,Municipio 8 de San Luis Potosí,Rural,27965,1448,1662
+24,San Luis Potosí,Centro-Occidente,24009,Municipio 9 de San Luis Potosí,Semiurbano,9629,1054,694
+24,San Luis Potosí,Centro-Occidente,24010,Municipio 10 de San Luis Potosí,Rural,5410,3966,291
+24,San Luis Potosí,Centro-Occidente,24011,Municipio 11 de San Luis Potosí,Rural,16654,980,682
+24,San Luis Potosí,Centro-Occidente,24012,Municipio 12 de San Luis Potosí,Semiurbano,28925,2504,2739
+24,San Luis Potosí,Centro-Occidente,24013,Municipio 13 de San Luis Potosí,Urbano,84438,3270,4165
+24,San Luis Potosí,Centro-Occidente,24014,Municipio 14 de San Luis Potosí,Urbano,184618,21616,7297
+24,San Luis Potosí,Centro-Occidente,24015,Municipio 15 de San Luis Potosí,Semiurbano,24663,2250,1423
+24,San Luis Potosí,Centro-Occidente,24016,Municipio 16 de San Luis Potosí,Urbano,23528,2479,1229
+24,San Luis Potosí,Centro-Occidente,24017,Municipio 17 de San Luis Potosí,Semiurbano,5655,2489,357
+24,San Luis Potosí,Centro-Occidente,24018,Municipio 18 de San Luis Potosí,Rural,8691,547,587
+24,San Luis Potosí,Centro-Occidente,24019,Municipio 19 de San Luis Potosí,Semiurbano,105469,13884,6373
+24,San Luis Potosí,Centro-Occidente,24020,Municipio 20 de San Luis Potosí,Semiurbano,95155,222,4391
+24,San Luis Potosí,Centro-Occidente,24021,Municipio 21 de San Luis Potosí,Rural,4360,614,325
+24,San Luis Potosí,Centro-Occidente,24022,Municipio 22 de San Luis Potosí,Urbano,161820,1698,8167
+24,San Luis Potosí,Centro-Occidente,24023,Municipio 23 de San Luis Potosí,Urbano,272398,29695,18713
+24,San Luis Potosí,Centro-Occidente,24024,Municipio 24 de San Luis Potosí,Semiurbano,10705,3248,621
+24,San Luis Potosí,Centro-Occidente,24025,Municipio 25 de San Luis Potosí,Urbano,146642,15572,9195
+24,San Luis Potosí,Centro-Occidente,24026,Municipio 26 de San Luis Potosí,Semiurbano,8914,3212,715
+24,San Luis Potosí,Centro-Occidente,24027,Municipio 27 de San Luis Potosí,Semiurbano,10965,2097,803
+24,San Luis Potosí,Centro-Occidente,24028,Municipio 28 de San Luis Potosí,Semiurbano,6280,1067,404
+24,San Luis Potosí,Centro-Occidente,24029,Municipio 29 de San Luis Potosí,Urbano,304964,31517,13437
+24,San Luis Potosí,Centro-Occidente,24030,Municipio 30 de San Luis Potosí,Semiurbano,58242,2448,3232
+24,San Luis Potosí,Centro-Occidente,24031,Municipio 31 de San Luis Potosí,Rural,11392,4204,1106
+24,San Luis Potosí,Centro-Occidente,24032,Municipio 32 de San Luis Potosí,Rural,26929,2115,2102
+24,San Luis Potosí,Centro-Occidente,24033,Municipio 33 de San Luis Potosí,Rural,16828,4029,1246
+24,San Luis Potosí,Centro-Occidente,24034,Municipio 34 de San Luis Potosí,Urbano,127309,4863,7253
+24,San Luis Potosí,Centro-Occidente,24035,Municipio 35 de San Luis Potosí,Urbano,151666,7240,7926
+24,San Luis Potosí,Centro-Occidente,24036,Municipio 36 de San Luis Potosí,Rural,11460,967,476
+24,San Luis Potosí,Centro-Occidente,24037,Municipio 37 de San Luis Potosí,Rural,4002,855,240
+24,San Luis Potosí,Centro-Occidente,24038,Municipio 38 de San Luis Potosí,Urbano,60194,4677,3411
+24,San Luis Potosí,Centro-Occidente,24039,Municipio 39 de San Luis Potosí,Urbano,222121,14241,16680
+24,San Luis Potosí,Centro-Occidente,24040,Municipio 40 de San Luis Potosí,Rural,7677,1462,430
+24,San Luis Potosí,Centro-Occidente,24041,Municipio 41 de San Luis Potosí,Semiurbano,22045,692,1752
+24,San Luis Potosí,Centro-Occidente,24042,Municipio 42 de San Luis Potosí,Semiurbano,39439,15785,1881
+24,San Luis Potosí,Centro-Occidente,24043,Municipio 43 de San Luis Potosí,Rural,2200,20,160
+24,San Luis Potosí,Centro-Occidente,24044,Municipio 44 de San Luis Potosí,Semiurbano,8059,257,626
+24,San Luis Potosí,Centro-Occidente,24045,Municipio 45 de San Luis Potosí,Semiurbano,20780,1023,1233
+24,San Luis Potosí,Centro-Occidente,24046,Municipio 46 de San Luis Potosí,Semiurbano,16171,4907,759
+24,San Luis Potosí,Centro-Occidente,24047,Municipio 47 de San Luis Potosí,Semiurbano,35977,3663,1518
+24,San Luis Potosí,Centro-Occidente,24048,Municipio 48 de San Luis Potosí,Rural,10139,2150,953
+24,San Luis Potosí,Centro-Occidente,24049,Municipio 49 de San Luis Potosí,Urbano,37891,1479,3442
+24,San Luis Potosí,Centro-Occidente,24050,Municipio 50 de San Luis Potosí,Rural,5975,40,352
+24,San Luis Potosí,Centro-Occidente,24051,Municipio 51 de San Luis Potosí,Rural,916,253,55
+24,San Luis Potosí,Centro-Occidente,24052,Municipio 52 de San Luis Potosí,Semiurbano,42988,3576,2892
+24,San Luis Potosí,Centro-Occidente,24053,Municipio 53 de San Luis Potosí,Semiurbano,15341,1761,1409
+24,San Luis Potosí,Centro-Occidente,24054,Municipio 54 de San Luis Potosí,Rural,7187,1890,470
+24,San Luis Potosí,Centro-Occidente,24055,Municipio 55 de San Luis Potosí,Semiurbano,13540,7283,642
+24,San Luis Potosí,Centro-Occidente,24056,Municipio 56 de San Luis Potosí,Rural,2785,1758,207
+24,San Luis Potosí,Centro-Occidente,24057,Municipio 57 de San Luis Potosí,Semiurbano,25025,301,1504
+24,San Luis Potosí,Centro-Occidente,24058,Municipio 58 de San Luis Potosí,Semiurbano,4732,237,282
+25,Sinaloa,Norte,25001,Municipio 1 de Sinaloa,Semiurbano,49602,773,2335
+25,Sinaloa,Norte,25002,Municipio 2 de Sinaloa,Urbano,104160,1897,4719
+25,Sinaloa,Norte,25003,Municipio 3 de Sinaloa,Urbano,250079,4219,11657
+25,Sinaloa,Norte,25004,Municipio 4 de Sinaloa,Urbano,563708,489,30608
+25,Sinaloa,Norte,25005,Municipio 5 de Sinaloa,Urbano,157642,2174,6564
+25,Sinaloa,Norte,25006,Municipio 6 de Sinaloa,Semiurbano,9352,1853,491
+25,Sinaloa,Norte,25007,Municipio 7 de Sinaloa,Urbano,70228,5250,2921
+25,Sinaloa,Norte,25008,Municipio 8 de Sinaloa,Urbano,238723,619,12427
+25,Sinaloa,Norte,25009,Municipio 9 de Sinaloa,Urbano,110223,272,3875
+25,Sinaloa,Norte,25010,Municipio 10 de Sinaloa,Urbano,35742,538,2117
+25,Sinaloa,Norte,25011,Municipio 11 de Sinaloa,Semiurbano,48596,27,1902
+25,Sinaloa,Norte,25012,Municipio 12 de Sinaloa,Urbano,421141,320,26181
+25,Sinaloa,Norte,25013,Municipio 13 de Sinaloa,Semiurbano,24681,70,1494
+25,Sinaloa,Norte,25014,Municipio 14 de Sinaloa,Urbano,53394,160,2365
+25,Sinaloa,Norte,25015,Municipio 15 de Sinaloa,Urbano,81258,4054,3251
+25,Sinaloa,Norte,25016,Municipio 16 de Sinaloa,Semiurbano,18108,470,896
+25,Sinaloa,Norte,25017,Municipio 17 de Sinaloa,Urbano,505992,219,21748
+25,Sinaloa,Norte,25018,Municipio 18 de Sinaloa,Semiurbano,38319,3108,2017
+26,Sonora,Norte,26001,Municipio 1 de Sonora,Semiurbano,15919,1081,866
+26,Sonora,Norte,26002,Municipio 2 de Sonora,Semiurbano,9284,305,509
+26,Sonora,Norte,26003,Municipio 3 de Sonora,Urbano,106507,5104,7233
+26,Sonora,Norte,26004,Municipio 4 de Sonora,Rural,8922,29,593
+26,Sonora,Norte,26005,Municipio 5 de Sonora,Semiurbano,45527,2399,2276
+26,Sonora,Norte,26006,Municipio 6 de Sonora,Semiurbano,17189,692,965
+26,Sonora,Norte,26007,Municipio 7 de Sonora,Semiurbano,72014,3259,2199
+26,Sonora,Norte,26008,Municipio 8 de Sonora,Semiurbano,9046,74,868
+26,Sonora,Norte,26009,Municipio 9 de Sonora,Semiurbano,21073,31,1110
+26,Sonora,Norte,26010,Municipio 10 de Sonora,Rural,16354,415,979
+26,Sonora,Norte,26011,Municipio 11 de Sonora,Urbano,158933,3547,8342
+26,Sonora,Norte,26012,Municipio 12 de Sonora,Rural,7157,247,435
+26,Sonora,Norte,26013,Municipio 13 de Sonora,Semiurbano,6838,78,353
+26,Sonora,Norte,26014,Municipio 14 de Sonora,Semiurbano,17097,129,728
+26,Sonora,Norte,26015,Municipio 15 de Sonora,Rural,18208,288,1032
+26,Sonora,Norte,26016,Municipio 16 de Sonora,Semiurbano,24983,57,1871
+26,Sonora,Norte,26017,Municipio 17 de Sonora,Urbano,101254,180,5276
+26,Sonora,Norte,26018,Municipio 18 de Sonora,Semiurbano,34324,128,1968
+26,Sonora,Norte,26019,Municipio 19 de Sonora,Semiurbano,23311,2132,1515
+26,Sonora,Norte,26020,Municipio 20 de Sonora,Semiurbano,41083,37,1586
+26,Sonora,Norte,26021,Municipio 21 de Sonora,Rural,2215,32,200
+26,Sonora,Norte,26022,Municipio 22 de Sonora,Semiurbano,34771,7,1708
+26,Sonora,Norte,26023,Municipio 23 de Sonora,Rural,4234,743,263
+26,Sonora,Norte,26024,Municipio 24 de Sonora,Rural,7957,71,430
+26,Sonora,Norte,26025,Municipio 25 de Sonora,Rural,8577,96,444
+26,Sonora,Norte,26026,Municipio 26 de Sonora,Semiurbano,36269,41,1900
+26,Sonora,Norte,26027,Municipio 27 de Sonora,Semiurbano,50701,346,2327
+26,Sonora,Norte,26028,Municipio 28 de Sonora,Semiurbano,28533,251,1534
+26,Sonora,Norte,26029,Municipio 29 de Sonora,Rural,7644,131,422
+26,Sonora,Norte,26030,Municipio 30 de Sonora,Semiurbano,27964,217,1668
+26,Sonora,Norte,26031,Municipio 31 de Sonora,Urbano,66455,1424,3884
+26,Sonora,Norte,26032,Municipio 32 de Sonora,Semiurbano,52044,2506,2101
+26,Sonora,Norte,26033,Municipio 33 de Sonora,Urbano,32297,340,1627
+26,Sonora,Norte,26034,Municipio 34 de Sonora,Semiurbano,73795,2374,3276
+26,Sonora,Norte,26035,Municipio 35 de Sonora,Semiurbano,26855,54,1218
+26,Sonora,Norte,26036,Municipio 36 de Sonora,Semiurbano,12248,556,684
+26,Sonora,Norte,26037,Municipio 37 de Sonora,Rural,8563,618,551
+26,Sonora,Norte,26038,Municipio 38 de Sonora,Rural,1489,211,108
+26,Sonora,Norte,26039,Municipio 39 de Sonora,Rural,1516,259,95
+26,Sonora,Norte,26040,Municipio 40 de Sonora,Semiurbano,8791,189,460
+26,Sonora,Norte,26041,Municipio 41 de Sonora,Semiurbano,3475,163,323
+26,Sonora,Norte,26042,Municipio 42 de Sonora,Semiurbano,16943,861,790
+26,Sonora,Norte,26043,Municipio 43 de Sonora,Urbano,208629,10688,9668
+26,Sonora,Norte,26044,Municipio 44 de Sonora,Rural,10758,242,485
+26,Sonora,Norte,26045,Municipio 45 de Sonora,Rural,8118,371,663
+26,Sonora,Norte,26046,Municipio 46 de Sonora,Rural,5404,42,299
+26,Sonora,Norte,26047,Municipio 47 de Sonora,Urbano,76719,573,2366
+26,Sonora,Norte,26048,Municipio 48 de Sonora,Rural,7588,243,229
+26,Sonora,Norte,26049,Municipio 49 de Sonora,Rural,2535,21,163
+26,Sonora,Norte,26050,Municipio 50 de Sonora,Semiurbano,56308,122,3316
+26,Sonora,Norte,26051,Municipio 51 de Sonora,Semiurbano,9871,207,712
+26,Sonora,Norte,26052,Municipio 52 de Sonora,Semiurbano,48013,3530,1926
+26,Sonora,Norte,26053,Municipio 53 de Sonora,Rural,3476,40,202
+26,Sonora,Norte,26054,Municipio 54 de Sonora,Semiurbano,34344,336,1172
+26,Sonora,Norte,26055,Municipio 55 de Sonora,Rural,1978,430,105
+26,Sonora,Norte,26056,Municipio 56 de Sonora,Rural,11645,85,870
+26,Sonora,Norte,26057,Municipio 57 de Sonora,Rural,3962,96,149
+26,Sonora,Norte,26058,Municipio 58 de Sonora,Semiurbano,29091,134,1567
+26,Sonora,Norte,26059,Municipio 59 de Sonora,Urbano,79762,425,3429
+26,Sonora,Norte,26060,Municipio 60 de Sonora,Rural,11630,118,729
+26,Sonora,Norte,26061,Municipio 61 de Sonora,Urbano,50369,108,2239
+26,Sonora,Norte,26062,Municipio 62 de Sonora,Rural,1888,76,147
+26,Sonora,Norte,26063,Municipio 63 de Sonora,Urbano,168933,2336,5088
+26,Sonora,Norte,26064,Municipio 64 de Sonora,Semiurbano,21296,473,948
+26,Sonora,Norte,26065,Municipio 65 de Sonora,Semiurbano,37883,103,2290
+26,Sonora,Norte,26066,Municipio 66 de Sonora,Urbano,111804,1341,5389
+26,Sonora,Norte,26067,Municipio 67 de Sonora,Semiurbano,43110,150,2098
+26,Sonora,Norte,26068,Municipio 68 de Sonora,Urbano,49317,50,2035
+26,Sonora,Norte,26069,Municipio 69 de Sonora,Urbano,139901,1565,7133
+26,Sonora,Norte,26070,Municipio 70 de Sonora,Semiurbano,22327,453,1117
+26,Sonora,Norte,26071,Municipio 71 de Sonora,Semiurbano,22019,140,992
+26,Sonora,Norte,26072,Municipio 72 de Sonora,Urbano,105234,635,6459
+27,Tabasco,Sur-Sureste,27001,Municipio 1 de Tabasco,Urbano,147273,515,11243
+27,Tabasco,Sur-Sureste,27002,Municipio 2 de Tabasco,Urbano,476524,2115,26295
+27,Tabasco,Sur-Sureste,27003,Municipio 3 de Tabasco,Urbano,473986,18788,25101
+27,Tabasco,Sur-Sureste,27004,Municipio 4 de Tabasco,Urbano,228549,251,12899
+27,Tabasco,Sur-Sureste,27005,Municipio 5 de Tabasco,Urbano,62191,468,5438
+27,Tabasco,Sur-Sureste,27006,Municipio 6 de Tabasco,Semiurbano,23343,1365,1498
+27,Tabasco,Sur-Sureste,27007,Municipio 7 de Tabasco,Semiurbano,17233,1858,1158
+27,Tabasco,Sur-Sureste,27008,Municipio 8 de Tabasco,Urbano,74803,2977,4563
+27,Tabasco,Sur-Sureste,27009,Municipio 9 de Tabasco,Urbano,47017,6127,3310
+27,Tabasco,Sur-Sureste,27010,Municipio 10 de Tabasco,Semiurbano,35930,24105,3624
+27,Tabasco,Sur-Sureste,27011,Municipio 11 de Tabasco,Urbano,516328,6525,24890
+27,Tabasco,Sur-Sureste,27012,Municipio 12 de Tabasco,Semiurbano,35723,71,2582
+27,Tabasco,Sur-Sureste,27013,Municipio 13 de Tabasco,Rural,3571,36,214
+27,Tabasco,Sur-Sureste,27014,Municipio 14 de Tabasco,Semiurbano,37762,596,3196
+27,Tabasco,Sur-Sureste,27015,Municipio 15 de Tabasco,Semiurbano,18698,51,1749
+27,Tabasco,Sur-Sureste,27016,Municipio 16 de Tabasco,Semiurbano,36448,2358,2877
+27,Tabasco,Sur-Sureste,27017,Municipio 17 de Tabasco,Urbano,39252,602,3828
+28,Tamaulipas,Norte,28001,Municipio 1 de Tamaulipas,Semiurbano,36514,308,2543
+28,Tamaulipas,Norte,28002,Municipio 2 de Tamaulipas,Semiurbano,41290,56,2782
+28,Tamaulipas,Norte,28003,Municipio 3 de Tamaulipas,Semiurbano,140957,334,7613
+28,Tamaulipas,Norte,28004,Municipio 4 de Tamaulipas,Urbano,57159,90,3597
+28,Tamaulipas,Norte,28005,Municipio 5 de Tamaulipas,Urbano,69048,467,4375
+28,Tamaulipas,Norte,28006,Municipio 6 de Tamaulipas,Urbano,70172,405,2868
+28,Tamaulipas,Norte,28007,Municipio 7 de Tamaulipas,Semiurbano,13770,6,768
+28,Tamaulipas,Norte,28008,Municipio 8 de Tamaulipas,Semiurbano,92709,386,3881
+28,Tamaulipas,Norte,28009,Municipio 9 de Tamaulipas,Semiurbano,18167,20,891
+28,Tamaulipas,Norte,28010,Municipio 10 de Tamaulipas,Urbano,144705,29,7608
+28,Tamaulipas,Norte,28011,Municipio 11 de Tamaulipas,Rural,10015,23,861
+28,Tamaulipas,Norte,28012,Municipio 12 de Tamaulipas,Urbano,113225,880,4108
+28,Tamaulipas,Norte,28013,Municipio 13 de Tamaulipas,Rural,2587,954,257
+28,Tamaulipas,Norte,28014,Municipio 14 de Tamaulipas,Semiurbano,58102,653,3771
+28,Tamaulipas,Norte,28015,Municipio 15 de Tamaulipas,Semiurbano,18866,367,923
+28,Tamaulipas,Norte,28016,Municipio 16 de Tamaulipas,Semiurbano,36161,86,2320
+28,Tamaulipas,Norte,28017,Municipio 17 de Tamaulipas,Rural,9064,84,501
+28,Tamaulipas,Norte,28018,Municipio 18 de Tamaulipas,Semiurbano,49343,1046,2288
+28,Tamaulipas,Norte,28019,Municipio 19 de Tamaulipas,Semiurbano,56413,48,3411
+28,Tamaulipas,Norte,28020,Municipio 20 de Tamaulipas,Urbano,390699,1147,15202
+28,Tamaulipas,Norte,28021,Municipio 21 de Tamaulipas,Urbano,180895,556,6916
+28,Tamaulipas,Norte,28022,Municipio 22 de Tamaulipas,Semiurbano,91421,1841,5513
+28,Tamaulipas,Norte,28023,Municipio 23 de Tamaulipas,Semiurbano,17706,382,844
+28,Tamaulipas,Norte,28024,Municipio 24 de Tamaulipas,Rural,9184,131,629
+28,Tamaulipas,Norte,28025,Municipio 25 de Tamaulipas,Semiurbano,38281,93,2651
+28,Tamaulipas,Norte,28026,Municipio 26 de Tamaulipas,Urbano,80247,189,5065
+28,Tamaulipas,Norte,28027,Municipio 27 de Tamaulipas,Urbano,42186,33,1980
+28,Tamaulipas,Norte,28028,Municipio 28 de Tamaulipas,Rural,5983,49,283
+28,Tamaulipas,Norte,28029,Municipio 29 de Tamaulipas,Urbano,36840,59,1847
+28,Tamaulipas,Norte,28030,Municipio 30 de Tamaulipas,Rural,5393,14,248
+28,Tamaulipas,Norte,28031,Municipio 31 de Tamaulipas,Urbano,334795,161,17076
+28,Tamaulipas,Norte,28032,Municipio 32 de Tamaulipas,Urbano,75758,20,3610
+28,Tamaulipas,Norte,28033,Municipio 33 de Tamaulipas,Urbano,78333,33,3609
+28,Tamaulipas,Norte,28034,Municipio 34 de Tamaulipas,Semiurbano,14726,96,746
+28,Tamaulipas,Norte,28035,Municipio 35 de Tamaulipas,Urbano,72135,104,5765
+28,Tamaulipas,Norte,28036,Municipio 36 de Tamaulipas,Rural,18745,48,565
+28,Tamaulipas,Norte,28037,Municipio 37 de Tamaulipas,Semiurbano,61259,172,3932
+28,Tamaulipas,Norte,28038,Municipio 38 de Tamaulipas,Urbano,131866,1783,7504
+28,Tamaulipas,Norte,28039,Municipio 39 de Tamaulipas,Urbano,56510,67,2816
+28,Tamaulipas,Norte,28040,Municipio 40 de Tamaulipas,Urbano,364612,405,17059
+28,Tamaulipas,Norte,28041,Municipio 41 de Tamaulipas,Urbano,40617,148,2041
+28,Tamaulipas,Norte,28042,Municipio 42 de Tamaulipas,Semiurbano,29341,25,2577
+28,Tamaulipas,Norte,28043,Municipio 43 de Tamaulipas,Urbano,85989,54,4622
+29,Tlaxcala,Centro,29001,Municipio 1 de Tlaxcala,Semiurbano,50100,114,3062
+29,Tlaxcala,Centro,29002,Municipio 2 de Tlaxcala,Rural,4241,354,225
+29,Tlaxcala,Centro,29003,Municipio 3 de Tlaxcala,Rural,7318,154,259
+29,Tlaxcala,Centro,29004,Municipio 4 de Tlaxcala,Semiurbano,27811,249,1438
+29,Tlaxcala,Centro,29005,Municipio 5 de Tlaxcala,Rural,1099,63,73
+29,Tlaxcala,Centro,29006,Municipio 6 de Tlaxcala,Urbano,53311,1952,3303
+29,Tlaxcala,Centro,29007,Municipio 7 de Tlaxcala,Semiurbano,108186,286,3780
+29,Tlaxcala,Centro,29008,Municipio 8 de Tlaxcala,Rural,1778,51,128
+29,Tlaxcala,Centro,29009,Municipio 9 de Tlaxcala,Rural,7277,81,372
+29,Tlaxcala,Centro,29010,Municipio 10 de Tlaxcala,Semiurbano,6543,30,328
+29,Tlaxcala,Centro,29011,Municipio 11 de Tlaxcala,Rural,4490,13,274
+29,Tlaxcala,Centro,29012,Municipio 12 de Tlaxcala,Rural,11420,35,679
+29,Tlaxcala,Centro,29013,Municipio 13 de Tlaxcala,Rural,20050,5666,1047
+29,Tlaxcala,Centro,29014,Municipio 14 de Tlaxcala,Rural,8132,219,436
+29,Tlaxcala,Centro,29015,Municipio 15 de Tlaxcala,Semiurbano,49067,71,2008
+29,Tlaxcala,Centro,29016,Municipio 16 de Tlaxcala,Semiurbano,17005,1207,736
+29,Tlaxcala,Centro,29017,Municipio 17 de Tlaxcala,Semiurbano,18592,69,900
+29,Tlaxcala,Centro,29018,Municipio 18 de Tlaxcala,Rural,1304,114,82
+29,Tlaxcala,Centro,29019,Municipio 19 de Tlaxcala,Semiurbano,64701,106,2825
+29,Tlaxcala,Centro,29020,Municipio 20 de Tlaxcala,Rural,904,89,55
+29,Tlaxcala,Centro,29021,Municipio 21 de Tlaxcala,Urbano,35660,268,1585
+29,Tlaxcala,Centro,29022,Municipio 22 de Tlaxcala,Rural,8341,40,446
+29,Tlaxcala,Centro,29023,Municipio 23 de Tlaxcala,Rural,4056,251,260
+29,Tlaxcala,Centro,29024,Municipio 24 de Tlaxcala,Rural,6535,7,389
+29,Tlaxcala,Centro,29025,Municipio 25 de Tlaxcala,Rural,2032,38,162
+29,Tlaxcala,Centro,29026,Municipio 26 de Tlaxcala,Rural,12662,6,668
+29,Tlaxcala,Centro,29027,Municipio 27 de Tlaxcala,Urbano,94038,642,4783
+29,Tlaxcala,Centro,29028,Municipio 28 de Tlaxcala,Semiurbano,19157,114,1303
+29,Tlaxcala,Centro,29029,Municipio 29 de Tlaxcala,Urbano,102901,5066,3847
+29,Tlaxcala,Centro,29030,Municipio 30 de Tlaxcala,Semiurbano,2205,5,198
+29,Tlaxcala,Centro,29031,Municipio 31 de Tlaxcala,Semiurbano,13533,175,866
+29,Tlaxcala,Centro,29032,Municipio 32 de Tlaxcala,Rural,4218,3,257
+29,Tlaxcala,Centro,29033,Municipio 33 de Tlaxcala,Semiurbano,4409,390,213
+29,Tlaxcala,Centro,29034,Municipio 34 de Tlaxcala,Urbano,45168,455,2027
+29,Tlaxcala,Centro,29035,Municipio 35 de Tlaxcala,Rural,17574,98,908
+29,Tlaxcala,Centro,29036,Municipio 36 de Tlaxcala,Rural,871,8,83
+29,Tlaxcala,Centro,29037,Municipio 37 de Tlaxcala,Rural,2976,24,199
+29,Tlaxcala,Centro,29038,Municipio 38 de Tlaxcala,Rural,3998,123,252
+29,Tlaxcala,Centro,29039,Municipio 39 de Tlaxcala,Semiurbano,29859,339,1233
+29,Tlaxcala,Centro,29040,Municipio 40 de Tlaxcala,Semiurbano,4350,38,192
+29,Tlaxcala,Centro,29041,Municipio 41 de Tlaxcala,Semiurbano,33947,850,2082
+29,Tlaxcala,Centro,29042,Municipio 42 de Tlaxcala,Semiurbano,12090,52,346
+29,Tlaxcala,Centro,29043,Municipio 43 de Tlaxcala,Rural,1833,15,120
+29,Tlaxcala,Centro,29044,Municipio 44 de Tlaxcala,Semiurbano,22254,162,1203
+29,Tlaxcala,Centro,29045,Municipio 45 de Tlaxcala,Semiurbano,23019,1153,1031
+29,Tlaxcala,Centro,29046,Municipio 46 de Tlaxcala,Semiurbano,20781,8,997
+29,Tlaxcala,Centro,29047,Municipio 47 de Tlaxcala,Rural,1893,40,84
+29,Tlaxcala,Centro,29048,Municipio 48 de Tlaxcala,Semiurbano,30138,218,1261
+29,Tlaxcala,Centro,29049,Municipio 49 de Tlaxcala,Rural,4588,55,217
+29,Tlaxcala,Centro,29050,Municipio 50 de Tlaxcala,Semiurbano,40720,627,1640
+29,Tlaxcala,Centro,29051,Municipio 51 de Tlaxcala,Rural,1669,61,93
+29,Tlaxcala,Centro,29052,Municipio 52 de Tlaxcala,Rural,8537,43,327
+29,Tlaxcala,Centro,29053,Municipio 53 de Tlaxcala,Rural,8068,24,541
+29,Tlaxcala,Centro,29054,Municipio 54 de Tlaxcala,Semiurbano,8085,98,490
+29,Tlaxcala,Centro,29055,Municipio 55 de Tlaxcala,Urbano,104299,105,4623
+29,Tlaxcala,Centro,29056,Municipio 56 de Tlaxcala,Semiurbano,27648,24,1509
+29,Tlaxcala,Centro,29057,Municipio 57 de Tlaxcala,Semiurbano,17508,2714,1125
+29,Tlaxcala,Centro,29058,Municipio 58 de Tlaxcala,Semiurbano,15189,85,616
+29,Tlaxcala,Centro,29059,Municipio 59 de Tlaxcala,Rural,18742,515,1112
+29,Tlaxcala,Centro,29060,Municipio 60 de Tlaxcala,Semiurbano,33788,487,2202
+30,Veracruz,Sur-Sureste,30001,Municipio 1 de Veracruz,Semiurbano,22199,7483,1573
+30,Veracruz,Sur-Sureste,30002,Municipio 2 de Veracruz,Urbano,192271,9270,15164
+30,Veracruz,Sur-Sureste,30003,Municipio 3 de Veracruz,Urbano,26993,41,1247
+30,Veracruz,Sur-Sureste,30004,Municipio 4 de Veracruz,Semiurbano,8847,66,591
+30,Veracruz,Sur-Sureste,30005,Municipio 5 de Veracruz,Rural,8447,3514,343
+30,Veracruz,Sur-Sureste,30006,Municipio 6 de Veracruz,Urbano,66263,1772,4671
+30,Veracruz,Sur-Sureste,30007,Municipio 7 de Veracruz,Rural,4401,1618,260
+30,Veracruz,Sur-Sureste,30008,Municipio 8 de Veracruz,Rural,2481,1284,172
+30,Veracruz,Sur-Sureste,30009,Municipio 9 de Veracruz,Semiurbano,17274,10831,873
+30,Veracruz,Sur-Sureste,30010,Municipio 10 de Veracruz,Semiurbano,25615,1623,1637
+30,Veracruz,Sur-Sureste,30011,Municipio 11 de Veracruz,Semiurbano,54086,42,3509
+30,Veracruz,Sur-Sureste,30012,Municipio 12 de Veracruz,Rural,4649,1383,345
+30,Veracruz,Sur-Sureste,30013,Municipio 13 de Veracruz,Semiurbano,29068,13715,2257
+30,Veracruz,Sur-Sureste,30014,Municipio 14 de Veracruz,Rural,9214,268,373
+30,Veracruz,Sur-Sureste,30015,Municipio 15 de Veracruz,Urbano,51802,10803,2097
+30,Veracruz,Sur-Sureste,30016,Municipio 16 de Veracruz,Semiurbano,13955,7400,569
+30,Veracruz,Sur-Sureste,30017,Municipio 17 de Veracruz,Rural,7815,4658,694
+30,Veracruz,Sur-Sureste,30018,Municipio 18 de Veracruz,Rural,12565,117,654
+30,Veracruz,Sur-Sureste,30019,Municipio 19 de Veracruz,Rural,4261,3196,266
+30,Veracruz,Sur-Sureste,30020,Municipio 20 de Veracruz,Rural,8594,1285,541
+30,Veracruz,Sur-Sureste,30021,Municipio 21 de Veracruz,Rural,3855,331,135
+30,Veracruz,Sur-Sureste,30022,Municipio 22 de Veracruz,Rural,7291,178,545
+30,Veracruz,Sur-Sureste,30023,Municipio 23 de Veracruz,Semiurbano,19698,7989,2030
+30,Veracruz,Sur-Sureste,30024,Municipio 24 de Veracruz,Rural,6784,1267,325
+30,Veracruz,Sur-Sureste,30025,Municipio 25 de Veracruz,Urbano,86904,10975,4736
+30,Veracruz,Sur-Sureste,30026,Municipio 26 de Veracruz,Semiurbano,33306,1837,1543
+30,Veracruz,Sur-Sureste,30027,Municipio 27 de Veracruz,Rural,21745,595,1184
+30,Veracruz,Sur-Sureste,30028,Municipio 28 de Veracruz,Semiurbano,40461,598,2597
+30,Veracruz,Sur-Sureste,30029,Municipio 29 de Veracruz,Semiurbano,44380,109,2301
+30,Veracruz,Sur-Sureste,30030,Municipio 30 de Veracruz,Rural,3625,1769,195
+30,Veracruz,Sur-Sureste,30031,Municipio 31 de Veracruz,Semiurbano,36602,52,2499
+30,Veracruz,Sur-Sureste,30032,Municipio 32 de Veracruz,Rural,1771,133,139
+30,Veracruz,Sur-Sureste,30033,Municipio 33 de Veracruz,Rural,8600,6337,642
+30,Veracruz,Sur-Sureste,30034,Municipio 34 de Veracruz,Urbano,25143,3699,1021
+30,Veracruz,Sur-Sureste,30035,Municipio 35 de Veracruz,Semiurbano,11747,36,656
+30,Veracruz,Sur-Sureste,30036,Municipio 36 de Veracruz,Rural,26579,57,1213
+30,Veracruz,Sur-Sureste,30037,Municipio 37 de Veracruz,Semiurbano,106289,109,4764
+30,Veracruz,Sur-Sureste,30038,Municipio 38 de Veracruz,Semiurbano,24911,1097,1803
+30,Veracruz,Sur-Sureste,30039,Municipio 39 de Veracruz,Urbano,159466,29471,7045
+30,Veracruz,Sur-Sureste,30040,Municipio 40 de Veracruz,Rural,1651,1307,224
+30,Veracruz,Sur-Sureste,30041,Municipio 41 de Veracruz,Semiurbano,11019,62,846
+30,Veracruz,Sur-Sureste,30042,Municipio 42 de Veracruz,Urbano,41909,6932,1962
+30,Veracruz,Sur-Sureste,30043,Municipio 43 de Veracruz,Semiurbano,19045,5073,818
+30,Veracruz,Sur-Sureste,30044,Municipio 44 de Veracruz,Rural,11902,93,562
+30,Veracruz,Sur-Sureste,30045,Municipio 45 de Veracruz,Semiurbano,6357,660,403
+30,Veracruz,Sur-Sureste,30046,Municipio 46 de Veracruz,Semiurbano,7089,4603,479
+30,Veracruz,Sur-Sureste,30047,Municipio 47 de Veracruz,Semiurbano,20138,1202,1243
+30,Veracruz,Sur-Sureste,30048,Municipio 48 de Veracruz,Semiurbano,27186,2913,1386
+30,Veracruz,Sur-Sureste,30049,Municipio 49 de Veracruz,Rural,22458,408,1067
+30,Veracruz,Sur-Sureste,30050,Municipio 50 de Veracruz,Urbano,127743,7355,6908
+30,Veracruz,Sur-Sureste,30051,Municipio 51 de Veracruz,Rural,20871,2833,1004
+30,Veracruz,Sur-Sureste,30052,Municipio 52 de Veracruz,Rural,4579,830,327
+30,Veracruz,Sur-Sureste,30053,Municipio 53 de Veracruz,Rural,4682,2,255
+30,Veracruz,Sur-Sureste,30054,Municipio 54 de Veracruz,Rural,2714,2522,149
+30,Veracruz,Sur-Sureste,30055,Municipio 55 de Veracruz,Semiurbano,20367,1307,861
+30,Veracruz,Sur-Sureste,30056,Municipio 56 de Veracruz,Semiurbano,61868,247,2942
+30,Veracruz,Sur-Sureste,30057,Municipio 57 de Veracruz,Semiurbano,37728,216,1990
+30,Veracruz,Sur-Sureste,30058,Municipio 58 de Veracruz,Semiurbano,16072,874,1205
+30,Veracruz,Sur-Sureste,30059,Municipio 59 de Veracruz,Semiurbano,27693,545,1591
+30,Veracruz,Sur-Sureste,30060,Municipio 60 de Veracruz,Urbano,118616,7486,4707
+30,Veracruz,Sur-Sureste,30061,Municipio 61 de Veracruz,Semiurbano,49323,1384,1734
+30,Veracruz,Sur-Sureste,30062,Municipio 62 de Veracruz,Urbano,62573,6341,3121
+30,Veracruz,Sur-Sureste,30063,Municipio 63 de Veracruz,Semiurbano,16692,701,1134
+30,Veracruz,Sur-Sureste,30064,Municipio 64 de Veracruz,Semiurbano,19205,8650,994
+30,Veracruz,Sur-Sureste,30065,Municipio 65 de Veracruz,Urbano,98421,1553,4532
+30,Veracruz,Sur-Sureste,30066,Municipio 66 de Veracruz,Rural,15102,2222,583
+30,Veracruz,Sur-Sureste,30067,Municipio 67 de Veracruz,Rural,14016,2958,761
+30,Veracruz,Sur-Sureste,30068,Municipio 68 de Veracruz,Semiurbano,28641,240,1227
+30,Veracruz,Sur-Sureste,30069,Municipio 69 de Veracruz,Rural,1871,122,113
+30,Veracruz,Sur-Sureste,30070,Municipio 70 de Veracruz,Rural,3307,113,156
+30,Veracruz,Sur-Sureste,30071,Municipio 71 de Veracruz,Semiurbano,11429,1141,851
+30,Veracruz,Sur-Sureste,30072,Municipio 72 de Veracruz,Rural,7556,214,334
+30,Veracruz,Sur-Sureste,30073,Municipio 73 de Veracruz,Rural,548,62,51
+30,Veracruz,Sur-Sureste,30074,Municipio 74 de Veracruz,Rural,4742,3836,294
+30,Veracruz,Sur-Sureste,30075,Municipio 75 de Veracruz,Urbano,82793,3587,4711
+30,Veracruz,Sur-Sureste,30076,Municipio 76 de Veracruz,Rural,4892,8,333
+30,Veracruz,Sur-Sureste,30077,Municipio 77 de Veracruz,Rural,1399,12,65
+30,Veracruz,Sur-Sureste,30078,Municipio 78 de Veracruz,Rural,2263,144,166
+30,Veracruz,Sur-Sureste,30079,Municipio 79 de Veracruz,Semiurbano,25918,283,1443
+30,Veracruz,Sur-Sureste,30080,Municipio 80 de Veracruz,Rural,18771,1055,1101
+30,Veracruz,Sur-Sureste,30081,Municipio 81 de Veracruz,Urbano,97295,367,6160
+30,Veracruz,Sur-Sureste,30082,Municipio 82 de Veracruz,Rural,18282,2842,1283
+30,Veracruz,Sur-Sureste,30083,Municipio 83 de Veracruz,Semiurbano,33024,22522,1641
+30,Veracruz,Sur-Sureste,30084,Municipio 84 de Veracruz,Rural,3080,32,95
+30,Veracruz,Sur-Sureste,30085,Municipio 85 de Veracruz,Rural,4892,1615,388
+30,Veracruz,Sur-Sureste,30086,Municipio 86 de Veracruz,Semiurbano,5343,32,339
+30,Veracruz,Sur-Sureste,30087,Municipio 87 de Veracruz,Semiurbano,8906,2170,597
+30,Veracruz,Sur-Sureste,30088,Municipio 88 de Veracruz,Urbano,62078,3758,2942
+30,Veracruz,Sur-Sureste,30089,Municipio 89 de Veracruz,Rural,6862,28,421
+30,Veracruz,Sur-Sureste,30090,Municipio 90 de Veracruz,Semiurbano,10475,103,733
+30,Veracruz,Sur-Sureste,30091,Municipio 91 de Veracruz,Rural,10889,639,525
+30,Veracruz,Sur-Sureste,30092,Municipio 92 de Veracruz,Semiurbano,10440,309,401
+30,Veracruz,Sur-Sureste,30093,Municipio 93 de Veracruz,Rural,7817,4064,414
+30,Veracruz,Sur-Sureste,30094,Municipio 94 de Veracruz,Semiurbano,57351,5902,4276
+30,Veracruz,Sur-Sureste,30095,Municipio 95 de Veracruz,Urbano,70968,849,3071
+30,Veracruz,Sur-Sureste,30096,Municipio 96 de Veracruz,Urbano,182647,44423,5466
+30,Veracruz,Sur-Sureste,30097,Municipio 97 de Veracruz,Rural,4796,4076,413
+30,Veracruz,Sur-Sureste,30098,Municipio 98 de Veracruz,Urbano,95896,620,4314
+30,Veracruz,Sur-Sureste,30099,Municipio 99 de Veracruz,Rural,9426,222,474
+30,Veracruz,Sur-Sureste,30100,Municipio 100 de Veracruz,Semiurbano,10464,529,744
+30,Veracruz,Sur-Sureste,30101,Municipio 101 de Veracruz,Semiurbano,58426,6457,3286
+30,Veracruz,Sur-Sureste,30102,Municipio 102 de Veracruz,Rural,3039,1193,236
+30,Veracruz,Sur-Sureste,30103,Municipio 103 de Veracruz,Semiurbano,15838,1149,879
+30,Veracruz,Sur-Sureste,30104,Municipio 104 de Veracruz,Urbano,296776,966,12638
+30,Veracruz,Sur-Sureste,30105,Municipio 105 de Veracruz,Semiurbano,19684,1711,950
+30,Veracruz,Sur-Sureste,30106,Municipio 106 de Veracruz,Semiurbano,28892,4625,1838
+30,Veracruz,Sur-Sureste,30107,Municipio 107 de Veracruz,Semiurbano,16390,2649,1079
+30,Veracruz,Sur-Sureste,30108,Municipio 108 de Veracruz,Urbano,163228,694,9183
+30,Veracruz,Sur-Sureste,30109,Municipio 109 de Veracruz,Semiurbano,9466,1181,569
+30,Veracruz,Sur-Sureste,30110,Municipio 110 de Veracruz,Semiurbano,34570,3309,1705
+30,Veracruz,Sur-Sureste,30111,Municipio 111 de Veracruz,Rural,12428,103,635
+30,Veracruz,Sur-Sureste,30112,Municipio 112 de Veracruz,Rural,8398,1433,629
+30,Veracruz,Sur-Sureste,30113,Municipio 113 de Veracruz,Rural,3654,1235,206
+30,Veracruz,Sur-Sureste,30114,Municipio 114 de Veracruz,Semiurbano,62387,26311,3000
+30,Veracruz,Sur-Sureste,30115,Municipio 115 de Veracruz,Urbano,112748,167,6791
+30,Veracruz,Sur-Sureste,30116,Municipio 116 de Veracruz,Rural,3926,3234,170
+30,Veracruz,Sur-Sureste,30117,Municipio 117 de Veracruz,Semiurbano,21905,2357,1409
+30,Veracruz,Sur-Sureste,30118,Municipio 118 de Veracruz,Urbano,71075,179,3173
+30,Veracruz,Sur-Sureste,30119,Municipio 119 de Veracruz,Semiurbano,32794,454,2615
+30,Veracruz,Sur-Sureste,30120,Municipio 120 de Veracruz,Rural,7939,123,568
+30,Veracruz,Sur-Sureste,30121,Municipio 121 de Veracruz,Semiurbano,39865,5096,1672
+30,Veracruz,Sur-Sureste,30122,Municipio 122 de Veracruz,Semiurbano,6432,113,291
+30,Veracruz,Sur-Sureste,30123,Municipio 123 de Veracruz,Urbano,106292,2648,5421
+30,Veracruz,Sur-Sureste,30124,Municipio 124 de Veracruz,Semiurbano,25778,676,1443
+30,Veracruz,Sur-Sureste,30125,Municipio 125 de Veracruz,Urbano,48886,8046,2893
+30,Veracruz,Sur-Sureste,30126,Municipio 126 de Veracruz,Urbano,39123,365,2209
+30,Veracruz,Sur-Sureste,30127,Municipio 127 de Veracruz,Urbano,355696,547,16115
+30,Veracruz,Sur-Sureste,30128,Municipio 128 de Veracruz,Rural,11059,394,471
+30,Veracruz,Sur-Sureste,30129,Municipio 129 de Veracruz,Rural,8933,628,546
+30,Veracruz,Sur-Sureste,30130,Municipio 130 de Veracruz,Semiurbano,14713,701,843
+30,Veracruz,Sur-Sureste,30131,Municipio 131 de Veracruz,Semiurbano,42824,1736,2593
+30,Veracruz,Sur-Sureste,30132,Municipio 132 de Veracruz,Rural,3088,178,155
+30,Veracruz,Sur-Sureste,30133,Municipio 133 de Veracruz,Rural,8400,2879,451
+30,Veracruz,Sur-Sureste,30134,Municipio 134 de Veracruz,Rural,4770,542,383
+30,Veracruz,Sur-Sureste,30135,Municipio 135 de Veracruz,Rural,6887,95,325
+30,Veracruz,Sur-Sureste,30136,Municipio 136 de Veracruz,Semiurbano,16383,750,1305
+30,Veracruz,Sur-Sureste,30137,Municipio 137 de Veracruz,Rural,863,292,52
+30,Veracruz,Sur-Sureste,30138,Municipio 138 de Veracruz,Semiurbano,26400,5434,1691
+30,Veracruz,Sur-Sureste,30139,Municipio 139 de Veracruz,Semiurbano,24090,1161,1506
+30,Veracruz,Sur-Sureste,30140,Municipio 140 de Veracruz,Semiurbano,13924,19,570
+30,Veracruz,Sur-Sureste,30141,Municipio 141 de Veracruz,Semiurbano,17325,9751,902
+30,Veracruz,Sur-Sureste,30142,Municipio 142 de Veracruz,Rural,9581,3315,549
+30,Veracruz,Sur-Sureste,30143,Municipio 143 de Veracruz,Urbano,538226,186,30164
+30,Veracruz,Sur-Sureste,30144,Municipio 144 de Veracruz,Semiurbano,10247,134,551
+30,Veracruz,Sur-Sureste,30145,Municipio 145 de Veracruz,Semiurbano,14207,246,1127
+30,Veracruz,Sur-Sureste,30146,Municipio 146 de Veracruz,Semiurbano,16278,89,950
+30,Veracruz,Sur-Sureste,30147,Municipio 147 de Veracruz,Rural,10451,2222,602
+30,Veracruz,Sur-Sureste,30148,Municipio 148 de Veracruz,Semiurbano,10959,1293,859
+30,Veracruz,Sur-Sureste,30149,Municipio 149 de Veracruz,Semiurbano,10176,1061,761
+30,Veracruz,Sur-Sureste,30150,Municipio 150 de Veracruz,Urbano,48850,1430,3456
+30,Veracruz,Sur-Sureste,30151,Municipio 151 de Veracruz,Rural,17628,7586,895
+30,Veracruz,Sur-Sureste,30152,Municipio 152 de Veracruz,Rural,1002,943,71
+30,Veracruz,Sur-Sureste,30153,Municipio 153 de Veracruz,Rural,8966,10,563
+30,Veracruz,Sur-Sureste,30154,Municipio 154 de Veracruz,Semiurbano,12807,317,692
+30,Veracruz,Sur-Sureste,30155,Municipio 155 de Veracruz,Urbano,78490,10166,5930
+30,Veracruz,Sur-Sureste,30156,Municipio 156 de Veracruz,Semiurbano,86261,34510,4510
+30,Veracruz,Sur-Sureste,30157,Municipio 157 de Veracruz,Semiurbano,21210,3468,1050
+30,Veracruz,Sur-Sureste,30158,Municipio 158 de Veracruz,Semiurbano,50800,3363,2728
+30,Veracruz,Sur-Sureste,30159,Municipio 159 de Veracruz,Urbano,40791,267,1284
+30,Veracruz,Sur-Sureste,30160,Municipio 160 de Veracruz,Urbano,128783,38819,9402
+30,Veracruz,Sur-Sureste,30161,Municipio 161 de Veracruz,Semiurbano,20417,3922,1049
+30,Veracruz,Sur-Sureste,30162,Municipio 162 de Veracruz,Semiurbano,13970,319,663
+30,Veracruz,Sur-Sureste,30163,Municipio 163 de Veracruz,Urbano,62798,8765,2846
+30,Veracruz,Sur-Sureste,30164,Municipio 164 de Veracruz,Rural,19396,569,1158
+30,Veracruz,Sur-Sureste,30165,Municipio 165 de Veracruz,Rural,3702,33,353
+30,Veracruz,Sur-Sureste,30166,Municipio 166 de Veracruz,Urbano,64187,151,3784
+30,Veracruz,Sur-Sureste,30167,Municipio 167 de Veracruz,Rural,7334,4823,613
+30,Veracruz,Sur-Sureste,30168,Municipio 168 de Veracruz,Urbano,18606,3072,1620
+30,Veracruz,Sur-Sureste,30169,Municipio 169 de Veracruz,Semiurbano,15846,1676,1379
+30,Veracruz,Sur-Sureste,30170,Municipio 170 de Veracruz,Rural,7212,3286,362
+30,Veracruz,Sur-Sureste,30171,Municipio 171 de Veracruz,Semiurbano,24240,120,1454
+30,Veracruz,Sur-Sureste,30172,Municipio 172 de Veracruz,Rural,26075,15247,1060
+30,Veracruz,Sur-Sureste,30173,Municipio 173 de Veracruz,Semiurbano,44800,119,4434
+30,Veracruz,Sur-Sureste,30174,Municipio 174 de Veracruz,Rural,4229,118,306
+30,Veracruz,Sur-Sureste,30175,Municipio 175 de Veracruz,Semiurbano,16188,432,1320
+30,Veracruz,Sur-Sureste,30176,Municipio 176 de Veracruz,Semiurbano,25308,561,1477
+30,Veracruz,Sur-Sureste,30177,Municipio 177 de Veracruz,Rural,28105,6845,1611
+30,Veracruz,Sur-Sureste,30178,Municipio 178 de Veracruz,Semiurbano,9116,254,512
+30,Veracruz,Sur-Sureste,30179,Municipio 179 de Veracruz,Urbano,20228,20,1063
+30,Veracruz,Sur-Sureste,30180,Municipio 180 de Veracruz,Rural,18609,3014,1272
+30,Veracruz,Sur-Sureste,30181,Municipio 181 de Veracruz,Semiurbano,21229,28,1861
+30,Veracruz,Sur-Sureste,30182,Municipio 182 de Veracruz,Semiurbano,12581,1714,975
+30,Veracruz,Sur-Sureste,30183,Municipio 183 de Veracruz,Rural,5325,1046,288
+30,Veracruz,Sur-Sureste,30184,Municipio 184 de Veracruz,Semiurbano,16021,3658,964
+30,Veracruz,Sur-Sureste,30185,Municipio 185 de Veracruz,Rural,8524,1176,379
+30,Veracruz,Sur-Sureste,30186,Municipio 186 de Veracruz,Semiurbano,10185,580,553
+30,Veracruz,Sur-Sureste,30187,Municipio 187 de Veracruz,Urbano,59194,4037,3160
+30,Veracruz,Sur-Sureste,30188,Municipio 188 de Veracruz,Urbano,44288,2752,1822
+30,Veracruz,Sur-Sureste,30189,Municipio 189 de Veracruz,Rural,6180,13,248
+30,Veracruz,Sur-Sureste,30190,Municipio 190 de Veracruz,Semiurbano,9735,18,486
+30,Veracruz,Sur-Sureste,30191,Municipio 191 de Veracruz,Semiurbano,41546,4627,2578
+30,Veracruz,Sur-Sureste,30192,Municipio 192 de Veracruz,Urbano,85364,6415,5591
+30,Veracruz,Sur-Sureste,30193,Municipio 193 de Veracruz,Semiurbano,27218,1942,1046
+30,Veracruz,Sur-Sureste,30194,Municipio 194 de Veracruz,Rural,5118,286,312
+30,Veracruz,Sur-Sureste,30195,Municipio 195 de Veracruz,Rural,37751,519,2676
+30,Veracruz,Sur-Sureste,30196,Municipio 196 de Veracruz,Semiurbano,26481,407,1330
+30,Veracruz,Sur-Sureste,30197,Municipio 197 de Veracruz,Semiurbano,32967,211,2652
+30,Veracruz,Sur-Sureste,30198,Municipio 198 de Veracruz,Rural,3838,1316,242
+30,Veracruz,Sur-Sureste,30199,Municipio 199 de Veracruz,Rural,3550,13,190
+30,Veracruz,Sur-Sureste,30200,Municipio 200 de Veracruz,Rural,5410,420,246
+30,Veracruz,Sur-Sureste,30201,Municipio 201 de Veracruz,Urbano,67364,303,3555
+30,Veracruz,Sur-Sureste,30202,Municipio 202 de Veracruz,Semiurbano,16550,134,745
+30,Veracruz,Sur-Sureste,30203,Municipio 203 de Veracruz,Rural,5303,421,533
+30,Veracruz,Sur-Sureste,30204,Municipio 204 de Veracruz,Rural,4032,329,219
+30,Veracruz,Sur-Sureste,30205,Municipio 205 de Veracruz,Urbano,88376,21803,3249
+30,Veracruz,Sur-Sureste,30206,Municipio 206 de Veracruz,Rural,4952,4206,304
+30,Veracruz,Sur-Sureste,30207,Municipio 207 de Veracruz,Semiurbano,66663,6127,3522
+30,Veracruz,Sur-Sureste,30208,Municipio 208 de Veracruz,Semiurbano,13369,121,991
+30,Veracruz,Sur-Sureste,30209,Municipio 209 de Veracruz,Urbano,162722,720,8758
+30,Veracruz,Sur-Sureste,30210,Municipio 210 de Veracruz,Urbano,111449,605,6010
+30,Veracruz,Sur-Sureste,30211,Municipio 211 de Veracruz,Rural,9698,3360,406
+30,Veracruz,Sur-Sureste,30212,Municipio 212 de Veracruz,Semiurbano,7545,28,311
+31,Yucatán,Sur-Sureste,31001,Municipio 1 de Yucatán,Semiurbano,22944,120,1287
+31,Yucatán,Sur-Sureste,31002,Municipio 2 de Yucatán,Rural,1865,64,139
+31,Yucatán,Sur-Sureste,31003,Municipio 3 de Yucatán,Urbano,149411,134407,7320
+31,Yucatán,Sur-Sureste,31004,Municipio 4 de Yucatán,Rural,5083,163,432
+31,Yucatán,Sur-Sureste,31005,Municipio 5 de Yucatán,Semiurbano,36466,472,2271
+31,Yucatán,Sur-Sureste,31006,Municipio 6 de Yucatán,Semiurbano,14941,3190,948
+31,Yucatán,Sur-Sureste,31007,Municipio 7 de Yucatán,Urbano,129861,2731,6122
+31,Yucatán,Sur-Sureste,31008,Municipio 8 de Yucatán,Rural,16591,7199,1963
+31,Yucatán,Sur-Sureste,31009,Municipio 9 de Yucatán,Rural,1729,252,84
+31,Yucatán,Sur-Sureste,31010,Municipio 10 de Yucatán,Rural,2497,109,172
+31,Yucatán,Sur-Sureste,31011,Municipio 11 de Yucatán,Semiurbano,12051,2401,899
+31,Yucatán,Sur-Sureste,31012,Municipio 12 de Yucatán,Urbano,43795,4462,2222
+31,Yucatán,Sur-Sureste,31013,Municipio 13 de Yucatán,Rural,4166,703,296
+31,Yucatán,Sur-Sureste,31014,Municipio 14 de Yucatán,Urbano,74753,660,4167
+31,Yucatán,Sur-Sureste,31015,Municipio 15 de Yucatán,Rural,14064,9218,1169
+31,Yucatán,Sur-Sureste,31016,Municipio 16 de Yucatán,Rural,7147,61,585
+31,Yucatán,Sur-Sureste,31017,Municipio 17 de Yucatán,Semiurbano,7605,1280,441
+31,Yucatán,Sur-Sureste,31018,Municipio 18 de Yucatán,Semiurbano,15699,1003,886
+31,Yucatán,Sur-Sureste,31019,Municipio 19 de Yucatán,Rural,5508,944,389
+31,Yucatán,Sur-Sureste,31020,Municipio 20 de Yucatán,Rural,8078,1121,740
+31,Yucatán,Sur-Sureste,31021,Municipio 21 de Yucatán,Semiurbano,11236,180,463
+31,Yucatán,Sur-Sureste,31022,Municipio 22 de Yucatán,Rural,3141,102,151
+31,Yucatán,Sur-Sureste,31023,Municipio 23 de Yucatán,Rural,4986,387,287
+31,Yucatán,Sur-Sureste,31024,Municipio 24 de Yucatán,Semiurbano,8357,7039,336
+31,Yucatán,Sur-Sureste,31025,Municipio 25 de Yucatán,Semiurbano,13134,131,682
+31,Yucatán,Sur-Sureste,31026,Municipio 26 de Yucatán,Semiurbano,12460,1119,794
+31,Yucatán,Sur-Sureste,31027,Municipio 27 de Yucatán,Rural,3450,350,296
+31,Yucatán,Sur-Sureste,31028,Municipio 28 de Yucatán,Rural,2581,17,161
+31,Yucatán,Sur-Sureste,31029,Municipio 29 de Yucatán,Rural,4563,480,277
+31,Yucatán,Sur-Sureste,31030,Municipio 30 de Yucatán,Rural,7190,256,549
+31,Yucatán,Sur-Sureste,31031,Municipio 31 de Yucatán,Rural,5780,168,506
+31,Yucatán,Sur-Sureste,31032,Municipio 32 de Yucatán,Semiurbano,46696,17619,2284
+31,Yucatán,Sur-Sureste,31033,Municipio 33 de Yucatán,Urbano,153090,128279,12959
+31,Yucatán,Sur-Sureste,31034,Municipio 34 de Yucatán,Rural,5536,1034,281
+31,Yucatán,Sur-Sureste,31035,Municipio 35 de Yucatán,Semiurbano,15334,278,759
+31,Yucatán,Sur-Sureste,31036,Municipio 36 de Yucatán,Semiurbano,15807,283,1128
+31,Yucatán,Sur-Sureste,31037,Municipio 37 de Yucatán,Rural,6836,164,531
+31,Yucatán,Sur-Sureste,31038,Municipio 38 de Yucatán,Semiurbano,34929,309,1391
+31,Yucatán,Sur-Sureste,31039,Municipio 39 de Yucatán,Rural,3870,85,420
+31,Yucatán,Sur-Sureste,31040,Municipio 40 de Yucatán,Semiurbano,18665,8153,804
+31,Yucatán,Sur-Sureste,31041,Municipio 41 de Yucatán,Rural,1300,263,91
+31,Yucatán,Sur-Sureste,31042,Municipio 42 de Yucatán,Semiurbano,17223,7366,1078
+31,Yucatán,Sur-Sureste,31043,Municipio 43 de Yucatán,Rural,1875,9,114
+31,Yucatán,Sur-Sureste,31044,Municipio 44 de Yucatán,Semiurbano,13560,100,948
+31,Yucatán,Sur-Sureste,31045,Municipio 45 de Yucatán,Rural,20122,381,1616
+31,Yucatán,Sur-Sureste,31046,Municipio 46 de Yucatán,Rural,3045,1683,103
+31,Yucatán,Sur-Sureste,31047,Municipio 47 de Yucatán,Semiurbano,69459,436,4561
+31,Yucatán,Sur-Sureste,31048,Municipio 48 de Yucatán,Semiurbano,9685,4832,579
+31,Yucatán,Sur-Sureste,31049,Municipio 49 de Yucatán,Semiurbano,15791,324,975
+31,Yucatán,Sur-Sureste,31050,Municipio 50 de Yucatán,Urbano,162194,21390,7742
+31,Yucatán,Sur-Sureste,31051,Municipio 51 de Yucatán,Rural,6439,382,474
+31,Yucatán,Sur-Sureste,31052,Municipio 52 de Yucatán,Rural,5087,509,299
+31,Yucatán,Sur-Sureste,31053,Municipio 53 de Yucatán,Rural,5707,326,590
+31,Yucatán,Sur-Sureste,31054,Municipio 54 de Yucatán,Rural,4482,270,324
+31,Yucatán,Sur-Sureste,31055,Municipio 55 de Yucatán,Rural,2357,858,123
+31,Yucatán,Sur-Sureste,31056,Municipio 56 de Yucatán,Semiurbano,16829,3158,1099
+31,Yucatán,Sur-Sureste,31057,Municipio 57 de Yucatán,Rural,9386,6151,493
+31,Yucatán,Sur-Sureste,31058,Municipio 58 de Yucatán,Semiurbano,16868,574,1306
+31,Yucatán,Sur-Sureste,31059,Municipio 59 de Yucatán,Rural,6115,2351,577
+31,Yucatán,Sur-Sureste,31060,Municipio 60 de Yucatán,Rural,9272,2509,630
+31,Yucatán,Sur-Sureste,31061,Municipio 61 de Yucatán,Semiurbano,9280,762,471
+31,Yucatán,Sur-Sureste,31062,Municipio 62 de Yucatán,Rural,5828,2360,370
+31,Yucatán,Sur-Sureste,31063,Municipio 63 de Yucatán,Rural,3597,1011,231
+31,Yucatán,Sur-Sureste,31064,Municipio 64 de Yucatán,Rural,3946,233,214
+31,Yucatán,Sur-Sureste,31065,Municipio 65 de Yucatán,Semiurbano,11685,2382,727
+31,Yucatán,Sur-Sureste,31066,Municipio 66 de Yucatán,Rural,4266,500,268
+31,Yucatán,Sur-Sureste,31067,Municipio 67 de Yucatán,Semiurbano,4265,110,180
+31,Yucatán,Sur-Sureste,31068,Municipio 68 de Yucatán,Rural,3844,1337,261
+31,Yucatán,Sur-Sureste,31069,Municipio 69 de Yucatán,Rural,8966,243,523
+31,Yucatán,Sur-Sureste,31070,Municipio 70 de Yucatán,Semiurbano,15709,319,938
+31,Yucatán,Sur-Sureste,31071,Municipio 71 de Yucatán,Rural,887,377,63
+31,Yucatán,Sur-Sureste,31072,Municipio 72 de Yucatán,Rural,12852,133,749
+31,Yucatán,Sur-Sureste,31073,Municipio 73 de Yucatán,Rural,12901,49,834
+31,Yucatán,Sur-Sureste,31074,Municipio 74 de Yucatán,Semiurbano,34444,1422,1438
+31,Yucatán,Sur-Sureste,31075,Municipio 75 de Yucatán,Urbano,120648,7480,4916
+31,Yucatán,Sur-Sureste,31076,Municipio 76 de Yucatán,Rural,2016,14,134
+31,Yucatán,Sur-Sureste,31077,Municipio 77 de Yucatán,Rural,11725,2107,757
+31,Yucatán,Sur-Sureste,31078,Municipio 78 de Yucatán,Semiurbano,8868,144,463
+31,Yucatán,Sur-Sureste,31079,Municipio 79 de Yucatán,Semiurbano,10583,978,571
+31,Yucatán,Sur-Sureste,31080,Municipio 80 de Yucatán,Rural,10662,16,602
+31,Yucatán,Sur-Sureste,31081,Municipio 81 de Yucatán,Semiurbano,52572,3266,2712
+31,Yucatán,Sur-Sureste,31082,Municipio 82 de Yucatán,Semiurbano,22650,14383,1383
+31,Yucatán,Sur-Sureste,31083,Municipio 83 de Yucatán,Urbano,26855,1432,2169
+31,Yucatán,Sur-Sureste,31084,Municipio 84 de Yucatán,Semiurbano,15816,7832,1218
+31,Yucatán,Sur-Sureste,31085,Municipio 85 de Yucatán,Rural,4679,985,292
+31,Yucatán,Sur-Sureste,31086,Municipio 86 de Yucatán,Semiurbano,29960,13154,1204
+31,Yucatán,Sur-Sureste,31087,Municipio 87 de Yucatán,Rural,4546,599,406
+31,Yucatán,Sur-Sureste,31088,Municipio 88 de Yucatán,Rural,3266,933,236
+31,Yucatán,Sur-Sureste,31089,Municipio 89 de Yucatán,Rural,5757,1788,362
+31,Yucatán,Sur-Sureste,31090,Municipio 90 de Yucatán,Rural,5691,2637,358
+31,Yucatán,Sur-Sureste,31091,Municipio 91 de Yucatán,Urbano,58700,288,2598
+31,Yucatán,Sur-Sureste,31092,Municipio 92 de Yucatán,Rural,3065,446,215
+31,Yucatán,Sur-Sureste,31093,Municipio 93 de Yucatán,Rural,4918,21,346
+31,Yucatán,Sur-Sureste,31094,Municipio 94 de Yucatán,Semiurbano,14226,3,822
+31,Yucatán,Sur-Sureste,31095,Municipio 95 de Yucatán,Rural,3953,928,208
+31,Yucatán,Sur-Sureste,31096,Municipio 96 de Yucatán,Semiurbano,9308,130,621
+31,Yucatán,Sur-Sureste,31097,Municipio 97 de Yucatán,Semiurbano,26640,284,1872
+31,Yucatán,Sur-Sureste,31098,Municipio 98 de Yucatán,Semiurbano,36587,5307,2901
+31,Yucatán,Sur-Sureste,31099,Municipio 99 de Yucatán,Urbano,35876,7170,1591
+31,Yucatán,Sur-Sureste,31100,Municipio 100 de Yucatán,Semiurbano,20365,3387,1410
+31,Yucatán,Sur-Sureste,31101,Municipio 101 de Yucatán,Semiurbano,70466,2104,3515
+31,Yucatán,Sur-Sureste,31102,Municipio 102 de Yucatán,Urbano,29946,28695,1760
+31,Yucatán,Sur-Sureste,31103,Municipio 103 de Yucatán,Semiurbano,8713,355,574
+31,Yucatán,Sur-Sureste,31104,Municipio 104 de Yucatán,Rural,3271,1586,252
+31,Yucatán,Sur-Sureste,31105,Municipio 105 de Yucatán,Semiurbano,32474,3632,2341
+31,Yucatán,Sur-Sureste,31106,Municipio 106 de Yucatán,Semiurbano,36056,5068,1901
+32,Zacatecas,Centro-Occidente,32001,Municipio 1 de Zacatecas,Rural,3153,6,256
+32,Zacatecas,Centro-Occidente,32002,Municipio 2 de Zacatecas,Urbano,230970,69,17737
+32,Zacatecas,Centro-Occidente,32003,Municipio 3 de Zacatecas,Semiurbano,15390,64,1346
+32,Zacatecas,Centro-Occidente,32004,Municipio 4 de Zacatecas,Urbano,146647,29,10881
+32,Zacatecas,Centro-Occidente,32005,Municipio 5 de Zacatecas,Urbano,50765,10,3880
+32,Zacatecas,Centro-Occidente,32006,Municipio 6 de Zacatecas,Semiurbano,7285,37,496
+32,Zacatecas,Centro-Occidente,32007,Municipio 7 de Zacatecas,Semiurbano,4898,20,344
+32,Zacatecas,Centro-Occidente,32008,Municipio 8 de Zacatecas,Semiurbano,27278,101,1637
+32,Zacatecas,Centro-Occidente,32009,Municipio 9 de Zacatecas,Rural,6767,9,766
+32,Zacatecas,Centro-Occidente,32010,Municipio 10 de Zacatecas,Rural,6010,61,619
+32,Zacatecas,Centro-Occidente,32011,Municipio 11 de Zacatecas,Semiurbano,57711,668,5157
+32,Zacatecas,Centro-Occidente,32012,Municipio 12 de Zacatecas,Semiurbano,8904,26,838
+32,Zacatecas,Centro-Occidente,32013,Municipio 13 de Zacatecas,Semiurbano,16232,24,1176
+32,Zacatecas,Centro-Occidente,32014,Municipio 14 de Zacatecas,Semiurbano,20868,9,1713
+32,Zacatecas,Centro-Occidente,32015,Municipio 15 de Zacatecas,Semiurbano,24943,58,2058
+32,Zacatecas,Centro-Occidente,32016,Municipio 16 de Zacatecas,Urbano,34164,7,2936
+32,Zacatecas,Centro-Occidente,32017,Municipio 17 de Zacatecas,Urbano,27871,1725,1645
+32,Zacatecas,Centro-Occidente,32018,Municipio 18 de Zacatecas,Semiurbano,18945,189,1755
+32,Zacatecas,Centro-Occidente,32019,Municipio 19 de Zacatecas,Rural,15909,24,964
+32,Zacatecas,Centro-Occidente,32020,Municipio 20 de Zacatecas,Rural,14288,49,1146
+32,Zacatecas,Centro-Occidente,32021,Municipio 21 de Zacatecas,Semiurbano,14706,11,911
+32,Zacatecas,Centro-Occidente,32022,Municipio 22 de Zacatecas,Semiurbano,10364,172,754
+32,Zacatecas,Centro-Occidente,32023,Municipio 23 de Zacatecas,Semiurbano,22506,34,2034
+32,Zacatecas,Centro-Occidente,32024,Municipio 24 de Zacatecas,Rural,22414,195,1748
+32,Zacatecas,Centro-Occidente,32025,Municipio 25 de Zacatecas,Semiurbano,10771,19,523
+32,Zacatecas,Centro-Occidente,32026,Municipio 26 de Zacatecas,Rural,1360,30,151
+32,Zacatecas,Centro-Occidente,32027,Municipio 27 de Zacatecas,Semiurbano,21069,4,1508
+32,Zacatecas,Centro-Occidente,32028,Municipio 28 de Zacatecas,Semiurbano,15002,6,1075
+32,Zacatecas,Centro-Occidente,32029,Municipio 29 de Zacatecas,Rural,3077,26,235
+32,Zacatecas,Centro-Occidente,32030,Municipio 30 de Zacatecas,Rural,7507,25,598
+32,Zacatecas,Centro-Occidente,32031,Municipio 31 de Zacatecas,Rural,5476,2,468
+32,Zacatecas,Centro-Occidente,32032,Municipio 32 de Zacatecas,Urbano,268268,1207,11422
+32,Zacatecas,Centro-Occidente,32033,Municipio 33 de Zacatecas,Urbano,20142,4,1284
+32,Zacatecas,Centro-Occidente,32034,Municipio 34 de Zacatecas,Rural,28222,6,1686
+32,Zacatecas,Centro-Occidente,32035,Municipio 35 de Zacatecas,Rural,5014,24,454
+32,Zacatecas,Centro-Occidente,32036,Municipio 36 de Zacatecas,Rural,4002,1,449
+32,Zacatecas,Centro-Occidente,32037,Municipio 37 de Zacatecas,Rural,10330,154,778
+32,Zacatecas,Centro-Occidente,32038,Municipio 38 de Zacatecas,Semiurbano,3503,54,377
+32,Zacatecas,Centro-Occidente,32039,Municipio 39 de Zacatecas,Urbano,41754,8,3467
+32,Zacatecas,Centro-Occidente,32040,Municipio 40 de Zacatecas,Semiurbano,24045,126,1728
+32,Zacatecas,Centro-Occidente,32041,Municipio 41 de Zacatecas,Semiurbano,27353,8,2070
+32,Zacatecas,Centro-Occidente,32042,Municipio 42 de Zacatecas,Rural,3767,9,300
+32,Zacatecas,Centro-Occidente,32043,Municipio 43 de Zacatecas,Rural,4254,67,382
+32,Zacatecas,Centro-Occidente,32044,Municipio 44 de Zacatecas,Rural,2170,105,165
+32,Zacatecas,Centro-Occidente,32045,Municipio 45 de Zacatecas,Rural,3191,7,267
+32,Zacatecas,Centro-Occidente,32046,Municipio 46 de Zacatecas,Semiurbano,16239,9,1329
+32,Zacatecas,Centro-Occidente,32047,Municipio 47 de Zacatecas,Rural,6516,48,734
+32,Zacatecas,Centro-Occidente,32048,Municipio 48 de Zacatecas,Rural,1176,36,127
+32,Zacatecas,Centro-Occidente,32049,Municipio 49 de Zacatecas,Semiurbano,6704,1,514
+32,Zacatecas,Centro-Occidente,32050,Municipio 50 de Zacatecas,Rural,6378,14,460
+32,Zacatecas,Centro-Occidente,32051,Municipio 51 de Zacatecas,Rural,2613,1,255
+32,Zacatecas,Centro-Occidente,32052,Municipio 52 de Zacatecas,Semiurbano,13250,59,776
+32,Zacatecas,Centro-Occidente,32053,Municipio 53 de Zacatecas,Semiurbano,22845,85,1135
+32,Zacatecas,Centro-Occidente,32054,Municipio 54 de Zacatecas,Semiurbano,44175,40,3285
+32,Zacatecas,Centro-Occidente,32055,Municipio 55 de Zacatecas,Semiurbano,10459,2,1030
+32,Zacatecas,Centro-Occidente,32056,Municipio 56 de Zacatecas,Rural,14356,88,1188
+32,Zacatecas,Centro-Occidente,32057,Municipio 57 de Zacatecas,Rural,2808,19,259
+32,Zacatecas,Centro-Occidente,32058,Municipio 58 de Zacatecas,Rural,19468,4,1770

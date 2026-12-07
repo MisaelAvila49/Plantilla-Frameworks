@@ -87,3 +87,42 @@ embudo,Embudo de universos,/galeria/conceptos,embudo,implementada,E
 arbol-clasificacion,Árbol de clasificación,/galeria/parte-todo,arbol-clasificacion,implementada,D
 mosaico-series,Mosaico de mini-series,/galeria/tiempo,mosaico-series,implementada,D
 mosaico-burbujas,Mosaico de burbujas con dos medidas,/galeria/mapas,mosaico-burbujas,implementada,E
+campanas,Campanas en fila,/galeria/parte-todo,campanas,implementada,atlas
+acercamiento,Banda con acercamiento,/galeria/parte-todo,acercamiento,implementada,atlas
+hoja-espejo,Hojas espejo de dos grupos,/galeria/comparacion,hoja-espejo,implementada,atlas
+escala-nombrada,Escala nombrada,/galeria/distribucion,escala-nombrada,implementada,atlas
+circulos-anidados,Círculos anidados en el mapa,/galeria/mapas,circulos-anidados,implementada,atlas
+circulo-barra,Círculo con barra en el mapa,/galeria/mapas,circulo-barra,implementada,atlas
+minimapa,Minimapa de ubicación,/galeria/mapas,circulos-anidados,implementada,atlas
+cuadrados-intervalo,Cuadrados de intervalo,/galeria/precision,cuadrados-intervalo,implementada,atlas
+petalos,Pétalos alrededor de un círculo,/galeria/comparacion,petalos,implementada,atlas
+torres,Torres de gotas,/galeria/parte-todo,torres,implementada,atlas
+abanico-serie,Abanico de años por unidad,/galeria/tiempo,abanico-serie,implementada,atlas
+abanico-lineas,Abanico de líneas,/galeria/unidades,abanico-lineas,implementada,atlas
+rueda-isotipos,Rueda de isotipos,/galeria/unidades,rueda-isotipos,implementada,atlas
+ficha-glifo,Ficha-glifo de cuatro medidas,/galeria/tablas,ficha-glifo,implementada,atlas
+rayos-circulo,Rayos con círculo,/galeria/correlacion,rayos-circulo,implementada,atlas
+rosa-radial,Rosa radial,/galeria/distribucion,rosa-radial,implementada,atlas
+cuencos,Cuencos,/galeria/distribucion,cuencos,implementada,atlas
+globo-terraqueo,Globo terráqueo,/galeria/mapas,globo-terraqueo,implementada,atlas
+arbol-abanicos,Árbol de abanicos,/galeria/flujo,arbol-abanicos,implementada,atlas
+columna-rombos,Columna de rombos,/galeria/tiempo,columna-rombos,implementada,autores
+area-radial-promedio,Área radial contra el promedio,/galeria/tiempo,area-radial-promedio,implementada,autores
+serpiente,Serpiente de cambio,/galeria/tiempo,serpiente,implementada,autores
+flor-parametrica,Flor paramétrica,/galeria/comparacion,flores,implementada,autores
+frondas,Frondas en semicírculo,/galeria/comparacion,frondas,implementada,autores
+espiral-ranking,Espiral de ranking,/galeria/comparacion,espiral-lenguas,implementada,autores
+hilos-espejo,Hilos en espejo,/galeria/flujo,hilos-espejo,implementada,autores
+carriles,Carriles de estado,/galeria/flujo,carriles,implementada,autores
+arbol-grosor,Árbol con grosor,/galeria/flujo,arbol-grosor,implementada,autores
+flor-intervalo,Flores con intervalo,/galeria/precision,flor-intervalo,implementada,autores
+texto-unidades,Texto de unidades,/galeria/unidades,texto-unidades,implementada,autores
+diagrama-causal,Diagrama de causas,/galeria/conceptos,diagrama-causal,implementada,autores
+casas-mosaico,Mosaico de casas,/galeria/mapas,casas-mosaico,implementada,autores
+capas-translucidas,Capas translúcidas,/galeria/mapas,capas-translucidas,implementada,autores
+poligono-bultos,Polígonos con bultos,/galeria/tablas,poligono-bultos,implementada,autores
+voronoi-silueta,Voronoi en silueta,/galeria/parte-todo,voronoi-silueta,implementada,autores
+arbol-radial,Árbol radial de dos escenarios,/galeria/parte-todo,arbol-radial,implementada,autores
+franja-densidad,Franja de puntos por densidad,/galeria/distribucion,franja-densidad,implementada,autores
+violines-radiales,Violines radiales,/galeria/distribucion,violines-radiales,implementada,autores
+espiral-puntos,Espiral de puntos,/galeria/distribucion,espiral-puntos,implementada,autores

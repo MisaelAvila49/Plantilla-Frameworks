@@ -1,0 +1,41 @@
+/* ==========================================================================
+   Estilos de las formas adaptadas de visualizadores de referencia que agrega
+   el agente M: el treemap de Voronoi en una silueta (técnica de Nadieh
+   Bremer) y el árbol radial (técnica de Federica Fragapane)
+   (src/components/formas/voronoi-silueta.js y arbol-radial.js).
+
+   Como src/estilo.css, esta hoja no escribe ningún color: usa las variables
+   que genera src/components/paleta.js. Las formas se dibujan completas sin
+   ella; aquí van el acomodo de las leyendas, el realce al pasar o enfocar y
+   la entrada (UNA vez y solo de opacidad; quieta con movimiento reducido).
+
+   Se enlaza desde la página que usa estas formas con
+     <link rel="stylesheet" href="../formas-autores-m.css">
+   ========================================================================== */
+
+/* ------------------------------------------- Voronoi en una silueta */
+.vs-leyendas { display: flex; flex-wrap: wrap; align-items: center; gap: 0.5rem 1.6rem; margin-bottom: 0.5rem; font: 0.84rem var(--sans-serif); color: var(--tinta-2); }
+.vs-leyendas .leyenda-items { margin: 0; }
+.vs-clave { display: inline-flex; align-items: center; gap: 0.5rem; }
+.vs-clave svg { flex: none; }
+svg.voronoi-silueta { display: block; }
+svg.voronoi-silueta .marca-viva { outline: none; cursor: default; }
+.vs-sin-dato { margin: 0.4rem 0 0; font: 0.84rem var(--sans-serif); color: var(--tinta-2); }
+.vs-sin-dato svg { vertical-align: -1px; }
+
+/* ------------------------------------------------------ árbol radial */
+.ar-leyendas { display: flex; flex-wrap: wrap; align-items: center; gap: 0.5rem 1.6rem; margin-bottom: 0.5rem; font: 0.84rem var(--sans-serif); color: var(--tinta-2); }
+.ar-clave { display: inline-flex; align-items: center; gap: 0.5rem; }
+.ar-clave svg { flex: none; overflow: visible; }
+svg.arbol-radial { display: block; overflow: visible; }
+svg.arbol-radial .marca-viva { outline: none; cursor: default; }
+svg.arbol-radial .ar-abanico.marca-viva:is(:hover, :focus-visible) { stroke: var(--tinta); stroke-width: 1.4px; stroke-dasharray: 3 2; }
+svg.arbol-radial .ar-relleno.marca-viva:is(:hover, :focus-visible) { stroke: var(--tinta); stroke-width: 2px; }
+svg.arbol-radial .ar-contorno.marca-viva:is(:hover, :focus-visible) circle:last-child { stroke-width: 3px; }
+
+/* ---------------------------------------------------------- la entrada */
+@keyframes am-aparecer { from { opacity: 0; } to { opacity: 1; } }
+.seccion-cuerpo.en-vista:not(.animada) :is(svg.voronoi-silueta, svg.arbol-radial) { animation: am-aparecer 0.5s ease both; }
+@media (prefers-reduced-motion: reduce) {
+  .seccion-cuerpo.en-vista:not(.animada) :is(svg.voronoi-silueta, svg.arbol-radial) { animation: none; }
+}

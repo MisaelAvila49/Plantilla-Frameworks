@@ -858,3 +858,374 @@ const DOMINIO_SALDO = [-4, 5];
   }));
 }
 ```
+
+---
+
+<link rel="stylesheet" href="../formas-atlas-f.css">
+
+```js
+import {abanicoSerie} from "../components/formas/abanico-serie.js";
+import {pesos} from "../components/formato.js";
+// Serie anual 2005 - 2024 de la muestra del agente F (scripts/muestra_atlas_f.mjs):
+// informalidad laboral (% de la población ocupada) e ingreso laboral real
+// (pesos mensuales de 2024), por entidad, sexo y año, y todo el país.
+const serieF = (await FileAttachment("../data/muestra/atlas_f_serie.csv").csv()).map((r) => ({
+  tipo: r.tipo, cve: String(r.cve_ent).padStart(2, "0"), entidad: r.entidad, region: r.region, indicador: r.indicador, sexo: r.sexo, anio: +r.anio,
+  valor: r.valor === "" ? null : +r.valor, ee: r.ee === "" ? null : +r.ee, num: r.num === "" ? null : +r.num, den: r.den === "" ? null : +r.den,
+  casos: r.casos === "" ? null : +r.casos, poblacion: +r.poblacion,
+}));
+```
+
+<h2 id="abanico-serie" class="toc-anchor">Cómo cambió cada entidad, año con año</h2>
+
+```js
+{
+  const ANIOS_F = [...new Set(serieF.map((r) => r.anio))].sort((a, b) => a - b);
+  // Cada medida declara su sentido (qué pinta el rojo) y su escala FIJA: el
+  // cambio que llena el pétalo más largo y los arcos de referencia. Medido
+  // sobre toda la muestra (mujeres y hombres juntos, que es lo que dibujan los
+  // pétalos de cambio): el mayor cambio de un año al siguiente es de 2.96
+  // puntos en la informalidad y de 12.6 % en el ingreso.
+  const MEDIDAS = {
+    informalidad: {
+      texto: "Informalidad laboral", unidadNivel: "% de la población ocupada", sig: significado({rojo: "sube la informalidad", azul: "baja la informalidad", gris: "sin cambio", desfavorable: "sube"}),
+      cambio: (a, b) => b - a, formatoCambio: (v) => puntos(v), formatoGlobo: "puntos", dominio: 3, referencias: [1, 2, 3], formatoReferencia: (v, ultima) => (ultima ? `${v} puntos` : String(v)),
+      nivel: {dominio: 100, referencias: [25, 50, 75, 100], formato: (v) => pct(v), formatoReferencia: (v, ultima) => (ultima ? `${v} %` : String(v)), formatoGlobo: "pct"},
+    },
+    ingreso: {
+      texto: "Ingreso laboral real", unidadNivel: "pesos mensuales de 2024", sig: significado({rojo: "baja el ingreso real", azul: "sube el ingreso real", gris: "sin cambio", desfavorable: "baja"}),
+      cambio: (a, b) => 100 * (b / a - 1), formatoCambio: (v) => cambioRelativo(v), formatoGlobo: "relativo", dominio: 15, referencias: [5, 10, 15], formatoReferencia: (v, ultima) => (ultima ? `${v} %` : String(v)),
+      nivel: {dominio: 15000, referencias: [5000, 10000, 15000], formato: (v) => pesos(v), formatoReferencia: (v) => pesos(v), formatoGlobo: "pesos"},
+    },
+  };
+  // Escala fija del círculo: 18 millones de habitantes llenan el mayor (la
+  // entidad más poblada de la muestra tiene 17.2 millones).
+  const POBLACION_MAX = 18e6;
+  const colorSexoF = categorias(["Mujeres", "Hombres"]);
+  const ORDENES = [{valor: "cambio", texto: "Por cambio total"}, {valor: "poblacion", texto: "Por población"}, {valor: "nombre", texto: "Por nombre"}];
+  const filtros = panel({grupos: [
+    {leyenda: "Qué se mide y cómo se ordena", campos: [
+      campo({id: "indicador", rotulo: "Medida", inicial: "informalidad", opciones: Object.entries(MEDIDAS).map(([valor, m]) => ({valor, texto: m.texto}))}),
+      campo({id: "vista", rotulo: "Pétalos", inicial: "cambio", opciones: [{valor: "cambio", texto: "Cambio frente al año anterior"}, {valor: "espejo", texto: "Nivel de mujeres y hombres"}]}),
+      campo({id: "orden", rotulo: "Orden", inicial: "cambio", opciones: ORDENES}),
+    ]},
+    {leyenda: "Dónde", campos: [campo({id: "region", rotulo: "Región", inicial: "todas", opciones: [{valor: "todas", texto: "Todas las regiones"}, ...REGIONES]})]},
+  ]});
+  display(analisis({
+    id: "abanico-serie", numero: 14, titulo: "Cómo cambió cada entidad, año con año", panel: filtros, metodo: "m-cambio", verifica: VERIFICA_MUESTRA, alto: reservar([3750, 2484, 1587]),
+    entrada: "Forma experimental (P8): pétalos de largo fijo por escala para ver de un vistazo en qué años subió y en cuáles bajó cada entidad.",
+    explica: ["Cada abanico es una entidad, con el país primero. Tiene un pétalo por año, del más antiguo a la izquierda al más reciente a la derecha. El largo del pétalo, medido desde el arco interior, es cuánto cambió la medida frente al año anterior; los arcos punteados marcan la escala, que es la misma en todas las entidades y con cualquier filtro. El rojo es un cambio desfavorable, el azul uno favorable y el gris un cambio menor a 0.05. Si en 2016 la informalidad subió 2.3 puntos, el pétalo de 2016 es rojo y llega más allá del arco de 2 puntos.",
+      "El ángulo de cada pétalo solo reparte los años: no mide nada. El rombo marca el cambio mayor de la entidad, con su año y su cifra. El círculo gris de fondo tiene un área proporcional a los habitantes de la entidad, que también van escritos debajo del nombre; el país no lleva círculo porque no cabe en la misma escala.",
+      "Con «Nivel de mujeres y hombres», los pétalos de arriba son las mujeres y los de abajo los hombres, y el largo es el valor de cada año, no el cambio. La cifra en la punta del último pétalo es la de 2024. El margen de error de cada año está en la tabla."],
+    dibujar: ({v, ancho}) => {
+      const m = MEDIDAS[v.indicador], espejo = v.vista === "espejo";
+      const enRegionF = (r) => r.tipo === "pais" || v.region === "todas" || r.region === v.region;
+      const filas = serieF.filter((r) => r.indicador === v.indicador && enRegionF(r) && (espejo ? r.sexo !== "Total" : r.sexo === "Total"));
+      // Orden: el país primero y después las entidades según el filtro. El
+      // cambio total se mide en la serie de mujeres y hombres juntos.
+      const totales = d3.rollup(serieF.filter((r) => r.indicador === v.indicador && r.sexo === "Total" && enRegionF(r)), (f) => {
+        const a = f.find((r) => r.anio === ANIOS_F[0])?.valor, b = f.find((r) => r.anio === ANIOS_F.at(-1))?.valor;
+        return {entidad: f[0].entidad, poblacion: f[0].poblacion, tipo: f[0].tipo, total: a == null || b == null ? null : m.cambio(a, b)};
+      }, (r) => r.cve);
+      const entidades = [...totales].filter(([, x]) => x.tipo !== "pais");
+      const criterio = {cambio: (x) => -(x.total ?? -Infinity), poblacion: (x) => -x.poblacion, nombre: (x) => x.entidad};
+      const ordenadas = v.orden === "nombre" ? d3.sort(entidades, ([, x]) => x.entidad.normalize("NFD")) : d3.sort(entidades, ([, x]) => criterio[v.orden](x));
+      const orden = ["00", ...ordenadas.map(([cve]) => cve)];
+      const g = espejo
+        ? globo({
+          marca: (d) => `${d._nombre} · ${d._anio}`, grupo: (d) => d._grupo, color: (d) => colorSexoF(d._grupo),
+          valor: (d) => d._valor, formato: m.nivel.formatoGlobo, ee: (d) => d.ee,
+          personas: (d) => (v.indicador === "informalidad" ? d.num : null), universo: (d) => d.den, unidad: (d) => (d._grupo === "Mujeres" ? "mujeres ocupadas" : "hombres ocupados"),
+          precision: (d) => ({valor: d.valor, ee: d.ee, casos: d.casos}),
+        })
+        : globo({
+          marca: (d) => `${d._nombre} · ${d._anio}`, grupo: (d) => (d._sinDato ? `Cambio desde ${d._previo}` : mayuscula(m.sig.etiqueta(d._signo))), color: (d) => m.sig.color(d._signo),
+          valor: (d) => d._cambio, formato: m.formatoGlobo, ee: false,
+        });
+      const textoOrden = {cambio: "ordenadas por su cambio de 2005 a 2024, de mayor a menor", poblacion: "ordenadas por población, de mayor a menor", nombre: "ordenadas por nombre"}[v.orden];
+      const lugar = v.region === "todas" ? "todas las entidades" : `región ${v.region}`;
+      // Tabla ancha: una fila por lugar (y por sexo en el espejo), una
+      // columna por año con el cambio o el nivel; todo pétalo tiene su celda.
+      const porLugar = d3.group(filas, (r) => r.cve, (r) => r.sexo);
+      const filasTabla = orden.flatMap((cve) => [...(porLugar.get(cve) ?? [])].map(([sexo, f]) => {
+        const por = new Map(f.map((r) => [r.anio, r]));
+        return {cve, entidad: f[0].entidad, sexo, poblacion: f[0].poblacion, por, total: totales.get(cve)?.total};
+      }));
+      const columnasAnios = espejo
+        ? ANIOS_F.map((a) => ({titulo: String(a), valor: (d) => d.por.get(a)?.valor, formato: m.nivel.formato}))
+        : ANIOS_F.slice(1).map((a, i) => ({titulo: String(a), valor: (d) => { const x = d.por.get(a)?.valor, y = d.por.get(ANIOS_F[i])?.valor; return x == null || y == null ? null : m.cambio(y, x); }, formato: m.formatoCambio}));
+      return {
+        figura: {
+          titulo: espejo ? `${m.texto} de mujeres y hombres, por entidad y año` : `${m.texto}: cambio frente al año anterior, por entidad`,
+          subtitulo: `Población ocupada · ${m.unidadNivel} · ${lugar} · ${espejo ? "nivel de cada año, mujeres arriba y hombres abajo" : "cambio de un año al siguiente"} · ${ANIOS_F[0]} - ${ANIOS_F.at(-1)} · ${textoOrden}`,
+          sello: MUESTRA,
+          pie: espejo
+            ? "Datos de muestra de la Plantilla · cada abanico es una entidad y cada pétalo un año, mujeres arriba y hombres abajo, con largo proporcional al nivel."
+            : "Datos de muestra de la Plantilla · cada abanico es una entidad y cada pétalo un año, con largo proporcional al cambio frente al año anterior y color según su sentido.",
+          cuerpo: abanicoSerie(filas, {ancho, unidad: (d) => d.cve, nombre: (d) => d.entidad, tiempo: (d) => d.anio, valor: (d) => d.valor, poblacion: (d) => d.poblacion,
+            orden, anios: ANIOS_F, cambio: m.cambio, dominio: m.dominio, referencias: m.referencias, formatoCambio: m.formatoCambio, formatoReferencia: m.formatoReferencia, sig: m.sig,
+            poblacionMax: POBLACION_MAX, sinCirculo: (cve) => cve === "00", textoSinCirculo: "el país no lleva círculo",
+            espejo: espejo ? {grupo: (d) => d.sexo, grupos: ["Mujeres", "Hombres"], color: colorSexoF, dominio: m.nivel.dominio, referencias: m.nivel.referencias, formato: m.nivel.formato, formatoReferencia: m.nivel.formatoReferencia} : null,
+            globo: g}),
+        },
+        tabla: {filas: filasTabla, columnas: [
+          {titulo: "Lugar", valor: (d) => d.entidad, texto: true},
+          ...(espejo ? [{titulo: "Sexo", valor: (d) => d.sexo, texto: true}] : []),
+          {titulo: "Habitantes en 2024", valor: (d) => d.poblacion, formato: "conteo"},
+          ...columnasAnios,
+          {titulo: `Cambio ${ANIOS_F[0]} - ${ANIOS_F.at(-1)}`, valor: (d) => (espejo ? (d.por.get(ANIOS_F[0])?.valor == null || d.por.get(ANIOS_F.at(-1))?.valor == null ? null : m.cambio(d.por.get(ANIOS_F[0]).valor, d.por.get(ANIOS_F.at(-1)).valor)) : d.total), formato: m.formatoCambio},
+          {titulo: `Margen en ${ANIOS_F.at(-1)} (95 %)`, valor: (d) => d.por.get(ANIOS_F.at(-1))?.ee, formato: (x) => (v.indicador === "ingreso" ? (x == null ? "" : `± ${pesos(1.96 * x)}`) : margen(x))},
+          {titulo: `Casos en la muestra en ${ANIOS_F.at(-1)}`, valor: (d) => d.por.get(ANIOS_F.at(-1))?.casos, formato: "conteo"},
+        ]},
+      };
+    },
+  }));
+}
+```
+
+---
+
+<link rel="stylesheet" href="../formas-autores-j.css">
+
+```js
+import {columnaRombos} from "../components/formas/columna-rombos.js";
+import {areaRadialPromedio} from "../components/formas/area-radial-promedio.js";
+import {serpiente} from "../components/formas/serpiente.js";
+// Datos de muestra del agente J (scripts/muestra_autores_j.mjs): hablantes de
+// lengua indígena en los censos, conteos y la Encuesta Intercensal de 1990 a
+// 2020; nacimientos por mes tipo ENADID, 2018 - 2023; y brecha del ingreso por
+// trabajo de los hogares con personas con discapacidad, ENIGH 2016, 2020 y 2024.
+const numJ = (x) => (x === "" || x == null ? null : +x);
+const hablantesJ = (await FileAttachment("../data/muestra/autores_j_hablantes.csv").csv()).map((r) => ({
+  tipo: r.tipo, cve: String(r.cve_ent).padStart(2, "0"), entidad: r.entidad, region: r.region, anio: +r.anio, fuente: r.fuente,
+  num: numJ(r.num), den: numJ(r.den), pct: numJ(r.pct), ee: numJ(r.ee),
+}));
+const nacimientosJ = (await FileAttachment("../data/muestra/autores_j_nacimientos.csv").csv()).map((r) => ({
+  anio: +r.anio, ambito: r.ambito, grupo: r.grupo, mes: +r.mes - 1, dias: +r.dias, nacimientos: +r.nacimientos, total: +r.total, dif: numJ(r.dif), ee: numJ(r.ee), casos: +r.casos,
+}));
+const brechaJ = (await FileAttachment("../data/muestra/autores_j_brecha.csv").csv()).map((r) => ({
+  tipo: r.tipo, cve: String(r.cve_ent).padStart(2, "0"), entidad: r.entidad, region: r.region, anio: +r.anio,
+  con: numJ(r.con), sin: numJ(r.sin), valor: numJ(r.brecha), ee: numJ(r.ee), hogares: numJ(r.hogares_con), casos: numJ(r.casos_con),
+}));
+// Rojo: baja la proporción de hablantes (se pierde la lengua); azul: sube.
+const SIG_HLI = significado({rojo: "baja la proporción de hablantes", azul: "sube la proporción de hablantes", gris: "sin cambio claro", desfavorable: "baja"});
+// Rojo: crece la brecha de ingreso; azul: se cierra.
+const SIG_BRECHA = significado({rojo: "crece la brecha", azul: "se cierra la brecha", gris: "sin cambio claro", desfavorable: "sube"});
+const CORTES_HLI = [...new Set(hablantesJ.map((r) => r.anio))].sort((a, b) => a - b);
+const FUENTE_HLI = new Map(hablantesJ.map((r) => [r.anio, r.fuente]));
+const cortoJ = (cve) => (cve === "00" ? "País" : ENTIDADES.find((e) => e.cve === cve)?.corto ?? cve);
+const opcionesRegionJ = [{valor: "todas", texto: "Todas las regiones"}, ...REGIONES];
+const textoRegionJ = (r) => (r === "todas" ? "todas las entidades" : `región ${r}`);
+```
+
+<h2 id="columna-rombos" class="toc-anchor">Hablantes de lengua indígena en cada censo, 1990 - 2020</h2>
+
+```js
+{
+  // Escala FIJA del ancho del rombo: 50 % llena la columna. Medido sobre
+  // toda la muestra: de 0.29 % (Tamaulipas, 1990) a 46.5 % (Oaxaca, 1990).
+  const DOMINIO_ROMBOS = [0, 50];
+  const ORDENES = [{valor: "ultimo", texto: `Por el valor de ${CORTES_HLI.at(-1)}`}, {valor: "cambio", texto: `Por el cambio desde ${CORTES_HLI[0]}`}, {valor: "nombre", texto: "Por nombre"}];
+  const filtros = panel({grupos: [
+    {leyenda: "Qué orden siguen las columnas", campos: [campo({id: "orden", rotulo: "Orden", inicial: "ultimo", opciones: ORDENES})]},
+    {leyenda: "Dónde", campos: [campo({id: "region", rotulo: "Región", inicial: "todas", opciones: opcionesRegionJ})]},
+  ]});
+  display(analisis({
+    id: "columna-rombos", numero: 15, titulo: "Hablantes de lengua indígena en cada censo, 1990 - 2020", panel: filtros, metodo: "m-cambio", verifica: VERIFICA_MUESTRA, alto: reservar([1790, 855, 635]),
+    explica: ["Cada columna es una entidad, con el país primero. Tiene un rombo por censo, conteo o encuesta, de 1990 abajo a 2020 arriba. El ancho del rombo es el porcentaje de la población de 5 años o más que habla una lengua indígena, sobre una escala que no cambia con los filtros: un rombo que ocupa toda la columna vale 50 %. Una columna que se angosta hacia arriba es una entidad donde la proporción bajó con el tiempo. Arriba va la cifra de 2020 y abajo la de 1990.",
+      "El color dice qué pasó frente al corte anterior: rojo si bajó la proporción de hablantes, azul si subió y gris si el cambio es menor a 0.05 puntos (o, en la Encuesta Intercensal de 2015, menor que su margen de error). El rombo de 1990 va en un tono claro porque no tiene un corte anterior con el cual compararse. Si en Oaxaca la proporción pasó de 30.7 % en 2015 a 28.1 % en 2020, el rombo de 2020 es rojo y más angosto que el de abajo. La altura de cada rombo no mide nada: solo separa los cortes."],
+    dibujar: ({v, ancho}) => {
+      const enRegion = (r) => r.tipo === "pais" || v.region === "todas" || r.region === v.region;
+      const filas = hablantesJ.filter(enRegion);
+      const por = d3.rollup(filas, (f) => {
+        const a = f.find((r) => r.anio === CORTES_HLI[0])?.pct, b = f.find((r) => r.anio === CORTES_HLI.at(-1))?.pct;
+        return {entidad: f[0].entidad, tipo: f[0].tipo, ultimo: b, cambio: a == null || b == null ? null : b - a, filas: f};
+      }, (r) => r.cve);
+      const entidades = [...por].filter(([, x]) => x.tipo !== "pais");
+      const criterio = {ultimo: ([, x]) => -(x.ultimo ?? -Infinity), cambio: ([, x]) => x.cambio ?? Infinity, nombre: ([, x]) => x.entidad.normalize("NFD")};
+      const orden = ["00", ...d3.sort(entidades, criterio[v.orden]).map(([cve]) => cve)];
+      const g = globo({
+        marca: (d) => `${d._nombre} · ${d._corte}`,
+        grupo: (d) => (d._sinDato ? SIN_DATO : d._signo == null ? (d._previo == null ? "Primer corte" : `Sin dato en ${d._previo}`) : mayuscula(SIG_HLI.etiqueta(d._signo))),
+        color: (d) => (d._signo == null ? P.tinta2 : SIG_HLI.color(d._signo)),
+        valor: (d) => d._valor, formato: "pct", ee: (d) => d.ee,
+        personas: (d) => d.num, universo: (d) => d.den, unidad: "habitantes",
+      });
+      const textoOrden = {ultimo: `del valor más alto al más bajo en ${CORTES_HLI.at(-1)}`, cambio: `de la mayor baja a la mayor alza desde ${CORTES_HLI[0]}`, nombre: "por nombre"}[v.orden];
+      const filasTabla = orden.map((cve) => ({cve, ...por.get(cve), por: new Map(por.get(cve).filas.map((r) => [r.anio, r]))}));
+      return {
+        figura: {
+          titulo: "Porcentaje de la población de 5 años o más que habla una lengua indígena, por entidad y corte",
+          subtitulo: `${mayuscula(textoRegionJ(v.region))} y todo el país · censos, conteos y Encuesta Intercensal, ${CORTES_HLI.join(", ")} · ${textoOrden}`,
+          sello: MUESTRA,
+          pie: "Datos de muestra de la Plantilla · cada columna es una entidad y cada rombo un corte; el ancho es el porcentaje de hablantes y el color, si subió o bajó frente al corte anterior.",
+          cuerpo: columnaRombos(filas, {ancho, unidad: (d) => d.cve, nombre: (d) => d.entidad, corto: (d) => cortoJ(d.cve), corte: (d) => d.anio, valor: (d) => d.pct, ee: (d) => d.ee,
+            cortes: CORTES_HLI, orden, dominio: DOMINIO_ROMBOS, sig: SIG_HLI, formato: (x) => pct(x), formatoEscala: (x) => pctMarca(x), aparte: ["00"], globo: g}),
+        },
+        tabla: {filas: filasTabla, columnas: [
+          {titulo: "Lugar", valor: (d) => d.entidad, texto: true},
+          ...CORTES_HLI.map((c) => ({titulo: `${c} (${FUENTE_HLI.get(c)})`, valor: (d) => d.por.get(c)?.pct, formato: "pct"})),
+          {titulo: `Cambio ${CORTES_HLI[0]} - ${CORTES_HLI.at(-1)}`, valor: (d) => d.cambio, formato: "puntos"},
+          {titulo: `Margen en 2015 (95 %)`, valor: (d) => d.por.get(2015)?.ee, formato: (x) => margen(x)},
+          {titulo: `Hablantes en ${CORTES_HLI.at(-1)}`, valor: (d) => d.por.get(CORTES_HLI.at(-1))?.num, formato: "conteo"},
+          {titulo: `Población de 5 años o más en ${CORTES_HLI.at(-1)}`, valor: (d) => d.por.get(CORTES_HLI.at(-1))?.den, formato: "conteo"},
+        ]},
+      };
+    },
+  }));
+}
+```
+
+---
+
+<h2 id="area-radial-promedio" class="toc-anchor">Nacimientos de cada mes frente al promedio del año</h2>
+
+```js
+{
+  // Escala FIJA: 20 % de diferencia llena el máximo hacia afuera o hacia
+  // adentro. Medido sobre toda la muestra: 98 % de los meses quedan entre
+  // −20 % y +20 %; los que pasan se dibujan en el tope y se avisan en la nota.
+  const DOMINIO_NAC = 20;
+  const MESES_J = ["Enero", "Febrero", "Marzo", "Abril", "Mayo", "Junio", "Julio", "Agosto", "Septiembre", "Octubre", "Noviembre", "Diciembre"];
+  const MESES_CORTOS = ["Ene", "Feb", "Mar", "Abr", "May", "Jun", "Jul", "Ago", "Sep", "Oct", "Nov", "Dic"];
+  const GRUPOS = {
+    Todas: {texto: "Todas las madres", series: ["Todas"]},
+    Hablantes: {texto: "Madres hablantes de lengua indígena", series: ["Hablantes"]},
+    "No hablantes": {texto: "Madres que no hablan lengua indígena", series: ["No hablantes"]},
+    ambos: {texto: "Hablantes y no hablantes, en dos anillos", series: ["Hablantes", "No hablantes"]},
+  };
+  const NOMBRE_SERIE = {Todas: "Todas las madres", Hablantes: "Madres hablantes", "No hablantes": "Madres no hablantes"};
+  const CORTO_SERIE = {Todas: "Todas", Hablantes: "Hablantes", "No hablantes": "No hablantes"};
+  const ambitosCon = (grupo) => conDato(nacimientosJ, "ambito", (r) => GRUPOS[grupo].series.includes(r.grupo));
+  const filtros = panel({grupos: [
+    {leyenda: "Qué se compara", campos: [campo({id: "grupo", rotulo: "Madres", inicial: "Todas", opciones: Object.entries(GRUPOS).map(([valor, x]) => ({valor, texto: x.texto}))})]},
+    {leyenda: "Cuándo", campos: [campo({id: "anio", rotulo: "Año de nacimiento", inicial: 2023, opciones: [...new Set(nacimientosJ.map((r) => r.anio))].sort((a, b) => b - a)})]},
+    {leyenda: "Dónde", campos: [campo({id: "ambito", rotulo: "Región", inicial: "Todo el país",
+      opciones: (v) => ambitosCon(v.grupo ?? "Todas").map((a) => ({valor: a, texto: a === "Todo el país" ? a : `Región ${a}`}))})]},
+  ]});
+  display(analisis({
+    id: "area-radial-promedio", numero: 16, titulo: "Nacimientos de cada mes frente al promedio del año", panel: filtros, metodo: "m-indicador", verifica: VERIFICA_MUESTRA, alto: reservar([710, 860, 810]),
+    explica: ["Los doce meses van alrededor del círculo, de enero, arriba a la derecha, a diciembre, en el sentido del reloj. El círculo de línea continua es el promedio del año: los nacimientos de un día cualquiera si se repartieran parejo. Para cada mes se cuentan los nacimientos por día, para que febrero no salga bajo solo por tener menos días, y se comparan con ese promedio. El área que sale hacia afuera es cuánto más hubo en ese mes y la que entra hacia el centro, cuánto menos. Los anillos punteados marcan +10 % y −10 %, y la escala es la misma con cualquier filtro.",
+      "Si en septiembre nacieron en promedio 5,700 bebés por día y el promedio del año fue de 5,270, la diferencia es de +8.2 % y el área de septiembre sale hacia afuera, un poco menos que hasta el anillo de +10 %. El punto de cada mes marca su valor exacto; la curva entre los puntos solo los une. El ángulo reparte los meses y no mide nada. Con dos anillos, cada uno tiene su propio promedio: el de adentro son las madres hablantes y el de afuera las demás, así que se comparan los ciclos, no cuántos nacimientos hay en cada grupo. El margen de error de cada mes va en el globo y en la tabla."],
+    dibujar: ({v, ancho}) => {
+      const conf = GRUPOS[v.grupo];
+      const series = conf.series.map((s) => ({clave: s, nombre: NOMBRE_SERIE[s], corto: CORTO_SERIE[s], filas: nacimientosJ.filter((r) => r.grupo === s && r.anio === v.anio && r.ambito === v.ambito)}));
+      const arriba = () => P.categorias[2], abajo = () => P.categorias[1];
+      const g = globo({
+        marca: (d) => MESES_J[d._periodo], grupo: (d) => d._serie, color: (d) => d._color,
+        valor: (d) => d._valor, formato: "relativo", ee: (d) => d.ee,
+        personas: (d) => d.nacimientos, universo: (d) => d.total, unidad: "nacimientos del año",
+        precision: (d) => ({valor: d.nacimientos, casos: d.casos}),
+      });
+      const dibujo = areaRadialPromedio(series, {ancho, periodo: (d) => d.mes, valor: (d) => d.dif, periodos: MESES_CORTOS, dominio: DOMINIO_NAC, referencias: [-10, 10],
+        formatoReferencia: (x) => `${x > 0 ? "+" : x < 0 ? "−" : ""}${Math.abs(x)} %`, colorArriba: arriba, colorAbajo: abajo, textoArriba: "Más nacimientos por día que el promedio", textoAbajo: "Menos nacimientos por día que el promedio", textoBase: "Promedio", formato: (x) => cambioRelativo(x), globo: g});
+      const filasTabla = d3.range(12).map((m) => ({mes: m, ...Object.fromEntries(series.map((s) => [s.clave, s.filas.find((r) => r.mes === m)]))}));
+      return {
+        figura: {
+          titulo: "Nacimientos por día de cada mes, diferencia con el promedio del año",
+          subtitulo: `${conf.texto} · ${v.ambito === "Todo el país" ? v.ambito : `Región ${v.ambito}`} · ${v.anio} · % de diferencia de los nacimientos por día de cada mes con el promedio por día del año`,
+          sello: MUESTRA,
+          pie: "Datos de muestra de la Plantilla · cada mes ocupa su lugar en el círculo; el área sale si nacieron más bebés por día que el promedio y entra si nacieron menos.",
+          notas: [dibujo.fuera ? `${dibujo.fuera} ${dibujo.fuera === 1 ? "mes pasa" : "meses pasan"} de ±${DOMINIO_NAC} % y se ${dibujo.fuera === 1 ? "dibuja" : "dibujan"} en el tope de la escala; su cifra exacta está en el globo y en la tabla.` : null],
+          cuerpo: dibujo,
+        },
+        tabla: {filas: filasTabla, columnas: [
+          {titulo: "Mes", valor: (d) => MESES_J[d.mes], texto: true},
+          ...series.flatMap((s) => [
+            {titulo: `${s.nombre}: diferencia`, valor: (d) => d[s.clave]?.dif, formato: (x) => cambioRelativo(x)},
+            {titulo: `${s.nombre}: margen (95 %)`, valor: (d) => d[s.clave]?.ee, formato: (x) => margen(x)},
+            {titulo: `${s.nombre}: nacimientos`, valor: (d) => d[s.clave]?.nacimientos, formato: "conteo"},
+            {titulo: `${s.nombre}: casos en la muestra`, valor: (d) => d[s.clave]?.casos, formato: "conteo"},
+          ]),
+        ]},
+      };
+    },
+  }));
+}
+```
+
+---
+
+<h2 id="serpiente" class="toc-anchor">Hacia dónde se movió cada entidad en tres cortes</h2>
+
+```js
+{
+  // Cada medida declara su sentido, sus cortes y su escala FIJA: la
+  // `ventana` son los puntos que caben a lo ancho de cada celda. Medido sobre
+  // toda la muestra: el mayor recorrido de una entidad es de 12.3 puntos en
+  // los hablantes (Oaxaca, 2000 - 2020) y de 16.0 en la brecha (Colima).
+  const MEDIDAS_J = {
+    brecha: {
+      texto: "Brecha de ingreso por trabajo", unidad: "% menos de ingreso por trabajo en los hogares con personas con discapacidad, pesos de 2024", cortes: [2016, 2020, 2024], sig: SIG_BRECHA, ventana: 20, pasoMarca: 5,
+      filas: brechaJ, personas: () => null, universo: () => null,
+    },
+    hablantes: {
+      texto: "Hablantes de lengua indígena", unidad: "% de la población de 5 años o más", cortes: [2000, 2010, 2020], sig: SIG_HLI, ventana: 13, pasoMarca: 5,
+      filas: hablantesJ.filter((r) => [2000, 2010, 2020].includes(r.anio)).map((r) => ({...r, valor: r.pct})),
+      personas: (d) => d.num, universo: (d) => d.den,
+    },
+  };
+  const ORDENES = [{valor: "ultimo", texto: "Por el último valor"}, {valor: "cambio", texto: "Por el cambio total"}, {valor: "nombre", texto: "Por nombre"}];
+  const filtros = panel({grupos: [
+    {leyenda: "Qué se mide y en qué orden", campos: [
+      campo({id: "indicador", rotulo: "Medida", inicial: "brecha", opciones: Object.entries(MEDIDAS_J).map(([valor, m]) => ({valor, texto: m.texto}))}),
+      campo({id: "orden", rotulo: "Orden", inicial: "ultimo", opciones: ORDENES}),
+    ]},
+    {leyenda: "Dónde", campos: [campo({id: "region", rotulo: "Región", inicial: "todas", opciones: opcionesRegionJ})]},
+  ]});
+  display(analisis({
+    id: "serpiente", numero: 17, titulo: "Hacia dónde se movió cada entidad en tres cortes", panel: filtros, metodo: "m-cambio", verifica: VERIFICA_MUESTRA, alto: reservar([3010, 1770, 1200]),
+    explica: ["Cada recuadro es una entidad, con el país primero. La cinta tiene un tramo por corte: el más antiguo abajo, en gris, y el más reciente arriba, con la flecha. Cada tramo termina en su valor sobre el eje de abajo, así que un tramo que va hacia la derecha es un valor que subió y uno que va hacia la izquierda, uno que bajó. Los tramos se unen con una vuelta en U cuando el sentido se invierte y con un escalón cuando se repite. Encima de la flecha van la cifra del último corte y el cambio frente al anterior.",
+      "Todos los recuadros usan la misma escala: el ancho de cada uno equivale a 20 puntos en la brecha y a 13 en los hablantes, y cada eje se centra en los valores de su entidad. Por eso un tramo del mismo largo es el mismo cambio en cualquier recuadro, pero la posición no sirve para comparar niveles entre entidades: para eso están las cifras y la tabla. El color dice el sentido de cada tramo: rojo si bajó la proporción de hablantes o creció la brecha, azul en el caso contrario y gris si el cambio no supera el margen de error. Si la brecha de una entidad pasó de 29.1 % en 2020 a 25.8 % en 2024, el último tramo es azul, va hacia la izquierda y la flecha dice −3.3 puntos."],
+    dibujar: ({v, ancho}) => {
+      const m = MEDIDAS_J[v.indicador];
+      const enRegion = (r) => r.tipo === "pais" || v.region === "todas" || r.region === v.region;
+      const filas = m.filas.filter(enRegion);
+      const por = d3.rollup(filas, (f) => {
+        const serie = new Map(f.map((r) => [r.anio, r]));
+        const a = serie.get(m.cortes[0])?.valor, b = serie.get(m.cortes.at(-1))?.valor;
+        return {entidad: f[0].entidad, tipo: f[0].tipo, serie, ultimo: b, cambio: a == null || b == null ? null : b - a};
+      }, (r) => r.cve);
+      const entidades = [...por].filter(([, x]) => x.tipo !== "pais");
+      const criterio = {ultimo: ([, x]) => -(x.ultimo ?? -Infinity), cambio: ([, x]) => x.cambio ?? Infinity, nombre: ([, x]) => x.entidad.normalize("NFD")};
+      const orden = ["00", ...d3.sort(entidades, criterio[v.orden]).map(([cve]) => cve)];
+      const g = globo({
+        marca: (d) => `${d._nombre} · ${d._corte}`,
+        grupo: (d) => (d._primero ? "Primer corte" : mayuscula(m.sig.etiqueta(d._signo))),
+        color: (d) => (d._primero ? P.tinta2 : m.sig.color(d._signo)),
+        valor: (d) => d._valor, formato: "pct", ee: (d) => d.ee,
+        personas: m.personas, universo: m.universo, unidad: "habitantes",
+      });
+      const textoOrden = {ultimo: `del valor más alto al más bajo en ${m.cortes.at(-1)}`, cambio: `del mayor descenso al mayor aumento de ${m.cortes[0]} a ${m.cortes.at(-1)}`, nombre: "por nombre"}[v.orden];
+      const filasTabla = orden.map((cve) => ({cve, ...por.get(cve)}));
+      const ultimoCambio = (d) => { const a = d.serie.get(m.cortes.at(-2)), b = d.serie.get(m.cortes.at(-1)); return a?.valor == null || b?.valor == null ? null : {c: b.valor - a.valor, s: sentido(a.valor, b.valor, {eeA: a.ee, eeB: b.ee})}; };
+      return {
+        figura: {
+          titulo: `${m.texto}: valor de cada corte y sentido del cambio, por entidad`,
+          subtitulo: `${m.unidad} · ${mayuscula(textoRegionJ(v.region))} y todo el país · ${m.cortes.join(", ")} · ${textoOrden}`,
+          sello: MUESTRA,
+          pie: "Datos de muestra de la Plantilla · cada recuadro es una entidad; cada tramo de la cinta es un corte que termina en su valor, y su color dice si subió o bajó.",
+          cuerpo: serpiente(filas, {ancho, unidad: (d) => d.cve, nombre: (d) => d.entidad, corte: (d) => d.anio, valor: (d) => d.valor, ee: (d) => d.ee,
+            cortes: m.cortes, orden, ventana: m.ventana, pasoMarca: m.pasoMarca, minimo: 0, maximo: 100, sig: m.sig,
+            formato: (x) => pct(x), formatoCambio: (x) => puntos(x), formatoMarca: (x) => pctMarca(x), globo: g}),
+        },
+        tabla: {filas: filasTabla, columnas: [
+          {titulo: "Lugar", valor: (d) => d.entidad, texto: true},
+          ...m.cortes.map((c) => ({titulo: String(c), valor: (d) => d.serie.get(c)?.valor, formato: "pct"})),
+          {titulo: `Cambio ${m.cortes.at(-2)} - ${m.cortes.at(-1)}`, valor: (d) => ultimoCambio(d)?.c, formato: "puntos"},
+          {titulo: "Lectura del último cambio", valor: (d) => (ultimoCambio(d) ? m.sig.etiqueta(ultimoCambio(d).s) : SIN_DATO), texto: true},
+          {titulo: `Cambio ${m.cortes[0]} - ${m.cortes.at(-1)}`, valor: (d) => d.cambio, formato: "puntos"},
+          {titulo: `Margen en ${m.cortes.at(-1)} (95 %)`, valor: (d) => d.serie.get(m.cortes.at(-1))?.ee, formato: (x) => margen(x)},
+          ...(v.indicador === "brecha" ? [
+            {titulo: `Ingreso con discapacidad, ${m.cortes.at(-1)}`, valor: (d) => d.serie.get(m.cortes.at(-1))?.con, formato: "pesos"},
+            {titulo: `Ingreso sin discapacidad, ${m.cortes.at(-1)}`, valor: (d) => d.serie.get(m.cortes.at(-1))?.sin, formato: "pesos"},
+            {titulo: `Casos en la muestra, ${m.cortes.at(-1)}`, valor: (d) => d.serie.get(m.cortes.at(-1))?.casos, formato: "conteo"},
+          ] : [
+            {titulo: `Hablantes en ${m.cortes.at(-1)}`, valor: (d) => d.serie.get(m.cortes.at(-1))?.num, formato: "conteo"},
+          ]),
+        ]},
+      };
+    },
+  }));
+}
+```
