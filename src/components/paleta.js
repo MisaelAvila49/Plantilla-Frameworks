@@ -5,104 +5,61 @@
 // observablehq.config.js inyecta en la cabecera. Fuera de aquí no se escribe
 // ningún hexadecimal ni se pregunta por el tema.
 //
-// El módulo no importa nada (ni d3 ni el DOM al cargar), para que lo puedan
-// leer también Node: la configuración del sitio y `npm run verificar:paleta`,
-// que valida las paletas que aquí se exportan y no una copia escrita a mano.
+// El módulo solo importa el catálogo de paletas (paletas-catalogo.js, puros
+// datos), sin d3 ni el DOM al cargar, para que lo puedan leer también Node: la
+// configuración del sitio y `npm run verificar:paleta`, que valida las
+// paletas que aquí se exportan y no una copia escrita a mano.
 //
-// REGLA SEMÁNTICA, la misma en todo el libro (desde el 8 de diciembre de 2026):
-//   AZUL  el color base de los datos: serie única y rampa de magnitud.
-//   BAJA  café: el cambio hacia abajo (P.baja y el brazo café de la divergente).
-//   SUBE  azul: el cambio hacia arriba (P.sube y el brazo azul).
+// REGLA SEMÁNTICA, la misma en todo el libro (desde el 9 de diciembre de 2026):
+//   TONO  el tono del libro quiere decir «más»: pinta la serie única, la rampa
+//         de magnitud y el lado que SUBE del cambio (P.sube).
+//   BAJA  el opuesto del tono en el eje que se distingue con daltonismo
+//         (P.baja): naranja con azul, índigo y ciruela; café con petróleo;
+//         azul con ámbar y granate; morado con verde; oliva con magenta.
 //   GRIS  sin cambio, sin dato o contexto.
 // El cambio dice SOLO la dirección, siempre igual: nunca se invierte por
 // indicador. Si bajar es bueno o malo lo dice el texto, no el color. Cada
 // capítulo declara qué quiere decir «baja» y «sube» en su tema con
-// `significado({baja, sube, gris})`.
+// `significado({baja, sube, gris})`. Los textos que nombran el color lo
+// leen de NOMBRE_COLOR, que sigue al tono.
+// Las categorías (trío) y el par de mujeres y hombres son identidades: van
+// fuera de la familia del tono y de la de lo que baja.
 // El rojo de la marca (#c4101b, --rojo) NO pinta datos: queda en la interfaz
-// (portada, número de sección, menú activo, botones principales).
-// El morado entra en categorías (trío) y en el par de sexos, nunca como serie
-// ni como rampa (R93).
+// (portada, número de sección, menú activo, botones principales). Solo el
+// tono granate, para un libro que declara que más es pérdida o riesgo, pinta
+// datos en rojo vino.
 
 // ----------------------------------------------------------------- tonos
-// Tono de tema: el color de la serie única y de la rampa de magnitud. Cada
-// libro lo cambia en UN lugar: `tono` del bloque LIBRO de la configuración
-// (un nombre de esta lista o un objeto {claro, oscuro}). Resultado de
-// `validate_palette.js` en su tema (npm run verificar:paleta):
-//   azul         TONO POR OMISIÓN desde el 8 de diciembre de 2026 (propuesta
-//                «Azules» de la Muestra de colores, elegida en el navegador).
-//                Serie #1d6fc4 / #3b8ae0 y rampa «Azul» de nueve pasos. La
-//                serie es azul a propósito, de la familia del brazo que sube:
-//                se exige que se separe de lo que BAJA, no de lo que sube.
-//   azulPizarra  la misma serie con la rampa «Azul pizarra», de menos croma.
-//                Es una alternativa, no la omisión.
-//   rojoIbero    los colores de la marca en los datos (serie roja, rampa del
-//                rosa al rojo profundo, trío propio). Fue el tono por omisión
-//                del 19 de noviembre al 8 de diciembre de 2026; se conserva
-//                para la propuesta H de la Muestra de colores.
-//   rojoGrafito, petroleoIbero, petroleo, ocre  tonos anteriores que se
-//                conservan para compararlos; no son la omisión.
-// Un tono puede traer su `rampa` {claro, oscuro} ya diseñada (anclas, del
-// valor bajo al alto); sin ella, la rampa se deriva del tono (anclasDe). Lo
-// que no trae (trío, comparación) sale de las bases CLARO y OSCURO.
-export const TONOS = {
-  // Azules (8 de diciembre de 2026). Rampa de una tinta, del casi blanco al
-  // azul marino en claro y del marino al azul pálido en oscuro. Gris de
-  // comparación: el mismo que tenía el tono por omisión anterior.
-  azul: {
-    claro: "#1d6fc4", oscuro: "#3b8ae0",
-    rampa: {
-      claro: ["#e7f1ff", "#c4ddfe", "#9ec6f9", "#7baeef", "#5894e0", "#387bcc", "#1762b6", "#004b96", "#003670"],
-      oscuro: ["#002854", "#003975", "#044e99", "#2966b0", "#487fc3", "#6998d3", "#8cb1e0", "#b1caea", "#d6e3f2"],
-    },
-    comparacion: {claro: "#9a978f", oscuro: "#5c5b56"},
-  },
-  // Azul pizarra: misma serie, rampa de menos croma (propuesta alternativa).
-  azulPizarra: {
-    claro: "#1d6fc4", oscuro: "#3b8ae0",
-    rampa: {
-      claro: ["#e9f1fb", "#cddcf0", "#aec5e2", "#91add2", "#7495bf", "#597caa", "#416593", "#2b4e7a", "#153863"],
-      oscuro: ["#08294f", "#1b3b63", "#31517a", "#486891", "#627fa6", "#7e97b9", "#9bb0cb", "#bbc9db", "#dbe2eb"],
-    },
-    comparacion: {claro: "#9a978f", oscuro: "#5c5b56"},
-  },
-  // Rojo Ibero (propuesta A de «Paletas rojo Ibero», 19 de noviembre de 2026;
-  // tono por omisión hasta el 8 de diciembre). Rampa de una tinta en OKLCH
-  // (matiz 22 a 27°, luminosidad 0.93 a 0.33 en claro); trío y gris de
-  // comparación propios: trío ΔE 13.2 (claro) y 12.2 (oscuro); serie contra
-  // gris 16.9 y 10.9. Ya no es el color de ningún signo.
-  rojoIbero: {
-    claro: "#c4101b", oscuro: "#ee5a5f",
-    rampa: {
-      claro: ["#fee0de", "#febcb8", "#ff9590", "#fe6765", "#e84849", "#c33d3c", "#973c37", "#6a3935", "#542521"],
-      oscuro: ["#4a1f1b", "#741e1b", "#9c1b1f", "#bf272c", "#d94344", "#ea6864", "#f08f8a", "#eeb5b2", "#fed2cf"],
-    },
-    categorias: {claro: ["#c4101b", "#0779a0", "#ac9008"], oscuro: ["#ee5a5f", "#0889b5", "#8a5601"]},
-    comparacion: {claro: "#9a978f", oscuro: "#5c5b56"},
-  },
-  // Rojo y grafito: el mismo rojo contra un gris más oscuro en la
-  // comparación, y una rampa de salmón a rojo. Trío ΔE 13.4 y 12.2; serie
-  // contra grafito 10.4 (claro) y 8.0 (oscuro, en la meta justa).
-  rojoGrafito: {
-    claro: "#c4101b", oscuro: "#ee5a5f",
-    rampa: {
-      claro: ["#fedcd3", "#febaa9", "#fd967f", "#ec7863", "#d3624f", "#b25245", "#8c4940", "#65403b", "#502d29"],
-      oscuro: ["#472522", "#6d2b25", "#913329", "#b04133", "#c95846", "#d97663", "#e19786", "#e3b8ad", "#fbcfc4"],
-    },
-    categorias: {claro: ["#c4101b", "#0090a8", "#b88a06"], oscuro: ["#ee5a5f", "#0a96af", "#8a5601"]},
-    comparacion: {claro: "#6b6966", oscuro: "#a3a09b"},
-  },
-  // Petróleo Ibero: tono por omisión del 18 al 19 de noviembre de 2026.
-  // Matiz 185° en OKLCH; rampa de nueve pasos con luminosidad uniforme.
-  petroleoIbero: {
-    claro: "#008e82", oscuro: "#009580",
-    rampa: {
-      claro: ["#d6f9f3", "#a3e5db", "#4ad5c6", "#23bbad", "#00a093", "#00857a", "#006b62", "#00524b", "#003b35"],
-      oscuro: ["#002e26", "#00453a", "#005e50", "#007766", "#00927d", "#15ad95", "#41c7ae", "#7addc7", "#c4ebe1"],
-    },
-  },
-  petroleo: {claro: "#0E9384", oscuro: "#22AB8A"},
-  ocre: {claro: "#B87709", oscuro: "#9A5A0A"},
-};
+// Cada libro elige su tono en UN lugar: `tono` del bloque LIBRO de la
+// configuración (un id de SISTEMAS del catálogo) o, en su navegador, con
+// «Usar en todo el libro» de la Muestra de colores. Un tono es un sistema
+// completo: serie, rampa de magnitud, trío de categorías, par de sexos,
+// signo y divergente del cambio, y los nombres de sus colores. Las opciones,
+// del 9 de diciembre de 2026: azul (la omisión), índigo, ciruela, magenta,
+// granate, ámbar, verde y petróleo. Se comparan y se validan en la página
+// «Muestra de colores» (/colores) y en `npm run verificar:paleta`.
+import {MAGNITUD, CAMBIO, CATEGORIAS, SEXO, SISTEMAS, GRISES} from "./paletas-catalogo.js";
+const porId = (l) => Object.fromEntries(l.map((x) => [x.id, x]));
+export const CATALOGO = {magnitud: porId(MAGNITUD), cambio: porId(CAMBIO), categorias: porId(CATEGORIAS), sexo: porId(SEXO)};
+// Arma un tono completo a partir de los ids de sus paletas en el catálogo.
+// La serie es el paso 6 de la rampa; lo que baja y lo que sube, los pasos 1
+// y 7 de la divergente; el trío, los tres primeros tonos de la categórica.
+export function sistemaDe({magnitud, cambio, categorias, sexo = "del-trio"}) {
+  const m = CATALOGO.magnitud[magnitud], c = CATALOGO.cambio[cambio], k = CATALOGO.categorias[categorias], x = CATALOGO.sexo[sexo];
+  if (!m || !c || !k || !x) throw new Error(`sistemaDe(): paleta desconocida en ${JSON.stringify({magnitud, cambio, categorias, sexo})}`);
+  const par = (f) => (x.derivado ? k[f].slice(0, 2) : x[f]);
+  const sem = (f) => ({baja: c[f][1], sube: c[f][7], divergente: [...c[f]], sexo: {mujeres: par(f)[0], hombres: par(f)[1]}});
+  return {
+    claro: m.claro[6], oscuro: m.oscuro[6],
+    rampa: {claro: [...m.claro], oscuro: [...m.oscuro]},
+    categorias: {claro: k.claro.slice(0, 3), oscuro: k.oscuro.slice(0, 3)},
+    comparacion: {...GRISES.comparacion},
+    semanticos: {claro: sem("claro"), oscuro: sem("oscuro")},
+    nombres: {baja: c.baja, sube: c.sube},
+    ids: {magnitud, cambio, categorias, sexo},
+  };
+}
+export const TONOS = Object.fromEntries(SISTEMAS.map((t) => [t.id, sistemaDe(t)]));
 
 // ----------------------------------------------------------------- bases
 const CLARO = {
@@ -116,20 +73,9 @@ const CLARO = {
   // Rojo de la MARCA, solo para la interfaz (token --rojo): antetítulo,
   // número de sección, menú activo, botón principal. No pinta datos.
   rojoTexto: "#c4101b", rojoFuerte: "#9c0d16",
-  // Signo del cambio: baja en café, sube en azul, sin cambio en gris. Son el
-  // segundo paso de cada brazo de la divergente y libran 4.5:1 contra el
-  // fondo (5.78 y 5.52), así que también sirven de texto.
-  baja: "#9e5107", sube: "#306aaf", gris: "#8a8a86",
-  // Divergente de nueve tonos: del café más fuerte (baja mucho) al azul más
-  // fuerte (sube mucho), con gris al centro.
-  divergente: ["#6e3602", "#9e5107", "#c37b48", "#ecaa7d", "#E8E6E1", "#90bef9", "#5e91d2", "#306aaf", "#00468c"],
-  // Identidad (categorías sin orden): ciruela, azul y turquesa, y gris para
-  // «Otras». Validados con todos los pares: ΔE 13.4 con deuteranopía y 15.3
-  // con visión normal. No dependen del tono de tema.
-  categorias: ["#673c83", "#2474cf", "#069fa6"], otras: "#8a8a86",
-  // Mujeres y hombres: azul rey y turquesa (ΔE 25.1 con deuteranopía). Ni
-  // rosa y azul ni el signo: ninguno de los dos se lee como «peor».
-  sexo: {mujeres: "#1b4ba9", hombres: "#06a295"},
+  // Sin cambio y «Otras». El signo, la divergente, el trío y el par de sexos
+  // salen del tono (abajo, del tono azul para la base).
+  gris: "#8a8a86", otras: "#8a8a86",
   // Mapa bivariado (3 × 3), indexado [a][b]: `a` es el tercil del eje A
   // (rojo, el horizontal de la leyenda) y `b` el del eje B (azul, el
   // vertical). En el bivariado, «los dos altos» sale morada por la mezcla.
@@ -146,16 +92,19 @@ const OSCURO = {
   rejilla: "#2c2c2a", regla: "#8a8a86", contexto: "#5c5b56",
   sinDato: "#2a2a27", apagado: "#4a4a45", resumen: "#7d7b75",
   rojoTexto: "#f27076", rojoFuerte: "#f27076",
-  // Tercer paso de cada brazo: 5.28 y 5.47 contra el fondo oscuro.
-  baja: "#bf743d", sube: "#568bcf", gris: "#8a8a86",
-  // En oscuro el extremo de cada brazo es el más luminoso.
-  divergente: ["#f6c6a6", "#dc9e74", "#bf743d", "#974c01", "#4A4A45", "#1f63b1", "#568bcf", "#85b1e9", "#b3d4ff"],
-  categorias: ["#ad70d7", "#025eb8", "#028f95"], otras: "#8a8a86",
-  sexo: {mujeres: "#3769ca", hombres: "#04a598"}, // mujeres aclarado de #325caf (3.0:1 sobre el fondo y 2.75:1 sobre fondo2) a 3.7:1 y 3.4:1, 8-dic-2026
+  gris: "#8a8a86", otras: "#8a8a86",
   // En oscuro la luminosidad se invierte: «los dos altos» es la celda más clara.
   bivariado: [["#2E2E2C", "#2C4356", "#4E88B8"], ["#6A3036", "#5A5A63", "#7A94D0"], ["#8C4048", "#A0707C", "#C2AAE2"]],
   blanco: "#ffffff", negro: "#1d1d1b",
 };
+// La base de cada tema toma los papeles semánticos del tono azul, la omisión:
+// lo que baja y lo que sube (paso 1 y 7 de la divergente, que libran 4.5:1
+// contra el fondo, así que también sirven de texto), la divergente, el trío y
+// el par de sexos. Cada tono los reescribe en recalcular().
+for (const [b, f] of [[CLARO, "claro"], [OSCURO, "oscuro"]]) {
+  const sem = TONOS.azul.semanticos[f];
+  Object.assign(b, {baja: sem.baja, sube: sem.sube, divergente: [...sem.divergente], sexo: {...sem.sexo}, categorias: [...TONOS.azul.categorias[f]]});
+}
 // Colores que NO se invierten con el tema: la tapa del libro es un objeto
 // claro en los dos modos, y las placas de logo traen su fondo en el archivo.
 const FIJOS = {
@@ -168,9 +117,9 @@ const FIJOS = {
   negroPleno: "#000000",
 };
 // Nombre de los colores del signo, para los textos que tienen que decirlo
-// (R94: ningún texto visible escribe un color a mano). Si cambian baja o
-// sube, cambia aquí también.
-export const NOMBRE_COLOR = {baja: "café", sube: "azul", gris: "gris"};
+// (R94: ningún texto visible escribe un color a mano). Sigue al tono: se
+// reescribe en recalcular() con los nombres de su divergente.
+export const NOMBRE_COLOR = {...TONOS.azul.nombres, gris: "gris"};
 
 // ---------------------------------------------------------- color en OKLab
 // Interpolación propia (sin d3) para que el módulo corra igual en Node.
@@ -248,14 +197,13 @@ function recalcular() {
     // Copias: nadie muta la base por accidente.
     categorias: [...base.categorias], divergente: [...base.divergente], sexo: {...base.sexo},
   });
-  // Un tono puede traer su trío de identidad (los tonos rojos lo traen: su
-  // primer color es la serie).
+  // Un tono trae su trío de identidad.
   if (tono.categorias) P.categorias = [...tono.categorias[tema]];
-  // La paleta guardada desde «Muestra de colores» trae además su signo, su
-  // divergente y su par de sexos (casi todas las propuestas usan los de este
-  // módulo).
+  // Cada tono trae su signo, su divergente y su par de sexos, y el nombre de
+  // sus colores para los textos.
   const sem = tono.semanticos?.[tema];
   if (sem) Object.assign(P, {baja: sem.baja, sube: sem.sube, divergente: [...sem.divergente], sexo: {...sem.sexo}});
+  Object.assign(NOMBRE_COLOR, tono.nombres ?? TONOS.azul.nombres);
   // Con la paleta guardada, los tokens del tono de la hoja de estilos se
   // reescriben en línea (la cabecera trae los de LIBRO.tono).
   if (guardada && tono === guardada && typeof document !== "undefined") {
@@ -266,21 +214,21 @@ function recalcular() {
 }
 
 // ------------------------------------------------- paleta guardada
-// «Usar esta paleta en el libro» (página «Muestra de colores») guarda en
-// localStorage la propuesta elegida: su id y sus papeles en claro y en
-// oscuro. Al arrancar, este módulo la lee ANTES de que se dibuje cualquier
+// «Usar en todo el libro» (página «Muestra de colores») guarda en
+// localStorage el tono elegido, o una combinación propia a partir de él: su
+// id, sus papeles en claro y en oscuro y el nombre de sus colores. Al arrancar, este módulo la lee ANTES de que se dibuje cualquier
 // gráfica y la usa en lugar de LIBRO.tono. Si falta, no se entiende, algún
 // color no es un hexadecimal o es de una propuesta retirada, se borra y se
 // queda LIBRO.tono. No cambia ningún valor de este módulo: solo lo que ve
 // quien la eligió, en su navegador.
 // Una paleta guardada antes del 8 de diciembre de 2026 trae `rojo` y `azul`
-// en lugar de `baja` y `sube`: no pasa la revisión y se descarta, así que
-// quien había guardado la propuesta A (rojo Ibero, retirada ese día) vuelve
-// a la predeterminada sin abrir la Muestra de colores.
+// en lugar de `baja` y `sube`: no pasa la revisión y se descarta. Las
+// propuestas con letra (A a L) se retiraron el 9 de diciembre de 2026, al
+// pasar a los sistemas de tono, y también se descartan.
 export const CLAVE_PALETA = "plantilla-paleta";
-// Ids de propuestas que ya no existen en paletas-propuestas.js. Este módulo
-// no puede importar aquel (aquel importa este), así que la lista vive aquí.
-const RETIRADAS = new Set(["rojo-ibero"]);
+// Ids de propuestas que ya no existen. Un id vigente es el de un tono de
+// TONOS, solo o seguido de «:propia» (combinación propia a partir de él).
+const RETIRADAS = new Set(["rojo-ibero", "azules", "azules-pizarra", "rojo-grafito", "a", "b", "c", "d", "e", "f", "g", "h", "i"]);
 let guardada = null;
 const esHex = (h) => typeof h === "string" && /^#[0-9a-f]{6}$/i.test(h);
 const listaHex = (l) => Array.isArray(l) && l.length >= 2 && l.every(esHex);
@@ -290,16 +238,18 @@ export function leerPaletaGuardada() {
   let g = null;
   try { g = JSON.parse(globalThis.localStorage?.getItem(CLAVE_PALETA) ?? "null"); } catch { g = undefined; }
   if (g === null) return null;
-  if (!g || typeof g.id !== "string" || RETIRADAS.has(g.id) || !papelesValidos(g.claro) || !papelesValidos(g.oscuro)) {
+  if (!g || typeof g.id !== "string" || RETIRADAS.has(g.id) || !TONOS[g.id.split(":")[0]] || !papelesValidos(g.claro) || !papelesValidos(g.oscuro)) {
     try { globalThis.localStorage?.removeItem(CLAVE_PALETA); } catch {}
     return null;
   }
   const par = (k) => ({claro: g.claro[k], oscuro: g.oscuro[k]});
   const sem = (m) => ({baja: m.baja, sube: m.sube, divergente: [...m.divergente], sexo: {...m.sexo}});
+  const base = TONOS[g.id.split(":")[0]];
+  const nombres = typeof g.nombres?.baja === "string" && typeof g.nombres?.sube === "string" ? {baja: g.nombres.baja, sube: g.nombres.sube} : base.nombres;
   return {id: g.id, claro: g.claro.serie, oscuro: g.oscuro.serie, rampa: par("rampa"), categorias: par("categorias"), comparacion: par("comparacion"),
-    semanticos: {claro: sem(g.claro), oscuro: sem(g.oscuro)}};
+    semanticos: {claro: sem(g.claro), oscuro: sem(g.oscuro)}, nombres};
 }
-// Id de la propuesta guardada que usa el libro, o null si usa LIBRO.tono.
+// Id del tono guardado que usa el libro, o null si usa LIBRO.tono.
 export const paletaEnUso = () => guardada?.id ?? null;
 
 // Fija el tono de tema. Acepta un nombre de TONOS o {claro, oscuro}.
@@ -334,10 +284,11 @@ export function rampaTema(dominio = [0, 100]) {
   return escala;
 }
 // Cambio con signo: divergente con gris en el cero y dominio fijo simétrico.
-// El lado que baja va siempre en café y el que sube en azul: el color dice la
-// dirección, nunca si es buena o mala, así que no hay opción para invertirlo.
+// El lado que baja va siempre en el color de lo que baja (P.baja) y el que
+// sube en el del tono (P.sube): el color dice la dirección, nunca si es buena
+// o mala, así que no hay opción para invertirlo.
 export function rampaCambio(limite) {
-  if (arguments.length > 1) throw new Error("rampaCambio(): desde el 8 de diciembre de 2026 no lleva opciones. La divergente ya no se invierte por indicador: baja en café, sube en azul.");
+  if (arguments.length > 1) throw new Error("rampaCambio(): desde el 8 de diciembre de 2026 no lleva opciones. La divergente ya no se invierte por indicador: lo que baja en P.baja y lo que sube en P.sube.");
   const escala = (v) => (v == null || Number.isNaN(+v) ? P.sinDato : porTramos(P.divergente)((Math.max(-limite, Math.min(limite, v)) + limite) / (2 * limite)));
   escala.dominio = [-limite, limite];
   escala.interpolar = (t) => porTramos(P.divergente)(t);
@@ -360,13 +311,13 @@ export function sentido(a, b, {eeA = null, eeB = null, umbral = 0.05} = {}) {
 // las leyendas y la frase de la metodología:
 //   const SIG = significado({baja: "pierde hablantes", sube: "gana hablantes",
 //                            gris: "sin cambio claro"});
-// El color es siempre el mismo: lo que baja en café (P.baja), lo que sube en
-// azul (P.sube) y lo que no cambia en gris. Si bajar es bueno o malo lo dicen
+// El color es siempre el mismo: lo que baja en P.baja, lo que sube en P.sube
+// (el tono del libro) y lo que no cambia en gris. Si bajar es bueno o malo lo dicen
 // las palabras de `baja` y `sube`, no el color. `color(s)` y `etiqueta(s)`
 // reciben lo que devuelve sentido(): "baja", "sube" o "igual".
 export function significado(decl = {}) {
   const retiradas = ["rojo", "azul", "desfavorable"].filter((k) => k in decl);
-  if (retiradas.length) throw new Error(`significado(): ${retiradas.join(", ")} se retiraron el 8 de diciembre de 2026. Se declara {baja, sube, gris}: el café es siempre lo que baja y el azul lo que sube.`);
+  if (retiradas.length) throw new Error(`significado(): ${retiradas.join(", ")} se retiraron el 8 de diciembre de 2026. Se declara {baja, sube, gris}: P.baja es siempre lo que baja y P.sube lo que sube.`);
   const {baja, sube, gris = "sin cambio"} = decl;
   if (!baja || !sube) throw new Error("significado(): falta declarar qué quiere decir que baje y que suba en este capítulo.");
   return {
@@ -469,7 +420,10 @@ export function tokensCss(t = "azul") {
 
 // Paletas que el libro DIBUJA, para `npm run verificar:paleta`. Si se añade
 // una paleta nueva a este módulo, se añade aquí; el verificador no trae
-// ninguna lista propia.
+// ninguna lista propia. `par: true` marca un par que no es un juego de
+// categorías (signo, serie frente a lo que baja, comparación): sus tonos son
+// pasos de una rampa, elegidos por luminosidad, y lo que se les exige es que
+// se separen y contrasten; banda y croma se informan como aviso.
 export function paletasDibujadas(t = "azul") {
   const previo = {tono, oscuro: MODO.oscuro};
   const salida = [];
@@ -480,11 +434,11 @@ export function paletasDibujadas(t = "azul") {
     const d = P.divergente;
     salida.push(
       // Signo: lo que baja y lo que sube se separan entre sí.
-      {...comun, nombre: `Signo del cambio, baja y sube (${sufijo})`, pares: "all", hex: [P.baja, P.sube]},
-      // La serie es azul a propósito, de la familia de lo que sube: se exige
-      // que se separe de lo que BAJA. Contra lo que sube se informa sin
-      // contar (comparten tinta por decisión del 8 de diciembre de 2026).
-      {...comun, nombre: `Serie frente a lo que baja (${sufijo})`, pares: "all", hex: [P.serie, P.baja]},
+      {...comun, nombre: `Signo del cambio, baja y sube (${sufijo})`, pares: "all", par: true, hex: [P.baja, P.sube]},
+      // La serie es del tono, la misma familia que lo que sube: se exige que
+      // se separe de lo que BAJA. Contra lo que sube se informa sin contar
+      // (comparten familia a propósito: el tono quiere decir «más»).
+      {...comun, nombre: `Serie frente a lo que baja (${sufijo})`, pares: "all", par: true, hex: [P.serie, P.baja]},
       {...comun, nombre: `Serie frente a lo que sube, misma familia a propósito (${sufijo})`, pares: "all", informativa: true, hex: [P.serie, P.sube]},
       {...comun, nombre: `Categorías de identidad (${sufijo})`, pares: "all", hex: [...P.categorias]},
       {...comun, nombre: `Mujeres y hombres (${sufijo})`, pares: "all", hex: [P.sexo.mujeres, P.sexo.hombres]},
@@ -500,7 +454,7 @@ export function paletasDibujadas(t = "azul") {
       // comparación. `neutro` marca la posición del gris: su croma bajo y su
       // luminosidad fuera de la banda categórica son intencionales; se exige
       // separación entre los dos y contraste con el fondo.
-      {...comun, nombre: `Comparación de representación (${sufijo})`, pares: "all", neutro: [1], hex: [P.serie, P.comparacion]},
+      {...comun, nombre: `Comparación de representación (${sufijo})`, pares: "all", par: true, neutro: [1], hex: [P.serie, P.comparacion]},
       // Mapa bivariado: se revisa por filas, columnas y esquinas (ver
       // validarMatriz en scripts/verificar_paleta.mjs).
       {...comun, nombre: `Mapa bivariado (${sufijo})`, matriz: P.bivariado.map((f) => [...f]), hex: P.bivariado.flat()},
@@ -525,7 +479,7 @@ if (typeof document !== "undefined") {
   addEventListener("sdi:tema", (e) => aplicarModo(Boolean(e.detail?.oscuro)));
 }
 
-// Conversión a OKLab y rampa derivada de un tono, para el módulo de
-// propuestas de paleta (paletas-propuestas.js), que compara tonos sin cambiar
+// Conversión a OKLab y rampa derivada de un tono, para el módulo de la
+// Muestra de colores (src/colores.md), que compara tonos sin cambiar
 // el del libro. CLARO y OSCURO son las bases de cada tema, de solo lectura.
 export {aOklab, deOklab, anclasDe, CLARO, OSCURO};

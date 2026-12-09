@@ -184,10 +184,10 @@ grep -rn "oscuro ?" src/components src/*.md | grep -v "paleta.js"
 # 5. Ningún morado, ni por nombre ni por tono conocido (debe dar cero líneas).
 #    Se excluyen la matriz bivariada (excepción de R93), su componente y los
 #    módulos de paleta, donde viven el trío y el par de sexos (identidad, R93).
-grep -rniE "morad|violeta|purple|magenta|BuPu|88419d|4d004b|8c96c6|8c6bb1|6e016b|a77cc3|cfb5df|9163b6|b389cf|6a2c7d|c51b7d|8c4799|a768b8|4a3a62|c2aae2" src scripts | grep -vE "bivariado|paleta.js|paletas-propuestas.js"
+grep -rniE "morad|violeta|purple|magenta|BuPu|88419d|4d004b|8c96c6|8c6bb1|6e016b|a77cc3|cfb5df|9163b6|b389cf|6a2c7d|c51b7d|8c4799|a768b8|4a3a62|c2aae2" src scripts | grep -vE "bivariado|paleta.js|paletas-catalogo.js|evaluar-paleta.js|validate_palette.js|src/colores.md"
 
 # 6. Ningún uso de los papeles retirados (debe dar cero líneas)
-grep -rnE "P\.(rojo|azul)\b|desfavorable" src --include=*.js --include=*.md | grep -vE "paleta\.js|paletas-propuestas\.js"
+grep -rnE "P\.(rojo|azul)\b|desfavorable" src --include=*.js --include=*.md | grep -vE "paleta\.js|paletas-catalogo\.js|evaluar-paleta\.js"
 ```
 
 La lista de tonos del paso 5 reúne los morados que aparecen en `perdida-lengua` y en los tres catálogos copiados. Además de los comandos, cada capítulo se abre en claro y en oscuro para comprobar tres cosas a la vista: que la primera leyenda con los colores de cambio dice el significado declarado, que el paso más claro de la rampa se distingue del fondo y que ninguna cifra de globo queda en tinta cuando su marca tiene color.

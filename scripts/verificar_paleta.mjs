@@ -6,25 +6,27 @@
 // validate_palette.js), en claro y en oscuro y contra la superficie real.
 // Si una paleta cambia en paleta.js, aquí cambia sola.
 //
-// Uso:  npm run verificar:paleta            (tono declarado en LIBRO)
-//       node scripts/verificar_paleta.mjs azulPizarra   (otro tono, para probarlo)
+// Uso:  npm run verificar:paleta            (los ocho tonos de TONOS)
+//       node scripts/verificar_paleta.mjs ciruela   (un solo tono)
 //
-// Desde el 8 de diciembre de 2026 la serie es azul a propósito, de la misma
-// familia que lo que sube: se exige que se separe de lo que BAJA, y el trío
-// y el par de sexos se validan cada uno con todos sus pares. La serie contra
-// lo que sube y contra el par de sexos se informa sin contar.
+// Desde el 9 de diciembre de 2026 el libro elige entre ocho sistemas de tono
+// (paletas-catalogo.js) y cualquiera puede quedar en uso desde «Muestra de
+// colores», así que se validan todos. El tono quiere decir «más»: la serie es
+// de la misma familia que lo que sube y se exige que se separe de lo que
+// BAJA; el trío y el par de sexos se validan con todos sus pares. La serie
+// contra lo que sube y contra el par de sexos se informa sin contar.
+// Además de este validador corren las pruebas de la página (evaluar-paleta.js:
+// sentido de la rampa, centro neutro, brazos simétricos, cifra en celda y
+// choques de significado entre papeles); sus fallas cuentan, sus avisos no.
 
 import {validate, validateOrdinal} from "./validate_palette.js";
-import {paletasDibujadas, TONOS} from "../src/components/paleta.js";
+import {paletasDibujadas, TONOS, sistemaDe} from "../src/components/paleta.js";
+import {SISTEMAS} from "../src/components/paletas-catalogo.js";
+import {evaluarMagnitud, evaluarCambio, evaluarCategorias, choques} from "../src/components/evaluar-paleta.js";
 
-let tono = process.argv[2];
-if (!tono) {
-  const {LIBRO} = await import("../observablehq.config.js");
-  tono = LIBRO.tono;
-}
-const nombreTono = typeof tono === "string" ? tono : JSON.stringify(tono);
-if (typeof tono === "string" && !TONOS[tono]) { console.error(`Tono desconocido: ${tono}`); process.exit(2); }
-console.log(`Tono de tema: ${nombreTono}`);
+const pedido = process.argv[2];
+if (pedido && !TONOS[pedido]) { console.error(`Tono desconocido: ${pedido}. Opciones: ${Object.keys(TONOS).join(", ")}`); process.exit(2); }
+const tonos = pedido ? [pedido] : Object.keys(TONOS);
 
 // Matriz bivariada (3 × 3, `matriz`). No es una paleta categórica ni una
 // rampa de un solo matiz, así que se revisa por partes:
@@ -52,7 +54,12 @@ function validarMatriz(p) {
   return {report, ok: report.every(([, e]) => e !== false)};
 }
 
+// Grados del giro de matiz que informa el validador («hue spread 48°»).
+const giro = (d) => Number(String(d).match(/spread (\d+(?:\.\d+)?)/)?.[1] ?? Infinity);
+
 let fallos = 0;
+for (const tono of tonos) {
+console.log(`\n${"#".repeat(60)}\nTono de tema: ${tono}`);
 for (const p of paletasDibujadas(tono)) {
   let {report, ok} = p.matriz ? validarMatriz(p) : p.ordinal
     ? validateOrdinal(p.hex, {mode: p.modo, surface: p.superficie})
@@ -63,8 +70,11 @@ for (const p of paletasDibujadas(tono)) {
   // de la rampa (P.borde) y la casilla «Sin dato» aparte. Las demás
   // comprobaciones (un solo matiz, luminosidad monótona, pasos visibles) sí
   // son obligatorias.
+  // Un giro de matiz de hasta unos 50° también es aviso (regla 6 de la
+  // página): separa más pasos y la luminosidad sigue siendo monótona.
   if (p.ordinal) {
-    report = report.map(([n, e, d]) => (n === "Light-end contrast" && e === false ? [n, "aviso", d + " (aviso: la rampa es continua y sus marcas llevan contorno)"] : [n, e, d]));
+    report = report.map(([n, e, d]) => (n === "Light-end contrast" && e === false ? [n, "aviso", d + " (aviso: la rampa es continua y sus marcas llevan contorno)"]
+      : n === "Single hue" && e === false && giro(d) <= 50 ? [n, "aviso", d + " (aviso: giro de matiz permitido hasta 50°)"] : [n, e, d]));
     ok = report.every(([, e]) => e !== false);
   }
   // Paleta con un gris de referencia (`neutro`: posiciones del gris). El
@@ -81,6 +91,11 @@ for (const p of paletasDibujadas(tono)) {
     });
     ok = report.every(([, e]) => e !== false);
   }
+  // Par que no es juego de categorías (`par: true`): banda y croma, aviso.
+  if (p.par) {
+    report = report.map(([n, e, d]) => (e === false && ["Lightness band", "Chroma floor"].includes(n) ? [n, "aviso", d + " (aviso: par de pasos de rampa, se exige separación y contraste)"] : [n, e, d]));
+    ok = report.every(([, e]) => e !== false);
+  }
   // Paleta informativa (`informativa: true`): pares que comparten tinta por
   // decisión (la serie azul junto a lo que sube) o que no comparten figura.
   // Se imprime su resultado y no cuenta para el veredicto.
@@ -92,6 +107,24 @@ for (const p of paletasDibujadas(tono)) {
   }
   if (!ok && !p.informativa) fallos++;
 }
+// Pruebas de la página sobre el sistema completo del tono, en los dos temas.
+const ids = SISTEMAS.find((x) => x.id === tono);
+const t = sistemaDe(ids);
+for (const f of ["claro", "oscuro"]) {
+  const sup = f === "claro" ? "#ffffff" : "#0f0f0e", sem = t.semanticos[f];
+  const filas = [
+    ...evaluarMagnitud(t.rampa[f], f, sup).map((x) => ["magnitud", x]),
+    ...evaluarCambio(sem.divergente, f, sup).map((x) => ["cambio", x]),
+    ...evaluarCategorias(t.categorias[f], f, sup).map((x) => ["categorías", x]),
+    ...choques({magnitud: t.rampa[f], cambio: sem.divergente, categorias: t.categorias[f], sexo: [sem.sexo.mujeres, sem.sexo.hombres], sexoDelTrio: ids.sexo === "del-trio", rojo: "#c4101b", nombres: t.nombres})
+      .map((x) => ["choque", {estado: x.estado, nombre: x.texto, detalle: x.consecuencia}]),
+  ];
+  const malas = filas.filter(([, x]) => x.estado === "falla");
+  console.log(`\n== Pruebas de la página (${f})  →  ${malas.length ? "FALLA" : "pasa"}  (${filas.filter(([, x]) => x.estado === "aviso").length} avisos)`);
+  for (const [papel, x] of filas.filter(([, x]) => x.estado !== "pasa")) console.log(`   ${x.estado.padEnd(6)} ${papel.padEnd(11)} ${x.nombre}: ${x.detalle ?? ""}`);
+  if (malas.length) fallos++;
+}
+}
 console.log("\n" + "=".repeat(60));
 if (fallos) { console.log(`FALLAN ${fallos} paletas.`); process.exit(1); }
-console.log("Todas las paletas dibujadas pasan el validador en claro y en oscuro.");
+console.log(`Todas las paletas dibujadas de ${tonos.length === 1 ? `el tono ${tonos[0]}` : `los ${tonos.length} tonos`} pasan el validador y las pruebas de la página en claro y en oscuro.`);

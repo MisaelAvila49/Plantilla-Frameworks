@@ -14,7 +14,7 @@
 // para que el código copiado funcione solo:
 //   TONO   tono de tema (serie única y rampas de nivel). Usa T.serie si el
 //          catálogo lo define; si no, el ocre de T.categorica[2], que es uno
-//          de los tonos validados de paleta.js (TONOS.ocre).
+//          de los tonos validados de paleta.js.
 //   RAMPA  rampa de una tinta derivada del tono, del fondo al tono y del tono
 //          a la tinta: el valor alto siempre tiene más contraste con el fondo,
 //          en claro y en oscuro. Se interpola en Lab y el dominio es fijo.

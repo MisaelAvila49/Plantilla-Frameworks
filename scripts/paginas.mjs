@@ -49,12 +49,12 @@ const TODAS = [
     {nombre: "atlante", consulta: "?vista=origen&origen=atlante"},
     {nombre: "ficha", consulta: "#ficha-petalos"},
   ]},
-  // Muestra de colores: propuestas de paleta sobre las mismas figuras, con el
+  // Muestra de colores: los tonos del libro sobre las mismas figuras, con el
   // resultado del validador. Sus figuras no son secciones `.analisis` (no
   // llevan filtros ni desplegables): el control es de página, no de sección.
   {ruta: "/colores", nombre: "Muestra de colores", grupo: "Herramientas", analisis: 0, filtros: false, estados: [
-    // A, la recomendada, es la vista inicial; el resto va de mejor a peor resultado del validador.
-    ...["b", "c", "d", "e", "f", "g", "h", "i"].map((x) => ({nombre: x, consulta: `?propuesta=${x}`})),
+    // Azul, la omisión, es la vista inicial; luego cada uno de los otros siete tonos.
+    ...["indigo", "ciruela", "magenta", "granate", "ambar", "verde", "petroleo"].map((x) => ({nombre: x, consulta: `?tono=${x}`})),
   ]},
   // Galería, por función como Data Viz Project. Orden final con las páginas
   // nuevas: Comparación, Precisión e incertidumbre, Tablas, Distribución,
