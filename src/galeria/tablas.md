@@ -13,6 +13,9 @@ toc: true
 
 ```js
 import {analisis} from "../components/seccion.js";
+import {deGaleria} from "../components/ejemplos-codigo/index.js";
+import EJEMPLOS from "../components/ejemplos-codigo/tablas.js";
+const extrasGaleria = deGaleria(EJEMPLOS);
 import {panel, campo, conDato} from "../components/filtros.js";
 import {globo} from "../components/globo.js";
 import {significado, rampaTema, P} from "../components/paleta.js";
@@ -28,10 +31,10 @@ import {tablaMinigraficas} from "../components/formas/tabla-minigraficas.js";
 const tic = leerTic(await FileAttachment("../data/muestra/gB_tic_entidad.csv").csv());
 
 // Significado del color en este capítulo: solo la tabla con minigráficas usa
-// rojo y azul. Rojo, baja el porcentaje entre el primer y el último año;
-// azul, sube; gris, el cambio no supera el margen de error. Las otras dos
+// los colores del signo. P.baja, baja el porcentaje entre el primer y el
+// último año; P.sube, sube; gris, el cambio no supera el margen de error. Las otras dos
 // tablas miden niveles y van en el tono de tema.
-const SIG = significado({rojo: "baja el porcentaje", azul: "sube el porcentaje", gris: "sin cambio claro", desfavorable: "baja"});
+const SIG = significado({baja: "baja el porcentaje", sube: "sube el porcentaje", gris: "sin cambio claro"});
 // Dominio FIJO de todas las tablas: son porcentajes de hogares, de 0 a 100
 // (el valor más alto de la muestra es 98.8 %, teléfono celular).
 const DOMINIO_PCT = [0, 100];
@@ -58,7 +61,7 @@ const reservar = ([angosto, medio, ancho]) => (window.innerWidth < 640 ? angosto
     {leyenda: "Cuándo", campos: [campo({id: "anio", rotulo: "Año", inicial: 2024, opciones: [...ANIOS].reverse()})]},
   ]});
   display(analisis({
-    id: "tabla-barras", numero: 1, titulo: "Hogares con cada servicio, entidad por entidad", panel: filtros, metodo: "m-indicador", verifica: VERIFICA_MUESTRA, alto: reservar([1301, 1258, 1238]),
+    id: "tabla-barras", ...extrasGaleria("tabla-barras"), numero: 1, titulo: "Hogares con cada servicio, entidad por entidad", panel: filtros, metodo: "m-indicador", verifica: VERIFICA_MUESTRA, alto: reservar([1301, 1258, 1238]),
     explica: "Cada renglón es una entidad. La barra es la parte de sus hogares que tiene el bien o servicio elegido, con la cifra escrita al final, y todas las barras usan la misma escala de 0 a 100 %. La raya punteada marca el valor de todo el país. Si una entidad tiene 80.4 % y el país 73.8 %, su barra pasa la raya. Los renglones van de la entidad más alta a la más baja y se recorren con las flechas del teclado.",
     dibujar: ({v, ancho}) => {
       const todas = tic.filter((r) => deRegion(v)(r) && r.indicador === v.indicador && r.anio === v.anio);
@@ -108,7 +111,7 @@ const reservar = ([angosto, medio, ancho]) => (window.innerWidth < 640 ? angosto
     {leyenda: "En qué orden", campos: [campo({id: "orden", rotulo: "Renglones, por", inicial: "Internet", opciones: INDICADORES})]},
   ]});
   display(analisis({
-    id: "tabla-calor", numero: 2, titulo: "Cuatro servicios en un solo cuadro", panel: filtros, metodo: "m-indicador", verifica: VERIFICA_MUESTRA, alto: reservar([1508, 1348, 1346]),
+    id: "tabla-calor", ...extrasGaleria("tabla-calor"), numero: 2, titulo: "Cuatro servicios en un solo cuadro", panel: filtros, metodo: "m-indicador", verifica: VERIFICA_MUESTRA, alto: reservar([1508, 1348, 1346]),
     explica: "Cada renglón es una entidad y cada columna un bien o servicio. La celda dice qué parte de los hogares lo tiene, y su color es esa misma cifra: más oscuro, porcentaje más alto, con la misma escala de 0 a 100 % en las cuatro columnas. Si una celda dice 57.4, de cada 100 hogares de esa entidad 57 lo tienen. Una celda gris dice «Sin dato» cuando la muestra no alcanza para publicar la cifra.",
     dibujar: ({v, ancho}) => {
       const sel = tic.filter((r) => deRegion(v)(r) && r.anio === v.anio);
@@ -157,7 +160,7 @@ const reservar = ([angosto, medio, ancho]) => (window.innerWidth < 640 ? angosto
     {leyenda: "En qué orden", campos: [campo({id: "orden", rotulo: "Renglones, por", inicial: "ultimo", opciones: [{valor: "ultimo", texto: `Valor de ${ANIOS.at(-1)}`}, {valor: "cambio", texto: `Cambio desde ${ANIOS[0]}`}]})]},
   ]});
   display(analisis({
-    id: "tabla-minigraficas", numero: 3, titulo: "La serie de cada entidad en un renglón", panel: filtros, metodo: "m-cambio", verifica: VERIFICA_MUESTRA, alto: reservar([1632, 1538, 1518]),
+    id: "tabla-minigraficas", ...extrasGaleria("tabla-minigraficas"), numero: 3, titulo: "La serie de cada entidad en un renglón", panel: filtros, metodo: "m-cambio", verifica: VERIFICA_MUESTRA, alto: reservar([1632, 1538, 1518]),
     explica: "Cada renglón es una entidad. La línea pequeña es la parte de sus hogares que tiene el bien o servicio en cada año, de 2016 a 2024, y todas las líneas usan la misma escala de 0 a 100 %. A la derecha van el valor de 2024 y el cambio desde 2016, en puntos. Si pasó de 47.0 % a 73.6 %, el cambio es de +26.6 puntos. El triángulo lleva el color del sentido del cambio, y una raya gris cuando el cambio no supera el margen de error.",
     dibujar: ({v, ancho}) => {
       const sel = tic.filter((r) => deRegion(v)(r) && r.indicador === v.indicador);
@@ -223,9 +226,9 @@ const fgMillones = (v) => (v >= 1e6 ? `${fgNumero(v / 1e6, 1)} millones` : `${fg
     ]},
   ]});
   display(analisis({
-    id: "ficha-glifo", numero: 4, titulo: "Cuatro medidas de cada entidad en una ficha", panel: filtros, metodo: "m-indicador", verifica: VERIFICA_MUESTRA, alto: reservar([1800, 1190, 925]),
+    id: "ficha-glifo", ...extrasGaleria("ficha-glifo"), numero: 4, titulo: "Cuatro medidas de cada entidad en una ficha", panel: filtros, metodo: "m-indicador", verifica: VERIFICA_MUESTRA, alto: reservar([1800, 1190, 925]),
     explica: [
-      "Cada ficha es una entidad y repite el mismo dibujo con cuatro medidas. La campana de arriba es más alta cuanto mayor es la parte de su población con discapacidad; cada curva punteada de dentro marca 2 puntos. El círculo gris de fondo es más grande cuanto más población tiene: lo que cuenta es su área, no su ancho. La barra oscura es más larga cuanto más gasta en promedio un hogar en tres meses, con marcas cada $10,000 debajo. Cada rayo rojo del abanico de abajo son 50 mil hogares sin internet.",
+      "Cada ficha es una entidad y repite el mismo dibujo con cuatro medidas. La campana de arriba es más alta cuanto mayor es la parte de su población con discapacidad; cada curva punteada de dentro marca 2 puntos. El círculo gris de fondo es más grande cuanto más población tiene: lo que cuenta es su área, no su ancho. La barra oscura es más larga cuanto más gasta en promedio un hogar en tres meses, con marcas cada $10,000 debajo. Cada rayo del abanico de abajo son 50 mil hogares sin internet.",
       "Cada medida tiene su escala fija, la misma en todas las fichas, regiones y ediciones, y su cifra escrita junto al dibujo. La posición de la ficha en la rejilla no mide nada: solo sigue el orden elegido. Cuando una medida pasa el tope de su escala, se dibuja hasta el tope con una marca de corte y la nota «↑ fuera de escala», y la cifra dice el valor completo. Cuando no hay cifra publicable, la ficha escribe «dato no disponible» en lugar de dibujar un cero. El gasto está en pesos de 2024 en las tres ediciones, así que se puede comparar entre años.",
     ],
     dibujar: ({v, ancho}) => {
@@ -245,7 +248,7 @@ const fgMillones = (v) => (v >= 1e6 ? `${fgNumero(v / 1e6, 1)} millones` : `${fg
           globo: globo({marca, grupo: "Gasto trimestral promedio del hogar", color: () => P.tinta2, valor: (d) => d.gasto, formato: "pesos", ee: (d) => d.gasto_ee})},
         rayos: {valor: (d) => d.sin_internet, tope: FG_TOPES.sin, cada: FG_TOPES.cadaRayo, texto: (x) => `${fgEntero(x / 1000)} mil hogares`, corto: "Sin internet",
           leyenda: `Rayos: hogares sin internet. Cada rayo son ${fgEntero(FG_TOPES.cadaRayo / 1000)} mil hogares, redondeado; el abanico se llena con ${fgEntero(FG_TOPES.sin / FG_TOPES.cadaRayo)} rayos, un millón de hogares.`,
-          globo: globo({marca, grupo: "Hogares sin internet", color: () => P.rojo, valor: (d) => d.pct_sin, formato: "pct", personas: (d) => d.sin_internet, universo: (d) => d.hogares, unidad: "hogares"})},
+          globo: globo({marca, grupo: "Hogares sin internet", color: () => P.categorias[0], valor: (d) => d.pct_sin, formato: "pct", personas: (d) => d.sin_internet, universo: (d) => d.hogares, unidad: "hogares"})},
       };
       // Notas: qué falta y qué pasa del tope, con su medida.
       const faltan = [], fuera = [];
@@ -329,7 +332,7 @@ const gastoO = (await FileAttachment("../data/muestra/autores_o_gasto.csv").csv(
     {leyenda: "Dónde", campos: [campo({id: "region", rotulo: "Región", inicial: "Centro", opciones: opcionesRegion})]},
   ]});
   display(analisis({
-    id: "poligono-bultos", numero: 5, titulo: "El gasto de los hogares en ocho rubros, en una ficha por entidad", panel: filtros, metodo: "m-indicador", verifica: VERIFICA_MUESTRA, alto: reservar([3220, 1610, 1330]),
+    id: "poligono-bultos", ...extrasGaleria("poligono-bultos"), numero: 5, titulo: "El gasto de los hogares en ocho rubros, en una ficha por entidad", panel: filtros, metodo: "m-indicador", verifica: VERIFICA_MUESTRA, alto: reservar([3220, 1610, 1330]),
     explica: [
       "Cada ficha es una entidad y cada lado del octágono es un rubro de gasto, siempre en el mismo lugar: desde arriba y en el sentido del reloj, alimentos, vivienda, vestido, artículos de casa, salud, cuidado personal, transporte y educación. El color dice a qué familia pertenece el rubro.",
       "El bulto que sale hacia afuera es el gasto medio de tres meses de los hogares que gastan en ese rubro, en pesos de 2024: más alto, más gasto. Su altura crece en línea recta desde el lado, con la misma escala en todas las fichas, ediciones y regiones, y la cifra en miles de pesos va en la punta. Las curvas que entran hacia el centro dicen qué parte de los hogares gasta en ese rubro: una curva por cada 10 %, así que diez curvas quieren decir que casi todos los hogares gastan en él.",

@@ -5,7 +5,7 @@
 // un valor (el primer corte, o el primer grupo) y el de abajo a la derecha el
 // otro, con la MISMA escala de color. Un cuadro de un solo tono no cambió; uno
 // de dos tonos salta a la vista. Una pastilla en la esquina puede decir el
-// sentido del cambio con el rojo, azul o gris declarados en el capítulo.
+// sentido del cambio con los colores de baja, sube o sin cambio.
 // Inspirada en The Wall Street Journal (Dispatch del 20 de octubre de 2026).
 // En pantallas angostas el mosaico pierde la forma del país y se ordena en
 // una rejilla de cinco columnas, para que cada cuadro conserve su rótulo.

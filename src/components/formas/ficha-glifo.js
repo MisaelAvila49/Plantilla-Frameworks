@@ -21,9 +21,10 @@
 // «↑ fuera de escala», con la cifra escrita; nunca se agranda la escala.
 // Cada canal lleva su cifra escrita (R74): la figura se lee sin adivinar
 // áreas.
-// Colores: la campana en el tono de tema, los rayos en rojo (la medida 4
-// debe ser algo desfavorable: lo que falta, lo que se pierde), la barra en
-// tinta y el círculo en gris de contexto.
+// Colores: la campana en el tono de tema, los rayos en el primer tono del
+// trío de identidad (la medida 4 suele ser lo que falta o lo que se pierde,
+// pero no es un cambio y no lleva el color del signo), la barra en tinta y el
+// círculo en gris de contexto.
 // No: comparar una sola medida entre muchas unidades (lollipop o tabla con
 // barras), más de cuatro medidas, unidades sin nombre que el lector busque,
 // ni medidas sin tope razonable (el corte deja de ser excepción).
@@ -157,13 +158,13 @@ function glifo(m, d, canales, {nombre, ejemplo = null, globo: g = null}) {
     const visibles = Math.min(n, tope), paso = 120 / tope;
     const angulo = (i, total) => ((90 + (i - (total - 1) / 2) * paso) * Math.PI) / 180;
     const rayo = (a, extra = false) => svg`<line x1=${m.cx + Math.cos(a) * 3} y1=${m.oy + Math.sin(a) * 3} x2=${m.cx + Math.cos(a) * m.Lr} y2=${m.oy + Math.sin(a) * m.Lr}
-      stroke=${P.rojo} stroke-width=${extra ? 1 : 1.2} stroke-dasharray=${extra ? "2 3" : null} stroke-linecap="round" />`;
+      stroke=${P.categorias[0]} stroke-width=${extra ? 1 : 1.2} stroke-dasharray=${extra ? "2 3" : null} stroke-linecap="round" />`;
     const lados = fuera ? [-2, -1, visibles, visibles + 1] : [];
     piezas.rayos = viva(svg`<g class=${ejemplo ? "fg-canal" : "fg-canal marca-viva"} tabindex=${ejemplo ? null : 0} data-canal="rayos">
       <path class="fg-fondo" d=${`M${m.cx},${m.oy}L${m.cx + Math.cos(angulo(-0.5, visibles)) * m.Lr},${m.oy + Math.sin(angulo(-0.5, visibles)) * m.Lr}A${m.Lr},${m.Lr} 0 0 1 ${m.cx + Math.cos(angulo(visibles - 0.5, visibles)) * m.Lr},${m.oy + Math.sin(angulo(visibles - 0.5, visibles)) * m.Lr}Z`} fill=${P.fondo} fill-opacity="0.01" stroke="none" />
       ${Array.from({length: visibles}, (_, i) => rayo(angulo(i, visibles)))}
       ${lados.map((i) => rayo(angulo(i, visibles), true))}
-      <circle cx=${m.cx} cy=${m.oy} r="2.6" fill=${P.rojo} />
+      <circle cx=${m.cx} cy=${m.oy} r="2.6" fill=${P.categorias[0]} />
       ${texto(m.cx, m.yRayos, cifra("rayos", vR), {peso: 600, color: P.tinta})}
       ${fuera ? nota(m.cx, m.yRayos + 12) : ""}
     </g>`, "rayos");

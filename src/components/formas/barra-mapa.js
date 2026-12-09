@@ -32,7 +32,7 @@ const r1 = (v) => Math.round(v * 10) / 10;
 // expandir (por debajo de `minimo` la cinta va punteada). foco: clave del
 // lugar de salida. categorias: orden fijo de los tramos. destacada: categoría
 // en color. maximo: destinos con cinta propia (de 8 a 12). color: tono de la
-// destacada (por omisión, el rojo del capítulo). globo: de cada cinta;
+// destacada (por omisión, el primer tono del trío de identidad). globo: de cada cinta;
 // globoBarra: de cada tramo de la barra.
 export function barraMapa(geo, flujos, {
   ancho, origen, destino, categoria, valor, casos = null, foco, categorias, destacada = null, maximo = 10, minimo = 30,
@@ -42,7 +42,7 @@ export function barraMapa(geo, flujos, {
   const filas = flujos.filter((d) => origen(d) === foco && destino(d) !== foco && valor(d) > 0);
   if (!filas.length) return vacio("Sin salidas que dibujar para este lugar.");
   const angosto = ancho < 520;
-  const tono = color ?? P.rojo;
+  const tono = color ?? P.categorias[0];
   const total = d3.sum(filas, valor);
   const porCat = d3.rollup(filas, (f) => d3.sum(f, valor), categoria);
   const porDest = d3.rollup(filas, (f) => d3.sum(f, valor), destino);

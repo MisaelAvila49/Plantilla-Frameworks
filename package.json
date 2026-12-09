@@ -11,6 +11,7 @@
     "observable": "observable",
     "muestra": "node scripts/generar_muestra.mjs",
     "catalogo": "node scripts/catalogo_datos.mjs",
+    "inspiracion": "node scripts/inspiracion.mjs",
     "miniaturas": "node scripts/miniaturas_galeria.mjs",
     "capturas": "node scripts/capturas.mjs",
     "verificar:render": "node scripts/verificar_render.mjs",

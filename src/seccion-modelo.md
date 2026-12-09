@@ -27,7 +27,7 @@ const indicador = leerIndicador(await FileAttachment("data/muestra/indicador.csv
 // SIGNIFICADO DEL COLOR EN ESTE CAPÍTULO. Se declara una vez, arriba de la
 // página, y de aquí salen el color de cada marca y las leyendas. En esta
 // sección no se dibuja ningún cambio, así que no se usa; queda como modelo.
-const SIG = significado({rojo: "baja el porcentaje", azul: "sube el porcentaje", gris: "sin cambio", desfavorable: "baja"});
+const SIG = significado({baja: "baja el porcentaje", sube: "sube el porcentaje", gris: "sin cambio"});
 
 // Dominio FIJO del eje y de las rampas de este indicador: una constante del
 // capítulo, igual con cualquier filtro.

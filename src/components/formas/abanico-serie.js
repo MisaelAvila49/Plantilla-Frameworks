@@ -7,7 +7,7 @@
 // la magnitud del cambio frente al año anterior sobre una escala FIJA
 // (`dominio`, igual con cualquier filtro), con arcos de referencia rotulados
 // en la leyenda. El color dice el signo con el `significado()` que declara la
-// página (rojo lo desfavorable, azul lo favorable, gris sin cambio). El
+// página (P.baja si baja, P.sube si sube, gris sin cambio). El
 // pétalo del cambio mayor lleva un rombo y su cifra («2016: +2.3 puntos»).
 // Detrás, un círculo tenue cuya ÁREA es proporcional a los habitantes de la
 // unidad (escala fija con `poblacionMax`), con su nombre y su población
@@ -149,11 +149,11 @@ export function abanicoSerie(filas, {
       if (mayor) {
         const a = angulo(mayor.i), hasta = r0 + Math.max(largo(mayor.c), 3);
         textos.push(svg`<path d=${rombo(cx + (hasta + 3.5) * Math.cos(a), cy - (hasta + 3.5) * Math.sin(a), 3.6)} fill=${sig.color(mayor.s)} stroke=${P.fondo} stroke-width="1.2" aria-hidden="true" />`);
-        textos.push(rotuloPunta(a, hasta + 4, [String(mayor.anio), formatoCambio(mayor.c)], mayor.s === sig.desfavorable ? P.rojoTexto : mayor.s === sig.favorable ? P.azul : P.tinta2));
+        textos.push(rotuloPunta(a, hasta + 4, [String(mayor.anio), formatoCambio(mayor.c)], sig.tinta(mayor.s)));
       }
       const primero = serie.get(anios[0]), ultimo = serie.get(anios.at(-1));
       const total = primero && ultimo && valor(primero) != null && valor(ultimo) != null ? cambio(valor(primero), valor(ultimo)) : null;
-      resumen = `${nom}: ${conCambio.length} cambios de un año al siguiente, ${conCambio.filter((p) => p.s === sig.desfavorable).length} hacia ${sig.rojo} y ${conCambio.filter((p) => p.s === sig.favorable).length} hacia ${sig.azul}` +
+      resumen = `${nom}: ${conCambio.length} cambios de un año al siguiente, ${conCambio.filter((p) => p.s === "baja").length} hacia ${sig.baja} y ${conCambio.filter((p) => p.s === "sube").length} hacia ${sig.sube}` +
         `${mayor ? `; el mayor, ${mayor.anio}, ${formatoCambio(mayor.c)}` : ""}${total != null ? `; de ${anios[0]} a ${anios.at(-1)}, ${formatoCambio(total)}` : ""}` +
         `${pasos.some((p) => p.c == null) ? `; ${SIN_DATO.toLowerCase()} en ${pasos.filter((p) => p.c == null).map((p) => p.anio).join(", ")}` : ""}.`;
       marcas.inicial = mayor ? pasos.indexOf(mayor) : 0;
@@ -239,7 +239,7 @@ export function abanicoSerie(filas, {
   })();
   const items = espejo
     ? espejo.grupos.map((gr, k) => ({tipo: "cuadro", color: espejo.color(gr), texto: `${gr}, ${k ? "abajo" : "arriba"}`}))
-    : [{color: sig.color(sig.desfavorable), texto: sig.rojo}, {color: sig.color(sig.favorable), texto: sig.azul}, {color: sig.color("igual"), texto: sig.gris}];
+    : [{color: sig.color("baja"), texto: sig.baja}, {color: sig.color("sube"), texto: sig.sube}, {color: sig.color("igual"), texto: sig.gris}];
   const extra = html`<div class="leyenda-items af-extra">
     ${espejo ? "" : html`<span class="leyenda-item"><svg width="12" height="12" aria-hidden="true"><path d=${rombo(6, 6, 4.6)} fill=${P.tinta2} /></svg><span>Cambio mayor de cada lugar</span></span>`}
     <span class="leyenda-item"><svg width="12" height="12" aria-hidden="true"><circle cx="6" cy="6" r="3.4" fill=${P.fondo} stroke=${P.bordeFuerte} stroke-width="1.2" stroke-dasharray="1.6 1.2" /></svg><span>${SIN_DATO}</span></span>

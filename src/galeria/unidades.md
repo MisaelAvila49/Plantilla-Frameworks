@@ -21,9 +21,12 @@ toc: true
 ```js
 import * as d3 from "npm:d3";
 import {analisis} from "../components/seccion.js";
+import {deGaleria} from "../components/ejemplos-codigo/index.js";
+import EJEMPLOS from "../components/ejemplos-codigo/unidades.js";
+const extrasGaleria = deGaleria(EJEMPLOS);
 import {panel, campo, campoUmbral, conDato} from "../components/filtros.js";
 import {globo} from "../components/globo.js";
-import {significado, categorias, P} from "../components/paleta.js";
+import {significado, categorias, sexos, P} from "../components/paleta.js";
 import {entero, deCada, cambioRelativo, pct} from "../components/formato.js";
 import {waffle, multitud, fraccion, histogramaUnidades, pila, escalones, unidadesEspejo} from "../components/formas/index.js";
 import {REGIONES} from "../components/geografia.js";
@@ -39,11 +42,11 @@ const edadCumplida = leerEdadCumplida(await FileAttachment("../data/muestra/unid
 const pilas = leerPilas(await FileAttachment("../data/muestra/unidades_pila.csv").csv());
 const porGrupoEdad = leerEscalones(await FileAttachment("../data/muestra/unidades_escalones.csv").csv());
 
-// Significado de los colores en esta página: el rojo y el azul solo marcan a
+// Significado de los colores en esta página: P.baja (café) y P.sube (azul) solo marcan a
 // quienes dejan de cumplir o empiezan a cumplir la condición, y el signo de un
 // cambio entre ediciones. Las cantidades de nivel van en el tono de tema y el
 // resto, en gris.
-const SIG = significado({rojo: "deja de cumplir la condición", azul: "empieza a cumplir la condición", gris: "sin cambio", desfavorable: "baja"});
+const SIG = significado({baja: "deja de cumplir la condición", sube: "empieza a cumplir la condición", gris: "sin cambio"});
 const lugarDe = (region) => (region === "todas" ? "Todo el país" : `Región ${region}`);
 const enRegion = (region) => (r) => region === "todas" || r.region === region;
 const OPCIONES_REGION = [{valor: "todas", texto: "Todo el país"}, ...REGIONES];
@@ -65,7 +68,7 @@ const reservar = ([angosto, medio, ancho]) => (window.innerWidth < 640 ? angosto
     ]},
   ]});
   display(analisis({
-    id: "de-cada-cien", numero: 1, titulo: "De cada cien personas, cuántas cumplen la condición", panel: filtros, metodo: "m-indicador", verifica: VERIFICA_MUESTRA, alto: reservar([582, 360, 351]),
+    id: "de-cada-cien", ...extrasGaleria("de-cada-cien"), numero: 1, titulo: "De cada cien personas, cuántas cumplen la condición", panel: filtros, metodo: "m-indicador", verifica: VERIFICA_MUESTRA, alto: reservar([582, 360, 351]),
     explica: "Cada bloque tiene cien cuadros, uno por cada cien personas de la región. Los cuadros pintados son las que cumplen la condición. Si hay 36 cuadros pintados, 36 de cada 100 personas cumplen. La cifra se redondea a enteros; el porcentaje exacto está en el globo y en la tabla.",
     dibujar: ({v, ancho}) => {
       const filas = REGIONES.map((region) => ({region, anio: v.anio, ...tasa(indicador.filter((r) => r.region === region && r.anio === v.anio && r.sexo === v.sexo))}));
@@ -102,10 +105,11 @@ const reservar = ([angosto, medio, ancho]) => (window.innerWidth < 640 ? angosto
 ```js
 {
   // Color por situación (identidad fija, no por tamaño): quien deja de cumplir
-  // y quien empieza llevan los semánticos; quien cumple en los dos años, el
-  // tono de tema; quien no cumple, el gris de contexto.
-  const colorDe = (s) => [P.rojo, P.azul, P.serie, P.contexto][SITUACIONES.indexOf(s)];
-  const tintaDe = (s) => [P.rojo, P.azul, P.tonoTexto, P.tinta2][SITUACIONES.indexOf(s)];
+  // y quien empieza llevan los semánticos; quien cumple en los dos años, un
+  // gris oscuro (la serie azul se confundiría con P.sube); quien no cumple,
+  // el gris de contexto.
+  const colorDe = (s) => [SIG.color("baja"), SIG.color("sube"), P.tinta3, P.contexto][SITUACIONES.indexOf(s)];
+  const tintaDe = (s) => [SIG.tinta("baja"), SIG.tinta("sube"), P.tinta2, P.tinta2][SITUACIONES.indexOf(s)];
   const filtros = panel({grupos: [
     {leyenda: "Dónde y cuándo", campos: [
       campo({id: "region", rotulo: "Región", inicial: "todas", opciones: OPCIONES_REGION}),
@@ -116,7 +120,7 @@ const reservar = ([angosto, medio, ancho]) => (window.innerWidth < 640 ? angosto
     ]},
   ]});
   display(analisis({
-    id: "multitud", numero: 2, titulo: "Cuántas personas están en cada situación", panel: filtros, metodo: "m-unidades", verifica: VERIFICA_MUESTRA, alto: reservar([893, 671, 711]),
+    id: "multitud", ...extrasGaleria("multitud"), numero: 2, titulo: "Cuántas personas están en cada situación", panel: filtros, metodo: "m-unidades", verifica: VERIFICA_MUESTRA, alto: reservar([893, 671, 711]),
     explica: "Cada figura representa un número fijo de personas, que se dice arriba de la gráfica. Las figuras de una misma situación van juntas y en su color, con el número de personas anotado. Si un grupo tiene 60 figuras y cada figura representa 10,000 personas, en esa situación hay unas 600,000 personas. El número de figuras se redondea y la cifra exacta está en la anotación, en el globo y en la tabla. El lugar de cada figura dentro de su grupo no significa nada.",
     dibujar: ({v, ancho}) => {
       const filas = SITUACIONES.map((situacion) => ({situacion, personas: d3.sum(situaciones.filter((r) => r.situacion === situacion && r.periodo === v.periodo).filter(enRegion(v.region)), (r) => r.personas)}));
@@ -164,7 +168,7 @@ const reservar = ([angosto, medio, ancho]) => (window.innerWidth < 640 ? angosto
     ]},
   ]});
   display(analisis({
-    id: "fraccion", numero: 3, titulo: "Qué tan frecuente es cada condición, por grupo", panel: filtros, metodo: "m-unidades", verifica: VERIFICA_MUESTRA, alto: reservar([840, 459, 440]),
+    id: "fraccion", ...extrasGaleria("fraccion"), numero: 3, titulo: "Qué tan frecuente es cada condición, por grupo", panel: filtros, metodo: "m-unidades", verifica: VERIFICA_MUESTRA, alto: reservar([840, 459, 440]),
     explica: "Cada grupo se dibuja como cien figuras. Las figuras en color son las personas de cada cien que cumplen la condición y las grises, las que no. Si hay 36 figuras en color, 36 de cada 100 personas cumplen. Cuando la condición es poco frecuente y menos de 1 de cada 100 la cumple, la cuenta se hace sobre 1,000 o sobre 10,000, y la gráfica lo dice. Por ejemplo, 0.42 % se escribe 4 de cada 1,000. Todos los grupos usan la misma base para que se puedan comparar.",
     dibujar: ({v, ancho}) => {
       const filas = condiciones.filter((r) => r.condicion === v.condicion && r.comparacion === v.comparacion && r.anio === v.anio);
@@ -219,7 +223,7 @@ const reservar = ([angosto, medio, ancho]) => (window.innerWidth < 640 ? angosto
     ]},
   ]});
   display(analisis({
-    id: "histograma-unidades", numero: 4, titulo: "A qué edad se concentran quienes cumplen la condición", panel: filtros, metodo: "m-unidades", verifica: VERIFICA_MUESTRA, alto: reservar([557, 558, 597]),
+    id: "histograma-unidades", ...extrasGaleria("histograma-unidades"), numero: 4, titulo: "A qué edad se concentran quienes cumplen la condición", panel: filtros, metodo: "m-unidades", verifica: VERIFICA_MUESTRA, alto: reservar([557, 558, 597]),
     explica: "Cada figura representa un número fijo de personas que cumplen la condición, y las figuras se apilan sobre su grupo de edad. Una pila más alta quiere decir más personas de esa edad. Si una pila tiene 40 figuras y cada figura representa 5,000 personas, en ese grupo de edad hay unas 200,000 personas. La bandera marca la edad mediana: la mitad de las personas tiene esa edad o menos. Al destacar a las mujeres o a los hombres, sus figuras van en color en la parte baja de cada pila y el resto queda en gris.",
     dibujar: ({v, ancho}) => {
       const filas = edadCumplida.filter((r) => r.anio === v.anio);
@@ -268,7 +272,7 @@ const reservar = ([angosto, medio, ancho]) => (window.innerWidth < 640 ? angosto
     ]},
   ]});
   display(analisis({
-    id: "pila", numero: 5, titulo: "Cuántas personas cumplen la condición en cada edición", panel: filtros, metodo: "m-unidades", verifica: VERIFICA_MUESTRA, alto: reservar([604, 609, 609]),
+    id: "pila", ...extrasGaleria("pila"), numero: 5, titulo: "Cuántas personas cumplen la condición en cada edición", panel: filtros, metodo: "m-unidades", verifica: VERIFICA_MUESTRA, alto: reservar([604, 609, 609]),
     explica: "Cada pila es una edición y cada figura representa un número fijo de personas que cumplen la condición. La cifra sobre la pila es el número exacto de personas, y la última figura se dibuja incompleta cuando la cantidad no llega a una figura entera. La cifra con signo compara la primera edición con la última. Si se pasa de 500,000 a 450,000 personas, el cambio es de −10.0 %.",
     dibujar: ({v, ancho}) => {
       const anios = v.ediciones === "todas" ? EDICIONES : [EDICIONES[0], EDICIONES[EDICIONES.length - 1]];
@@ -316,7 +320,7 @@ const reservar = ([angosto, medio, ancho]) => (window.innerWidth < 640 ? angosto
     {leyenda: "Qué unidades", campos: [campoUmbral({id: "umbral", rotulo: "Umbral del porcentaje", antes: "Unidades donde cumple", despues: "% o más del grupo de edad", min: 0, max: 100, paso: 5, inicial: 40})]},
   ]});
   display(analisis({
-    id: "escalones", numero: 6, titulo: "Dónde queda cada grupo de edad frente a un umbral", panel: filtros, metodo: "m-distribucion", verifica: VERIFICA_MUESTRA, alto: reservar([751, 666, 673]),
+    id: "escalones", ...extrasGaleria("escalones"), numero: 6, titulo: "Dónde queda cada grupo de edad frente a un umbral", panel: filtros, metodo: "m-distribucion", verifica: VERIFICA_MUESTRA, alto: reservar([751, 666, 673]),
     explica: "Hay un escalón por grupo de edad. La figura está parada en el porcentaje de personas de ese grupo que cumple la condición. El bloque cubre la mitad central de las unidades: deja fuera a la cuarta parte con los porcentajes más bajos y a la cuarta parte con los más altos. La línea punteada es el umbral que se elige arriba, y bajo el nombre de cada grupo se lee qué parte de sus unidades lo alcanza. Si el umbral es 40 % y 12 de 40 unidades tienen 40 % o más, se lee 30 %.",
     dibujar: ({v, ancho}) => {
       const filas = GRUPOS.map((grupo) => {
@@ -372,8 +376,8 @@ const reservar = ([angosto, medio, ancho]) => (window.innerWidth < 640 ? angosto
   const espejo = leerEspejo(await FileAttachment("../data/muestra/espejo_edades.csv").csv());
   const EDADES_ESPEJO = [...new Map(espejo.map((r) => [r.orden, r.edad])).entries()].sort((a, b) => a[0] - b[0]).map(([, e]) => e);
   // Color por lado: la comparación por sexo usa la identidad de categorías
-  // (no rosa y azul); la de situación, el rojo y el azul declarados arriba.
-  const colorSexo = categorias(LADOS["Sexo"]);
+  // de sexos (P.sexo); la de situación, los semánticos declarados arriba.
+  const colorSexo = sexos();
   const colorLado = (comparacion) => (l) => (comparacion === "Sexo" ? colorSexo(l) : SIG.color(l === "Empezó a cumplir" ? "sube" : "baja"));
   const filtros = panel({grupos: [
     {leyenda: "Dónde y cuándo", campos: [
@@ -386,7 +390,7 @@ const reservar = ([angosto, medio, ancho]) => (window.innerWidth < 640 ? angosto
     ]},
   ]});
   display(analisis({
-    id: "espejo", numero: 7, titulo: "Cuántas personas hay de cada lado, por grupo de edad", panel: filtros, metodo: "m-unidades", verifica: VERIFICA_MUESTRA, alto: reservar([969, 656, 753]),
+    id: "espejo", ...extrasGaleria("espejo"), numero: 7, titulo: "Cuántas personas hay de cada lado, por grupo de edad", panel: filtros, metodo: "m-unidades", verifica: VERIFICA_MUESTRA, alto: reservar([969, 656, 753]),
     explica: ["Cada cuadro representa un número fijo de personas que cumplen la condición, que se dice arriba de la gráfica. Hay una columna por grupo de edad: de un lado del eje se apilan las personas de un grupo y del otro, las del otro, así que la altura de cada pila se cuenta a ojo y los dos lados se comparan de un vistazo. La cifra exacta va al final de cada pila.",
       "Si una pila tiene 40 cuadros y cada cuadro representa 1,000 personas, de ese lado hay unas 40,000. Al resaltar a quienes viven en localidades rurales (de menos de 2,500 habitantes), sus cuadros van en color pleno junto al eje y el resto de la pila queda tenue. En un teléfono el eje se acuesta: un lado a la izquierda y el otro a la derecha."],
     dibujar: ({v, ancho}) => {
@@ -447,7 +451,7 @@ import {margen} from "../components/formato.js";
   // Rangos FIJOS del porcentaje que cumple la condición, iguales con
   // cualquier filtro. Con la muestra de 2020, las 32 entidades se reparten
   // entre 4 y 9 por rango. El tono de cada rango sale de la rampa del tono
-  // de tema por su orden; el triángulo del cambio usa el rojo y el azul que
+  // de tema por su orden; el triángulo del cambio usa P.baja y P.sube que
   // esta página declara para el signo de un cambio entre ediciones.
   const RANGOS = [
     {min: 0, max: 15, texto: "Menos de 15 %"}, {min: 15, max: 30, texto: "De 15 a 30 %"}, {min: 30, max: 45, texto: "De 30 a 45 %"},
@@ -467,7 +471,7 @@ import {margen} from "../components/formato.js";
     {leyenda: "Entre quiénes", campos: [campo({id: "sexo", rotulo: "Sexo", inicial: "Total", opciones: OPCIONES_SEXO_R})]},
   ]});
   display(analisis({
-    id: "fichas-rango", numero: 8, titulo: "En qué rango queda cada entidad y cuáles cambiaron", panel: filtros, metodo: "m-mapas", verifica: VERIFICA_MUESTRA, alto: reservar([1385, 920, 655]),
+    id: "fichas-rango", ...extrasGaleria("fichas-rango"), numero: 8, titulo: "En qué rango queda cada entidad y cuáles cambiaron", panel: filtros, metodo: "m-mapas", verifica: VERIFICA_MUESTRA, alto: reservar([1385, 920, 655]),
     explica: ["Cada panel es un rango del porcentaje de la población que cumple la condición, del más alto al más bajo, con cuántas entidades tiene. Dentro del panel, las entidades del rango van como fichas con su abreviatura, acomodadas como en el mapa del país, y las demás quedan como casillas tenues que dibujan la forma del país.",
       "Un triángulo hacia arriba quiere decir que la entidad subió de rango desde el año de comparación, y uno hacia abajo, que bajó. Si una entidad está en el panel de 45 a 60 % con un triángulo hacia abajo, en el año de comparación estaba en el rango de 60 % o más. Una entidad sin dato en el año elegido va en su propio panel."],
     dibujar: ({v, ancho}) => {
@@ -537,16 +541,16 @@ const proporcionesF = (await FileAttachment("../data/muestra/atlas_f_proporcione
     internet: {texto: "Usa internet", universo: "Población de 6 años o más", anio: 2024, paso: 5, tope: 100, referencias: [25, 50, 75], textoPaso: "5 puntos porcentuales"},
     discapacidad: {texto: "Tiene alguna discapacidad", universo: "Población de 5 años o más", anio: 2020, paso: 0.5, tope: 10, referencias: [2.5, 5, 7.5], textoPaso: "0.5 puntos porcentuales"},
   };
-  const colorSexoL = categorias(["Mujeres", "Hombres"]);
+  const colorSexoL = sexos();
   const filtros = panel({grupos: [
     {leyenda: "Qué se mide", campos: [campo({id: "indicador", rotulo: "Medida", inicial: "internet", opciones: Object.entries(MEDIDAS_L).map(([valor, m]) => ({valor, texto: m.texto}))})]},
     {leyenda: "Dónde", campos: [campo({id: "region", rotulo: "Región", inicial: "todas", opciones: [{valor: "todas", texto: "Todas las regiones"}, ...REGIONES]})]},
     {leyenda: "Entre quiénes", campos: [campo({id: "comparar", rotulo: "Mujeres y hombres", inicial: "no", opciones: [{valor: "no", texto: "Juntos"}, {valor: "si", texto: "Comparar, uno de cada lado"}]})]},
   ]});
   display(analisis({
-    id: "abanico-lineas", numero: 9, titulo: "Cuántos de cada 100, entidad por entidad", panel: filtros, metodo: "m-indicador", verifica: VERIFICA_MUESTRA, alto: reservar([3516, 1980, 1370]),
+    id: "abanico-lineas", ...extrasGaleria("abanico-lineas"), numero: 9, titulo: "Cuántos de cada 100, entidad por entidad", panel: filtros, metodo: "m-indicador", verifica: VERIFICA_MUESTRA, alto: reservar([3516, 1980, 1370]),
     entrada: "Forma experimental (P8): el abanico se abre más donde la proporción es mayor, una línea por cada tramo fijo de la escala.",
-    explica: ["Cada abanico es una entidad, con el país primero y las demás de la proporción más alta a la más baja. El cuarto de círculo punteado es el 100 % y el abanico rojo se abre hasta la proporción de la entidad: si 80 de cada 100 personas usan internet, cubre cuatro quintas partes del cuarto. Las marquitas sobre el arco señalan 25, 50 y 75 %.",
+    explica: ["Cada abanico es una entidad, con el país primero y las demás de la proporción más alta a la más baja. El cuarto de círculo punteado es el 100 % y el abanico se abre hasta la proporción de la entidad: si 80 de cada 100 personas usan internet, cubre cuatro quintas partes del cuarto. Las marquitas sobre el arco señalan 25, 50 y 75 %.",
       "Las líneas son una regla dentro del abanico: cada una suma 5 puntos porcentuales (0.5 en discapacidad), así que 80 % son 16 líneas. El borde grueso marca la cifra exacta, que va escrita junto a él; el margen de error está en el globo y en la tabla. El largo de las líneas no mide nada: todas miden lo mismo.",
       "Al comparar mujeres y hombres, los dos abanicos comparten el punto de salida: el de las mujeres se abre hacia la izquierda y el de los hombres hacia la derecha."],
     dibujar: ({v, ancho}) => {
@@ -621,7 +625,7 @@ const ruedaF = (await FileAttachment("../data/muestra/atlas_f_rueda.csv").csv())
     {leyenda: "Entre quiénes", campos: [campo({id: "grupo", rotulo: "Grupo", inicial: "Todos los hogares", opciones: (v) => [...new Set(deMedida(v).map((r) => r.grupo))]})]},
   ]});
   display(analisis({
-    id: "rueda-isotipos", numero: 10, titulo: "De cada 100, en una rueda", panel: filtros, metodo: "m-unidades", verifica: VERIFICA_MUESTRA, alto: reservar([1493, 1190, 1065]),
+    id: "rueda-isotipos", ...extrasGaleria("rueda-isotipos"), numero: 10, titulo: "De cada 100, en una rueda", panel: filtros, metodo: "m-unidades", verifica: VERIFICA_MUESTRA, alto: reservar([1493, 1190, 1065]),
     entrada: "Forma experimental (P8): cien figuras, una por cada 1 %, acomodadas en anillos alrededor de un centro.",
     explica: ["La rueda tiene cien figuras y cada una vale 1 %. Las figuras de una misma categoría van juntas, desde el anillo de adentro hacia afuera y en el sentido de las manecillas del reloj desde arriba. Si 72 de cada 100 hogares tienen internet, hay 72 casas del primer color: llenan los dos anillos de adentro y parte del tercero. Las de «No especificado» quedan al final, en gris.",
       "Los anillos y el ángulo solo acomodan las figuras: lo que mide es cuántas hay de cada color. Las figuras se redondean para que siempre sumen cien; la cifra exacta de cada categoría está en la leyenda, en el globo y en la tabla."],
@@ -692,7 +696,7 @@ const lenguasP = (await FileAttachment("../data/muestra/atlas_b_lenguas.csv").cs
     ]},
   ]});
   display(analisis({
-    id: "texto-unidades", numero: 11, titulo: "Cuántas personas hablan cada lengua indígena", panel: filtros, metodo: "m-unidades", verifica: VERIFICA_MUESTRA, alto: reservar([1309, 724, 539]),
+    id: "texto-unidades", ...extrasGaleria("texto-unidades"), numero: 11, titulo: "Cuántas personas hablan cada lengua indígena", panel: filtros, metodo: "m-unidades", verifica: VERIFICA_MUESTRA, alto: reservar([1309, 724, 539]),
     entrada: "Forma experimental: cada lengua es una palabra hecha de figuras que se lee como un texto, de la lengua con más hablantes a la que tiene menos.",
     explica: ["Cada lengua es una «palabra»: su nombre en negritas y, detrás, sus figuras. Cada figura vale 10,000 hablantes, así que una lengua con 50,000 hablantes tiene cinco figuras. Las lenguas van de la que tiene más hablantes a la que tiene menos y fluyen en renglones, como un texto: una lengua grande sigue en el renglón de abajo.",
       "El color dice qué parte de los hablantes solo habla la lengua indígena (en color, primero en cada palabra) y qué parte habla también español (en gris, después). Lo que no llega a una figura completa se pinta como una parte de la figura sobre su silueta gris, y una lengua con menos de 10,000 hablantes queda como una silueta casi vacía: se dibuja y se nombra aunque no complete una figura. La lengua resaltada lleva una banda detrás.",
@@ -726,6 +730,93 @@ const lenguasP = (await FileAttachment("../data/muestra/atlas_b_lenguas.csv").cs
           {titulo: "Hablan también español", valor: (d) => d.espanol, formato: "conteo"},
           {titulo: "Solo hablan la lengua indígena", valor: (d) => d.hablantes - d.espanol, formato: "conteo"},
           {titulo: "Parte que solo habla la lengua indígena", valor: (d) => (100 * (d.hablantes - d.espanol)) / d.hablantes, formato: "pct"},
+        ]},
+      };
+    },
+  }));
+}
+```
+
+---
+
+```js
+import {multitudFilas} from "../components/formas/multitud.js";
+import {MODO} from "../components/paleta.js";
+// Datos ILUSTRATIVOS, inventados para mostrar la forma: de dónde llega el
+// agua a las personas de cada decil de ingreso, en tres ámbitos. Cada decil
+// suma 100 y la población de cada decil es la misma dentro de un ámbito
+// (los deciles parten a los hogares en diez grupos iguales). En el decil X
+// urbano la acarreada queda abajo de media figura, para que se vea la figura
+// en contorno.
+const FUENTES_M = [
+  {clave: "dentro", texto: "Llave dentro de la vivienda", corto: "Llave dentro"},
+  {clave: "patio", texto: "Llave en el patio o terreno", corto: "Llave en el patio"},
+  {clave: "acarreo", texto: "La acarrean de pozo, río u otra llave", corto: "La acarrean"},
+  {clave: "pipa", texto: "Pipa", corto: "Pipa"},
+];
+const DECILES_M = ["I", "II", "III", "IV", "V", "VI", "VII", "VIII", "IX", "X"];
+const AMBITOS_M = {
+  pais: {texto: "Todo el país", personas: 13_100_000, dentro: [52, 3.6], pipa: [7.4, -0.5], acarreo: [9, -0.85]},
+  urbano: {texto: "Localidades urbanas", personas: 10_200_000, dentro: [61, 3.2], pipa: [6.2, -0.42], acarreo: [3.2, -0.33]},
+  rural: {texto: "Localidades rurales", personas: 2_900_000, dentro: [31, 4.1], pipa: [9.8, -0.65], acarreo: [21, -1.6]},
+};
+const redondear1 = (x) => Math.round(x * 10) / 10;
+const aguaDecil = Object.entries(AMBITOS_M).flatMap(([ambito, a]) => DECILES_M.flatMap((decil, k) => {
+  const dentro = redondear1(a.dentro[0] + a.dentro[1] * k), pipa = redondear1(a.pipa[0] + a.pipa[1] * k), acarreo = redondear1(a.acarreo[0] + a.acarreo[1] * k);
+  const pcts = {dentro, pipa, acarreo, patio: redondear1(100 - dentro - pipa - acarreo)};
+  return FUENTES_M.map((f) => ({ambito, decil: `Decil ${decil}`, clave: f.clave, pct: pcts[f.clave], den: a.personas, num: Math.round((a.personas * pcts[f.clave]) / 100)}));
+}));
+```
+
+<h2 id="multitud-filas" class="toc-anchor">De dónde llega el agua a cada decil de ingreso</h2>
+
+```js
+{
+  const TODOS = "Todos los deciles";
+  const colorFuenteM = (k) => ({dentro: MODO.oscuro ? P.tinta3 : P.contexto, patio: P.categorias[2], pipa: P.categorias[0], acarreo: P.categorias[1]})[k];
+  const nombreFuenteM = (k) => FUENTES_M.find((f) => f.clave === k).texto;
+  const filtros = panel({grupos: [
+    {leyenda: "Dónde", campos: [
+      campo({id: "ambito", rotulo: "Ámbito", inicial: "pais", opciones: Object.entries(AMBITOS_M).map(([valor, a]) => ({valor, texto: a.texto}))}),
+    ]},
+  ]});
+  display(analisis({
+    id: "multitud-filas", ...extrasGaleria("multitud-filas"), numero: 12, titulo: "De dónde llega el agua a cada decil de ingreso", panel: filtros, metodo: "m-unidades", verifica: VERIFICA_MUESTRA, alto: reservar([1180, 660, 640]),
+    entrada: "Variante compacta de la multitud: un renglón de 100 figuras por grupo, para comparar grupos de un vistazo.",
+    explica: ["Cada renglón es un grupo y tiene 100 figuras. Cada figura es 1 de cada 100 personas de ese grupo, y su color dice de dónde llega el agua a su vivienda. Como todos los renglones miden lo mismo, los colores se comparan de arriba a abajo sin leer números. El primer renglón junta a todos los deciles y sirve de referencia. Al final de cada renglón va el porcentaje que recibe agua de pipa.",
+      "Si en el decil I hay 7 figuras de pipa, unas 7 de cada 100 personas de ese decil reciben el agua en pipa. Las figuras se redondean a enteros para que cada renglón sume 100. Una forma con menos de media figura se dibuja con una figura en contorno. Las cifras exactas están en el globo y en la tabla. Los datos son inventados y solo muestran cómo se lee la forma."],
+    dibujar: ({v, ancho}) => {
+      const a = AMBITOS_M[v.ambito];
+      const deAmbito = aguaDecil.filter((r) => r.ambito === v.ambito);
+      // Renglón de referencia: num y den sumados sobre los diez deciles.
+      const referencia = FUENTES_M.map((f) => {
+        const xs = deAmbito.filter((r) => r.clave === f.clave);
+        const num = d3.sum(xs, (r) => r.num), den = d3.sum(xs, (r) => r.den);
+        return {ambito: v.ambito, decil: TODOS, clave: f.clave, num, den, pct: (100 * num) / den};
+      });
+      const datos = [...referencia, ...deAmbito];
+      const g = globo({
+        marca: (d) => d.decil, grupo: (d) => nombreFuenteM(d.clave), color: (d) => colorFuenteM(d.clave),
+        valor: (d) => d.pct, formato: "pct",
+        personas: (d) => d.num, universo: (d) => d.den, unidad: (d) => (d.decil === TODOS ? "personas del ámbito" : "personas del decil"),
+      });
+      return {
+        figura: {
+          titulo: "Personas según de dónde llega el agua a su vivienda, por decil de ingreso",
+          subtitulo: `${a.texto} · de cada 100 personas de cada decil · datos ilustrativos`,
+          sello: MUESTRA,
+          pie: "Datos ilustrativos de la Plantilla · cada renglón es un decil con 100 figuras, cada una 1 de cada 100 personas del decil, y al final el porcentaje que recibe agua de pipa.",
+          cuerpo: multitudFilas(datos, {ancho, fila: (d) => d.decil, categoria: (d) => d.clave, valor: (d) => d.pct, categorias: FUENTES_M.map((f) => f.clave),
+            color: colorFuenteM, nombreCategoria: (k) => FUENTES_M.find((f) => f.clave === k).corto, corto: (t) => (t === TODOS ? "Todos" : t), destacar: (t) => t === TODOS,
+            cifra: (filas) => { const p = filas.find((d) => d.clave === "pipa"); return p ? pct(p.pct) : ""; }, colorCifra: colorFuenteM("pipa"), tituloCifra: "Pipa",
+            unidadTexto: "1 de cada 100 personas del decil", globo: g}),
+        },
+        tabla: {filas: datos, columnas: [
+          {titulo: "Decil de ingreso", valor: (d) => d.decil, texto: true},
+          {titulo: "De dónde llega el agua", valor: (d) => nombreFuenteM(d.clave), texto: true},
+          {titulo: "Porcentaje de las personas", valor: (d) => d.pct, formato: "pct"},
+          {titulo: "Personas", valor: (d) => d.num, formato: "conteo"},
+          {titulo: "Personas del grupo", valor: (d) => d.den, formato: "conteo"},
         ]},
       };
     },

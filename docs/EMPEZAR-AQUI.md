@@ -21,7 +21,7 @@ de 2026 y dice dónde está el detalle. Se lee completo antes de escribir códig
 
 ## 2. Qué leer, en este orden
 
-1. `REGLAS.md`: todas las reglas numeradas (R1 a R189 y la tabla «Reglas que cambiaron»). Manda sobre
+1. `REGLAS.md`: todas las reglas numeradas (R1 a R190 y la tabla «Reglas que cambiaron»). Manda sobre
    cualquier costumbre de otro proyecto.
 2. `README.md`: cómo correr, verificar, empezar un libro, dónde está cada cosa.
 3. `docs/datos.md`: contrato de datos (esquema largo num/den/casos/ee, error por linearización de
@@ -57,9 +57,11 @@ de 2026 y dice dónde está el detalle. Se lee completo antes de escribir códig
   lugar, año, frase ni comparación (sección 8 de REGLAS.md, R117).
 - **Textos**: la prosa de apertura y cierre solo cita cifras PUBLICADAS por la fuente oficial, con su
   referencia (R181); lo propio se ve en gráfica, globo y tabla. Los textos describen, no concluyen.
-- **Color**: tono de tema para la serie y la rampa; rojo = desfavorable, azul = favorable, gris = sin
-  cambio o contexto. El tono se elige en la página «Muestra de colores» (`/colores`), con el validador
-  de daltonismo en claro y oscuro; la recomendada es la A.
+- **Color** (R190, 8 de diciembre de 2026): azul para la serie y la rampa; en un cambio, café = baja,
+  azul = sube, gris = sin cambio, siempre en ese sentido (si es bueno o malo lo dice el texto). Morado
+  solo en el trío de categorías y en el par de sexos (`sexos()`). El rojo de la marca, solo en la
+  interfaz. El tono se elige en la página «Muestra de colores» (`/colores`), con el validador de
+  daltonismo en claro y oscuro; la recomendada es la A, «Azules».
 - **Datos**: nunca promediar tasas ni sumar ediciones; montos deflactados con el INPC del levantamiento;
   códigos verificados con conteos, no por el nombre de la columna; cifras centrales cotejadas contra el
   tabulado oficial en `docs/verificacion/<fuente>.md`.

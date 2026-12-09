@@ -54,31 +54,43 @@ export function evaluar(m, oscuro) {
   const agregar = (id, titulo, hex, lista, {informativa = false, nota = null} = {}) =>
     pruebas.push({id, titulo, hex, informativa, nota, resultado: peor(lista), comprobaciones: lista});
 
-  // 1. Rojo, azul y serie, separados entre TODOS los pares (verificar:paleta).
-  agregar("semanticos", "Rojo, azul y serie única", [m.rojo, m.azul, m.serie],
-    filas(validate([m.rojo, m.azul, m.serie], {...op, pairs: "all"}).report));
+  // Separación par por par (con daltonismo y con visión normal), sin banda,
+  // croma ni contraste: se usa para cruzar papeles que no forman paleta.
+  const cruce = (rotulo, a, b) => {
+    const r = filas(validate([a, b], {...op, pairs: "all"}).report, {exentas: ["Lightness band", "Chroma floor", "Contrast vs surface"]});
+    return {nombre: rotulo, estado: peor(r), detalle: r.map((x) => x.detalle).join(" · ")};
+  };
+
+  // 1. Signo: lo que baja (café) y lo que sube (azul) se separan, como
+  // paleta completa (verificar:paleta). Desde el 8 de diciembre de 2026 el
+  // signo es el mismo en todas las propuestas.
+  agregar("signo", "Lo que baja y lo que sube", [m.baja, m.sube],
+    filas(validate([m.baja, m.sube], {...op, pairs: "all"}).report));
   // 2. Trío de identidad.
   agregar("categorias", "Trío de categorías", [...m.categorias],
     filas(validate(m.categorias, {...op, pairs: "all"}).report));
-  // 3. Rampa continua, en cinco puntos (0, 25, 50, 75 y 100 %). El extremo
+  // 3. Par de sexos: mujeres y hombres, con todos sus pares.
+  agregar("sexos", "Mujeres y hombres", [m.sexo.mujeres, m.sexo.hombres],
+    filas(validate([m.sexo.mujeres, m.sexo.hombres], {...op, pairs: "all"}).report));
+  // 4. Rampa continua, en cinco puntos (0, 25, 50, 75 y 100 %). El extremo
   // claro contra el fondo es aviso: las marcas de la rampa llevan contorno.
   agregar("rampa", "Rampa de magnitud (continua)", cinco,
     filas(validateOrdinal(cinco, op).report, {avisos: ["Light-end contrast"]}));
-  // 4. Los nueve pasos como clases separadas. Informativa: el libro usa la
+  // 5. Los nueve pasos como clases separadas. Informativa: el libro usa la
   // rampa continua (R100); solo importa si alguien la parte en clases.
   agregar("nueve", "Rampa en 9 clases", [...m.rampa],
     filas(validateOrdinal(m.rampa, op).report, {avisos: ["Light-end contrast"]}), {informativa: true, nota: "Solo cuenta si la rampa se usa en clases; el libro la usa continua."});
-  // 5. Divergente: cada brazo es una rampa de una tinta y sus tonos medios
+  // 6. Divergente: cada brazo es una rampa de una tinta y sus tonos medios
   // se separan con daltonismo y con visión normal. Banda, croma y contraste
   // no aplican a los extremos de una divergente (cambian de luz a propósito).
   const d = m.divergente;
   const brazo = (h) => filas(validateOrdinal(h, op).report, {avisos: ["Light-end contrast"]});
-  const desf = brazo(d.slice(0, 4)).map((x) => ({...x, nombre: `Lado desfavorable: ${x.nombre.toLowerCase()}`}));
-  const fav = brazo(d.slice(5)).map((x) => ({...x, nombre: `Lado favorable: ${x.nombre.toLowerCase()}`}));
+  const baja = brazo(d.slice(0, 4)).map((x) => ({...x, nombre: `Lado que baja: ${x.nombre.toLowerCase()}`}));
+  const sube = brazo(d.slice(5)).map((x) => ({...x, nombre: `Lado que sube: ${x.nombre.toLowerCase()}`}));
   const ext = filas(validate([d[1], d[7]], {...op, pairs: "all"}).report, {exentas: ["Lightness band", "Chroma floor", "Contrast vs surface"]})
     .map((x) => ({...x, nombre: `Un lado contra el otro: ${x.nombre.toLowerCase()}`}));
-  agregar("divergente", "Divergente del cambio", [...d], [...desf, ...fav, ...ext]);
-  // 6. Serie frente al gris de comparación. El gris es neutro a propósito:
+  agregar("divergente", "Divergente del cambio", [...d], [...baja, ...sube, ...ext]);
+  // 7. Serie frente al gris de comparación. El gris es neutro a propósito:
   // su croma y su banda son aviso (igual que en verificar:paleta).
   const comp = filas(validate([m.serie, m.comparacion], {...op, pairs: "all"}).report).map((x) => {
     if (x.estado !== "falla" || !["Banda de luminosidad", "Croma mínimo"].includes(x.nombre)) return x;
@@ -86,21 +98,22 @@ export function evaluar(m, oscuro) {
     return senalados.every((h) => h === m.comparacion.toLowerCase()) ? {...x, estado: "aviso", detalle: x.detalle + " (es el gris de referencia, neutro a propósito)"} : x;
   });
   agregar("comparacion", "Serie y gris de comparación", [m.serie, m.comparacion], comp);
-  // 7. El rojo de «desfavorable» dice una sola cosa: se separa de la mitad
-  // alta de la rampa y de la serie, que son las marcas que un lector ve en
-  // las otras gráficas del mismo capítulo. Solo se mide separación (con
-  // daltonismo y con visión normal), par por par.
-  const cruce = (rotulo, hex) => {
-    const r = filas(validate([hex, m.rojo], {...op, pairs: "all"}).report, {exentas: ["Lightness band", "Chroma floor", "Contrast vs surface"]});
-    return {nombre: `Contra ${rotulo}`, estado: peor(r), detalle: r.map((x) => x.detalle).join(" · ")};
-  };
+  // 8. Lo que baja dice una sola cosa: el café se separa de la mitad alta de
+  // la rampa y de la serie, que son las marcas que un lector ve en las otras
+  // gráficas del mismo capítulo. Una magnitud que se confunde con el café se
+  // leería como un cambio a la baja.
   const altos = [0.5, 0.75, 1].map((t) => ({rotulo: `la rampa al ${t * 100} %`, hex: porTramos(m.rampa)(t)}));
-  agregar("rojo", "«Desfavorable» frente a la rampa y la serie", [m.rojo, ...altos.map((c) => c.hex), m.serie],
-    [...altos.map((c) => cruce(c.rotulo, c.hex)), cruce("la serie", m.serie)]);
-  // 8. Lo mismo contra cada categoría. Informativa: el trío no comparte
-  // figura con el rojo (R96), pero un tono que se le confunde hace dudar.
-  agregar("rojoCategorias", "«Desfavorable» frente a las categorías", [m.rojo, ...m.categorias],
-    m.categorias.map((h, i) => cruce(`la categoría ${i + 1}`, h)), {informativa: true, nota: "El trío no comparte figura con el rojo (R96); se informa porque un tono que se confunde con «desfavorable» hace dudar al lector."});
+  agregar("baja", "Lo que baja frente a la rampa y la serie", [m.baja, ...altos.map((c) => c.hex), m.serie],
+    [...altos.map((c) => cruce(`Contra ${c.rotulo}`, c.hex, m.baja)), cruce("Contra la serie", m.serie, m.baja)]);
+  // 9. La serie frente a lo que sube. Informativa: en las propuestas azules
+  // la serie es de la misma familia que lo que sube a propósito.
+  agregar("serieSube", "La serie frente a lo que sube", [m.serie, m.sube], [cruce("Contra lo que sube", m.serie, m.sube)],
+    {informativa: true, nota: "En las propuestas azules la serie y lo que sube comparten familia por decisión. Se informa para las demás."});
+  // 10. Lo que baja contra cada categoría. Informativa: el trío no comparte
+  // figura con el signo (R96), pero un tono que se le confunde hace dudar.
+  agregar("bajaCategorias", "Lo que baja frente a las categorías", [m.baja, ...m.categorias],
+    m.categorias.map((h, i) => cruce(`Contra la categoría ${i + 1}`, h, m.baja)), {informativa: true, nota: "El trío no comparte figura con el signo (R96). Se informa porque un tono que se confunde con lo que baja hace dudar al lector."});
+
 
   const cuentan = pruebas.filter((p) => !p.informativa);
   return {modo: oscuro ? "oscuro" : "claro", fondo: surface, resultado: peor(cuentan.map((p) => ({estado: p.resultado}))), pruebas};

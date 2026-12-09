@@ -100,8 +100,13 @@
 #observablehq-main a.cat-enlace[href], .cat-enlace { display: flex; flex-direction: column; gap: 0.45rem; color: inherit; text-decoration: none; border-radius: var(--radio); }
 #observablehq-main a.cat-enlace[href]:focus-visible { outline: 2px solid var(--rojo); outline-offset: 4px; }
 
-.cat-mini { display: grid; place-items: center; aspect-ratio: 8 / 5; background: var(--fondo-2); border-radius: var(--radio); padding: 0.55rem; overflow: hidden; box-sizing: border-box; transition: box-shadow 0.15s ease; }
-.cat-mini img { display: block; width: 100%; height: 100%; object-fit: contain; border-radius: 4px; }
+.cat-mini { position: relative; display: grid; place-items: center; aspect-ratio: 8 / 5; background: var(--fondo-2); border-radius: var(--radio); padding: 0.55rem; overflow: hidden; box-sizing: border-box; transition: box-shadow 0.15s ease; }
+/* La miniatura es la gráfica COMPLETA y se ve entera: la imagen cubre la
+   caja (menos su relleno) y object-fit la encaja sin recortar. Con
+   `height: 100%` dentro de la rejilla el alto no se resolvía (la caja lo
+   toma de aspect-ratio), la imagen crecía a su proporción y overflow la
+   cortaba: 62 de 129 miniaturas se veían a medias. */
+.cat-mini img { position: absolute; inset: 0; width: 100%; height: 100%; padding: inherit; box-sizing: border-box; object-fit: contain; }
 .cat-silueta { width: 34%; height: auto; color: var(--tinta-3); }
 a.cat-enlace:hover .cat-mini { box-shadow: inset 0 0 0 2px var(--tinta-3); }
 
@@ -165,8 +170,19 @@ a.cat-enlace:hover .cat-nombre { color: var(--rojo); }
   .cat-rejilla { gap: 1.6rem; }
   #observablehq-main a.cat-enlace[href], .cat-enlace { display: grid; grid-template-columns: 7.5rem minmax(0, 1fr); column-gap: 0.8rem; row-gap: 0.25rem; align-content: start; }
   .cat-enlace > * { grid-column: 2; }
+  #observablehq-main a.cat-inspiracion[href] { margin-left: 8.3rem; }
   .cat-enlace > .cat-mini { grid-column: 1; grid-row: 1 / span 4; align-self: start; padding: 0.3rem; }
   #observablehq-main .cat-nombre { font-size: 1rem; margin-top: 0; }
   .cat-pregunta { font-size: 0.94rem; }
 }
 @media (prefers-reduced-motion: reduce) { .cat-mini { transition: none; } }
+
+/* «Ver inspiración» en la tarjeta: la misma píldora roja de la galería
+   (a.enlace-inspiracion de estilo.css), fuera del enlace de la tarjeta. */
+#observablehq-main a.cat-inspiracion[href] {
+  align-self: flex-start; display: inline-flex; align-items: center; gap: 0.35rem; margin-top: 0.55rem;
+  font: 600 0.8rem var(--sans-serif); color: var(--rojo); text-decoration: none;
+  border: 1px solid currentColor; border-radius: 999px; padding: 0.25rem 0.8rem;
+}
+#observablehq-main a.cat-inspiracion[href]:hover { background: var(--rojo); color: #fff; }
+#observablehq-main a.cat-inspiracion[href]:focus-visible { outline: 2px solid var(--rojo); outline-offset: 2px; }

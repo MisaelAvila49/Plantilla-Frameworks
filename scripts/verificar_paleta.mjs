@@ -7,7 +7,12 @@
 // Si una paleta cambia en paleta.js, aquí cambia sola.
 //
 // Uso:  npm run verificar:paleta            (tono declarado en LIBRO)
-//       node scripts/verificar_paleta.mjs ocre   (otro tono, para probarlo)
+//       node scripts/verificar_paleta.mjs azulPizarra   (otro tono, para probarlo)
+//
+// Desde el 8 de diciembre de 2026 la serie es azul a propósito, de la misma
+// familia que lo que sube: se exige que se separe de lo que BAJA, y el trío
+// y el par de sexos se validan cada uno con todos sus pares. La serie contra
+// lo que sube y contra el par de sexos se informa sin contar.
 
 import {validate, validateOrdinal} from "./validate_palette.js";
 import {paletasDibujadas, TONOS} from "../src/components/paleta.js";
@@ -76,12 +81,16 @@ for (const p of paletasDibujadas(tono)) {
     });
     ok = report.every(([, e]) => e !== false);
   }
-  console.log(`\n== ${p.nombre}  ${p.hex.join(" ")}  →  ${ok ? "pasa" : "FALLA"}`);
+  // Paleta informativa (`informativa: true`): pares que comparten tinta por
+  // decisión (la serie azul junto a lo que sube) o que no comparten figura.
+  // Se imprime su resultado y no cuenta para el veredicto.
+  const veredicto = ok ? "pasa" : p.informativa ? "informativa, no cuenta" : "FALLA";
+  console.log(`\n== ${p.nombre}  ${p.hex.join(" ")}  →  ${veredicto}`);
   for (const [nombre, estado, detalle] of report) {
     const e = estado === true ? "pass" : estado === false ? "fail" : String(estado);
     console.log(`   ${e.padEnd(6)} ${nombre.padEnd(22)} ${detalle}`);
   }
-  if (!ok) fallos++;
+  if (!ok && !p.informativa) fallos++;
 }
 console.log("\n" + "=".repeat(60));
 if (fallos) { console.log(`FALLAN ${fallos} paletas.`); process.exit(1); }

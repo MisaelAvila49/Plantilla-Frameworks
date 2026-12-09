@@ -18,9 +18,12 @@ toc: true
 ```js
 import * as d3 from "npm:d3";
 import {analisis} from "../components/seccion.js";
+import {deGaleria} from "../components/ejemplos-codigo/index.js";
+import EJEMPLOS from "../components/ejemplos-codigo/parte-todo.js";
+const extrasGaleria = deGaleria(EJEMPLOS);
 import {panel, campo, conDato} from "../components/filtros.js";
 import {globo} from "../components/globo.js";
-import {categorias, significado, sentido, P} from "../components/paleta.js";
+import {categorias, significado, sentido, P, NOMBRE_COLOR} from "../components/paleta.js";
 import {pct, entero, deCada, puntos, margen, pesos, numero} from "../components/formato.js";
 import {treemap, barrasApiladas, mosaicoFracciones, ternario} from "../components/formas/index.js";
 import {likert} from "../components/formas/likert.js";
@@ -41,12 +44,13 @@ const composicion = leerComposicion(await FileAttachment("../data/muestra/compos
 const CATEGORIAS = ["Categoría A", "Categoría B", "Categoría C", "Otras"];
 const colorCategoria = categorias(CATEGORIAS);
 const colorRegion = categorias(REGIONES);
-// Significado del color en esta página: rojo, lo desfavorable (la
-// insatisfacción con un servicio, lo que resta al ingreso de los hogares);
-// azul, lo favorable (la satisfacción, lo que suma al ingreso); gris, la
-// respuesta neutra o un cambio que no supera el margen de error. Las demás
-// secciones usan identidad, el tono de tema o gris, nunca rojo ni azul.
-const SIG = significado({rojo: "lo desfavorable", azul: "lo favorable", gris: "neutro o sin cambio claro", desfavorable: "baja"});
+// Significado del color en esta página: del lado que baja (P.baja), lo que
+// resta al ingreso de los hogares y las respuestas hacia la insatisfacción;
+// del lado que sube (P.sube), lo que suma al ingreso y las respuestas hacia
+// la satisfacción; gris, la respuesta neutra o un cambio que no supera el
+// margen de error. Las demás secciones usan identidad, el tono de tema o
+// gris, nunca los colores del signo.
+const SIG = significado({baja: "resta o insatisfacción", sube: "suma o satisfacción", gris: "neutro o sin cambio claro"});
 const mayuscula = (t) => String(t ?? "").replace(/^./, (c) => c.toUpperCase());
 const aNumero = (x) => (x === "" || x == null ? null : +x);
 // Alto que se reserva a cada sección antes de dibujarse, medido con los
@@ -76,7 +80,7 @@ const FUENTES = ["Trabajo", "Transferencias", "Estimación del alquiler", "Renta
     {leyenda: "Dónde", campos: [campo({id: "region", rotulo: "Región", inicial: "Nacional", opciones: [{valor: "Nacional", texto: "Todo el país"}, ...REGIONES]})]},
   ]});
   display(analisis({
-    id: "composicion", numero: 1, titulo: "Cómo cambia la composición año con año", panel: filtros, metodo: "m-indicador", verifica: VERIFICA_MUESTRA, alto: reservar([493, 401, 382]),
+    id: "composicion", ...extrasGaleria("composicion"), numero: 1, titulo: "Cómo cambia la composición año con año", panel: filtros, metodo: "m-indicador", verifica: VERIFICA_MUESTRA, alto: reservar([493, 401, 382]),
     explica: "Cada barra es un año y suma 100 %. Los tramos son las categorías en que se reparte el total de ese año. Si el tramo de la categoría A mide 40 %, de cada 100 personas, 40 están en esa categoría. Los tramos conservan su color y su orden en todos los años.",
     dibujar: ({v, ancho}) => {
       const filas = composicion.filter((r) => r.region === v.region);
@@ -126,8 +130,8 @@ const FUENTES = ["Trabajo", "Transferencias", "Estimación del alquiler", "Renta
     ]},
   ]});
   display(analisis({
-    id: "cascada", numero: 2, titulo: "De dónde salió el cambio en el ingreso de los hogares", panel: filtros, metodo: "m-cambio", verifica: VERIFICA_MUESTRA, alto: reservar([701, 471, 452]),
-    explica: ["El primer renglón es el ingreso promedio por hogar del primer año y vale 100. Cada renglón de abajo es una fuente de ingreso: su barra arranca donde terminó la anterior y avanza lo que esa fuente sumó (azul) o retrocede lo que restó (rojo). El último renglón es el ingreso del segundo año. Si el trabajo pasó de 50,000 a 55,000 pesos en hogares que ganaban 70,000, su barra mide +7.1, porque 5,000 es 7.1 % de 70,000.",
+    id: "cascada", ...extrasGaleria("cascada"), numero: 2, titulo: "De dónde salió el cambio en el ingreso de los hogares", panel: filtros, metodo: "m-cambio", verifica: VERIFICA_MUESTRA, alto: reservar([701, 471, 452]),
+    explica: [`El primer renglón es el ingreso promedio por hogar del primer año y vale 100. Cada renglón de abajo es una fuente de ingreso: su barra arranca donde terminó la anterior y avanza lo que esa fuente sumó (${NOMBRE_COLOR.sube}) o retrocede lo que restó (${NOMBRE_COLOR.baja}). El último renglón es el ingreso del segundo año. Si el trabajo pasó de 50,000 a 55,000 pesos en hogares que ganaban 70,000, su barra mide +7.1, porque 5,000 es 7.1 % de 70,000.`,
       "Los montos están en pesos de 2024, así que el cambio no es inflación. El eje empieza en 90 para que se vean las fuentes chicas, y por eso los dos totales van como rayas y no como barras. Una fuente cuyo cambio no supera el margen de error va en gris."],
     dibujar: ({v, ancho}) => {
       const [a, b] = v.tramo.split("-").map(Number);
@@ -196,13 +200,13 @@ const FUENTES = ["Trabajo", "Transferencias", "Estimación del alquiler", "Renta
     {leyenda: "En qué orden", campos: [campo({id: "orden", rotulo: "Orden de los servicios", inicial: "satisfechas", opciones: [{valor: "satisfechas", texto: "De más a menos satisfacción"}, {valor: "insatisfechas", texto: "De más a menos insatisfacción"}]})]},
   ]});
   display(analisis({
-    id: "likert", numero: 3, titulo: "Satisfacción con ocho servicios públicos", panel: filtros, metodo: "m-indicador", verifica: VERIFICA_MUESTRA, alto: reservar([823, 542, 521]),
-    explica: "Cada barra es un servicio y reparte a las personas entre cinco respuestas, de muy insatisfechas a muy satisfechas. Lo insatisfecho va a la izquierda de la raya del centro, en rojo, y lo satisfecho a la derecha, en azul. La respuesta neutra se parte a la mitad sobre la raya. La cifra de cada punta suma su lado: si a la derecha dice 68 %, de cada 100 personas, 68 están satisfechas o muy satisfechas con ese servicio.",
+    id: "likert", ...extrasGaleria("likert"), numero: 3, titulo: "Satisfacción con ocho servicios públicos", panel: filtros, metodo: "m-indicador", verifica: VERIFICA_MUESTRA, alto: reservar([823, 542, 521]),
+    explica: `Cada barra es un servicio y reparte a las personas entre cinco respuestas, de muy insatisfechas a muy satisfechas. Lo insatisfecho va a la izquierda de la raya del centro, en ${NOMBRE_COLOR.baja}, y lo satisfecho a la derecha, en ${NOMBRE_COLOR.sube}. La respuesta neutra se parte a la mitad sobre la raya. La cifra de cada punta suma su lado: si a la derecha dice 68 %, de cada 100 personas, 68 están satisfechas o muy satisfechas con ese servicio.`,
     dibujar: ({v, ancho}) => {
       const filas = satisfaccion.filter((r) => r.ambito === v.ambito && r.anio === v.anio);
       const colores = [P.divergente[1], P.divergente[3], P.divergente[4], P.divergente[5], P.divergente[7]];
       const g = globo({
-        marca: (d) => d.servicio, grupo: (d) => d.respuesta, color: (d) => (d.orden < 2 ? P.rojo : d.orden > 2 ? P.azul : P.gris),
+        marca: (d) => d.servicio, grupo: (d) => d.respuesta, color: (d) => SIG.color(d.orden < 2 ? "baja" : d.orden > 2 ? "sube" : "igual"),
         valor: (d) => d.pct, formato: "pct",
         personas: (d) => d.num, universo: (d) => d.den, unidad: "personas que respondieron",
         precision: (d) => ({valor: d.pct, ee: d.ee, casos: d.casos}),
@@ -245,7 +249,7 @@ const FUENTES = ["Trabajo", "Transferencias", "Estimación del alquiler", "Renta
     ]},
   ]});
   display(analisis({
-    id: "reparto", numero: 4, titulo: "Dónde viven quienes cumplen la condición", panel: filtros, metodo: "m-indicador", verifica: VERIFICA_MUESTRA, alto: reservar([588, 617, 676]),
+    id: "reparto", ...extrasGaleria("reparto"), numero: 4, titulo: "Dónde viven quienes cumplen la condición", panel: filtros, metodo: "m-indicador", verifica: VERIFICA_MUESTRA, alto: reservar([588, 617, 676]),
     explica: "Cada rectángulo es una entidad y su tamaño es el número de personas que cumplen la condición. El color dice a qué región pertenece; la cuarta región va en gris porque con más de tres tonos dejan de distinguirse. Si una entidad ocupa la décima parte del cuadro, ahí vive 10 % de quienes cumplen.",
     dibujar: ({v, ancho}) => {
       const filas = indicador.filter((r) => r.anio === v.anio && r.sexo === v.sexo);
@@ -300,7 +304,7 @@ const FUENTES = ["Trabajo", "Transferencias", "Estimación del alquiler", "Renta
     {leyenda: "En qué orden", campos: [campo({id: "orden", rotulo: "Orden de los renglones", inicial: "frecuencia", opciones: [{valor: "frecuencia", texto: "De la más a la menos frecuente"}, {valor: "numero", texto: "Por número de carencias"}]})]},
   ]});
   display(analisis({
-    id: "combinaciones", numero: 5, titulo: "Hogares según las carencias que reúnen", panel: filtros, metodo: "m-indicador", verifica: VERIFICA_MUESTRA, alto: reservar([638, 531, 531]),
+    id: "combinaciones", ...extrasGaleria("combinaciones"), numero: 5, titulo: "Hogares según las carencias que reúnen", panel: filtros, metodo: "m-indicador", verifica: VERIFICA_MUESTRA, alto: reservar([638, 531, 531]),
     explica: "Cada renglón es una combinación exacta de tres carencias: no tener internet, vivir con hacinamiento y que la persona de referencia tenga rezago educativo. Los puntos llenos de la izquierda dicen cuáles reúne esa combinación y la barra dice qué parte de los hogares la tiene. Cada hogar está en un solo renglón, así que los ocho suman 100 %. Si el renglón con internet y hacinamiento marca 4 %, de cada 100 hogares, 4 tienen esas dos carencias y no la tercera.",
     dibujar: ({v, ancho}) => {
       const filas = carencias.filter((r) => r.localidad === v.localidad && r.anio === v.anio);
@@ -353,7 +357,7 @@ const FUENTES = ["Trabajo", "Transferencias", "Estimación del alquiler", "Renta
     ]},
   ]});
   display(analisis({
-    id: "marimekko", numero: 6, titulo: "Personas ocupadas por sector y formalidad del empleo", panel: filtros, metodo: "m-indicador", verifica: VERIFICA_MUESTRA, alto: reservar([792, 670, 630]),
+    id: "marimekko", ...extrasGaleria("marimekko"), numero: 6, titulo: "Personas ocupadas por sector y formalidad del empleo", panel: filtros, metodo: "m-indicador", verifica: VERIFICA_MUESTRA, alto: reservar([792, 670, 630]),
     explica: "Cada renglón es un sector de actividad. Su alto es su tamaño: un renglón que ocupa la cuarta parte del alto reúne a la cuarta parte de las personas ocupadas. A lo ancho, cada renglón suma 100 % y se parte entre empleo informal, en color, y formal, en gris. Si en el comercio el tramo informal mide 60 %, de cada 100 personas que trabajan en el comercio, 60 tienen un empleo informal.",
     dibujar: ({v, ancho}) => {
       const filas = ocupados.filter((r) => r.periodo === v.periodo && r.sexo === v.sexo);
@@ -410,7 +414,7 @@ const FUENTES = ["Trabajo", "Transferencias", "Estimación del alquiler", "Renta
     ]},
   ]});
   display(analisis({
-    id: "arbol-clasificacion", numero: 7, titulo: "Hablantes por familia y agrupación lingüística", panel: filtros, metodo: "m-indicador", verifica: VERIFICA_MUESTRA, alto: reservar([870, 730, 690]),
+    id: "arbol-clasificacion", ...extrasGaleria("arbol-clasificacion"), numero: 7, titulo: "Hablantes por familia y agrupación lingüística", panel: filtros, metodo: "m-indicador", verifica: VERIFICA_MUESTRA, alto: reservar([870, 730, 690]),
     explica: "El árbol se lee de izquierda a derecha: de todas las lenguas del ejemplo salen las familias lingüísticas, y de cada familia, sus agrupaciones. Cada punto de la derecha es una agrupación y su área es su número de hablantes, en la misma escala para todas. Si un punto tiene el doble de área que otro, su lengua tiene el doble de hablantes. La cifra junto al nombre es el número exacto.",
     dibujar: ({v, ancho}) => {
       const elegidas = v.familias === "tres" ? FAMILIAS.slice(0, 3) : FAMILIAS;
@@ -462,7 +466,7 @@ const FUENTES = ["Trabajo", "Transferencias", "Estimación del alquiler", "Renta
     ]},
   ]});
   display(analisis({
-    id: "icicle", numero: 8, titulo: "De qué fuentes viene el ingreso de los hogares", panel: filtros, metodo: "m-indicador", verifica: VERIFICA_MUESTRA, alto: reservar([808, 615, 596]),
+    id: "icicle", ...extrasGaleria("icicle"), numero: 8, titulo: "De qué fuentes viene el ingreso de los hogares", panel: filtros, metodo: "m-indicador", verifica: VERIFICA_MUESTRA, alto: reservar([808, 615, 596]),
     explica: "La columna de la izquierda reparte el ingreso de los hogares entre sus fuentes y la de la derecha parte cada fuente en sus componentes, junto a ella. El alto de cada bloque es su parte del ingreso total. Si el bloque del trabajo subordinado ocupa la mitad del alto, la mitad del ingreso de esos hogares viene de un sueldo. El color solo identifica la fuente, y las fuentes chicas van juntas en gris.",
     dibujar: ({v, ancho}) => {
       const filas = ingreso.filter((r) => r.grupo === v.grupo && r.anio === v.anio);
@@ -510,7 +514,7 @@ const FUENTES = ["Trabajo", "Transferencias", "Estimación del alquiler", "Renta
     {leyenda: "Cuándo", campos: [campo({id: "anio", rotulo: "Año", inicial: 2020, opciones: (v) => conDato(fracciones, "anio", (r) => r.condicion === v.condicion).sort((a, b) => b - a)})]},
   ]});
   display(analisis({
-    id: "fracciones", numero: 9, titulo: "De cada cien personas, cuántas cumplen en cada entidad", panel: filtros, metodo: "m-unidades", verifica: VERIFICA_MUESTRA, alto: reservar([945, 712, 768]),
+    id: "fracciones", ...extrasGaleria("fracciones"), numero: 9, titulo: "De cada cien personas, cuántas cumplen en cada entidad", panel: filtros, metodo: "m-unidades", verifica: VERIFICA_MUESTRA, alto: reservar([945, 712, 768]),
     explica: ["Cada cuadro es una entidad, acomodada como en el mapa del país, y dentro lleva cien puntos, uno por cada cien personas. Los puntos en color son las que cumplen la condición y la cifra de arriba dice cuántas son: si hay 36 puntos en color, 36 de cada 100 personas de esa entidad cumplen.",
       "Todas las entidades usan la misma base. Cuando en alguna cumple menos de 1 de cada 100, todos los cuadros pasan a mil unidades y la cifra se lee «de cada 1,000»: 0.42 % se escribe 4 de cada 1,000. La cifra se redondea a enteros; el porcentaje exacto está en el globo y en la tabla. En un teléfono los cuadros se ordenan de mayor a menor."],
     dibujar: ({v, ancho}) => {
@@ -578,7 +582,7 @@ const FUENTES = ["Trabajo", "Transferencias", "Estimación del alquiler", "Renta
     {leyenda: "Cuándo", campos: [campo({id: "desde", rotulo: "Estela, desde", inicial: CORTES[0], opciones: CORTES.slice(0, -1)})]},
   ]});
   display(analisis({
-    id: "ternario", numero: 10, titulo: "Hacia cuál de tres motivos se movió cada entidad, 2015 - 2025", panel: filtros, metodo: "m-indicador", verifica: VERIFICA_MUESTRA, alto: reservar([802, 871, 851]),
+    id: "ternario", ...extrasGaleria("ternario"), numero: 10, titulo: "Hacia cuál de tres motivos se movió cada entidad, 2015 - 2025", panel: filtros, metodo: "m-indicador", verifica: VERIFICA_MUESTRA, alto: reservar([802, 871, 851]),
     explica: ["Cada punto es una entidad y su lugar dentro del triángulo es su reparto entre los tres motivos: cada vértice es el 100 % de un motivo, y cuanto más cerca de un vértice, más pesa ese motivo. Un punto en el centro tiene un tercio de cada uno. Las rayas punteadas marcan 25, 50 y 75 % de cada motivo.",
       "La estela une la posición de la entidad en los cortes anteriores con la de 2025, así que dice hacia qué motivo se movió. Si una entidad pasó de 30 % a 45 % del motivo A, su estela apunta hacia ese vértice. La unidad destacada va en tinta, con sus años rotulados; un clic en otro punto la destaca. El tamaño del punto es su número de personas."],
     dibujar: ({v, ancho}) => {
@@ -663,7 +667,7 @@ const atlasDificultad = (await FileAttachment("../data/muestra/atlas_a_dificulta
     ]},
   ]});
   display(analisis({
-    id: "campanas", numero: 11, titulo: "En qué gasta cada hogar", panel: filtros, metodo: "m-indicador", verifica: VERIFICA_MUESTRA, alto: reservar([999, 484, 566]),
+    id: "campanas", ...extrasGaleria("campanas"), numero: 11, titulo: "En qué gasta cada hogar", panel: filtros, metodo: "m-indicador", verifica: VERIFICA_MUESTRA, alto: reservar([999, 484, 566]),
     explica: ["Cada campana es un rubro de gasto y nace de la misma línea de abajo. Su altura, medida contra las rayas del eje, es el gasto trimestral promedio por hogar en ese rubro, y la cifra de la punta lo dice exacto. Si la campana de alimentos llega a 15,000, un hogar gasta en promedio 15,000 pesos cada tres meses en comida. El ancho de las campanas no significa nada: todas miden lo mismo.",
       "Debajo del nombre va la misma cifra en otra escala para leerla de un vistazo: el gasto al mes (la cifra dividida entre tres) o, con «Parte del gasto del hogar», cuántos de cada 100 pesos que gasta el hogar van a ese rubro. Al comparar dos grupos, cada rubro lleva dos campanas juntas, una por grupo, y el color solo dice cuál es cuál. Los montos están en pesos de 2024, así que las ediciones se pueden comparar. Un rubro que no se pudo estimar va como una raya gris con «Sin dato»."],
     dibujar: ({v, ancho}) => {
@@ -728,7 +732,7 @@ const atlasDificultad = (await FileAttachment("../data/muestra/atlas_a_dificulta
     {leyenda: "Entre quiénes", campos: [campo({id: "sexo", rotulo: "Sexo", inicial: "Total", opciones: [{valor: "Total", texto: "Mujeres y hombres"}, "Mujeres", "Hombres"]})]},
   ]});
   display(analisis({
-    id: "acercamiento", numero: 12, titulo: "Qué parte del total y cómo se reparte por dentro", panel: filtros, metodo: "m-indicador", verifica: VERIFICA_MUESTRA, alto: reservar([876, 622, 571]),
+    id: "acercamiento", ...extrasGaleria("acercamiento"), numero: 12, titulo: "Qué parte del total y cómo se reparte por dentro", panel: filtros, metodo: "m-indicador", verifica: VERIFICA_MUESTRA, alto: reservar([876, 622, 571]),
     explica: ["La banda de arriba es toda la población y suma 100 %: cada tramo es una parte, y su ancho y su cifra dicen qué porcentaje es. Discapacidad es tener mucha dificultad o no poder hacer una actividad, o tener una condición mental; limitación, tener poca dificultad. La banda de abajo es un acercamiento a la parte elegida, marcada con el recuadro punteado: esa parte se estira hasta el ancho completo y vuelve a sumar 100 %. Si «Solo ver» mide 15 %, de cada 100 personas con discapacidad, 15 tienen dificultad solo para ver.",
       "Una persona puede tener varias dificultades a la vez, así que contar a cada persona en cada dificultad que tiene daría más de 100 %. Para que la banda de abajo sume 100 %, cada persona se cuenta una sola vez: quien tiene una sola dificultad va en el tramo de esa dificultad, y quien tiene dos o más va en «Dos o más». La tabla trae además cuántas personas tienen cada dificultad, sola o con otras; esas cifras se traslapan y no suman 100. Un clic en la otra parte gris de arriba la abre. «Sin dato» son las personas de quienes no se registró la respuesta."],
     dibujar: ({v, ancho}) => {
@@ -807,7 +811,7 @@ const toDeciles = (await FileAttachment("../data/muestra/atlas_e_deciles.csv").c
     {leyenda: "Entre quiénes", campos: [campo({id: "grupo", rotulo: "Hogares", inicial: "Todos los hogares", opciones: GRUPOS})]},
   ]});
   display(analisis({
-    id: "torres", numero: 13, titulo: "Cuánto gasta cada decil y en qué", panel: filtros, metodo: "m-indicador", verifica: VERIFICA_MUESTRA, alto: reservar([1250, 844, 535]),
+    id: "torres", ...extrasGaleria("torres"), numero: 13, titulo: "Cuánto gasta cada decil y en qué", panel: filtros, metodo: "m-indicador", verifica: VERIFICA_MUESTRA, alto: reservar([1250, 844, 535]),
     explica: [
       "Cada columna es un decil de ingreso: los hogares del país se ordenan de menos a más ingreso y se parten en diez grupos del mismo tamaño, del I (el de menos ingreso) al X (el de más). El círculo de fondo es el gasto total por hogar del decil: su área crece con el gasto, y la cifra de arriba lo dice exacto.",
       "Del centro del círculo cuelga una gota por cada destino del gasto: alimentos, vivienda, transporte y lo demás. El alto de cada gota es lo que gasta en eso un hogar al trimestre, con la misma regla en todas las columnas, así que la columna entera mide el gasto total y dos gotas del mismo color se comparan de un decil a otro. El ancho de la gota acompaña al alto y no se lee; la cifra al lado dice el valor.",
@@ -901,7 +905,7 @@ const lenguasM = (await FileAttachment("../data/muestra/atlas_b_lenguas.csv").cs
     ]},
   ]});
   display(analisis({
-    id: "voronoi-silueta", numero: 14, titulo: "Cuánto pesa cada lengua dentro de su familia", panel: filtros, metodo: "m-indicador", verifica: VERIFICA_MUESTRA, alto: reservar([652, 735, 846]),
+    id: "voronoi-silueta", ...extrasGaleria("voronoi-silueta"), numero: 14, titulo: "Cuánto pesa cada lengua dentro de su familia", panel: filtros, metodo: "m-indicador", verifica: VERIFICA_MUESTRA, alto: reservar([652, 735, 846]),
     explica: [
       "La silueta de México se reparte primero en las once familias lingüísticas y cada familia, en sus lenguas. El área de cada celda es el número de hablantes de esa lengua, con la misma medida en toda la figura: si una celda mide el doble que otra, su lengua tiene el doble de hablantes. El cuadro punteado de la leyenda dice cuántos hablantes caben en un cuadro de ese tamaño, y las lenguas grandes llevan su nombre y su cifra.",
       "El color solo dice qué familia se destaca; las demás quedan en gris, y el color no mide nada. La silueta es el contenedor y no un mapa: cada familia empieza cerca de la zona donde más se habla, pero su forma y su lugar finales los decide su tamaño, así que una celda no dice dónde se habla la lengua. Las lenguas con muy pocos hablantes son celdas tan chicas que casi no se ven; las familias más pequeñas llevan su nombre fuera de la silueta, con una línea, y todas están en la tabla.",
@@ -968,7 +972,7 @@ const subrubrosM = (await FileAttachment("../data/muestra/atlas_h_subrubros.csv"
     {leyenda: "Entre quiénes", campos: [campo({id: "grupo", rotulo: "Grupo comparado", inicial: COMPARADOS[0], opciones: COMPARADOS})]},
   ]});
   display(analisis({
-    id: "arbol-radial", numero: 15, titulo: "En qué subrubros gasta un grupo de hogares, frente a todos", panel: filtros, metodo: "m-indicador", verifica: VERIFICA_MUESTRA, alto: reservar([712, 985, 910]),
+    id: "arbol-radial", ...extrasGaleria("arbol-radial"), numero: 15, titulo: "En qué subrubros gasta un grupo de hogares, frente a todos", panel: filtros, metodo: "m-indicador", verifica: VERIFICA_MUESTRA, alto: reservar([712, 985, 910]),
     explica: [
       "Del centro sale un tronco por cada rubro de gasto, y cada tronco se abre en ramas, una por subrubro. En la punta de cada rama hay dos círculos: el relleno es el gasto trimestral promedio de los hogares del grupo elegido y el contorno, el de todos los hogares. El área del círculo es el gasto, con la misma escala en todas las vistas; los círculos de la leyenda sirven de regla. Si el relleno se asoma por fuera del contorno, ese grupo gasta más que el promedio de todos los hogares en ese subrubro; si queda dentro, gasta menos.",
       "El largo del tronco, las curvas y el ángulo no miden nada: el ángulo de cada rubro solo depende de cuántos subrubros tiene. Dentro de cada rubro, las ramas van de mayor a menor gasto de todos los hogares. Los subrubros de 2,000 pesos o más llevan su nombre y las dos cifras (● relleno, ○ contorno); los demás se leen en el globo y en la tabla. Los montos están en pesos de 2024, así que las ediciones se comparan.",

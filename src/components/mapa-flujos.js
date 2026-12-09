@@ -9,15 +9,15 @@
 // DECISIONES DEL FLUJO DE USO (detalle y porqué en docs/mapa-flujos.md)
 //
 //  1. Llegada, «Todo el país». Las flechas mayores van en el tono de tema
-//     (no hay sentido que distinguir, así que ni rojo ni azul) y el resto en
+//     (no hay sentido que distinguir, así que sin los colores del signo) y el resto en
 //     gris tenue. La tarjeta dice QUÉ se cuenta en una frase generada con los
 //     filtros, da el total en grande (único acento rojo) y una sola
 //     instrucción: «Toca un estado…». Sin párrafos.
 //  2. Estado elegido. Clic o Enter en el mapa, o el selector «Entidad»: los
 //     dos escriben en el MISMO panel, así que siempre coinciden. El control
 //     «Salen | Llegan» vive en la tarjeta (es la decisión siguiente y tiene
-//     que verse) y se refleja en el selector «Sentido» del panel. Rojo es
-//     «salen» y azul «llegan» (significado declarado abajo). La tarjeta da
+//     que verse) y se refleja en el selector «Sentido» del panel. P.baja es
+//     «salen» y P.sube «llegan» (significado declarado abajo). La tarjeta da
 //     salen, llegan y saldo, y los cinco destinos u orígenes mayores. Pasar
 //     el cursor por un renglón resalta su flecha y al revés.
 //  3. Flecha. Globo al cursor con `globo()`. Clic, Enter o espacio la FIJA:
@@ -80,10 +80,11 @@ import {VERIFICA_MUESTRA} from "./muestra.js";
 import {MIN_CASOS} from "./muestra-flujos.js";
 import {TOPE_FLUJO} from "./muestra-mapa.js";
 
-// Significado del color en este mapa (R95): rojo, las personas que salen de
-// la entidad elegida. Azul, las que llegan. Gris, los demás flujos. Sin
-// entidad elegida no hay sentido y las flechas van en el tono de tema.
-export const SIG_MAPA = significado({rojo: "salen", azul: "llegan", gris: "otros flujos", desfavorable: "baja"});
+// Significado del color en este mapa (R95): las personas que salen de la
+// entidad elegida van del lado que baja (P.baja) y las que llegan, del que
+// sube (P.sube). Gris, los demás flujos. Sin entidad elegida no hay sentido y
+// las flechas van en el tono de tema.
+export const SIG_MAPA = significado({baja: "salen", sube: "llegan", gris: "otros flujos"});
 
 // Alto de la banda superior donde flotan la tarjeta y la comparación, en rem.
 const BANDA_REM = 17;
@@ -284,7 +285,7 @@ export function mapaFlujos({flujos, poblacion, geo}) {
       bajas: principales.filter((d) => d.casos < MIN_CASOS).length,
       tope: TOPE_FLUJO[v.periodo]?.[v.causa]?.[v.edad] ?? d3.max(pares, (d) => d.personas) ?? 1,
       tinta: foco == null ? P.serie : llegan ? SIG_MAPA.color("sube") : SIG_MAPA.color("baja"),
-      tintaTexto: foco == null ? P.tonoTexto : llegan ? P.azul : P.rojoTexto,
+      tintaTexto: foco == null ? P.tonoTexto : SIG_MAPA.tinta(llegan ? "sube" : "baja"),
     };
   }
 
@@ -393,8 +394,8 @@ export function mapaFlujos({flujos, poblacion, geo}) {
       aviso1 ?? "",
       html`<div class="mt-fila">${segmentado(llegan)}
         <dl class="mt-cifras">
-          <div><dt>Salen</dt><dd class="mt-rojo">${entero(salen)}</dd></div>
-          <div><dt>Llegan</dt><dd class="mt-azul">${entero(llegaron)}</dd></div>
+          <div><dt>Salen</dt><dd class="mt-baja">${entero(salen)}</dd></div>
+          <div><dt>Llegan</dt><dd class="mt-sube">${entero(llegaron)}</dd></div>
           <div><dt>Saldo</dt><dd>${saldo > 0 ? "+" : saldo < 0 ? "−" : ""}${entero(Math.abs(saldo))}</dd></div>
         </dl></div>`,
       lista.length

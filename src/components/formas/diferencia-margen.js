@@ -2,8 +2,9 @@
 // ¿Qué unidades están de verdad por encima o por debajo de la referencia, y
 // cuáles no se distinguen? Un renglón por unidad con la diferencia en puntos
 // frente a la referencia y su intervalo de 95 %. El color sale del intervalo:
-// si queda entero debajo del cero, el rojo del capítulo; si queda entero
-// arriba, el azul; si cruza el cero, gris («no se distingue del margen»).
+// si queda entero debajo del cero, el color de lo que baja; si queda entero
+// arriba, el de lo que sube; si cruza el cero, gris («no se distingue del
+// margen»).
 // No: cifras sin error muestral (lollipop centrado en cero).
 import * as Plot from "npm:@observablehq/plot";
 import {html} from "npm:htl";
@@ -44,6 +45,6 @@ export function diferenciaMargen(datos, {ancho, etiqueta, dif, ee, sig, limite =
     ],
   }));
   const presentes = new Set(filas.map((f) => f.lado));
-  const leyenda = leyendaItems(sig.leyenda("punto").filter((i) => presentes.has(i.texto === sig.rojo ? sig.desfavorable : i.texto === sig.azul ? sig.favorable : "igual")));
+  const leyenda = leyendaItems(sig.leyenda("punto").filter((i) => presentes.has(i.texto === sig.baja ? "baja" : i.texto === sig.sube ? "sube" : "igual")));
   return html`<div class="forma gB-forma">${leyenda}${g ? conGlobo(plot, {html: (f) => g.html(f.d ?? f), renglones: (f) => g.renglones(f.d ?? f)}) : plot}</div>`;
 }

@@ -54,7 +54,7 @@ export function unidadSilueta(total, {tope = 2500, minimo = 400} = {}) {
 // la proyección del libro) o una figura propia {d, ancho, alto} con su trazo
 // SVG en sus propias coordenadas. datos: una fila por categoría. categoria(d)
 // nombre, valor(d) personas, color(d) color de su franja (la categoría de
-// interés en el rojo del capítulo, el resto en neutros o en la paleta de
+// interés en el primer tono del trío, el resto en neutros o en la paleta de
 // identidad). orden: nombres de las categorías en el orden de las franjas.
 // direccion: "x" (franjas de izquierda a derecha) o "y" (bandas de arriba
 // abajo). unidad: personas por punto (si no se da, se elige sola).

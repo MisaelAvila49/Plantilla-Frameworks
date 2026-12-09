@@ -20,9 +20,12 @@ toc: true
 ```js
 import * as d3 from "npm:d3";
 import {analisis} from "../components/seccion.js";
+import {deGaleria} from "../components/ejemplos-codigo/index.js";
+import EJEMPLOS from "../components/ejemplos-codigo/conceptos.js";
+const extrasGaleria = deGaleria(EJEMPLOS);
 import {globo} from "../components/globo.js";
 import {panel, campo} from "../components/filtros.js";
-import {significado, P} from "../components/paleta.js";
+import {P} from "../components/paleta.js";
 import {personas, entero, deCada} from "../components/formato.js";
 import {arbolPregunta} from "../components/formas/arbol-pregunta.js";
 import {embudo} from "../components/formas/embudo.js";
@@ -36,12 +39,14 @@ const numeros = (r) => Object.fromEntries(Object.entries(r).map(([k, x]) => [k, 
 const universos = (await FileAttachment("../data/muestra/gE_universos.csv").csv()).map(numeros);
 const definiciones = (await FileAttachment("../data/muestra/gE_euler.csv").csv()).map(numeros);
 
-// SIGNIFICADO DEL COLOR EN ESTE CAPÍTULO. Rojo: cambió de residencia por
-// violencia (cuenta en el indicador). Azul: cambió por otra causa. Gris: no
-// cambió de municipio, o no especificó la causa. Las dos definiciones de
-// población indígena del diagrama de Euler son identidad, no significado:
-// van en los tonos de identidad, no en rojo ni azul.
-const SIG = significado({rojo: "por violencia", azul: "por otra causa", gris: "sin movilidad o sin causa especificada", desfavorable: "baja"});
+// COLOR EN ESTE CAPÍTULO. Esta página no mide cambios, así que no usa los
+// colores del signo (baja y sube, R95). El motivo del cambio de residencia es
+// identidad: por violencia (cuenta en el indicador) va en el primer tono del
+// trío, por otra causa en el segundo y sin movilidad o sin causa, en gris.
+// Las dos definiciones de población indígena del diagrama de Euler también
+// son identidad.
+const MOTIVO = {cuenta: "por violencia", otra: "por otra causa", gris: "sin movilidad o sin causa especificada"};
+const colorMotivo = (tipo) => (tipo === "cuenta" ? P.categorias[0] : tipo === "otra" ? P.categorias[1] : P.gris);
 const FUENTES = [
   {valor: "2020", texto: "Censo 2020", fecha: "marzo de 2015", pregunta: "¿Por qué dejó de vivir en ese municipio o país?", clave: "clave 0601"},
   {valor: "2025", texto: "Encuesta Intercensal 2025", fecha: "octubre de 2020", pregunta: "¿Cuál fue el motivo principal por el que cambió su domicilio?", clave: "opción 14"},
@@ -78,7 +83,7 @@ const panelBase = () => panel({grupos: [
     {leyenda: "Entre quiénes", campos: [campo({id: "edad", rotulo: "Edad", inicial: "5-17", opciones: EDADES})]},
   ]});
   display(analisis({
-    id: "arbol-pregunta", numero: 1, titulo: "Quién cuenta como migrante por violencia", panel: filtros, metodo: "m-fuentes", verifica: VERIFICA_MUESTRA, alto: reservar([888, 625, 542]),
+    id: "arbol-pregunta", ...extrasGaleria("arbol-pregunta"), numero: 1, titulo: "Quién cuenta como migrante por violencia", panel: filtros, metodo: "m-fuentes", verifica: VERIFICA_MUESTRA, alto: reservar([888, 625, 542]),
     explica: ["El indicador se arma con dos preguntas del cuestionario, en orden. La primera pregunta dónde vivía cada persona cinco años antes: quien vivía en el mismo municipio no cambió de residencia y sale del camino. A quien vivía en otro municipio, otra entidad u otro país se le pregunta por qué dejó de vivir ahí, y solo quien responde inseguridad delictiva o violencia cuenta en el indicador.",
       "Cada respuesta dice cuántas personas la dieron y qué parte son de la caja de la que sale, y la barra al pie dibuja esa parte. La causa es una sola, la principal, y la declara un adulto del hogar por las niñas, niños y adolescentes. Si de 1,000,000 de personas 46,000 cambiaron de residencia y 3,000 de ellas por violencia, la caja final dice 6.5 % (3,000 de 46,000) y el indicador cuenta 3,000 personas, el 0.30 % de la población."],
     dibujar: ({v, ancho}) => {
@@ -88,14 +93,14 @@ const panelBase = () => panel({grupos: [
         {id: "q1", tipo: "pregunta", fila: 1, lado: 0, n: u.poblacion, sinCifra: true, texto: `¿En qué municipio, entidad o país vivía en ${f.fecha}?`, frase: "responde la primera pregunta"},
         {id: "sin", tipo: "gris", fila: 1, lado: 1, n: u.sin_movilidad, parte: (100 * u.sin_movilidad) / u.poblacion, texto: "En el mismo municipio: sin movilidad", frase: `de la población de ${edad} vivía en el mismo municipio cinco años antes`, padre: `la población de ${edad}`},
         {id: "q2", tipo: "pregunta", fila: 2, lado: 0, n: u.migrantes, parte: (100 * u.migrantes) / u.poblacion, texto: `En otro municipio, entidad o país. ${f.pregunta} Una sola causa, declarada por un adulto del hogar`, frase: `de la población de ${edad} cambió de municipio, de entidad o de país y responde la segunda pregunta`, padre: `la población de ${edad}`},
-        {id: "otra", tipo: "azul", fila: 2, lado: 1, n: u.otra_causa, parte: (100 * u.otra_causa) / u.migrantes, texto: "Familia, trabajo, estudio u otra causa", frase: "de quienes cambiaron de residencia lo hicieron por otra causa", padre: "quienes cambiaron de residencia"},
-        {id: "v", tipo: "rojo", fila: 3, lado: 0, n: u.violencia, parte: (100 * u.violencia) / u.migrantes, casos: u.casos_violencia, texto: `Por inseguridad delictiva o violencia (${f.clave}): cuenta en el indicador`, frase: "de quienes cambiaron de residencia lo hicieron por inseguridad delictiva o violencia", padre: "quienes cambiaron de residencia"},
+        {id: "otra", tipo: "otra", fila: 2, lado: 1, n: u.otra_causa, parte: (100 * u.otra_causa) / u.migrantes, texto: "Familia, trabajo, estudio u otra causa", frase: "de quienes cambiaron de residencia lo hicieron por otra causa", padre: "quienes cambiaron de residencia"},
+        {id: "v", tipo: "cuenta", fila: 3, lado: 0, n: u.violencia, parte: (100 * u.violencia) / u.migrantes, casos: u.casos_violencia, texto: `Por inseguridad delictiva o violencia (${f.clave}): cuenta en el indicador`, frase: "de quienes cambiaron de residencia lo hicieron por inseguridad delictiva o violencia", padre: "quienes cambiaron de residencia"},
         {id: "ne", tipo: "gris", fila: 3, lado: 1, n: u.no_especificado, parte: (100 * u.no_especificado) / u.migrantes, casos: u.casos_no_especificado, texto: "No especificó la causa", frase: "de quienes cambiaron de residencia no especificaron la causa", padre: "quienes cambiaron de residencia"},
       ];
-      const color = (tipo) => ({universo: P.tinta, pregunta: P.regla, rojo: SIG.color("baja"), azul: SIG.color("sube"), gris: SIG.color("igual")})[tipo];
+      const color = (tipo) => ({universo: P.tinta, pregunta: P.regla})[tipo] ?? colorMotivo(tipo);
       const g = globo({
-        grupo: (c) => (c.tipo === "universo" ? "Universo" : c.tipo === "pregunta" ? "Pregunta" : SIG.etiqueta({rojo: "baja", azul: "sube", gris: "igual"}[c.tipo])),
-        color: (c) => (["rojo", "azul", "gris"].includes(c.tipo) ? color(c.tipo) : P.tinta2),
+        grupo: (c) => (c.tipo === "universo" ? "Universo" : c.tipo === "pregunta" ? "Pregunta" : MOTIVO[c.tipo]),
+        color: (c) => (["cuenta", "otra", "gris"].includes(c.tipo) ? color(c.tipo) : P.tinta2),
         valor: (c) => c.parte ?? (100 * c.n) / u.poblacion, formato: "pct",
         personas: (c) => c.n, universo: (c) => (c.padre === "quienes cambiaron de residencia" ? u.migrantes : u.poblacion),
         unidad: (c) => (c.padre === "quienes cambiaron de residencia" ? "personas que cambiaron de residencia" : "habitantes"),
@@ -104,7 +109,7 @@ const panelBase = () => panel({grupos: [
       const dibujo = arbolPregunta(cajas, {
         ancho, universo: u.poblacion, color, globo: g,
         enlaces: [["u", "q1"], ["q1", "sin"], ["q1", "q2", "Otro lugar"], ["q2", "otra"], ["q2", "v"], ["q2", "ne"]],
-        rotulosLeyenda: [{tipo: "cuadro", color: SIG.color("baja"), texto: "Cuenta en el indicador: por violencia"}, {tipo: "cuadro", color: SIG.color("sube"), texto: "Por otra causa"}, {tipo: "cuadro", color: SIG.color("igual"), texto: "Sin movilidad o sin causa"}, {tipo: "cuadro", color: P.apagado, texto: "Barra: parte de la caja de la que sale"}],
+        rotulosLeyenda: [{tipo: "cuadro", color: colorMotivo("cuenta"), texto: "Cuenta en el indicador: por violencia"}, {tipo: "cuadro", color: colorMotivo("otra"), texto: "Por otra causa"}, {tipo: "cuadro", color: colorMotivo("gris"), texto: "Sin movilidad o sin causa"}, {tipo: "cuadro", color: P.apagado, texto: "Barra: parte de la caja de la que sale"}],
       });
       return {
         figura: {
@@ -135,7 +140,7 @@ const panelBase = () => panel({grupos: [
 {
   const filtros = panelBase();
   display(analisis({
-    id: "embudo", numero: 2, titulo: "Cómo se llega de la población a quienes cambiaron por violencia", panel: filtros, metodo: "m-fuentes", verifica: VERIFICA_MUESTRA, alto: reservar([615, 498, 453]),
+    id: "embudo", ...extrasGaleria("embudo"), numero: 2, titulo: "Cómo se llega de la población a quienes cambiaron por violencia", panel: filtros, metodo: "m-fuentes", verifica: VERIFICA_MUESTRA, alto: reservar([615, 498, 453]),
     explica: ["Cada renglón es un paso, y su barra son todas las personas de ese paso. La parte en color son las que siguen al renglón de abajo, que las amplía a todo el ancho, y el texto de cada renglón dice cuántas de cada 100 del paso anterior siguieron. Así se ve por qué la cifra final es pequeña: si de 100 personas 5 cambiaron de residencia, y de esas 5, 1 lo hizo por violencia, el indicador es 1 de cada 100.",
       "El primer paso es la población de la edad elegida. El segundo, quienes vivían en otro municipio, entidad o país cinco años antes. El tercero, quienes declararon una causa, y el último, quienes declararon inseguridad delictiva o violencia."],
     dibujar: ({v, ancho}) => {
@@ -147,9 +152,9 @@ const panelBase = () => panel({grupos: [
         {paso: "Por inseguridad delictiva o violencia", n: u.violencia, casos: u.casos_violencia},
       ];
       const ultimo = pasos.length - 1;
-      const color = (i) => (i >= ultimo - 1 ? SIG.color("baja") : P.serie);
+      const color = (i) => (i >= ultimo - 1 ? colorMotivo("cuenta") : P.serie);
       const g = globo({
-        grupo: (d) => d.paso, color: (d) => (d.i === ultimo ? SIG.color("baja") : P.tonoTexto),
+        grupo: (d) => d.paso, color: (d) => (d.i === ultimo ? colorMotivo("cuenta") : P.tonoTexto),
         valor: (d) => (d.i === 0 ? 100 : (100 * d.n) / d.anterior.n), formato: "pct",
         personas: (d) => d.n, universo: (d) => (d.anterior ? d.anterior.n : null),
         // El total de cada paso es el paso anterior, nombrado en pocas palabras.
@@ -161,7 +166,7 @@ const panelBase = () => panel({grupos: [
       const frases = [() => `Población de ${edad}`, (f) => `De ella, ${k(f)} cambiaron de municipio, de entidad o de país`,
         (f) => `De ellas, ${k(f)} declararon una causa`, (f) => `De ellas, ${k(f)} cambiaron por inseguridad delictiva o violencia`];
       const dibujo = embudo(pasos, {ancho, color, globo: g, frase: (f) => frases[f.i](f),
-        rotulosLeyenda: [{tipo: "cuadro", color: P.serie, texto: "Siguen al renglón de abajo"}, {tipo: "cuadro", color: SIG.color("baja"), texto: "Llega al indicador: por violencia"}, {tipo: "cuadro", color: P.apagado, texto: "No siguen"}]});
+        rotulosLeyenda: [{tipo: "cuadro", color: P.serie, texto: "Siguen al renglón de abajo"}, {tipo: "cuadro", color: colorMotivo("cuenta"), texto: "Llega al indicador: por violencia"}, {tipo: "cuadro", color: P.apagado, texto: "No siguen"}]});
       return {
         figura: {
           titulo: "De la población a quienes cambiaron de residencia por violencia, paso a paso",
@@ -202,7 +207,7 @@ const panelBase = () => panel({grupos: [
     ]},
   ]});
   display(analisis({
-    id: "euler", numero: 3, titulo: "Cuántas personas hablan una lengua indígena, se consideran indígenas o las dos cosas", panel: filtros, metodo: "m-fuentes", verifica: VERIFICA_MUESTRA, alto: reservar([787, 632, 456]),
+    id: "euler", ...extrasGaleria("euler"), numero: 3, titulo: "Cuántas personas hablan una lengua indígena, se consideran indígenas o las dos cosas", panel: filtros, metodo: "m-fuentes", verifica: VERIFICA_MUESTRA, alto: reservar([787, 632, 456]),
     explica: ["Son dos maneras de contar a la población indígena. El círculo A son las personas que hablan una lengua indígena y el círculo B, las que se consideran indígenas. El área de cada círculo es su número de personas y la parte donde se enciman, quienes cumplen las dos. Si 100 personas hablan una lengua indígena y 83 de ellas también se consideran indígenas, la parte común es de 83 y “Solo A” es de 17.",
       "Las áreas se comparan dentro de la figura: la escala se ajusta para que el círculo mayor llene el alto, porque los universos difieren en cientos de veces. Las cifras de cada zona están junto al dibujo y en la tabla."],
     dibujar: ({v, ancho}) => {
@@ -287,7 +292,7 @@ const panelBase = () => panel({grupos: [
     campo({id: "vista", rotulo: "Comparar", inicial: "preguntas", opciones: Object.entries(VISTAS_M).map(([valor, x]) => ({valor, texto: x.texto}))}),
   ]}]});
   display(analisis({
-    id: "matriz-marcas", numero: 4, titulo: "Qué pregunta cada fuente", panel: filtros, metodo: "m-fuentes", verifica: VERIFICA_MUESTRA,
+    id: "matriz-marcas", ...extrasGaleria("matriz-marcas"), numero: 4, titulo: "Qué pregunta cada fuente", panel: filtros, metodo: "m-fuentes", verifica: VERIFICA_MUESTRA,
     explica: [
       "Cada columna es una fuente y cada renglón, un rasgo de su cuestionario. El punto lleno dice que la fuente lo pregunta y lo usa en el indicador; el anillo, que lo pregunta aparte y no lo suma, y el punto chico gris, que no lo pregunta. No hay cifras: la figura compara definiciones, para saber qué fuentes se pueden poner lado a lado.",
       "La forma de la marca repite lo que dice el color, así que se lee también en blanco y negro. El globo nombra la fuente, el rasgo y su estado.",
@@ -390,7 +395,7 @@ const POBREZA_D = {
     {leyenda: "Qué se resalta", campos: [campo({id: "cadena", rotulo: "Cadena de", inicial: "ninguna", opciones: opcionesD})]},
   ]});
   display(analisis({
-    id: "diagrama-causal", numero: 5, titulo: "De las carencias a la pobreza multidimensional", panel: filtros, metodo: "m-fuentes", verifica: VERIFICA_MUESTRA, alto: reservar([1481, 964, 713]),
+    id: "diagrama-causal", ...extrasGaleria("diagrama-causal"), numero: 5, titulo: "De las carencias a la pobreza multidimensional", panel: filtros, metodo: "m-fuentes", verifica: VERIFICA_MUESTRA, alto: reservar([1481, 964, 713]),
     entrada: "Forma experimental: un diagrama de causas y consecuencias, calculado por capas a partir de la lista de nodos y flechas.",
     explica: ["El diagrama se lee de izquierda a derecha; en un teléfono, las cajas se apilan en el mismo orden y las flechas bajan por la derecha. A la izquierda está lo que se mide en cada persona: su ingreso y seis carencias sociales. En medio, las comparaciones: el ingreso frente a las dos líneas de pobreza y el número de carencias. A la derecha, el grupo en el que queda la persona. Una flecha dice que la caja de donde sale entra en la caja a la que llega. Por ejemplo, una persona está en pobreza si su ingreso es menor a la línea de pobreza por ingresos y tiene al menos una carencia, y en pobreza extrema si además su ingreso es menor a la línea de pobreza extrema y tiene tres carencias o más.",
       "Las cajas y flechas en color son antecedentes: el valor de las canastas fija las líneas de pobreza, y la cohesión social se mide en el municipio o la entidad y se lee junto con la pobreza, pero no decide en qué grupo queda nadie (por eso su flecha es punteada). Al pasar el cursor o enfocar una caja se resaltan todas sus causas y todas sus consecuencias; el filtro deja una cadena resaltada.",

@@ -40,8 +40,9 @@ export const LIBRO = {
   sitio: "https://socialdata.ibero.mx",
   // Tono de tema: color de la serie única y de la rampa de magnitud. Un
   // nombre de TONOS (src/components/paleta.js) o un objeto {claro, oscuro}.
-  // Rojo y azul quedan reservados para lo desfavorable y lo favorable.
-  tono: "rojoIbero",
+  // Desde el 8 de diciembre de 2026, azul. El cambio va en café (baja) y en
+  // azul (sube), y el rojo de la marca queda solo en la interfaz.
+  tono: "azul",
   // Imagen de vista previa. Cambia de NOMBRE cuando cambia la portada: las
   // redes guardan la vista previa por su dirección.
   imagenOg: "images/og-portada-2026-11.png",
@@ -55,7 +56,8 @@ const DESCRIPCIONES = {
   "/seccion-modelo": "Una sección completa con la anatomía estándar: filtros, cifras, figura y los tres desplegables.",
   "/mapa": "Mapa de flujos a pantalla completa: de qué entidad a qué entidad cambiaron de residencia las personas, con datos de muestra.",
   "/catalogo": "Índice de todas las formas de gráfica de la Plantilla, por familia, entrada, función y figura, con enlace a cada forma implementada en la galería.",
-  "/colores": "Muestra de colores: nueve propuestas de paleta para los libros de datos sobre las mismas cinco gráficas de muestra, con el resultado del validador de daltonismo y contraste en claro y en oscuro.",
+  "/inspiracion": "Capturas de las gráficas de referencia de donde salieron las formas del catálogo, con su autor, su fuente y su relación con cada forma.",
+  "/colores": "Muestra de colores: doce propuestas de paleta para los libros de datos sobre las mismas seis gráficas de muestra, con el resultado del validador de daltonismo y contraste en claro y en oscuro.",
   "/metodologia": "Fuentes, universos y cómo se calculó cada análisis.",
   "/referencias": "Obras citadas y fuentes de datos.",
 };
@@ -409,6 +411,7 @@ window.__RAIZ = ${JSON.stringify(raiz)};
       <p><a href="/seccion-modelo">Sección modelo</a></p>
       <p><a href="/mapa">Mapa de flujos</a></p>
       <p><a href="/catalogo">Catálogo de formas</a></p>
+      <p><a href="/inspiracion">Inspiración de las formas</a></p>
     </div>
     <div>
       <p class="pie-titulo">Datos y método</p>

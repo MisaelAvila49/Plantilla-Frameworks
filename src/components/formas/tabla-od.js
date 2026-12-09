@@ -2,8 +2,8 @@
 // ¿Cuántas personas se mueven entre cada par de lugares, y cuántas salen y
 // llegan en total? Tabla origen-destino con totales: de cuatro a nueve
 // lugares, la cifra escrita en cada celda sobre un fondo de la rampa de una
-// tinta (dominio fijo), una columna «Salen» con su barra en el rojo del
-// capítulo y un renglón «Llegan» con su barra en azul. Se dibuja en SVG para
+// tinta (dominio fijo), una columna «Salen» con su barra en el color de
+// lo que baja y un renglón «Llegan» con su barra en el de lo que sube. Se dibuja en SVG para
 // que la descarga la copie tal cual; cada celda tiene globo.
 // No: más de nueve lugares (matriz de adyacencia) ni cuando solo importa el
 // sentido (mapa de flujos).
@@ -24,7 +24,7 @@ export function tablaOD(lugares, {
 }) {
   if (lugares.length < 2) return vacio();
   const n = lugares.length, angosto = ancho < 560;
-  const cS = colorSalen ?? P.rojo, cL = colorLlegan ?? P.azul;
+  const cS = colorSalen ?? P.baja, cL = colorLlegan ?? P.sube;
   const izq = angosto ? 50 : Math.min(176, 22 + d3.max(lugares, (k) => nombre(k).length) * 7);
   const colTotal = angosto ? 54 : 92;
   const lado = Math.max(30, Math.min(78, Math.floor((Math.min(ancho, 980) - izq - colTotal - 4) / n)));

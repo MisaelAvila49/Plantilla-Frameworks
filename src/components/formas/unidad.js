@@ -136,7 +136,7 @@ function contraste(color, fondo) {
   return (Math.max(a, b) + 0.05) / (Math.min(a, b) + 0.05);
 }
 export function tintaLegible(color, minimo = 4.5) {
-  const pasos = [color, color === P.serie ? P.tonoTexto : null, color === P.rojo ? P.rojoTexto : null];
+  const pasos = [color, color === P.serie ? P.tonoTexto : null];
   return pasos.find((c) => c && contraste(c, P.fondo) >= minimo) ?? P.tinta2;
 }
 

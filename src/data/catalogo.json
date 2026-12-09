@@ -31,8 +31,8 @@
    "miniatura": {
     "claro": "catalogo/miniaturas/barras.png",
     "oscuro": "catalogo/miniaturas/barras-oscuro.png",
-    "ancho": 1320,
-    "alto": 560,
+    "ancho": 760,
+    "alto": 305,
     "origen": "galeria"
    }
   },
@@ -67,8 +67,8 @@
    "miniatura": {
     "claro": "catalogo/miniaturas/agrupadas.png",
     "oscuro": "catalogo/miniaturas/agrupadas-oscuro.png",
-    "ancho": 1320,
-    "alto": 648,
+    "ancho": 760,
+    "alto": 329,
     "origen": "galeria"
    }
   },
@@ -105,8 +105,8 @@
    "miniatura": {
     "claro": "catalogo/miniaturas/dumbbell.png",
     "oscuro": "catalogo/miniaturas/dumbbell-oscuro.png",
-    "ancho": 1320,
-    "alto": 1064,
+    "ancho": 359,
+    "alto": 475,
     "origen": "galeria"
    }
   },
@@ -142,8 +142,8 @@
    "miniatura": {
     "claro": "catalogo/miniaturas/waffle.png",
     "oscuro": "catalogo/miniaturas/waffle-oscuro.png",
-    "ancho": 1320,
-    "alto": 378,
+    "ancho": 760,
+    "alto": 229,
     "origen": "galeria"
    }
   },
@@ -178,8 +178,8 @@
    "miniatura": {
     "claro": "catalogo/miniaturas/cifra.png",
     "oscuro": "catalogo/miniaturas/cifra-oscuro.png",
-    "ancho": 1320,
-    "alto": 464,
+    "ancho": 760,
+    "alto": 232,
     "origen": "galeria"
    }
   },
@@ -214,8 +214,8 @@
    "miniatura": {
     "claro": "catalogo/miniaturas/ranking.png",
     "oscuro": "catalogo/miniaturas/ranking-oscuro.png",
-    "ancho": 1320,
-    "alto": 1064,
+    "ancho": 389,
+    "alto": 475,
     "origen": "galeria"
    }
   },
@@ -251,8 +251,8 @@
    "miniatura": {
     "claro": "catalogo/miniaturas/lollipop.png",
     "oscuro": "catalogo/miniaturas/lollipop-oscuro.png",
-    "ancho": 1320,
-    "alto": 1064,
+    "ancho": 373,
+    "alto": 475,
     "origen": "galeria"
    }
   },
@@ -289,8 +289,8 @@
    "miniatura": {
     "claro": "catalogo/miniaturas/bump.png",
     "oscuro": "catalogo/miniaturas/bump-oscuro.png",
-    "ancho": 1320,
-    "alto": 656,
+    "ancho": 760,
+    "alto": 334,
     "origen": "galeria"
    }
   },
@@ -325,8 +325,8 @@
    "miniatura": {
     "claro": "catalogo/miniaturas/histograma.png",
     "oscuro": "catalogo/miniaturas/histograma-oscuro.png",
-    "ancho": 1320,
-    "alto": 610,
+    "ancho": 760,
+    "alto": 342,
     "origen": "galeria"
    }
   },
@@ -363,8 +363,8 @@
    "miniatura": {
     "claro": "catalogo/miniaturas/caja.png",
     "oscuro": "catalogo/miniaturas/caja-oscuro.png",
-    "ancho": 1320,
-    "alto": 780,
+    "ancho": 760,
+    "alto": 453,
     "origen": "galeria"
    }
   },
@@ -404,8 +404,8 @@
    "miniatura": {
     "claro": "catalogo/miniaturas/enjambre.png",
     "oscuro": "catalogo/miniaturas/enjambre-oscuro.png",
-    "ancho": 1320,
-    "alto": 602,
+    "ancho": 760,
+    "alto": 288,
     "origen": "galeria"
    }
   },
@@ -441,8 +441,8 @@
    "miniatura": {
     "claro": "catalogo/miniaturas/piramide.png",
     "oscuro": "catalogo/miniaturas/piramide-oscuro.png",
-    "ancho": 1320,
-    "alto": 916,
+    "ancho": 740,
+    "alto": 475,
     "origen": "galeria"
    }
   },
@@ -482,8 +482,8 @@
    "miniatura": {
     "claro": "catalogo/miniaturas/crestas.png",
     "oscuro": "catalogo/miniaturas/crestas-oscuro.png",
-    "ancho": 1320,
-    "alto": 920,
+    "ancho": 739,
+    "alto": 475,
     "origen": "galeria"
    }
   },
@@ -524,8 +524,8 @@
    "miniatura": {
     "claro": "catalogo/miniaturas/lluvia.png",
     "oscuro": "catalogo/miniaturas/lluvia-oscuro.png",
-    "ancho": 1320,
-    "alto": 1064,
+    "ancho": 550,
+    "alto": 475,
     "origen": "galeria"
    }
   },
@@ -566,8 +566,8 @@
    "miniatura": {
     "claro": "catalogo/miniaturas/cuantiles.png",
     "oscuro": "catalogo/miniaturas/cuantiles-oscuro.png",
-    "ancho": 1320,
-    "alto": 1064,
+    "ancho": 612,
+    "alto": 475,
     "origen": "galeria"
    }
   },
@@ -602,8 +602,8 @@
    "miniatura": {
     "claro": "catalogo/miniaturas/lineas.png",
     "oscuro": "catalogo/miniaturas/lineas-oscuro.png",
-    "ancho": 1320,
-    "alto": 578,
+    "ancho": 760,
+    "alto": 350,
     "origen": "galeria"
    }
   },
@@ -639,8 +639,8 @@
    "miniatura": {
     "claro": "catalogo/miniaturas/pendiente.png",
     "oscuro": "catalogo/miniaturas/pendiente-oscuro.png",
-    "ancho": 1320,
-    "alto": 908,
+    "ancho": 760,
+    "alto": 475,
     "origen": "galeria"
    }
   },
@@ -675,8 +675,8 @@
    "miniatura": {
     "claro": "catalogo/miniaturas/contexto.png",
     "oscuro": "catalogo/miniaturas/contexto-oscuro.png",
-    "ancho": 1320,
-    "alto": 688,
+    "ancho": 760,
+    "alto": 406,
     "origen": "galeria"
    }
   },
@@ -711,8 +711,8 @@
    "miniatura": {
     "claro": "catalogo/miniaturas/calendario.png",
     "oscuro": "catalogo/miniaturas/calendario-oscuro.png",
-    "ancho": 1320,
-    "alto": 1064,
+    "ancho": 605,
+    "alto": 475,
     "origen": "galeria"
    }
   },
@@ -752,8 +752,8 @@
    "miniatura": {
     "claro": "catalogo/miniaturas/horizonte.png",
     "oscuro": "catalogo/miniaturas/horizonte-oscuro.png",
-    "ancho": 1320,
-    "alto": 708,
+    "ancho": 760,
+    "alto": 410,
     "origen": "galeria"
    }
   },
@@ -793,8 +793,8 @@
    "miniatura": {
     "claro": "catalogo/miniaturas/franjas.png",
     "oscuro": "catalogo/miniaturas/franjas-oscuro.png",
-    "ancho": 1320,
-    "alto": 842,
+    "ancho": 760,
+    "alto": 365,
     "origen": "galeria"
    }
   },
@@ -837,8 +837,8 @@
    "miniatura": {
     "claro": "catalogo/miniaturas/conectada.png",
     "oscuro": "catalogo/miniaturas/conectada-oscuro.png",
-    "ancho": 1320,
-    "alto": 814,
+    "ancho": 760,
+    "alto": 461,
     "origen": "galeria"
    }
   },
@@ -873,8 +873,8 @@
    "miniatura": {
     "claro": "catalogo/miniaturas/apiladas.png",
     "oscuro": "catalogo/miniaturas/apiladas-oscuro.png",
-    "ancho": 1320,
-    "alto": 540,
+    "ancho": 760,
+    "alto": 256,
     "origen": "galeria"
    }
   },
@@ -910,8 +910,8 @@
    "miniatura": {
     "claro": "catalogo/miniaturas/likert.png",
     "oscuro": "catalogo/miniaturas/likert-oscuro.png",
-    "ancho": 1320,
-    "alto": 822,
+    "ancho": 760,
+    "alto": 424,
     "origen": "galeria"
    }
   },
@@ -947,8 +947,8 @@
    "miniatura": {
     "claro": "catalogo/miniaturas/cascada.png",
     "oscuro": "catalogo/miniaturas/cascada-oscuro.png",
-    "ancho": 1320,
-    "alto": 680,
+    "ancho": 760,
+    "alto": 378,
     "origen": "galeria"
    }
   },
@@ -989,8 +989,8 @@
    "miniatura": {
     "claro": "catalogo/miniaturas/marimekko.png",
     "oscuro": "catalogo/miniaturas/marimekko-oscuro.png",
-    "ancho": 1320,
-    "alto": 1036,
+    "ancho": 616,
+    "alto": 475,
     "origen": "galeria"
    }
   },
@@ -1025,8 +1025,8 @@
    "miniatura": {
     "claro": "catalogo/miniaturas/dispersion.png",
     "oscuro": "catalogo/miniaturas/dispersion-oscuro.png",
-    "ancho": 1320,
-    "alto": 830,
+    "ancho": 760,
+    "alto": 437,
     "origen": "galeria"
    }
   },
@@ -1062,8 +1062,8 @@
    "miniatura": {
     "claro": "catalogo/miniaturas/heatmap.png",
     "oscuro": "catalogo/miniaturas/heatmap-oscuro.png",
-    "ancho": 1320,
-    "alto": 608,
+    "ancho": 760,
+    "alto": 265,
     "origen": "galeria"
    }
   },
@@ -1099,8 +1099,8 @@
    "miniatura": {
     "claro": "catalogo/miniaturas/hexbin.png",
     "oscuro": "catalogo/miniaturas/hexbin-oscuro.png",
-    "ancho": 1320,
-    "alto": 1043,
+    "ancho": 709,
+    "alto": 475,
     "origen": "galeria"
    }
   },
@@ -1135,8 +1135,8 @@
    "miniatura": {
     "claro": "catalogo/miniaturas/coropleta.png",
     "oscuro": "catalogo/miniaturas/coropleta-oscuro.png",
-    "ancho": 1320,
-    "alto": 968,
+    "ancho": 728,
+    "alto": 475,
     "origen": "galeria"
    }
   },
@@ -1172,8 +1172,8 @@
    "miniatura": {
     "claro": "catalogo/miniaturas/burbujas.png",
     "oscuro": "catalogo/miniaturas/burbujas-oscuro.png",
-    "ancho": 1320,
-    "alto": 1064,
+    "ancho": 727,
+    "alto": 475,
     "origen": "galeria"
    }
   },
@@ -1214,8 +1214,8 @@
    "miniatura": {
     "claro": "catalogo/miniaturas/bivariado.png",
     "oscuro": "catalogo/miniaturas/bivariado-oscuro.png",
-    "ancho": 1320,
-    "alto": 1064,
+    "ancho": 727,
+    "alto": 475,
     "origen": "galeria"
    }
   },
@@ -1257,8 +1257,8 @@
    "miniatura": {
     "claro": "catalogo/miniaturas/teselas.png",
     "oscuro": "catalogo/miniaturas/teselas-oscuro.png",
-    "ancho": 1320,
-    "alto": 784,
+    "ancho": 760,
+    "alto": 388,
     "origen": "galeria"
    }
   },
@@ -1300,8 +1300,8 @@
    "miniatura": {
     "claro": "catalogo/miniaturas/agujas.png",
     "oscuro": "catalogo/miniaturas/agujas-oscuro.png",
-    "ancho": 1320,
-    "alto": 1064,
+    "ancho": 725,
+    "alto": 475,
     "origen": "galeria"
    }
   },
@@ -1342,8 +1342,8 @@
    "miniatura": {
     "claro": "catalogo/miniaturas/dorling.png",
     "oscuro": "catalogo/miniaturas/dorling-oscuro.png",
-    "ancho": 1320,
-    "alto": 1064,
+    "ancho": 715,
+    "alto": 475,
     "origen": "galeria"
    }
   },
@@ -1385,8 +1385,8 @@
    "miniatura": {
     "claro": "catalogo/miniaturas/densidad.png",
     "oscuro": "catalogo/miniaturas/densidad-oscuro.png",
-    "ancho": 1320,
-    "alto": 955,
+    "ancho": 727,
+    "alto": 475,
     "origen": "galeria"
    }
   },
@@ -1426,8 +1426,8 @@
    "miniatura": {
     "claro": "catalogo/miniaturas/sankey.png",
     "oscuro": "catalogo/miniaturas/sankey-oscuro.png",
-    "ancho": 1320,
-    "alto": 792,
+    "ancho": 760,
+    "alto": 436,
     "origen": "galeria"
    }
   },
@@ -1468,8 +1468,8 @@
    "miniatura": {
     "claro": "catalogo/miniaturas/conjuntos.png",
     "oscuro": "catalogo/miniaturas/conjuntos-oscuro.png",
-    "ancho": 1320,
-    "alto": 888,
+    "ancho": 678,
+    "alto": 475,
     "origen": "galeria"
    }
   },
@@ -1505,8 +1505,8 @@
    "miniatura": {
     "claro": "catalogo/miniaturas/red.png",
     "oscuro": "catalogo/miniaturas/red-oscuro.png",
-    "ancho": 1320,
-    "alto": 1064,
+    "ancho": 627,
+    "alto": 475,
     "origen": "galeria"
    }
   },
@@ -1546,8 +1546,8 @@
    "miniatura": {
     "claro": "catalogo/miniaturas/matriz.png",
     "oscuro": "catalogo/miniaturas/matriz-oscuro.png",
-    "ancho": 1320,
-    "alto": 1064,
+    "ancho": 527,
+    "alto": 475,
     "origen": "galeria"
    }
   },
@@ -1588,8 +1588,8 @@
    "miniatura": {
     "claro": "catalogo/miniaturas/arcos.png",
     "oscuro": "catalogo/miniaturas/arcos-oscuro.png",
-    "ancho": 1320,
-    "alto": 658,
+    "ancho": 760,
+    "alto": 304,
     "origen": "galeria"
    }
   },
@@ -1630,8 +1630,8 @@
    "miniatura": {
     "claro": "catalogo/miniaturas/treemap.png",
     "oscuro": "catalogo/miniaturas/treemap-oscuro.png",
-    "ancho": 1320,
-    "alto": 804,
+    "ancho": 760,
+    "alto": 433,
     "origen": "galeria"
    }
   },
@@ -1672,8 +1672,8 @@
    "miniatura": {
     "claro": "catalogo/miniaturas/icicle.png",
     "oscuro": "catalogo/miniaturas/icicle-oscuro.png",
-    "ancho": 1320,
-    "alto": 1010,
+    "ancho": 687,
+    "alto": 475,
     "origen": "galeria"
    }
   },
@@ -1714,8 +1714,8 @@
    "miniatura": {
     "claro": "catalogo/miniaturas/destacadas.png",
     "oscuro": "catalogo/miniaturas/destacadas-oscuro.png",
-    "ancho": 1320,
-    "alto": 1064,
+    "ancho": 471,
+    "alto": 475,
     "origen": "galeria"
    }
   },
@@ -1756,8 +1756,8 @@
    "miniatura": {
     "claro": "catalogo/miniaturas/riel.png",
     "oscuro": "catalogo/miniaturas/riel-oscuro.png",
-    "ancho": 1320,
-    "alto": 966,
+    "ancho": 760,
+    "alto": 415,
     "origen": "galeria"
    }
   },
@@ -1799,8 +1799,8 @@
    "miniatura": {
     "claro": "catalogo/miniaturas/areas-superpuestas.png",
     "oscuro": "catalogo/miniaturas/areas-superpuestas-oscuro.png",
-    "ancho": 1320,
-    "alto": 1064,
+    "ancho": 432,
+    "alto": 475,
     "origen": "galeria"
    }
   },
@@ -1836,8 +1836,8 @@
    "miniatura": {
     "claro": "catalogo/miniaturas/franjas-mediana.png",
     "oscuro": "catalogo/miniaturas/franjas-mediana-oscuro.png",
-    "ancho": 1320,
-    "alto": 782,
+    "ancho": 760,
+    "alto": 388,
     "origen": "galeria"
    }
   },
@@ -1877,8 +1877,8 @@
    "miniatura": {
     "claro": "catalogo/miniaturas/enjambre-burbujas.png",
     "oscuro": "catalogo/miniaturas/enjambre-burbujas-oscuro.png",
-    "ancho": 1320,
-    "alto": 954,
+    "ancho": 760,
+    "alto": 445,
     "origen": "galeria"
    }
   },
@@ -1920,8 +1920,8 @@
    "miniatura": {
     "claro": "catalogo/miniaturas/fraccion.png",
     "oscuro": "catalogo/miniaturas/fraccion-oscuro.png",
-    "ancho": 1320,
-    "alto": 574,
+    "ancho": 760,
+    "alto": 295,
     "origen": "galeria"
    }
   },
@@ -1962,8 +1962,94 @@
    "miniatura": {
     "claro": "catalogo/miniaturas/multitud.png",
     "oscuro": "catalogo/miniaturas/multitud-oscuro.png",
-    "ancho": 1320,
-    "alto": 976,
+    "ancho": 702,
+    "alto": 475,
+    "origen": "galeria"
+   }
+  },
+  {
+   "id": "multitud-filas",
+   "nombre": "Multitud en renglones de cien",
+   "nivel": 1,
+   "familia": [
+    "grafica"
+   ],
+   "entrada": [
+    "cruce",
+    "partes"
+   ],
+   "funcion": [
+    "unidades",
+    "parte-todo",
+    "comparacion"
+   ],
+   "forma": [
+    "figura"
+   ],
+   "pregunta": "De cada 100 personas de cada grupo, ¿cuántas están en cada situación?",
+   "si": "De 3 a 12 grupos con un orden (deciles, tamaños de localidad) y de dos a cuatro situaciones que suman 100 en cada grupo.",
+   "no": "Situaciones que no suman 100, más de cuatro situaciones o diferencias de menos de un punto (dumbbell o apiladas al 100 %).",
+   "datosForma": "[{grupo, categoria, valor}]  valor de 0 a 100 dentro de cada grupo",
+   "fuentes": [
+    {
+     "texto": "Social Data IBERO, libro de inseguridad hídrica, capítulo de pipas, 2026. Variante compacta de la multitud con subgrupos",
+     "url": null
+    }
+   ],
+   "componente": "src/components/formas/multitud.js",
+   "receta": false,
+   "enGaleria": true,
+   "pagina": "/galeria/unidades",
+   "paginaNombre": "Unidades",
+   "ancla": "multitud-filas",
+   "destino": "galeria/unidades#multitud-filas",
+   "miniatura": {
+    "claro": "catalogo/miniaturas/multitud-filas.png",
+    "oscuro": "catalogo/miniaturas/multitud-filas-oscuro.png",
+    "ancho": 760,
+    "alto": 304,
+    "origen": "galeria"
+   }
+  },
+  {
+   "id": "relojes",
+   "nombre": "Relojes de servicio",
+   "nivel": 2,
+   "familia": [
+    "grafica"
+   ],
+   "entrada": [
+    "dos-medidas"
+   ],
+   "funcion": [
+    "tiempo",
+    "comparacion"
+   ],
+   "forma": [
+    "circulo"
+   ],
+   "pregunta": "¿Cuántos días a la semana y cuántas horas al día hay servicio en cada lugar?",
+   "si": "Días a la semana y horas al día de un servicio (agua, luz, transporte) en hasta unas 80 unidades, o pocos relojes grandes con un promedio por zona.",
+   "no": "Tiempos que no son días y horas de una semana, decir qué días o a qué hora hay servicio (no lo codifica) o más de unas 80 unidades.",
+   "datosForma": "[{nombre, dias, horas}]  dias de 0 a 7, horas de 0 a 24",
+   "fuentes": [
+    {
+     "texto": "Social Data IBERO, libro de inseguridad hídrica, capítulo de ciudades, 2026. A partir de la carátula de reloj de 24 horas",
+     "url": null
+    }
+   ],
+   "componente": "src/components/formas/relojes.js",
+   "receta": false,
+   "enGaleria": true,
+   "pagina": "/galeria/tiempo",
+   "paginaNombre": "Tiempo",
+   "ancla": "relojes",
+   "destino": "galeria/tiempo#relojes",
+   "miniatura": {
+    "claro": "catalogo/miniaturas/relojes.png",
+    "oscuro": "catalogo/miniaturas/relojes-oscuro.png",
+    "ancho": 668,
+    "alto": 475,
     "origen": "galeria"
    }
   },
@@ -2005,8 +2091,8 @@
    "miniatura": {
     "claro": "catalogo/miniaturas/histograma-unidades.png",
     "oscuro": "catalogo/miniaturas/histograma-unidades-oscuro.png",
-    "ancho": 1320,
-    "alto": 746,
+    "ancho": 760,
+    "alto": 389,
     "origen": "galeria"
    }
   },
@@ -2048,8 +2134,8 @@
    "miniatura": {
     "claro": "catalogo/miniaturas/pila.png",
     "oscuro": "catalogo/miniaturas/pila-oscuro.png",
-    "ancho": 1320,
-    "alto": 866,
+    "ancho": 760,
+    "alto": 447,
     "origen": "galeria"
    }
   },
@@ -2092,8 +2178,8 @@
    "miniatura": {
     "claro": "catalogo/miniaturas/escalones.png",
     "oscuro": "catalogo/miniaturas/escalones-oscuro.png",
-    "ancho": 1320,
-    "alto": 943,
+    "ancho": 760,
+    "alto": 441,
     "origen": "galeria"
    }
   },
@@ -2136,8 +2222,8 @@
    "miniatura": {
     "claro": "catalogo/miniaturas/unidades-espejo.png",
     "oscuro": "catalogo/miniaturas/unidades-espejo-oscuro.png",
-    "ancho": 1320,
-    "alto": 850,
+    "ancho": 760,
+    "alto": 428,
     "origen": "galeria"
    }
   },
@@ -2179,8 +2265,8 @@
    "miniatura": {
     "claro": "catalogo/miniaturas/apiladas-flujo.png",
     "oscuro": "catalogo/miniaturas/apiladas-flujo-oscuro.png",
-    "ancho": 1320,
-    "alto": 652,
+    "ancho": 760,
+    "alto": 345,
     "origen": "galeria"
    }
   },
@@ -2222,8 +2308,8 @@
    "miniatura": {
     "claro": "catalogo/miniaturas/ternario.png",
     "oscuro": "catalogo/miniaturas/ternario-oscuro.png",
-    "ancho": 1320,
-    "alto": 1064,
+    "ancho": 520,
+    "alto": 475,
     "origen": "galeria"
    }
   },
@@ -2265,8 +2351,8 @@
    "miniatura": {
     "claro": "catalogo/miniaturas/silueta-puntos.png",
     "oscuro": "catalogo/miniaturas/silueta-puntos-oscuro.png",
-    "ancho": 1320,
-    "alto": 1064,
+    "ancho": 563,
+    "alto": 475,
     "origen": "galeria"
    }
   },
@@ -2308,8 +2394,8 @@
    "miniatura": {
     "claro": "catalogo/miniaturas/mosaico-fracciones.png",
     "oscuro": "catalogo/miniaturas/mosaico-fracciones-oscuro.png",
-    "ancho": 1320,
-    "alto": 1050,
+    "ancho": 672,
+    "alto": 475,
     "origen": "galeria"
    }
   },
@@ -2353,8 +2439,8 @@
    "miniatura": {
     "claro": "catalogo/miniaturas/mosaico-triangulos.png",
     "oscuro": "catalogo/miniaturas/mosaico-triangulos-oscuro.png",
-    "ancho": 1320,
-    "alto": 914,
+    "ancho": 760,
+    "alto": 387,
     "origen": "galeria"
    }
   },
@@ -2397,8 +2483,8 @@
    "miniatura": {
     "claro": "catalogo/miniaturas/flechas-cambio.png",
     "oscuro": "catalogo/miniaturas/flechas-cambio-oscuro.png",
-    "ancho": 1320,
-    "alto": 1064,
+    "ancho": 717,
+    "alto": 475,
     "origen": "galeria"
    }
   },
@@ -2440,8 +2526,8 @@
    "miniatura": {
     "claro": "catalogo/miniaturas/semitonos.png",
     "oscuro": "catalogo/miniaturas/semitonos-oscuro.png",
-    "ancho": 1320,
-    "alto": 989,
+    "ancho": 730,
+    "alto": 475,
     "origen": "galeria"
    }
   },
@@ -2481,8 +2567,8 @@
    "miniatura": {
     "claro": "catalogo/miniaturas/aluvial.png",
     "oscuro": "catalogo/miniaturas/aluvial-oscuro.png",
-    "ancho": 1320,
-    "alto": 909,
+    "ancho": 677,
+    "alto": 475,
     "origen": "galeria"
    }
   },
@@ -2524,8 +2610,8 @@
    "miniatura": {
     "claro": "catalogo/miniaturas/flechas.png",
     "oscuro": "catalogo/miniaturas/flechas-oscuro.png",
-    "ancho": 1320,
-    "alto": 971,
+    "ancho": 727,
+    "alto": 475,
     "origen": "galeria"
    }
   },
@@ -2568,8 +2654,8 @@
    "miniatura": {
     "claro": "catalogo/miniaturas/barra-mapa.png",
     "oscuro": "catalogo/miniaturas/barra-mapa-oscuro.png",
-    "ancho": 1320,
-    "alto": 1064,
+    "ancho": 513,
+    "alto": 475,
     "origen": "galeria"
    }
   },
@@ -2611,8 +2697,8 @@
    "miniatura": {
     "claro": "catalogo/miniaturas/campanas.png",
     "oscuro": "catalogo/miniaturas/campanas-oscuro.png",
-    "ancho": 1320,
-    "alto": 1064,
+    "ancho": 760,
+    "alto": 273,
     "origen": "galeria"
    }
   },
@@ -2654,8 +2740,8 @@
    "miniatura": {
     "claro": "catalogo/miniaturas/acercamiento.png",
     "oscuro": "catalogo/miniaturas/acercamiento-oscuro.png",
-    "ancho": 1320,
-    "alto": 1016,
+    "ancho": 674,
+    "alto": 475,
     "origen": "galeria"
    }
   },
@@ -2695,8 +2781,8 @@
    "miniatura": {
     "claro": "catalogo/miniaturas/hoja-espejo.png",
     "oscuro": "catalogo/miniaturas/hoja-espejo-oscuro.png",
-    "ancho": 1320,
-    "alto": 827,
+    "ancho": 760,
+    "alto": 421,
     "origen": "galeria"
    }
   },
@@ -2737,8 +2823,8 @@
    "miniatura": {
     "claro": "catalogo/miniaturas/escala-nombrada.png",
     "oscuro": "catalogo/miniaturas/escala-nombrada-oscuro.png",
-    "ancho": 1320,
-    "alto": 1064,
+    "ancho": 591,
+    "alto": 475,
     "origen": "galeria"
    }
   },
@@ -2781,8 +2867,8 @@
    "miniatura": {
     "claro": "catalogo/miniaturas/circulos-anidados.png",
     "oscuro": "catalogo/miniaturas/circulos-anidados-oscuro.png",
-    "ancho": 1320,
-    "alto": 1064,
+    "ancho": 727,
+    "alto": 475,
     "origen": "galeria"
    }
   },
@@ -2826,8 +2912,8 @@
    "miniatura": {
     "claro": "catalogo/miniaturas/circulo-barra.png",
     "oscuro": "catalogo/miniaturas/circulo-barra-oscuro.png",
-    "ancho": 1320,
-    "alto": 1064,
+    "ancho": 727,
+    "alto": 475,
     "origen": "galeria"
    }
   },
@@ -2867,9 +2953,9 @@
    "miniatura": {
     "claro": "catalogo/miniaturas/minimapa.png",
     "oscuro": "catalogo/miniaturas/minimapa-oscuro.png",
-    "ancho": 1280,
-    "alto": 1062,
-    "origen": "galeria"
+    "ancho": 573,
+    "alto": 475,
+    "origen": "catalogo"
    }
   },
   {
@@ -2911,8 +2997,8 @@
    "miniatura": {
     "claro": "catalogo/miniaturas/cuadrados-intervalo.png",
     "oscuro": "catalogo/miniaturas/cuadrados-intervalo-oscuro.png",
-    "ancho": 1320,
-    "alto": 1064,
+    "ancho": 636,
+    "alto": 475,
     "origen": "galeria"
    }
   },
@@ -2955,8 +3041,8 @@
    "miniatura": {
     "claro": "catalogo/miniaturas/petalos.png",
     "oscuro": "catalogo/miniaturas/petalos-oscuro.png",
-    "ancho": 1320,
-    "alto": 1064,
+    "ancho": 472,
+    "alto": 475,
     "origen": "galeria"
    }
   },
@@ -2999,8 +3085,8 @@
    "miniatura": {
     "claro": "catalogo/miniaturas/torres.png",
     "oscuro": "catalogo/miniaturas/torres-oscuro.png",
-    "ancho": 1320,
-    "alto": 1064,
+    "ancho": 568,
+    "alto": 475,
     "origen": "galeria"
    }
   },
@@ -3041,8 +3127,8 @@
    "miniatura": {
     "claro": "catalogo/miniaturas/abanico-serie.png",
     "oscuro": "catalogo/miniaturas/abanico-serie-oscuro.png",
-    "ancho": 1320,
-    "alto": 1064,
+    "ancho": 745,
+    "alto": 475,
     "origen": "galeria"
    }
   },
@@ -3084,8 +3170,8 @@
    "miniatura": {
     "claro": "catalogo/miniaturas/abanico-lineas.png",
     "oscuro": "catalogo/miniaturas/abanico-lineas-oscuro.png",
-    "ancho": 1320,
-    "alto": 1064,
+    "ancho": 760,
+    "alto": 413,
     "origen": "galeria"
    }
   },
@@ -3126,8 +3212,8 @@
    "miniatura": {
     "claro": "catalogo/miniaturas/rueda-isotipos.png",
     "oscuro": "catalogo/miniaturas/rueda-isotipos-oscuro.png",
-    "ancho": 1320,
-    "alto": 1064,
+    "ancho": 475,
+    "alto": 475,
     "origen": "galeria"
    }
   },
@@ -3171,8 +3257,8 @@
    "miniatura": {
     "claro": "catalogo/miniaturas/ficha-glifo.png",
     "oscuro": "catalogo/miniaturas/ficha-glifo-oscuro.png",
-    "ancho": 1320,
-    "alto": 1064,
+    "ancho": 547,
+    "alto": 475,
     "origen": "galeria"
    }
   },
@@ -3214,8 +3300,8 @@
    "miniatura": {
     "claro": "catalogo/miniaturas/rayos-circulo.png",
     "oscuro": "catalogo/miniaturas/rayos-circulo-oscuro.png",
-    "ancho": 1320,
-    "alto": 1064,
+    "ancho": 440,
+    "alto": 475,
     "origen": "galeria"
    }
   },
@@ -3257,8 +3343,8 @@
    "miniatura": {
     "claro": "catalogo/miniaturas/rosa-radial.png",
     "oscuro": "catalogo/miniaturas/rosa-radial-oscuro.png",
-    "ancho": 1320,
-    "alto": 1064,
+    "ancho": 492,
+    "alto": 475,
     "origen": "galeria"
    }
   },
@@ -3301,8 +3387,8 @@
    "miniatura": {
     "claro": "catalogo/miniaturas/cuencos.png",
     "oscuro": "catalogo/miniaturas/cuencos-oscuro.png",
-    "ancho": 1320,
-    "alto": 831,
+    "ancho": 760,
+    "alto": 358,
     "origen": "galeria"
    }
   },
@@ -3348,8 +3434,8 @@
    "miniatura": {
     "claro": "catalogo/miniaturas/globo-terraqueo.png",
     "oscuro": "catalogo/miniaturas/globo-terraqueo-oscuro.png",
-    "ancho": 1320,
-    "alto": 1064,
+    "ancho": 475,
+    "alto": 475,
     "origen": "galeria"
    }
   },
@@ -3391,8 +3477,8 @@
    "miniatura": {
     "claro": "catalogo/miniaturas/arbol-abanicos.png",
     "oscuro": "catalogo/miniaturas/arbol-abanicos-oscuro.png",
-    "ancho": 1320,
-    "alto": 1064,
+    "ancho": 597,
+    "alto": 475,
     "origen": "galeria"
    }
   },
@@ -3432,8 +3518,8 @@
    "miniatura": {
     "claro": "catalogo/miniaturas/columna-rombos.png",
     "oscuro": "catalogo/miniaturas/columna-rombos-oscuro.png",
-    "ancho": 1320,
-    "alto": 1064,
+    "ancho": 615,
+    "alto": 475,
     "origen": "galeria"
    }
   },
@@ -3473,8 +3559,8 @@
    "miniatura": {
     "claro": "catalogo/miniaturas/area-radial-promedio.png",
     "oscuro": "catalogo/miniaturas/area-radial-promedio-oscuro.png",
-    "ancho": 1320,
-    "alto": 1064,
+    "ancho": 501,
+    "alto": 475,
     "origen": "galeria"
    }
   },
@@ -3516,8 +3602,8 @@
    "miniatura": {
     "claro": "catalogo/miniaturas/serpiente.png",
     "oscuro": "catalogo/miniaturas/serpiente-oscuro.png",
-    "ancho": 1320,
-    "alto": 1064,
+    "ancho": 663,
+    "alto": 475,
     "origen": "galeria"
    }
   },
@@ -3559,8 +3645,8 @@
    "miniatura": {
     "claro": "catalogo/miniaturas/flor-parametrica.png",
     "oscuro": "catalogo/miniaturas/flor-parametrica-oscuro.png",
-    "ancho": 1320,
-    "alto": 1064,
+    "ancho": 453,
+    "alto": 475,
     "origen": "galeria"
    }
   },
@@ -3602,8 +3688,8 @@
    "miniatura": {
     "claro": "catalogo/miniaturas/frondas.png",
     "oscuro": "catalogo/miniaturas/frondas-oscuro.png",
-    "ancho": 1320,
-    "alto": 1064,
+    "ancho": 472,
+    "alto": 475,
     "origen": "galeria"
    }
   },
@@ -3646,8 +3732,8 @@
    "miniatura": {
     "claro": "catalogo/miniaturas/espiral-ranking.png",
     "oscuro": "catalogo/miniaturas/espiral-ranking-oscuro.png",
-    "ancho": 1320,
-    "alto": 1064,
+    "ancho": 760,
+    "alto": 454,
     "origen": "galeria"
    }
   },
@@ -3689,8 +3775,8 @@
    "miniatura": {
     "claro": "catalogo/miniaturas/hilos-espejo.png",
     "oscuro": "catalogo/miniaturas/hilos-espejo-oscuro.png",
-    "ancho": 1320,
-    "alto": 1064,
+    "ancho": 760,
+    "alto": 421,
     "origen": "galeria"
    }
   },
@@ -3731,8 +3817,8 @@
    "miniatura": {
     "claro": "catalogo/miniaturas/carriles.png",
     "oscuro": "catalogo/miniaturas/carriles-oscuro.png",
-    "ancho": 1320,
-    "alto": 1028,
+    "ancho": 716,
+    "alto": 475,
     "origen": "galeria"
    }
   },
@@ -3774,8 +3860,8 @@
    "miniatura": {
     "claro": "catalogo/miniaturas/arbol-grosor.png",
     "oscuro": "catalogo/miniaturas/arbol-grosor-oscuro.png",
-    "ancho": 1320,
-    "alto": 1064,
+    "ancho": 516,
+    "alto": 475,
     "origen": "galeria"
    }
   },
@@ -3817,8 +3903,8 @@
    "miniatura": {
     "claro": "catalogo/miniaturas/flor-intervalo.png",
     "oscuro": "catalogo/miniaturas/flor-intervalo-oscuro.png",
-    "ancho": 1320,
-    "alto": 1064,
+    "ancho": 724,
+    "alto": 475,
     "origen": "galeria"
    }
   },
@@ -3860,8 +3946,8 @@
    "miniatura": {
     "claro": "catalogo/miniaturas/texto-unidades.png",
     "oscuro": "catalogo/miniaturas/texto-unidades-oscuro.png",
-    "ancho": 1320,
-    "alto": 1064,
+    "ancho": 540,
+    "alto": 475,
     "origen": "galeria"
    }
   },
@@ -3903,8 +3989,8 @@
    "miniatura": {
     "claro": "catalogo/miniaturas/diagrama-causal.png",
     "oscuro": "catalogo/miniaturas/diagrama-causal-oscuro.png",
-    "ancho": 1320,
-    "alto": 1064,
+    "ancho": 427,
+    "alto": 475,
     "origen": "galeria"
    }
   },
@@ -3950,8 +4036,8 @@
    "miniatura": {
     "claro": "catalogo/miniaturas/casas-mosaico.png",
     "oscuro": "catalogo/miniaturas/casas-mosaico-oscuro.png",
-    "ancho": 1320,
-    "alto": 1064,
+    "ancho": 760,
+    "alto": 464,
     "origen": "galeria"
    }
   },
@@ -3992,8 +4078,8 @@
    "miniatura": {
     "claro": "catalogo/miniaturas/capas-translucidas.png",
     "oscuro": "catalogo/miniaturas/capas-translucidas-oscuro.png",
-    "ancho": 1320,
-    "alto": 1064,
+    "ancho": 657,
+    "alto": 475,
     "origen": "galeria"
    }
   },
@@ -4034,8 +4120,8 @@
    "miniatura": {
     "claro": "catalogo/miniaturas/poligono-bultos.png",
     "oscuro": "catalogo/miniaturas/poligono-bultos-oscuro.png",
-    "ancho": 1320,
-    "alto": 1064,
+    "ancho": 515,
+    "alto": 475,
     "origen": "galeria"
    }
   },
@@ -4081,8 +4167,8 @@
    "miniatura": {
     "claro": "catalogo/miniaturas/voronoi-silueta.png",
     "oscuro": "catalogo/miniaturas/voronoi-silueta-oscuro.png",
-    "ancho": 1320,
-    "alto": 1006,
+    "ancho": 709,
+    "alto": 475,
     "origen": "galeria"
    }
   },
@@ -4125,8 +4211,8 @@
    "miniatura": {
     "claro": "catalogo/miniaturas/arbol-radial.png",
     "oscuro": "catalogo/miniaturas/arbol-radial-oscuro.png",
-    "ancho": 1320,
-    "alto": 1064,
+    "ancho": 530,
+    "alto": 475,
     "origen": "galeria"
    }
   },
@@ -4168,8 +4254,8 @@
    "miniatura": {
     "claro": "catalogo/miniaturas/franja-densidad.png",
     "oscuro": "catalogo/miniaturas/franja-densidad-oscuro.png",
-    "ancho": 1320,
-    "alto": 827,
+    "ancho": 760,
+    "alto": 399,
     "origen": "galeria"
    }
   },
@@ -4211,8 +4297,8 @@
    "miniatura": {
     "claro": "catalogo/miniaturas/violines-radiales.png",
     "oscuro": "catalogo/miniaturas/violines-radiales-oscuro.png",
-    "ancho": 1320,
-    "alto": 1064,
+    "ancho": 481,
+    "alto": 475,
     "origen": "galeria"
    }
   },
@@ -4252,8 +4338,8 @@
    "miniatura": {
     "claro": "catalogo/miniaturas/espiral-puntos.png",
     "oscuro": "catalogo/miniaturas/espiral-puntos-oscuro.png",
-    "ancho": 1320,
-    "alto": 1064,
+    "ancho": 677,
+    "alto": 475,
     "origen": "galeria"
    }
   },
@@ -4289,8 +4375,8 @@
    "miniatura": {
     "claro": "catalogo/miniaturas/mapa-categorias.png",
     "oscuro": "catalogo/miniaturas/mapa-categorias-oscuro.png",
-    "ancho": 1320,
-    "alto": 908,
+    "ancho": 727,
+    "alto": 475,
     "origen": "galeria"
    }
   },
@@ -4335,8 +4421,8 @@
    "miniatura": {
     "claro": "catalogo/miniaturas/tabla-barras.png",
     "oscuro": "catalogo/miniaturas/tabla-barras-oscuro.png",
-    "ancho": 1320,
-    "alto": 1064,
+    "ancho": 274,
+    "alto": 475,
     "origen": "galeria"
    }
   },
@@ -4381,8 +4467,8 @@
    "miniatura": {
     "claro": "catalogo/miniaturas/tabla-calor.png",
     "oscuro": "catalogo/miniaturas/tabla-calor-oscuro.png",
-    "ancho": 1320,
-    "alto": 1064,
+    "ancho": 269,
+    "alto": 475,
     "origen": "galeria"
    }
   },
@@ -4429,8 +4515,8 @@
    "miniatura": {
     "claro": "catalogo/miniaturas/tabla-minigraficas.png",
     "oscuro": "catalogo/miniaturas/tabla-minigraficas-oscuro.png",
-    "ancho": 1320,
-    "alto": 1064,
+    "ancho": 226,
+    "alto": 475,
     "origen": "galeria"
    }
   },
@@ -4478,8 +4564,8 @@
    "miniatura": {
     "claro": "catalogo/miniaturas/tabla-precision.png",
     "oscuro": "catalogo/miniaturas/tabla-precision-oscuro.png",
-    "ancho": 1320,
-    "alto": 1064,
+    "ancho": 267,
+    "alto": 475,
     "origen": "galeria"
    }
   },
@@ -4525,8 +4611,8 @@
    "miniatura": {
     "claro": "catalogo/miniaturas/tabla-od.png",
     "oscuro": "catalogo/miniaturas/tabla-od-oscuro.png",
-    "ancho": 1320,
-    "alto": 807,
+    "ancho": 760,
+    "alto": 362,
     "origen": "galeria"
    }
   },
@@ -4573,8 +4659,8 @@
    "miniatura": {
     "claro": "catalogo/miniaturas/puntos-intervalo.png",
     "oscuro": "catalogo/miniaturas/puntos-intervalo-oscuro.png",
-    "ancho": 1320,
-    "alto": 1064,
+    "ancho": 332,
+    "alto": 475,
     "origen": "galeria"
    }
   },
@@ -4619,8 +4705,8 @@
    "miniatura": {
     "claro": "catalogo/miniaturas/diferencia-margen.png",
     "oscuro": "catalogo/miniaturas/diferencia-margen-oscuro.png",
-    "ancho": 1320,
-    "alto": 1064,
+    "ancho": 332,
+    "alto": 475,
     "origen": "galeria"
    }
   },
@@ -4663,8 +4749,8 @@
    "miniatura": {
     "claro": "catalogo/miniaturas/rango.png",
     "oscuro": "catalogo/miniaturas/rango-oscuro.png",
-    "ancho": 1320,
-    "alto": 1064,
+    "ancho": 290,
+    "alto": 475,
     "origen": "galeria"
    }
   },
@@ -4709,8 +4795,8 @@
    "miniatura": {
     "claro": "catalogo/miniaturas/puntos-series.png",
     "oscuro": "catalogo/miniaturas/puntos-series-oscuro.png",
-    "ancho": 1320,
-    "alto": 868,
+    "ancho": 749,
+    "alto": 475,
     "origen": "galeria"
    }
   },
@@ -4756,8 +4842,8 @@
    "miniatura": {
     "claro": "catalogo/miniaturas/saldo.png",
     "oscuro": "catalogo/miniaturas/saldo-oscuro.png",
-    "ancho": 1320,
-    "alto": 1064,
+    "ancho": 355,
+    "alto": 475,
     "origen": "galeria"
    }
   },
@@ -4798,8 +4884,8 @@
    "miniatura": {
     "claro": "catalogo/miniaturas/curvas-acumuladas.png",
     "oscuro": "catalogo/miniaturas/curvas-acumuladas-oscuro.png",
-    "ancho": 1320,
-    "alto": 754,
+    "ancho": 760,
+    "alto": 391,
     "origen": "galeria"
    }
   },
@@ -4846,8 +4932,8 @@
    "miniatura": {
     "claro": "catalogo/miniaturas/concentracion.png",
     "oscuro": "catalogo/miniaturas/concentracion-oscuro.png",
-    "ancho": 1320,
-    "alto": 738,
+    "ancho": 760,
+    "alto": 404,
     "origen": "galeria"
    }
   },
@@ -4894,8 +4980,8 @@
    "miniatura": {
     "claro": "catalogo/miniaturas/linea-banda.png",
     "oscuro": "catalogo/miniaturas/linea-banda-oscuro.png",
-    "ancho": 1320,
-    "alto": 626,
+    "ancho": 760,
+    "alto": 323,
     "origen": "galeria"
    }
   },
@@ -4942,8 +5028,8 @@
    "miniatura": {
     "claro": "catalogo/miniaturas/cortes-comparables.png",
     "oscuro": "catalogo/miniaturas/cortes-comparables-oscuro.png",
-    "ancho": 1320,
-    "alto": 1064,
+    "ancho": 588,
+    "alto": 475,
     "origen": "galeria"
    }
   },
@@ -4985,8 +5071,8 @@
    "miniatura": {
     "claro": "catalogo/miniaturas/fichas-rango.png",
     "oscuro": "catalogo/miniaturas/fichas-rango-oscuro.png",
-    "ancho": 1320,
-    "alto": 1064,
+    "ancho": 532,
+    "alto": 475,
     "origen": "galeria"
    }
   },
@@ -5029,8 +5115,8 @@
    "miniatura": {
     "claro": "catalogo/miniaturas/combinaciones.png",
     "oscuro": "catalogo/miniaturas/combinaciones-oscuro.png",
-    "ancho": 1320,
-    "alto": 800,
+    "ancho": 760,
+    "alto": 468,
     "origen": "galeria"
    }
   },
@@ -5076,8 +5162,8 @@
    "miniatura": {
     "claro": "catalogo/miniaturas/euler.png",
     "oscuro": "catalogo/miniaturas/euler-oscuro.png",
-    "ancho": 1320,
-    "alto": 948,
+    "ancho": 535,
+    "alto": 475,
     "origen": "galeria"
    }
   },
@@ -5120,8 +5206,8 @@
    "miniatura": {
     "claro": "catalogo/miniaturas/arbol-pregunta.png",
     "oscuro": "catalogo/miniaturas/arbol-pregunta-oscuro.png",
-    "ancho": 1320,
-    "alto": 1037,
+    "ancho": 674,
+    "alto": 475,
     "origen": "galeria"
    }
   },
@@ -5164,8 +5250,8 @@
    "miniatura": {
     "claro": "catalogo/miniaturas/embudo.png",
     "oscuro": "catalogo/miniaturas/embudo-oscuro.png",
-    "ancho": 1320,
-    "alto": 682,
+    "ancho": 760,
+    "alto": 351,
     "origen": "galeria"
    }
   },
@@ -5211,8 +5297,8 @@
    "miniatura": {
     "claro": "catalogo/miniaturas/arbol-clasificacion.png",
     "oscuro": "catalogo/miniaturas/arbol-clasificacion-oscuro.png",
-    "ancho": 1320,
-    "alto": 1064,
+    "ancho": 520,
+    "alto": 475,
     "origen": "galeria"
    }
   },
@@ -5254,8 +5340,8 @@
    "miniatura": {
     "claro": "catalogo/miniaturas/matriz-marcas.png",
     "oscuro": "catalogo/miniaturas/matriz-marcas-oscuro.png",
-    "ancho": 1320,
-    "alto": 500,
+    "ancho": 760,
+    "alto": 218,
     "origen": "galeria"
    }
   },
@@ -5303,8 +5389,8 @@
    "miniatura": {
     "claro": "catalogo/miniaturas/mosaico-series.png",
     "oscuro": "catalogo/miniaturas/mosaico-series-oscuro.png",
-    "ancho": 1320,
-    "alto": 1064,
+    "ancho": 760,
+    "alto": 331,
     "origen": "galeria"
    }
   },
@@ -5351,8 +5437,8 @@
    "miniatura": {
     "claro": "catalogo/miniaturas/mosaico-burbujas.png",
     "oscuro": "catalogo/miniaturas/mosaico-burbujas-oscuro.png",
-    "ancho": 1320,
-    "alto": 860,
+    "ancho": 760,
+    "alto": 389,
     "origen": "galeria"
    }
   }

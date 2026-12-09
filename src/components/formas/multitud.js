@@ -21,8 +21,11 @@ const acotar = (v, a, b) => Math.max(a, Math.min(b, v));
 // 300 y 1,500 figuras. `cifra(d)` y `detalle(d)`: textos de la anotación.
 // El dato del globo lleva además `total`, `figuras` y `unidad`. El nodo que
 // devuelve trae `unidad`, `figuras` y `resumen` (para el pie y la tabla).
+// `variadas: false` dibuja todas las figuras con la misma silueta (la de la
+// leyenda): con posturas distintas se leía como si la postura significara
+// algo. Por omisión las posturas varían, como antes.
 export function multitud(datos, {ancho, grupo, valor, color = (d, i) => (i === 0 ? P.serie : P.contexto), acomodo = "mancha", unidad = null,
-  nombreUnidad = "personas", unidadSingular = "persona", cifra = null, detalle = null, semilla = 17, globo: g}) {
+  nombreUnidad = "personas", unidadSingular = "persona", cifra = null, detalle = null, semilla = 17, variadas = true, globo: g}) {
   const filas = datos.filter((d) => valor(d) > 0);
   if (!filas.length) return vacio();
   const total = filas.reduce((s, d) => s + valor(d), 0);
@@ -203,7 +206,8 @@ export function multitud(datos, {ancho, grupo, valor, color = (d, i) => (i === 0
   const bloques = grupos.map((b) => {
     const interior = svg`<g stroke="none"></g>`;
     for (const f of b.figuras) {
-      interior.appendChild(usar(refGlifo(id, Math.floor(azar() * POSTURAS)), b.x + f.x, b.y + f.y, s, altoFigura, b.tono, {entra: (600 * orden++) / N, contorno: b.parcial}));
+      const postura = Math.floor(azar() * POSTURAS);
+      interior.appendChild(usar(refGlifo(id, variadas ? postura : 0), b.x + f.x, b.y + f.y, s, altoFigura, b.tono, {entra: (600 * orden++) / N, contorno: b.parcial}));
     }
     const zona = b.zona.tipo === "elipse"
       ? svg`<ellipse class="unidad-zona" cx=${b.x + b.ancho / 2} cy=${b.y + b.alto / 2} rx=${b.zona.ra} ry=${b.zona.rb} fill="transparent" />`
@@ -231,5 +235,121 @@ export function multitud(datos, {ancho, grupo, valor, color = (d, i) => (i === 0
   ])}${dibujo}</div>`;
   nodo.unidad = K; nodo.figuras = N;
   nodo.resumen = grupos.map((b) => ({...b.d, total, figuras: b.n, unidad: K}));
+  return nodo;
+}
+
+// ---------------------------------------------------------------------------
+// multitudFilas: la multitud COMPACTA para comparar grupos de un vistazo. Un
+// renglón por grupo (decil, tipo de localidad) con 100 figuras iguales, cada
+// una 1 de cada 100 personas del grupo, pintadas por categoría en un orden
+// fijo, y la cifra de una categoría al final del renglón. Como todos los
+// renglones miden 100, los tramos de color se comparan de arriba a abajo sin
+// leer números. La leyenda y la escala van UNA vez arriba (no en cada grupo).
+// Las cifras exactas van en el globo de cada tramo y en la tabla.
+// Redondeo: restos mayores, de modo que cada renglón suma 100 figuras. Una
+// categoría presente con menos de media figura lleva una figura en contorno
+// (se le quita a la categoría con más figuras del renglón).
+// datos: una fila por (grupo, categoría). fila(d) nombre del grupo,
+// categoria(d) clave, valor(d) porcentaje del grupo (0 a 100). `categorias`:
+// claves en orden. color(clave), nombreCategoria(clave). `destacar(fila)`:
+// renglón de referencia (en negrita y separado por una raya). `cifra(filas)`
+// texto al final del renglón y `colorCifra` su tono; `tituloCifra`, rótulo de
+// esa columna. `unidadTexto`: qué es cada figura, para la leyenda.
+// `textoContorno`: rótulo de la figura en contorno en la leyenda (null lo
+// omite, para una leyenda de un solo renglón que lo explica en otra parte).
+export function multitudFilas(datos, {ancho, fila, categoria, valor, categorias, color, nombreCategoria = String, corto = null, destacar = null,
+  cifra = null, colorCifra = P.tinta, tituloCifra = "", unidadTexto = "1 de cada 100 personas del grupo", textoContorno = "En contorno, menos de media figura", globo: g}) {
+  const validos = datos.filter((d) => valor(d) != null && categorias.includes(categoria(d)));
+  if (!validos.length) return vacio();
+  const nombres = [...new Set(validos.map(fila))];
+  const angosto = ancho < 640;
+  const nombre = (f) => (angosto && corto ? corto(f) : String(f));
+  // Figuras por categoría en cada renglón (restos mayores sobre 100).
+  const renglones = nombres.map((f) => {
+    const filas = categorias.map((c) => validos.find((d) => fila(d) === f && categoria(d) === c)).filter(Boolean);
+    const suma = filas.reduce((s, d) => s + Math.max(0, +valor(d)), 0) || 1;
+    const exacto = filas.map((d) => (100 * Math.max(0, +valor(d))) / suma);
+    const n = exacto.map(Math.floor);
+    const orden = exacto.map((x, k) => [x - Math.floor(x), k]).sort((a, b) => b[0] - a[0]);
+    for (let r = 100 - n.reduce((s, x) => s + x, 0), k = 0; r > 0; r--, k++) n[orden[k % orden.length][1]]++;
+    const contorno = filas.map((d, k) => n[k] === 0 && +valor(d) > 0);
+    for (const [k, c] of contorno.entries()) {
+      if (!c) continue;
+      const mayor = n.indexOf(Math.max(...n));
+      n[mayor]--; n[k] = 1;
+    }
+    return {f, filas, n, contorno};
+  });
+  const hayContorno = renglones.some((r) => r.contorno.some(Boolean));
+
+  // Medidas. Escritorio: nombre a la izquierda, 100 figuras en una hilera y la
+  // cifra a la derecha. Teléfono: nombre y cifra en un renglón y debajo dos
+  // hileras de 50 figuras.
+  const fNombre = TIPO.ejes, fCifra = TIPO.valor + 1;
+  const porHilera = angosto ? 50 : 100;
+  const anchoNombre = angosto ? 0 : Math.min(ancho * 0.26, Math.ceil(Math.max(...nombres.map((f) => anchoTexto(nombre(f), fNombre, true)))) + 16);
+  const anchoCifra = cifra ? (angosto ? 0 : Math.max(58, Math.ceil(anchoTexto(tituloCifra, 11.5, true)) + 8)) : 0;
+  const libre = ancho - anchoNombre - anchoCifra - (angosto ? 0 : 10);
+  const pasoX = Math.min(12, libre / porHilera), s = pasoX / 1.2, alto = s * PROPORCION, pasoY = alto + 3;
+  const x0 = anchoNombre, anchoFiguras = pasoX * porHilera;
+  const arriba = angosto ? 4 : 26, altoNombre = angosto ? 20 : 0;
+  const altoRenglon = altoNombre + (angosto ? 2 : 1) * pasoY + (angosto ? 14 : 9);
+  const H = arriba + renglones.length * altoRenglon + 4;
+  const id = nuevoId("mf");
+
+  // Escala arriba, una sola vez: 0, 25, 50, 75 y 100 de cada 100. En un
+  // teléfono cada renglón son dos hileras de 50 y la escala no aplica.
+  const marcas = angosto ? [] : [0, 25, 50, 75, 100];
+  const xMarca = (m) => x0 + (Math.min(m, porHilera) / porHilera) * anchoFiguras;
+  const escala = svg`<g aria-hidden="true">
+    ${marcas.map((m) => svg`<g><line x1=${xMarca(m)} x2=${xMarca(m)} y1=${arriba - 5} y2=${H - 2} stroke=${P.rejilla} /><text x=${xMarca(m)} y=${arriba - 10} text-anchor=${m === 0 ? "start" : m === 100 ? "end" : "middle"} font-size=${TIPO.ejes - 1} fill=${P.tinta2}>${m}</text></g>`)}
+    ${cifra && !angosto ? svg`<text x=${ancho} y=${arriba - 10} text-anchor="end" font-size="11.5" font-weight="700" fill=${P.tinta2}>${tituloCifra}</text>` : ""}
+  </g>`;
+
+  let orden = 0;
+  const total = renglones.length * 100;
+  const cuerpo = renglones.map((r, i) => {
+    const top = arriba + i * altoRenglon;
+    const yFig = top + altoNombre + (angosto ? 4 : 4);
+    const esRef = destacar?.(r.f);
+    const tramos = [];
+    let u = 0;
+    r.filas.forEach((d, k) => {
+      const c = categoria(d), tono = color(c), n = r.n[k];
+      if (!n) return;
+      const interior = svg`<g stroke="none"></g>`;
+      let xMin = Infinity, xMax = -Infinity, yMin = Infinity, yMax = -Infinity;
+      for (let j = 0; j < n; j++, u++) {
+        const fx = x0 + (u % porHilera) * pasoX + (pasoX - s) / 2, fy = yFig + Math.floor(u / porHilera) * pasoY;
+        xMin = Math.min(xMin, fx); xMax = Math.max(xMax, fx + s); yMin = Math.min(yMin, fy); yMax = Math.max(yMax, fy + alto);
+        interior.appendChild(usar(refGlifo(id, 0), fx, fy, s, alto, tono, {entra: (600 * orden++) / total, contorno: r.contorno[k]}));
+      }
+      // Zona de captura: la caja del tramo (en dos hileras, su envolvente).
+      const zona = svg`<rect class="unidad-zona" x=${xMin - 1} y=${yMin - 2} width=${xMax - xMin + 2} height=${yMax - yMin + 4} rx="3" fill="transparent" />`;
+      const nodo = svg`<g class="marca-viva unidad-grupo" tabindex="0">${zona}${interior}</g>`;
+      if (g) globoEn(nodo, g, {...d, figuras: n});
+      tramos.push(nodo);
+    });
+    const tc = cifra ? cifra(r.filas) : null;
+    const tinta = tintaLegible(colorCifra, 4.5);
+    return svg`<g>
+      ${i ? svg`<line x1="0" x2=${ancho} y1=${top - 3} y2=${top - 3} stroke=${esRef || destacar?.(renglones[i - 1].f) ? P.bordeFuerte ?? P.rejilla : P.rejilla} />` : ""}
+      <text x="0" y=${angosto ? top + 13 : yFig + alto / 2 + 4.5} font-size=${fNombre} font-weight=${esRef ? 800 : 600} fill=${P.tinta}>${nombre(r.f)}</text>
+      ${tramos}
+      ${tc != null ? svg`<text x=${ancho} y=${angosto ? top + 13 : yFig + alto / 2 + 5} text-anchor="end" font-size=${fCifra} font-weight="800" fill=${tinta}>${angosto && tituloCifra ? `${tituloCifra} ${tc}` : tc}</text>` : ""}
+    </g>`;
+  });
+  const descripcion = `${renglones.length} renglones de 100 figuras, cada figura ${unidadTexto}. ` +
+    renglones.map((r) => `${String(r.f)}: ${r.filas.map((d, k) => `${nombreCategoria(categoria(d))} ${r.n[k]}`).join(", ")}`).join(". ") + ".";
+  const dibujo = svg`<svg class="multitud multitud-filas" role="group" aria-label=${descripcion} width=${ancho} height=${Math.ceil(H)} viewBox="0 0 ${ancho} ${Math.ceil(H)}" style="max-width:100%;height:auto;font-family:var(--sans-serif)">
+    ${simbolos(id)}${escala}${cuerpo}
+  </svg>`;
+  const leyenda = leyendaFiguras([
+    ...categorias.map((c) => ({color: color(c), texto: nombreCategoria(c)})),
+    {texto: `Cada figura es ${unidadTexto}`},
+    hayContorno && textoContorno ? {color: P.tinta2, contorno: true, texto: textoContorno} : null,
+  ]);
+  const nodo = html`<div class="forma">${leyenda}${dibujo}</div>`;
+  nodo.renglones = renglones;
   return nodo;
 }

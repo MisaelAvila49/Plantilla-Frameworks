@@ -5,7 +5,8 @@
 // una fila: «de 20 resultados posibles, 14 quedan debajo del nacional». Los
 // puntos se apilan en columnas cuando caen juntos (gráfica de puntos de
 // cuantiles, Kay y otros, 2016). El color dice de qué lado de la referencia
-// cae cada resultado, con el rojo y el azul que declara el capítulo.
+// cae cada resultado, con el color de lo que baja (debajo) y de lo que sube
+// (encima) y las palabras que declara el capítulo.
 // No: cifras sin error muestral, ni intervalos tan angostos que los 20
 // puntos caen en una sola columna (basta la cifra).
 import * as d3 from "npm:d3";
@@ -35,8 +36,8 @@ export const cuantilesDe = (valor, ee, n = 20) => d3.range(n).map((k) => valor +
 export const debajoDe = (valor, ee, ref, n = 20) => cuantilesDe(valor, ee, n).filter((q) => q < ref).length;
 
 // datos: una fila por unidad. etiqueta(d), valor(d), ee(d). `referencia`:
-// {valor, texto}. `sig`: significado() del capítulo (rojo: debajo, azul:
-// encima). `dominioX`: FIJO. `n`: número de puntos por renglón.
+// {valor, texto}. `sig`: significado() del capítulo (baja: debajo,
+// sube: encima). `dominioX`: FIJO. `n`: número de puntos por renglón.
 export function cuantiles(datos, {ancho, etiqueta, valor, ee, referencia, sig, dominioX = [0, 80], n = 20, formato = pct, formatoEje = pctMarca, globo: g}) {
   const filas = datos.filter((d) => valor(d) != null && ee(d) != null).sort((a, b) => valor(b) - valor(a));
   if (!filas.length) return vacio();
@@ -80,8 +81,8 @@ export function cuantiles(datos, {ancho, etiqueta, valor, ee, referencia, sig, d
     })}
   </svg>`;
   const leyenda = html`<div class="leyenda-items">
-    <span class="leyenda-item">${svg`<svg width="14" height="12" aria-hidden="true"><circle cx="7" cy="6" r="4.5" fill=${sig.color("baja")} /></svg>`}<span>${sig.rojo}</span></span>
-    <span class="leyenda-item">${svg`<svg width="14" height="12" aria-hidden="true"><circle cx="7" cy="6" r="4.5" fill=${sig.color("sube")} /></svg>`}<span>${sig.azul}</span></span>
+    <span class="leyenda-item">${svg`<svg width="14" height="12" aria-hidden="true"><circle cx="7" cy="6" r="4.5" fill=${sig.color("baja")} /></svg>`}<span>${sig.baja}</span></span>
+    <span class="leyenda-item">${svg`<svg width="14" height="12" aria-hidden="true"><circle cx="7" cy="6" r="4.5" fill=${sig.color("sube")} /></svg>`}<span>${sig.sube}</span></span>
     <span class="leyenda-item">${svg`<svg width="22" height="12" aria-hidden="true"><line x1="1" y1="6" x2="21" y2="6" stroke=${P.tinta2} stroke-width="1.6" stroke-dasharray="4 3"/></svg>`}<span>${referencia.texto}</span></span>
   </div>`;
   return html`<div class="forma gB-forma">${leyenda}${nodo}</div>`;

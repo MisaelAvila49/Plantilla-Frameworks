@@ -8,8 +8,8 @@
 // va y viene: a la derecha sube el valor y a la izquierda baja. El último
 // tramo acaba en flecha, con la cifra del último corte y el cambio frente al
 // anterior escritos encima. El color de cada tramo es el sentido de SU cambio
-// con el `significado()` de la página (rojo lo desfavorable, azul lo
-// favorable, gris sin cambio claro); el primer tramo, sin corte anterior, va
+// con el `significado()` de la página (P.baja si baja, P.sube si sube,
+// gris sin cambio claro); el primer tramo, sin corte anterior, va
 // en gris de contexto. Todas las celdas usan la MISMA escala (`ventana`: los
 // puntos que caben a lo ancho, fija con cualquier filtro), cada una centrada
 // en sus propios valores, así que un tramo del mismo largo es el mismo cambio
@@ -74,7 +74,7 @@ export function serpiente(filas, {
   const alto = yEje + 20;
   const tamNombre = TIPO.valor - 0.5, tamChico = 10.5;
   const halo = {stroke: P.fondo, "stroke-width": 3, "paint-order": "stroke", "stroke-linejoin": "round"};
-  const colorTexto = (s) => (s === sig.desfavorable ? P.rojoTexto : s === sig.favorable ? P.azul : P.tinta2);
+  const colorTexto = (s) => sig.tinta(s);
 
   const celda = (u, iCelda) => {
     const propias = porUnidad.get(u);
@@ -182,7 +182,7 @@ export function serpiente(filas, {
   })();
   const mayus = (t) => String(t ?? "").replace(/^./, (c) => c.toUpperCase());
   const items = [
-    {tipo: "linea", color: sig.color(sig.desfavorable), texto: mayus(sig.rojo)}, {tipo: "linea", color: sig.color(sig.favorable), texto: mayus(sig.azul)},
+    {tipo: "linea", color: sig.color("baja"), texto: mayus(sig.baja)}, {tipo: "linea", color: sig.color("sube"), texto: mayus(sig.sube)},
     {tipo: "linea", color: sig.color("igual"), texto: mayus(sig.gris)}, {tipo: "linea", color: P.contexto, texto: `${cortes[0]}, sin corte anterior`},
   ];
   const leyenda = html`<div class="sp-leyendas">${llave}<div class="sp-leyenda-texto">${leyendaItems(items)}</div></div>`;

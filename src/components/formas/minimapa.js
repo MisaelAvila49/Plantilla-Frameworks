@@ -6,8 +6,8 @@
 // quien lee no pierda dónde está.
 // Técnica de la página 39 del Atlante geopolitico dell'acqua (el globo
 // pequeño con un recuadro sobre la región de los Grandes Lagos), con el país
-// en lugar del globo y sin el rojo: aquí el rojo dice «desfavorable», así que
-// el recuadro va en la tinta del texto.
+// en lugar del globo y sin color: el recuadro va en la tinta del texto, para
+// que no se lea como un dato.
 // No es una gráfica de datos: no lleva globo ni marcas enfocables, solo un
 // nombre accesible que dice qué ubica. No: cuando el mapa grande ya muestra
 // todo el país (no hay nada que ubicar) ni como sustituto de un rótulo.

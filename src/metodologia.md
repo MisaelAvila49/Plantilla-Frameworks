@@ -18,6 +18,10 @@ toc: true
   Se actualiza en el mismo commit que la gráfica.
 -->
 
+```js
+import {NOMBRE_COLOR} from "./components/paleta.js";
+```
+
 <h2 id="m-fuentes" class="toc-anchor">Fuentes y universos</h2>
 <div class="metodo-cabecera">
   <span class="metodo-sirve">Todos los análisis</span>
@@ -57,7 +61,7 @@ La cifra de una región o del país no es el promedio de los porcentajes de sus 
 
 El cambio es la diferencia entre el porcentaje del último año y el del primero, y se escribe en puntos. Si una entidad pasó de 30 % a 25 %, el cambio es de −5.0 puntos.
 
-El color sigue una sola regla en todo el libro. El rojo marca lo que se pierde o lo desfavorable, el azul lo que se gana o lo favorable y el gris lo que no cambia. Cada capítulo declara qué quiere decir cada color en su tema. Un cambio se pinta en gris cuando no supera el margen de error combinado de las dos ediciones o, si no hay error muestral, cuando es menor a 0.05 puntos, que es lo que se escribiría como 0.0.
+El color sigue una sola regla en todo el libro. Lo que baja va en ${NOMBRE_COLOR.baja}, lo que sube en ${NOMBRE_COLOR.sube} y lo que no cambia en ${NOMBRE_COLOR.gris}, siempre en el mismo sentido. Si una baja es buena o mala noticia lo dice el texto de cada gráfica, no el color. Cada capítulo declara qué quiere decir cada lado en su tema. Un cambio se pinta en gris cuando no supera el margen de error combinado de las dos ediciones o, si no hay error muestral, cuando es menor a 0.05 puntos, que es lo que se escribiría como 0.0.
 
 </div>
 
@@ -127,7 +131,7 @@ Los mapas pintan el porcentaje con una escala continua de una sola tinta y domin
 
 El mosaico acomoda un cuadro por entidad con la rejilla `mx_state_grid3` del paquete geofacet <a class="cita" href="./referencias#hafen-2025">(Hafen, 2025)</a>, para que todas las entidades tengan el mismo peso visual.
 
-Cuando el mapa es una vista de la sección («Ver como: gráfica / mapa por entidad / mapa por municipio»), toma la selección del panel y pinta cada lugar en uno de cinco rangos fijos y desiguales por indicador, cuyos cuatro cortes se eligen midiendo la distribución de las entidades (y de los municipios, si los hay) en todos los años, grupos y subgrupos, de modo que el valor nacional caiga en un rango intermedio y las entidades ocupen al menos tres tonos. Los cortes nunca se calculan sobre la vista, porque cambiarían con cada filtro. Un subgrupo que con los cortes comunes cae en uno o dos tonos lleva cortes propios, y la tira de rangos dice cuáles usa. En el indicador de muestra los cortes son 5, 10, 20 y 35 %, y 1, 2.5, 5 y 15 % para el subgrupo C. El mapa por municipio solo se ofrece con una fuente representativa a ese nivel, como un censo o una encuesta intercensal; las encuestas por hogares llegan a entidad. Los lugares con menos de 30 casos en la muestra llevan trama, los que no tienen dato van en gris con su casilla, y la diferencia entre el grupo elegido y su referencia se pinta con la rampa divergente: rojo lo desfavorable, azul lo favorable y gris en el cero.
+Cuando el mapa es una vista de la sección («Ver como: gráfica / mapa por entidad / mapa por municipio»), toma la selección del panel y pinta cada lugar en uno de cinco rangos fijos y desiguales por indicador, cuyos cuatro cortes se eligen midiendo la distribución de las entidades (y de los municipios, si los hay) en todos los años, grupos y subgrupos, de modo que el valor nacional caiga en un rango intermedio y las entidades ocupen al menos tres tonos. Los cortes nunca se calculan sobre la vista, porque cambiarían con cada filtro. Un subgrupo que con los cortes comunes cae en uno o dos tonos lleva cortes propios, y la tira de rangos dice cuáles usa. En el indicador de muestra los cortes son 5, 10, 20 y 35 %, y 1, 2.5, 5 y 15 % para el subgrupo C. El mapa por municipio solo se ofrece con una fuente representativa a ese nivel, como un censo o una encuesta intercensal; las encuestas por hogares llegan a entidad. Los lugares con menos de 30 casos en la muestra llevan trama, los que no tienen dato van en gris con su casilla, y la diferencia entre el grupo elegido y su referencia se pinta con la rampa divergente: ${NOMBRE_COLOR.baja} donde el grupo queda por debajo de su referencia, ${NOMBRE_COLOR.sube} donde queda por encima y ${NOMBRE_COLOR.gris} en el cero.
 
 </div>
 

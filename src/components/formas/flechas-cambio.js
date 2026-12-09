@@ -3,8 +3,8 @@
 // Mapa de flechas inclinadas: cada unidad (entidad o municipio) lleva una
 // flecha corta que nace en su punto y se inclina hacia la derecha si el
 // indicador sube y hacia la izquierda si baja. La INCLINACIÓN y el LARGO
-// crecen con el tamaño del cambio, y el color repite el sentido con el rojo y
-// el azul que el capítulo declara. Miles de flechas juntas se leen como un
+// crecen con el tamaño del cambio, y el color repite el sentido: P.baja hacia
+// abajo y P.sube hacia arriba, con las palabras que el capítulo declara. Miles de flechas juntas se leen como un
 // viento: las zonas donde sopla al revés saltan a la vista sin leyenda.
 // Las unidades con pocos casos en la muestra no llevan flecha: van como un
 // punto gris tenue, y su cifra sigue en el globo y en la tabla.
@@ -55,7 +55,7 @@ export function flechasCambio(geo, unidades, {
   anotar = null, formato = fPuntos, formatoLeyenda = null, titulo = "Cambio", rotuloPocos = "Pocos casos en la muestra: sin flecha", globo: g,
 }) {
   if (!(limite > 0)) throw new Error("flechasCambio(): falta `limite`, el cambio fijo al que corresponde la flecha más larga.");
-  if (!sig?.color) throw new Error("flechasCambio(): falta `sig`, el significado del rojo y el azul en el capítulo.");
+  if (!sig?.color) throw new Error("flechasCambio(): falta `sig`, el significado() del capítulo (qué quiere decir que baje y que suba).");
   const angosto = ancho < 520;
   const mapa = mapaBase(geo, {ancho, encuadre, margen: angosto ? 6 : 12, relleno: () => P.fondo2, borde: () => P.borde, grosor: () => (angosto ? 0.5 : 0.7)});
   const {W, H} = mapa;

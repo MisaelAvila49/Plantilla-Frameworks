@@ -47,7 +47,7 @@ const hilo = (w, alto, signo) => {
 // globoArriba, globoAbajo, globoSaldo: un globo por marca.
 export function hilosEspejo(datos, {
   ancho, arriba, abajo, saldo = null, nombre, corto = nombre, porHilo = 10000, topeSaldo,
-  colorArriba = P.azul, colorAbajo = P.rojo, colorSaldo = () => P.gris,
+  colorArriba = P.sube, colorAbajo = P.baja, colorSaldo = () => P.gris,
   formato = entero, formatoSaldo = (v) => `${v > 0 ? "+" : v < 0 ? "−" : ""}${entero(Math.abs(v))}`,
   textos = {arriba: "Llegan", abajo: "Se van", saldo: "Saldo", hilo: "10 mil personas"}, clavesSaldo = [],
   globoArriba = null, globoAbajo = null, globoSaldo = null,

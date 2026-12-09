@@ -59,7 +59,9 @@ function anotar(visibles) {
 // `nombreBarras` al final del grupo y el de las rayas, `nombreComparar`
 // («85 años o más · Hombres · 2020»). `globoComparar` sustituye al globo de
 // las rayas cuando la otra edición necesita otra población en el globo.
-export function piramide(datos, {ancho, edad, lado, valor, izquierda, derecha, edades, tope = null, comparar = null, nombreBarras = "", nombreComparar = "", formatoEje = pctMarca, rotuloX = null, globo: g, globoComparar = null}) {
+// `color(nombreDelLado)`, opcional: un tono por lado, por ejemplo sexos() de
+// paleta.js (P.sexo). Sin él, los dos lados van en el tono de tema.
+export function piramide(datos, {ancho, edad, lado, valor, izquierda, derecha, edades, tope = null, comparar = null, nombreBarras = "", nombreComparar = "", formatoEje = pctMarca, rotuloX = null, color = null, globo: g, globoComparar = null}) {
   const filas = datos.filter((d) => valor(d) != null);
   if (!filas.length) return vacio();
   const rayas = comparar ? comparar.filter((d) => valor(d) != null) : null;
@@ -74,7 +76,7 @@ export function piramide(datos, {ancho, edad, lado, valor, izquierda, derecha, e
     x: {label: rotuloX, domain: [-max, max], tickFormat: (v) => formatoEje(Math.abs(v)), grid: true, ticks: w < 520 ? 5 : 9},
     y: {label: null, domain: [...edades].reverse(), padding: 0.14, tickSize: 0},
     marks: [
-      Plot.barX(filas, {y: edad, x: (d) => signo(d) * valor(d), fill: P.serie, className: "piramide-barra", pointerEvents: "none", ...anotar(barrasVisibles)}),
+      Plot.barX(filas, {y: edad, x: (d) => signo(d) * valor(d), fill: color ? (d) => color(lado(d)) : P.serie, className: "piramide-barra", pointerEvents: "none", ...anotar(barrasVisibles)}),
       rayas ? Plot.tickX(rayas, {y: edad, x: (d) => signo(d) * valor(d), stroke: P.tinta, strokeWidth: 2.2, className: "piramide-raya", pointerEvents: "none", ...anotar(rayasVisibles)}) : null,
       Plot.ruleX([0], {stroke: P.fondo, strokeWidth: 2, pointerEvents: "none"}),
       // Zonas de captura, invisibles: el renglón de cada barra y, encima, la
@@ -86,5 +88,8 @@ export function piramide(datos, {ancho, edad, lado, valor, izquierda, derecha, e
     ],
   }));
   if (!rayas) return plot;
-  return conLeyenda(leyendaItems([{tipo: "cuadro", color: P.serie, texto: nombreBarras}, {tipo: "linea", color: P.tinta, texto: nombreComparar}]), plot);
+  const cuadros = color
+    ? [izquierda, derecha].map((l) => ({tipo: "cuadro", color: color(l), texto: nombreBarras ? `${l}, ${nombreBarras}` : l}))
+    : [{tipo: "cuadro", color: P.serie, texto: nombreBarras}];
+  return conLeyenda(leyendaItems([...cuadros, {tipo: "linea", color: P.tinta, texto: nombreComparar}]), plot);
 }

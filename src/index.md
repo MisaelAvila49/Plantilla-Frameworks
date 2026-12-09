@@ -72,7 +72,7 @@ display(comoCitar(LIBRO));
   <ol class="empezar-pasos">
   <li><strong>Copiar la carpeta</strong> sin <code>node_modules/</code>, <code>dist/</code> ni <code>docs/capturas/</code>, y correr <code>npm install</code>.</li>
   <li><strong>Editar el bloque <code>LIBRO</code></strong> de <code>observablehq.config.js</code>: título, palabra clave en rojo, resumen, autores, año, DOI y licencia. De ahí salen la portada, el menú, las citas y las descargas; solo <code>CITATION.cff</code> se copia a mano.</li>
-  <li><strong>Elegir el tono de tema</strong> en <code>LIBRO.tono</code> y correr <code>npm run verificar:paleta</code>. Cada capítulo declara arriba qué significan el rojo y el azul con <code>significado()</code>.</li>
+  <li><strong>Elegir el tono de tema</strong> en <code>LIBRO.tono</code> y correr <code>npm run verificar:paleta</code>. Cada capítulo declara arriba qué significa lo que baja y lo que sube con <code>significado()</code>.</li>
   <li><strong>Cargar los datos</strong> en <code>src/data/</code> en lugar de <code>src/components/muestra.js</code>, y quitar el sello «Datos de muestra» de cada figura.</li>
   <li><strong>Escribir las páginas</strong> a partir de la <a href="./seccion-modelo">sección modelo</a> y registrar cada una en <code>scripts/paginas.mjs</code>, la lista que arma el menú y que leen los verificadores.</li>
   <li><strong>Cambiar la tapa</strong> en <code>src/index.md</code> por una ilustración del tema del libro, con su licencia anotada en Referencias, y generar la vista previa (1200 × 630) con un nombre nuevo, como <code>src/images/og-portada-2026-11.png</code>, que se declara en <code>imagenOg</code> de la configuración.</li>

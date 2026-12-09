@@ -26,9 +26,12 @@ toc: true
 ```js
 import * as d3 from "npm:d3";
 import {analisis} from "../components/seccion.js";
+import {deGaleria} from "../components/ejemplos-codigo/index.js";
+import EJEMPLOS from "../components/ejemplos-codigo/flujo.js";
+const extrasGaleria = deGaleria(EJEMPLOS);
 import {globo} from "../components/globo.js";
 import {panel, campo} from "../components/filtros.js";
-import {categorias, significado, P} from "../components/paleta.js";
+import {categorias, sexos, significado, P, NOMBRE_COLOR} from "../components/paleta.js";
 import {personas} from "../components/formato.js";
 import {barraMapa, flechas, apiladasFlujo, aluvial} from "../components/formas/index.js";
 import {ENTIDADES, REGIONES, POR_CVE} from "../components/geografia.js";
@@ -41,9 +44,10 @@ import {leerODMotivo, MOTIVOS_OD} from "../components/muestra-territorio.js";
 const od = leerOD(await FileAttachment("../data/muestra/od_entidades.csv").csv());
 const motivos = leerMotivos(await FileAttachment("../data/muestra/motivos_cortes.csv").csv());
 const geo = await FileAttachment("../data/muestra/entidades.geojson").json();
-// Qué significan el rojo y el azul en los flujos entre entidades: rojo, las
-// personas que salen de un lugar. Azul, las que llegan. Gris, el contexto.
-const SIG_FLUJO = significado({rojo: "personas que salen", azul: "personas que llegan", gris: "otros flujos", desfavorable: "baja"});
+// Qué significan los colores del signo en los flujos entre entidades: las
+// personas que salen de un lugar van del lado que baja (P.baja) y las que
+// llegan, del que sube (P.sube). Gris, el contexto.
+const SIG_FLUJO = significado({baja: "personas que salen", sube: "personas que llegan", gris: "otros flujos"});
 const salidas = d3.rollup(od, (f) => d3.sum(f, (r) => r.personas), (r) => r.cveOrigen);
 const llegadas = d3.rollup(od, (f) => d3.sum(f, (r) => r.personas), (r) => r.cveDestino);
 const totalOD = d3.sum(od, (r) => r.personas);
@@ -76,9 +80,9 @@ const cortoDe = new Map([...ENTIDADES.map((e) => [e.nombre, e.corto]), ["Otras",
     ]},
   ]});
   display(analisis({
-    id: "barra-mapa", numero: 1, titulo: "A dónde llegan quienes salen de una entidad, y por qué salen", panel: filtros, metodo: "m-indicador", verifica: VERIFICA_MUESTRA,
+    id: "barra-mapa", ...extrasGaleria("barra-mapa"), numero: 1, titulo: "A dónde llegan quienes salen de una entidad, y por qué salen", panel: filtros, metodo: "m-indicador", verifica: VERIFICA_MUESTRA,
     explica: ["La barra de arriba son todas las personas que salieron de la entidad elegida, partida por motivo o por sexo; el largo de cada tramo es su número de personas. De cada tramo bajan cintas que aterrizan en la entidad a la que llegaron, y su ancho es cuántas personas hicieron ese cambio. Si de 100,000 personas que salieron 20,000 llegaron a una misma entidad, su cinta ocupa la quinta parte de la barra.",
-      `Al aterrizar, las cintas se angostan en la misma proporción todas, para que las entidades vecinas no se tapen; la leyenda dice cuánto. La categoría destacada va en rojo (personas que salen) y las demás en gris. Los destinos menores no tienen cinta propia: su parte baja en una cinta que se desvanece y está en la tabla. Una cinta en color punteada tiene menos de ${MIN_CASOS} casos en la muestra.`],
+      `Al aterrizar, las cintas se angostan en la misma proporción todas, para que las entidades vecinas no se tapen; la leyenda dice cuánto. La categoría destacada va en ${NOMBRE_COLOR.baja} (personas que salen) y las demás en gris. Los destinos menores no tienen cinta propia: su parte baja en una cinta que se desvanece y está en la tabla. Una cinta en color punteada tiene menos de ${MIN_CASOS} casos en la muestra.`],
     dibujar: ({v, ancho}) => {
       const parte = PARTES[v.parte], foco = v.entidad, nombre = POR_CVE.get(foco).nombre;
       const tono = SIG_FLUJO.color("baja");
@@ -138,9 +142,9 @@ const cortoDe = new Map([...ENTIDADES.map((e) => [e.nombre, e.corto]), ["Otras",
     ]},
   ]});
   display(analisis({
-    id: "flechas", numero: 2, titulo: "De qué entidad a qué entidad se mueven las personas", panel: filtros, metodo: "m-mapas", verifica: VERIFICA_MUESTRA,
+    id: "flechas", ...extrasGaleria("flechas"), numero: 2, titulo: "De qué entidad a qué entidad se mueven las personas", panel: filtros, metodo: "m-mapas", verifica: VERIFICA_MUESTRA,
     explica: ["Cada flecha une la entidad de donde salieron las personas con la entidad a la que llegaron, y apunta hacia la llegada. Mientras más ancha, más personas: una flecha de 40,000 personas mide el doble de ancho que una de 20,000, con cualquier filtro.",
-      `Sin entidad elegida se ven los flujos mayores del país. Al elegir una entidad, o al tocarla en el mapa, se ven sus salidas en rojo o sus llegadas en azul. Las flechas grises son los demás flujos de la selección. Una flecha en color punteada tiene menos de ${MIN_CASOS} casos en la muestra, y los flujos grises con tan pocos casos no se dibujan.`],
+      `Sin entidad elegida se ven los flujos mayores del país. Al elegir una entidad, o al tocarla en el mapa, se ven sus salidas en ${NOMBRE_COLOR.baja} o sus llegadas en ${NOMBRE_COLOR.sube}. Las flechas grises son los demás flujos de la selección. Una flecha en color punteada tiene menos de ${MIN_CASOS} casos en la muestra, y los flujos grises con tan pocos casos no se dibujan.`],
     dibujar: ({v, ancho}) => {
       const foco = v.entidad === "todas" ? null : v.entidad, llegan = v.sentido === "llegan";
       const universo = (d) => (llegan ? llegadas.get(d.cveDestino) : salidas.get(d.cveOrigen));
@@ -197,7 +201,7 @@ const cortoDe = new Map([...ENTIDADES.map((e) => [e.nombre, e.corto]), ["Otras",
     ]},
   ]});
   display(analisis({
-    id: "cortes", numero: 3, titulo: "Cómo cambia el reparto por motivo entre cortes", panel: filtros, metodo: "m-indicador", verifica: VERIFICA_MUESTRA, alto: 420,
+    id: "cortes", ...extrasGaleria("cortes"), numero: 3, titulo: "Cómo cambia el reparto por motivo entre cortes", panel: filtros, metodo: "m-indicador", verifica: VERIFICA_MUESTRA, alto: 420,
     explica: ["Cada barra es un corte y cada tramo, un motivo. El largo del tramo es la parte del total de personas de ese corte. Las cintas unen el tramo de un motivo con el del mismo motivo en el corte siguiente: si la cinta se ensancha, el motivo ganó parte. Si un motivo pasa de 20 % a 25 %, su cinta termina más ancha y el cambio es de +5.0 puntos.",
       "Los cortes son levantamientos independientes y no siguen a las mismas personas. Por eso ninguna cinta cruza de un motivo a otro: la figura no dice cuántas personas cambiaron de motivo."],
     dibujar: ({v, ancho}) => {
@@ -258,7 +262,7 @@ const cortoDe = new Map([...ENTIDADES.map((e) => [e.nombre, e.corto]), ["Otras",
     ]},
   ]});
   display(analisis({
-    id: "aluvial", numero: 4, titulo: "Qué entidades envían y cuáles reciben", panel: filtros, metodo: "m-indicador", verifica: VERIFICA_MUESTRA,
+    id: "aluvial", ...extrasGaleria("aluvial"), numero: 4, titulo: "Qué entidades envían y cuáles reciben", panel: filtros, metodo: "m-indicador", verifica: VERIFICA_MUESTRA,
     explica: ["A la izquierda están las entidades de donde salen más personas y a la derecha las entidades a las que llegan más, cada lado ordenado de mayor a menor. Las demás se juntan en “Otras”. El alto de cada bloque es su número de personas y el porcentaje a su lado, su parte del total. Cada cinta une una salida con una llegada y su grosor es cuántas personas hicieron ese cambio.",
       "Las cintas de la entidad destacada conservan el color y las demás quedan en gris. Si de 200,000 personas que salieron de una entidad 50,000 llegaron a otra, la cinta que las une representa 25 de cada 100 de esas salidas."],
     dibujar: ({v, ancho}) => {
@@ -378,7 +382,7 @@ const centroEnt = new Map(geo.features.map((f) => [ENTIDADES.find((e) => e.iso =
     ]},
   ]});
   display(analisis({
-    id: "saldo", numero: 5, titulo: "Cuántas personas salen y cuántas llegan a cada entidad", panel: filtros, metodo: "m-indicador", verifica: VERIFICA_MUESTRA, alto: reservar([1054, 1005, 986]),
+    id: "saldo", ...extrasGaleria("saldo"), numero: 5, titulo: "Cuántas personas salen y cuántas llegan a cada entidad", panel: filtros, metodo: "m-indicador", verifica: VERIFICA_MUESTRA, alto: reservar([1054, 1005, 986]),
     explica: ["Cada renglón es una entidad. La barra hacia la izquierda son las personas que salieron de ella a otra entidad en el año, y la barra hacia la derecha, las que llegaron. El punto marca el saldo, llegadas menos salidas, y su cifra va al final del renglón. Si llegaron 120,000 personas y salieron 90,000, el saldo es de +30,000.",
       "Los renglones van del saldo mayor al menor. Un saldo cercano a cero puede esconder dos barras largas: muchas personas salen y muchas llegan. La escala no cambia con los filtros, así que la misma barra quiere decir lo mismo en cualquier año."],
     dibujar: ({v, ancho}) => {
@@ -441,7 +445,7 @@ const centroEnt = new Map(geo.features.map((f) => [ENTIDADES.find((e) => e.iso =
     {leyenda: "Qué se destaca", campos: [campo({id: "region", rotulo: "Región destacada", inicial: "ninguna", opciones: [{valor: "ninguna", texto: "Ninguna"}, ...REGIONES]})]},
   ]});
   display(analisis({
-    id: "sankey", numero: 6, titulo: "De qué región a qué región se mueven las personas", panel: filtros, metodo: "m-indicador", verifica: VERIFICA_MUESTRA, alto: reservar([571, 636, 616]),
+    id: "sankey", ...extrasGaleria("sankey"), numero: 6, titulo: "De qué región a qué región se mueven las personas", panel: filtros, metodo: "m-indicador", verifica: VERIFICA_MUESTRA, alto: reservar([571, 636, 616]),
     explica: ["A la izquierda está la región de donde salieron las personas y a la derecha, la región a la que llegaron. Cada cinta une una salida con una llegada y su grosor es cuántas personas hicieron ese cambio de entidad. Una cinta que vuelve a su misma región son cambios entre entidades de esa región. Si de 300,000 personas que salieron del Centro 60,000 llegaron al Norte, esa cinta es la quinta parte del bloque del Centro.",
       "Al destacar una región, sus salidas conservan el color y las demás quedan en gris. El alto de los bloques se compara dentro de la figura: cambia con el periodo y con la causa."],
     dibujar: ({v, ancho}) => {
@@ -524,7 +528,7 @@ const centroEnt = new Map(geo.features.map((f) => [ENTIDADES.find((e) => e.iso =
     {leyenda: "Cómo se ordena", campos: [campo({id: "orden", rotulo: "Renglones y columnas", inicial: "movimiento", opciones: Object.entries(ORDENES).map(([valor, o]) => ({valor, texto: o.texto}))})]},
   ]});
   display(analisis({
-    id: "matriz", numero: 7, titulo: "Cuántas personas se mueven entre cada par de entidades", panel: filtros, metodo: "m-indicador", verifica: VERIFICA_MUESTRA, alto: reservar([687, 787, 741]),
+    id: "matriz", ...extrasGaleria("matriz"), numero: 7, titulo: "Cuántas personas se mueven entre cada par de entidades", panel: filtros, metodo: "m-indicador", verifica: VERIFICA_MUESTRA, alto: reservar([687, 787, 741]),
     explica: ["Cada renglón es la entidad de donde salieron las personas y cada columna, la entidad a la que llegaron. El color de la celda es cuántas personas hicieron ese cambio: más oscuro, más personas. La escala crece con la raíz cuadrada para que los flujos chicos se distingan del cero, y no cambia con los filtros. Una celda de 20,000 personas es más oscura que una de 5,000, aunque no cuatro veces más.",
       "La diagonal es la misma entidad y no cuenta como cambio. Al destacar una entidad, su renglón lleva contorno continuo (sus salidas) y su columna, contorno punteado (sus llegadas)."],
     dibujar: ({v, ancho}) => {
@@ -583,9 +587,9 @@ const centroEnt = new Map(geo.features.map((f) => [ENTIDADES.find((e) => e.iso =
     ]},
   ]});
   display(analisis({
-    id: "arcos", numero: 8, titulo: "Qué entidades unen los flujos mayores", panel: filtros, metodo: "m-indicador", verifica: VERIFICA_MUESTRA, alto: reservar([549, 508, 536]),
+    id: "arcos", ...extrasGaleria("arcos"), numero: 8, titulo: "Qué entidades unen los flujos mayores", panel: filtros, metodo: "m-indicador", verifica: VERIFICA_MUESTRA, alto: reservar([549, 508, 536]),
     explica: ["Las 32 entidades van en fila, de norte a sur o de oeste a este. Cada arco une la entidad de donde salieron las personas con la entidad a la que llegaron, y su grosor es cuántas personas hicieron ese cambio: un arco de 80,000 personas es el más grueso con cualquier filtro. Un arco alto une entidades lejanas en ese orden.",
-      "Sin entidad elegida se ven los flujos mayores del país. Al elegir una entidad, sus salidas van en rojo y sus llegadas en azul, y los flujos mayores de las demás quedan en gris como referencia."],
+      `Sin entidad elegida se ven los flujos mayores del país. Al elegir una entidad, sus salidas van en ${NOMBRE_COLOR.baja} y sus llegadas en ${NOMBRE_COLOR.sube}, y los flujos mayores de las demás quedan en gris como referencia.`],
     dibujar: ({v, ancho}) => {
       const foco = v.entidad === "todas" ? null : v.entidad;
       const dibujo = arcos(ORDENES[v.orden].fn(), flujosArco, {
@@ -642,14 +646,15 @@ const centroEnt = new Map(geo.features.map((f) => [ENTIDADES.find((e) => e.iso =
     {leyenda: "Qué se sigue", campos: [campo({id: "color", rotulo: "Listones, color por", inicial: "causa", opciones: DIMS.map((dm) => ({valor: dm.id, texto: dm.titulo}))})]},
   ]});
   display(analisis({
-    id: "conjuntos", numero: 9, titulo: "Cómo se reparten quienes cambiaron de entidad por edad, sexo y causa", panel: filtros, metodo: "m-indicador", verifica: VERIFICA_MUESTRA, alto: reservar([597, 575, 556]),
+    id: "conjuntos", ...extrasGaleria("conjuntos"), numero: 9, titulo: "Cómo se reparten quienes cambiaron de entidad por edad, sexo y causa", panel: filtros, metodo: "m-indicador", verifica: VERIFICA_MUESTRA, alto: reservar([597, 575, 556]),
     explica: ["Hay tres columnas: edad, sexo y causa del cambio. En cada una, el alto de cada bloque es la parte de las personas que cambiaron de entidad que está en esa categoría. Los listones siguen a un mismo grupo de personas de una columna a la siguiente: el listón que va de “5 a 17 años” a “Mujeres” y luego a “Por violencia” son las niñas y adolescentes que cambiaron de entidad por violencia.",
       "El color de los listones sigue a una de las tres variables, la que se elija en el panel. Si 8 de cada 100 personas cambiaron por violencia, el bloque “Por violencia” mide 8 de cada 100 partes del alto."],
     dibujar: ({v, ancho}) => {
       const grupo = GRUPOS_G.find((x) => x.valor === v.grupo);
       const filas = flujosG.filter((r) => r.grupo === v.grupo && r.periodo === v.periodo);
       const dim = DIMS.find((dm) => dm.id === v.color);
-      const color = categorias(dim.categorias.map((q) => q.texto));
+      // Por sexo, el par de sexos de la paleta; por edad o causa, el trío.
+      const color = dim.id === "sexo" ? sexos() : categorias(dim.categorias.map((q) => q.texto));
       const periodo = textoDe(PERIODOS_G, v.periodo);
       const dibujo = conjuntos(filas, {
         ancho, dimensiones: DIMS, valor: (d) => d.personas, colorPor: v.color, color,
@@ -701,7 +706,7 @@ const centroEnt = new Map(geo.features.map((f) => [ENTIDADES.find((e) => e.iso =
     {leyenda: "Qué dice cada celda", campos: [campo({id: "cifra", rotulo: "Cifra de la celda", inicial: "personas", opciones: Object.entries(CIFRAS).map(([valor, texto]) => ({valor, texto}))})]},
   ]});
   display(analisis({
-    id: "tabla-od", numero: 10, titulo: "Cuántas personas se mueven entre las entidades de una región", panel: filtros, metodo: "m-indicador", verifica: VERIFICA_MUESTRA, alto: reservar([640, 539, 494]),
+    id: "tabla-od", ...extrasGaleria("tabla-od"), numero: 10, titulo: "Cuántas personas se mueven entre las entidades de una región", panel: filtros, metodo: "m-indicador", verifica: VERIFICA_MUESTRA, alto: reservar([640, 539, 494]),
     explica: ["Cada renglón es la entidad de donde salieron las personas y cada columna, la entidad a la que llegaron, solo entre las entidades de la región elegida. La celda dice cuántos miles de personas hicieron ese cambio, o de cada 100 personas que salieron de la entidad del renglón hacia la región, cuántas llegaron a la de la columna. Si de 50,000 salidas 20,000 fueron a una misma entidad, su celda dice 40.",
       "La columna “Salen” suma cada renglón y el renglón “Llegan” suma cada columna, con una barra de la misma escala en los dos. El color de la celda sigue a la cifra que la celda escribe."],
     dibujar: ({v, ancho}) => {
@@ -770,7 +775,7 @@ const centroEnt = new Map(geo.features.map((f) => [ENTIDADES.find((e) => e.iso =
     {leyenda: "Qué enlaces se dibujan", campos: [campo({id: "minimo", rotulo: "Enlaces de al menos", inicial: 15000, opciones: [10000, 15000, 20000].map((x) => ({valor: x, texto: `${entero(x)} personas`}))})]},
   ]});
   display(analisis({
-    id: "red", numero: 11, titulo: "Qué entidades comparten más movimiento", panel: filtros, metodo: "m-indicador", verifica: VERIFICA_MUESTRA, alto: reservar([835, 743, 721]),
+    id: "red", ...extrasGaleria("red"), numero: 11, titulo: "Qué entidades comparten más movimiento", panel: filtros, metodo: "m-indicador", verifica: VERIFICA_MUESTRA, alto: reservar([835, 743, 721]),
     explica: ["Cada círculo es una entidad y su área es cuántas personas salieron de ella o llegaron a ella desde otra entidad. Una línea une dos entidades cuando entre ellas se movieron al menos las personas que dice el panel, sumando los dos sentidos, y su grosor es ese número. Si 9,000 personas fueron de una entidad a otra y 7,000 hicieron el camino contrario, su enlace es de 16,000.",
       "La posición no es geográfica: el acomodo junta a las entidades que comparten más movimiento y se calcula una sola vez, así que subir el mínimo solo quita líneas. Al destacar una región, sus entidades y los enlaces entre ellas conservan el color."],
     dibujar: ({v, ancho}) => {
@@ -880,7 +885,7 @@ function arbolGastoH(grupo, anio, abre) {
     {leyenda: "Entre quiénes", campos: [campo({id: "grupo", rotulo: "Hogares", inicial: "Todos los hogares", opciones: GRUPOS_GASTO_H.map((g) => ({valor: g, texto: g === "Todos los hogares" ? g : `Hogares ${g.toLowerCase()}`}))})]},
   ]});
   display(analisis({
-    id: "arbol-abanicos", numero: 12, titulo: "De qué se compone el gasto del hogar, rama por rama", panel: filtros, metodo: "m-indicador", verifica: VERIFICA_MUESTRA, alto: reservar([1130, 761, 670]),
+    id: "arbol-abanicos", ...extrasGaleria("arbol-abanicos"), numero: 12, titulo: "De qué se compone el gasto del hogar, rama por rama", panel: filtros, metodo: "m-indicador", verifica: VERIFICA_MUESTRA, alto: reservar([1130, 761, 670]),
     explica: [
       "Arriba está todo lo que gasta un hogar en promedio cada tres meses, dibujado como un abanico de 100 líneas: cada línea es 1 % del gasto. Del tronco cuelgan los rubros, cada uno con tantas líneas como por ciento del gasto le toca, así que las líneas de los rubros suman las 100 del total. Una de cada diez líneas va más gruesa para contarlas de diez en diez, y junto a cada abanico van su porcentaje y su monto en pesos.",
       "Todas las líneas tienen el mismo largo y la misma separación: un abanico se abre más porque tiene más líneas, con la misma escala en todos, y las marcas de 25 %, 50 % y 75 % sobre el abanico del total sirven de regla para cualquiera. El largo y la curva de las líneas no significan nada. El rubro elegido en «Rubro que se abre» se divide en sus partes, unidas con una línea punteada, y también ahí cada línea es 1 % del gasto total, no del rubro. Una parte menor a medio por ciento se dibuja con una sola línea; su cifra exacta está en el rótulo, en el globo y en la tabla.",
@@ -955,7 +960,7 @@ const milesN = (v) => (v >= 1000000 ? `${(v / 1000000).toLocaleString("es-MX", {
   // y el círculo mayor corresponde a un saldo de 300 mil (el mayor de la
   // muestra es de 266,570).
   const POR_HILO = 20000, TOPE_SALDO = 300000;
-  const SIG_SALDO = significado({rojo: "pierde: se van más", azul: "gana: llegan más", gris: "saldo menor a 5 mil", desfavorable: "baja"});
+  const SIG_SALDO = significado({baja: "pierde: se van más", sube: "gana: llegan más", gris: "saldo menor a 5 mil"});
   const signoDe = (s) => sentidoN(0, s, {umbral: 5000});
   const ORDENES = {
     saldo: {texto: "Saldo, de mayor a menor", sub: "por saldo", orden: (f) => d3.sort(f, (d) => -(d.llegan - d.salen))},
@@ -968,10 +973,10 @@ const milesN = (v) => (v >= 1000000 ? `${(v / 1000000).toLocaleString("es-MX", {
     {leyenda: "Dónde", campos: [campo({id: "region", rotulo: "Región", inicial: "todas", opciones: [{valor: "todas", texto: "Todo el país"}, ...REGIONES]})]},
   ]});
   display(analisis({
-    id: "hilos-espejo", numero: 13, titulo: "Cuántas personas llegan a cada entidad y cuántas se van, contadas en hilos", panel: filtros, metodo: "m-indicador", verifica: VERIFICA_MUESTRA, alto: reservar([2739, 1623, 1355]),
+    id: "hilos-espejo", ...extrasGaleria("hilos-espejo"), numero: 13, titulo: "Cuántas personas llegan a cada entidad y cuántas se van, contadas en hilos", panel: filtros, metodo: "m-indicador", verifica: VERIFICA_MUESTRA, alto: reservar([2739, 1623, 1355]),
     explica: [
       "Cada entidad es un dibujo con una raya horizontal al centro y su nombre. Arriba van las personas que llegaron a vivir a la entidad desde otra en los cinco años anteriores al censo, y abajo, en espejo, las que se fueron de ella a otra entidad. Cada hilo son 20 mil personas: una entidad con 6 hilos arriba recibió unas 120 mil. Uno de cada diez hilos va punteado para contarlos de diez en diez, y la cifra exacta está escrita junto a cada haz.",
-      "El círculo de la derecha es el saldo, llegadas menos salidas, y su cifra va debajo: su área crece con el saldo, en azul si la entidad ganó población por este movimiento y en rojo si la perdió; en gris, los saldos de menos de 5 mil. La forma y la curva de los hilos no significan nada; solo cuenta cuántos son. La escala no cambia con los filtros: el mismo número de hilos quiere decir lo mismo en cualquier región y censo.",
+      `El círculo de la derecha es el saldo, llegadas menos salidas, y su cifra va debajo: su área crece con el saldo, en ${NOMBRE_COLOR.sube} si la entidad ganó población por este movimiento y en ${NOMBRE_COLOR.baja} si la perdió; en gris, los saldos de menos de 5 mil. La forma y la curva de los hilos no significan nada; solo cuenta cuántos son. La escala no cambia con los filtros: el mismo número de hilos quiere decir lo mismo en cualquier región y censo.`,
     ],
     dibujar: ({v, ancho}) => {
       const o = ORDENES[v.orden];
@@ -1041,7 +1046,7 @@ const milesN = (v) => (v >= 1000000 ? `${(v / 1000000).toLocaleString("es-MX", {
     ]},
   ]});
   display(analisis({
-    id: "carriles", numero: 14, titulo: "En qué nivel escolar está la mayoría a cada edad, y a qué edad deja la escuela", panel: filtros, metodo: "m-indicador", verifica: VERIFICA_MUESTRA, alto: reservar([1234, 1018, 972]),
+    id: "carriles", ...extrasGaleria("carriles"), numero: 14, titulo: "En qué nivel escolar está la mayoría a cada edad, y a qué edad deja la escuela", panel: filtros, metodo: "m-indicador", verifica: VERIFICA_MUESTRA, alto: reservar([1234, 1018, 972]),
     explica: [
       "Cada franja horizontal es un estado: un nivel escolar o no asistir a la escuela. De izquierda a derecha avanza la edad, de 3 a 24 años. La línea gruesa de cada grupo va por la franja donde está la mayor parte de sus personas de esa edad y cambia de franja justo donde cambia ese estado; la edad del cambio va escrita junto a él. Si a los 15 años la línea de un grupo baja a «No asiste a la escuela», a esa edad ya son más quienes no van que quienes están en cualquier nivel.",
       "La línea gruesa solo dice cuál es el estado más común, no cuántas personas están en él. Para eso está la línea tenue del mismo color dentro de cada franja: abajo de la franja es 0 % del grupo y arriba, 100 %. El porcentaje exacto de cada edad está en el globo de cada punto y en la tabla, con su margen de error. Las dos líneas van un poco separadas a propósito para que no se tapen; esa separación no significa nada.",
@@ -1127,7 +1132,7 @@ const milesN = (v) => (v >= 1000000 ? `${(v / 1000000).toLocaleString("es-MX", {
     return {nombre: "Todas las lenguas indígenas", nivel: "Total", valor: TOTAL, hijos};
   };
   display(analisis({
-    id: "arbol-grosor", numero: 15, titulo: "Cuántas personas hablan cada lengua indígena, de la familia a la variante", panel: filtros, metodo: "m-indicador", verifica: VERIFICA_MUESTRA, alto: reservar([1658, 1162, 1070]),
+    id: "arbol-grosor", ...extrasGaleria("arbol-grosor"), numero: 15, titulo: "Cuántas personas hablan cada lengua indígena, de la familia a la variante", panel: filtros, metodo: "m-indicador", verifica: VERIFICA_MUESTRA, alto: reservar([1658, 1162, 1070]),
     explica: [
       "El árbol crece de izquierda a derecha. El tronco son todas las personas que hablan una lengua indígena; de él salen las once familias lingüísticas, de la familia elegida salen sus agrupaciones y de las agrupaciones grandes, sus variantes. El grosor de cada rama es su número de hablantes, con la misma escala en todo el árbol: al separarse, las ramas hijas suman el grosor de su madre. Cada rama lleva su cifra escrita.",
       "Las ramas de menos hablantes que el umbral elegido se juntan en una sola rama más clara, con cuántas son en su nombre; la lista completa está en la tabla y en el globo. Ninguna rama se dibuja más delgada que una línea fina, aunque tenga muy pocos hablantes. Las familias que no se abren van en gris. La estructura de familias, agrupaciones y variantes imita la del catálogo de lenguas del INALI, pero los nombres de las variantes y sus cifras son de muestra.",

@@ -1,0 +1,4639 @@
+{
+ "capturas": [
+  {
+   "id": "atlante-p02",
+   "titulo": "Destino de la lluvia, agua verde y azul",
+   "fuente": "Atlante geopolitico dell'acqua, Hoepli, 2019",
+   "url": "https://hoeplieditore.it/foreign-rights/articolo/atlante-geopolitico-dellacqua-emanuele-bompan/9788820390433/1560",
+   "relacion": "Inspirado en",
+   "fichas": [
+    "acercamiento",
+    "arbol-abanicos"
+   ],
+   "miniatura": "inspiracion/miniaturas/atlante-p02.jpg",
+   "usada": true,
+   "origen": "atlante",
+   "fecha": "pág. 2 del escaneo",
+   "tecnica": "Cascada de abanicos de líneas que se bifurcan, el tamaño es el porcentaje",
+   "ancho": 320,
+   "alto": 321
+  },
+  {
+   "id": "atlante-p03",
+   "titulo": "Clasificación de nubes por altitud",
+   "fuente": "Atlante geopolitico dell'acqua, Hoepli, 2019",
+   "url": "https://hoeplieditore.it/foreign-rights/articolo/atlante-geopolitico-dellacqua-emanuele-bompan/9788820390433/1560",
+   "relacion": "Inspirado en",
+   "fichas": [
+    "escala-nombrada"
+   ],
+   "miniatura": "inspiracion/miniaturas/atlante-p03.jpg",
+   "usada": true,
+   "origen": "atlante",
+   "fecha": "pág. 3 del escaneo",
+   "tecnica": "Elementos con nombre colocados sobre un eje vertical continuo",
+   "ancho": 320,
+   "alto": 358
+  },
+  {
+   "id": "atlante-p04",
+   "titulo": "Los 40 países más lluviosos",
+   "fuente": "Atlante geopolitico dell'acqua, Hoepli, 2019",
+   "url": "https://hoeplieditore.it/foreign-rights/articolo/atlante-geopolitico-dellacqua-emanuele-bompan/9788820390433/1560",
+   "relacion": "Inspirado en",
+   "fichas": [
+    "petalos",
+    "rosa-radial"
+   ],
+   "miniatura": "inspiracion/miniaturas/atlante-p04.jpg",
+   "usada": true,
+   "origen": "atlante",
+   "fecha": "pág. 4 del escaneo",
+   "tecnica": "Rosa radial con un pétalo por país y anillos de referencia",
+   "ancho": 320,
+   "alto": 322
+  },
+  {
+   "id": "atlante-p05",
+   "titulo": "Demasiada o muy poca agua en América",
+   "fuente": "Atlante geopolitico dell'acqua, Hoepli, 2019",
+   "url": "https://hoeplieditore.it/foreign-rights/articolo/atlante-geopolitico-dellacqua-emanuele-bompan/9788820390433/1560",
+   "relacion": "Inspirado en",
+   "fichas": [],
+   "miniatura": "inspiracion/miniaturas/atlante-p05.jpg",
+   "usada": false,
+   "origen": "atlante",
+   "fecha": "pág. 5 del escaneo",
+   "tecnica": "Burbujas proporcionales de dos colores sobre el mapa",
+   "ancho": 200,
+   "alto": 480
+  },
+  {
+   "id": "atlante-p07",
+   "titulo": "Distribución del agua en la Tierra",
+   "fuente": "Atlante geopolitico dell'acqua, Hoepli, 2019",
+   "url": "https://hoeplieditore.it/foreign-rights/articolo/atlante-geopolitico-dellacqua-emanuele-bompan/9788820390433/1560",
+   "relacion": "Inspirado en",
+   "fichas": [
+    "acercamiento",
+    "cuencos"
+   ],
+   "miniatura": "inspiracion/miniaturas/atlante-p07.jpg",
+   "usada": true,
+   "origen": "atlante",
+   "fecha": "pág. 7 del escaneo",
+   "tecnica": "Círculos anidados con acercamiento punteado y cuencos en fila",
+   "ancho": 320,
+   "alto": 368
+  },
+  {
+   "id": "atlante-p08",
+   "titulo": "Porcentaje de agua en los órganos",
+   "fuente": "Atlante geopolitico dell'acqua, Hoepli, 2019",
+   "url": "https://hoeplieditore.it/foreign-rights/articolo/atlante-geopolitico-dellacqua-emanuele-bompan/9788820390433/1560",
+   "relacion": "Inspirado en",
+   "fichas": [
+    "cuencos"
+   ],
+   "miniatura": "inspiracion/miniaturas/atlante-p08.jpg",
+   "usada": true,
+   "origen": "atlante",
+   "fecha": "pág. 8 del escaneo",
+   "tecnica": "Cuencos con pictograma encima y cifra",
+   "ancho": 320,
+   "alto": 320
+  },
+  {
+   "id": "atlante-p09",
+   "titulo": "Agua disponible y extraída en América",
+   "fuente": "Atlante geopolitico dell'acqua, Hoepli, 2019",
+   "url": "https://hoeplieditore.it/foreign-rights/articolo/atlante-geopolitico-dellacqua-emanuele-bompan/9788820390433/1560",
+   "relacion": "Inspirado en",
+   "fichas": [],
+   "miniatura": "inspiracion/miniaturas/atlante-p09.jpg",
+   "usada": false,
+   "origen": "atlante",
+   "fecha": "pág. 9 del escaneo",
+   "tecnica": "Coropleta de cinco clases con círculos proporcionales",
+   "ancho": 320,
+   "alto": 365
+  },
+  {
+   "id": "atlante-p11",
+   "titulo": "Extracción de agua por país y sector",
+   "fuente": "Atlante geopolitico dell'acqua, Hoepli, 2019",
+   "url": "https://hoeplieditore.it/foreign-rights/articolo/atlante-geopolitico-dellacqua-emanuele-bompan/9788820390433/1560",
+   "relacion": "Inspirado en",
+   "fichas": [
+    "torres"
+   ],
+   "miniatura": "inspiracion/miniaturas/atlante-p11.jpg",
+   "usada": true,
+   "origen": "atlante",
+   "fecha": "pág. 11 del escaneo",
+   "tecnica": "Torres: círculo de fondo con el total y tres formas apiladas por sector",
+   "ancho": 320,
+   "alto": 354
+  },
+  {
+   "id": "atlante-p16",
+   "titulo": "Efecto invernadero y emisiones por sector",
+   "fuente": "Atlante geopolitico dell'acqua, Hoepli, 2019",
+   "url": "https://hoeplieditore.it/foreign-rights/articolo/atlante-geopolitico-dellacqua-emanuele-bompan/9788820390433/1560",
+   "relacion": "Inspirado en",
+   "fichas": [
+    "petalos"
+   ],
+   "miniatura": "inspiracion/miniaturas/atlante-p16.jpg",
+   "usada": true,
+   "origen": "atlante",
+   "fecha": "pág. 16 del escaneo",
+   "tecnica": "Ilustración con pétalos que salen de un punto, el largo es el porcentaje",
+   "ancho": 320,
+   "alto": 344
+  },
+  {
+   "id": "atlante-p18",
+   "titulo": "El CO2 que cambia el clima",
+   "fuente": "Atlante geopolitico dell'acqua, Hoepli, 2019",
+   "url": "https://hoeplieditore.it/foreign-rights/articolo/atlante-geopolitico-dellacqua-emanuele-bompan/9788820390433/1560",
+   "relacion": "Inspirado en",
+   "fichas": [],
+   "miniatura": "inspiracion/miniaturas/atlante-p18.jpg",
+   "usada": false,
+   "origen": "atlante",
+   "fecha": "pág. 18 del escaneo",
+   "tecnica": "Burbujas del total sobre una coropleta por habitante",
+   "ancho": 320,
+   "alto": 324
+  },
+  {
+   "id": "atlante-p19",
+   "titulo": "Clima más caluroso en América",
+   "fuente": "Atlante geopolitico dell'acqua, Hoepli, 2019",
+   "url": "https://hoeplieditore.it/foreign-rights/articolo/atlante-geopolitico-dellacqua-emanuele-bompan/9788820390433/1560",
+   "relacion": "Inspirado en",
+   "fichas": [],
+   "miniatura": "inspiracion/miniaturas/atlante-p19.jpg",
+   "usada": false,
+   "origen": "atlante",
+   "fecha": "pág. 19 del escaneo",
+   "tecnica": "Superficie continua de fondo con burbujas rotuladas encima",
+   "ancho": 320,
+   "alto": 359
+  },
+  {
+   "id": "atlante-p21",
+   "titulo": "Cincuenta años de variaciones climáticas en 30 países",
+   "fuente": "Atlante geopolitico dell'acqua, Hoepli, 2019",
+   "url": "https://hoeplieditore.it/foreign-rights/articolo/atlante-geopolitico-dellacqua-emanuele-bompan/9788820390433/1560",
+   "relacion": "Inspirado en",
+   "fichas": [
+    "abanico-serie"
+   ],
+   "miniatura": "inspiracion/miniaturas/atlante-p21.jpg",
+   "usada": true,
+   "origen": "atlante",
+   "fecha": "pág. 21 del escaneo",
+   "tecnica": "Abanico por país con un pétalo por año, rojo si sube y azul si baja",
+   "ancho": 320,
+   "alto": 349
+  },
+  {
+   "id": "atlante-p22",
+   "titulo": "Cuando no llueve en América",
+   "fuente": "Atlante geopolitico dell'acqua, Hoepli, 2019",
+   "url": "https://hoeplieditore.it/foreign-rights/articolo/atlante-geopolitico-dellacqua-emanuele-bompan/9788820390433/1560",
+   "relacion": "Inspirado en",
+   "fichas": [],
+   "miniatura": "inspiracion/miniaturas/atlante-p22.jpg",
+   "usada": false,
+   "origen": "atlante",
+   "fecha": "pág. 22 del escaneo",
+   "tecnica": "Mapa de teselas cuadradas con escala divergente",
+   "ancho": 320,
+   "alto": 351
+  },
+  {
+   "id": "atlante-p24",
+   "titulo": "Menos hielo en el Ártico",
+   "fuente": "Atlante geopolitico dell'acqua, Hoepli, 2019",
+   "url": "https://hoeplieditore.it/foreign-rights/articolo/atlante-geopolitico-dellacqua-emanuele-bompan/9788820390433/1560",
+   "relacion": "Inspirado en",
+   "fichas": [
+    "globo-terraqueo"
+   ],
+   "miniatura": "inspiracion/miniaturas/atlante-p24.jpg",
+   "usada": true,
+   "origen": "atlante",
+   "fecha": "pág. 24 del escaneo",
+   "tecnica": "Globo ortográfico con dos contornos comparados",
+   "ancho": 320,
+   "alto": 322
+  },
+  {
+   "id": "atlante-p25",
+   "titulo": "Los glaciares alpinos retroceden",
+   "fuente": "Atlante geopolitico dell'acqua, Hoepli, 2019",
+   "url": "https://hoeplieditore.it/foreign-rights/articolo/atlante-geopolitico-dellacqua-emanuele-bompan/9788820390433/1560",
+   "relacion": "Inspirado en",
+   "fichas": [],
+   "miniatura": "inspiracion/miniaturas/atlante-p25.jpg",
+   "usada": false,
+   "origen": "atlante",
+   "fecha": "pág. 25 del escaneo",
+   "tecnica": "Puntos y manchas proporcionales sobre relieve sombreado",
+   "ancho": 320,
+   "alto": 344
+  },
+  {
+   "id": "atlante-p26",
+   "titulo": "Glaciares del Himalaya más delgados",
+   "fuente": "Atlante geopolitico dell'acqua, Hoepli, 2019",
+   "url": "https://hoeplieditore.it/foreign-rights/articolo/atlante-geopolitico-dellacqua-emanuele-bompan/9788820390433/1560",
+   "relacion": "Inspirado en",
+   "fichas": [],
+   "miniatura": "inspiracion/miniaturas/atlante-p26.jpg",
+   "usada": false,
+   "origen": "atlante",
+   "fecha": "pág. 26 del escaneo",
+   "tecnica": "Barras con signo ancladas al punto, rojo baja y azul sube",
+   "ancho": 320,
+   "alto": 362
+  },
+  {
+   "id": "atlante-p27",
+   "titulo": "Glaciares del Himalaya, continuación",
+   "fuente": "Atlante geopolitico dell'acqua, Hoepli, 2019",
+   "url": "https://hoeplieditore.it/foreign-rights/articolo/atlante-geopolitico-dellacqua-emanuele-bompan/9788820390433/1560",
+   "relacion": "Inspirado en",
+   "fichas": [],
+   "miniatura": "inspiracion/miniaturas/atlante-p27.jpg",
+   "usada": false,
+   "origen": "atlante",
+   "fecha": "pág. 27 del escaneo",
+   "tecnica": "Rótulos escalonados y lupa para el grupo denso",
+   "ancho": 320,
+   "alto": 323
+  },
+  {
+   "id": "atlante-p28",
+   "titulo": "Los ríos de mayor caudal",
+   "fuente": "Atlante geopolitico dell'acqua, Hoepli, 2019",
+   "url": "https://hoeplieditore.it/foreign-rights/articolo/atlante-geopolitico-dellacqua-emanuele-bompan/9788820390433/1560",
+   "relacion": "Inspirado en",
+   "fichas": [
+    "rayos-circulo"
+   ],
+   "miniatura": "inspiracion/miniaturas/atlante-p28.jpg",
+   "usada": true,
+   "origen": "atlante",
+   "fecha": "pág. 28 del escaneo",
+   "tecnica": "Semicírculo de rayos, el largo es la longitud y el círculo el caudal",
+   "ancho": 320,
+   "alto": 361
+  },
+  {
+   "id": "atlante-p29",
+   "titulo": "El Nilo",
+   "fuente": "Atlante geopolitico dell'acqua, Hoepli, 2019",
+   "url": "https://hoeplieditore.it/foreign-rights/articolo/atlante-geopolitico-dellacqua-emanuele-bompan/9788820390433/1560",
+   "relacion": "Inspirado en",
+   "fichas": [],
+   "miniatura": "inspiracion/miniaturas/atlante-p29.jpg",
+   "usada": false,
+   "origen": "atlante",
+   "fecha": "pág. 29 del escaneo",
+   "tecnica": "Tres capas sobre el mapa: burbujas, cuadrícula y símbolos",
+   "ancho": 320,
+   "alto": 359
+  },
+  {
+   "id": "atlante-p33",
+   "titulo": "El Mississippi",
+   "fuente": "Atlante geopolitico dell'acqua, Hoepli, 2019",
+   "url": "https://hoeplieditore.it/foreign-rights/articolo/atlante-geopolitico-dellacqua-emanuele-bompan/9788820390433/1560",
+   "relacion": "Inspirado en",
+   "fichas": [],
+   "miniatura": "inspiracion/miniaturas/atlante-p33.jpg",
+   "usada": false,
+   "origen": "atlante",
+   "fecha": "pág. 33 del escaneo",
+   "tecnica": "Cuadrícula regular con rampa de un tono sobre los límites estatales",
+   "ancho": 320,
+   "alto": 360
+  },
+  {
+   "id": "atlante-p35",
+   "titulo": "Ríos de plástico",
+   "fuente": "Atlante geopolitico dell'acqua, Hoepli, 2019",
+   "url": "https://hoeplieditore.it/foreign-rights/articolo/atlante-geopolitico-dellacqua-emanuele-bompan/9788820390433/1560",
+   "relacion": "Inspirado en",
+   "fichas": [
+    "cuadrados-intervalo"
+   ],
+   "miniatura": "inspiracion/miniaturas/atlante-p35.jpg",
+   "usada": true,
+   "origen": "atlante",
+   "fecha": "pág. 35 del escaneo",
+   "tecnica": "Coropleta con cuadrado macizo para el mínimo dentro de cuadrado de contorno para el máximo",
+   "ancho": 320,
+   "alto": 328
+  },
+  {
+   "id": "atlante-p36",
+   "titulo": "Los lagos de mayor área",
+   "fuente": "Atlante geopolitico dell'acqua, Hoepli, 2019",
+   "url": "https://hoeplieditore.it/foreign-rights/articolo/atlante-geopolitico-dellacqua-emanuele-bompan/9788820390433/1560",
+   "relacion": "Inspirado en",
+   "fichas": [
+    "rayos-circulo"
+   ],
+   "miniatura": "inspiracion/miniaturas/atlante-p36.jpg",
+   "usada": true,
+   "origen": "atlante",
+   "fecha": "pág. 36 del escaneo",
+   "tecnica": "Rayos con círculo en la punta y anillos punteados de referencia",
+   "ancho": 320,
+   "alto": 362
+  },
+  {
+   "id": "atlante-p37",
+   "titulo": "Los lagos del mundo, primera parte",
+   "fuente": "Atlante geopolitico dell'acqua, Hoepli, 2019",
+   "url": "https://hoeplieditore.it/foreign-rights/articolo/atlante-geopolitico-dellacqua-emanuele-bompan/9788820390433/1560",
+   "relacion": "Inspirado en",
+   "fichas": [
+    "globo-terraqueo"
+   ],
+   "miniatura": "inspiracion/miniaturas/atlante-p37.jpg",
+   "usada": true,
+   "origen": "atlante",
+   "fecha": "pág. 37 del escaneo",
+   "tecnica": "Globo completo con rótulos rojos en lo de interés",
+   "ancho": 320,
+   "alto": 373
+  },
+  {
+   "id": "atlante-p38",
+   "titulo": "Los lagos del mundo, segunda parte",
+   "fuente": "Atlante geopolitico dell'acqua, Hoepli, 2019",
+   "url": "https://hoeplieditore.it/foreign-rights/articolo/atlante-geopolitico-dellacqua-emanuele-bompan/9788820390433/1560",
+   "relacion": "Inspirado en",
+   "fichas": [
+    "globo-terraqueo"
+   ],
+   "miniatura": "inspiracion/miniaturas/atlante-p38.jpg",
+   "usada": true,
+   "origen": "atlante",
+   "fecha": "pág. 38 del escaneo",
+   "tecnica": "Segunda mitad del globo",
+   "ancho": 320,
+   "alto": 326
+  },
+  {
+   "id": "atlante-p39",
+   "titulo": "Grandes Lagos, texto y minimapa",
+   "fuente": "Atlante geopolitico dell'acqua, Hoepli, 2019",
+   "url": "https://hoeplieditore.it/foreign-rights/articolo/atlante-geopolitico-dellacqua-emanuele-bompan/9788820390433/1560",
+   "relacion": "Inspirado en",
+   "fichas": [
+    "minimapa"
+   ],
+   "miniatura": "inspiracion/miniaturas/atlante-p39.jpg",
+   "usada": true,
+   "origen": "atlante",
+   "fecha": "pág. 39 del escaneo",
+   "tecnica": "Minimapa de ubicación con recuadro rojo",
+   "ancho": 320,
+   "alto": 369
+  },
+  {
+   "id": "atlante-p41",
+   "titulo": "Pesca marítima en América",
+   "fuente": "Atlante geopolitico dell'acqua, Hoepli, 2019",
+   "url": "https://hoeplieditore.it/foreign-rights/articolo/atlante-geopolitico-dellacqua-emanuele-bompan/9788820390433/1560",
+   "relacion": "Inspirado en",
+   "fichas": [],
+   "miniatura": "inspiracion/miniaturas/atlante-p41.jpg",
+   "usada": false,
+   "origen": "atlante",
+   "fecha": "pág. 41 del escaneo",
+   "tecnica": "Cuadrados proporcionales con la variación en rojo",
+   "ancho": 192,
+   "alto": 480
+  },
+  {
+   "id": "atlante-p43",
+   "titulo": "Pesca industrial y tradicional",
+   "fuente": "Atlante geopolitico dell'acqua, Hoepli, 2019",
+   "url": "https://hoeplieditore.it/foreign-rights/articolo/atlante-geopolitico-dellacqua-emanuele-bompan/9788820390433/1560",
+   "relacion": "Inspirado en",
+   "fichas": [
+    "rueda-isotipos"
+   ],
+   "miniatura": "inspiracion/miniaturas/atlante-p43.jpg",
+   "usada": true,
+   "origen": "atlante",
+   "fecha": "pág. 43 del escaneo",
+   "tecnica": "Rueda de isotipos, un pez es uno por ciento",
+   "ancho": 320,
+   "alto": 342
+  },
+  {
+   "id": "atlante-p44",
+   "titulo": "Afluentes del Mediterráneo",
+   "fuente": "Atlante geopolitico dell'acqua, Hoepli, 2019",
+   "url": "https://hoeplieditore.it/foreign-rights/articolo/atlante-geopolitico-dellacqua-emanuele-bompan/9788820390433/1560",
+   "relacion": "Inspirado en",
+   "fichas": [],
+   "miniatura": "inspiracion/miniaturas/atlante-p44.jpg",
+   "usada": false,
+   "origen": "atlante",
+   "fecha": "pág. 44 del escaneo",
+   "tecnica": "Flechas de grosor variable hacia un receptor",
+   "ancho": 320,
+   "alto": 344
+  },
+  {
+   "id": "atlante-p45",
+   "titulo": "Fragilidad hídrica del Mediterráneo",
+   "fuente": "Atlante geopolitico dell'acqua, Hoepli, 2019",
+   "url": "https://hoeplieditore.it/foreign-rights/articolo/atlante-geopolitico-dellacqua-emanuele-bompan/9788820390433/1560",
+   "relacion": "Inspirado en",
+   "fichas": [],
+   "miniatura": "inspiracion/miniaturas/atlante-p45.jpg",
+   "usada": false,
+   "origen": "atlante",
+   "fecha": "pág. 45 del escaneo",
+   "tecnica": "Coropleta con cuadrados proporcionales sobre el mar",
+   "ancho": 320,
+   "alto": 329
+  },
+  {
+   "id": "atlante-p46",
+   "titulo": "Consumo de agua por alimento",
+   "fuente": "Atlante geopolitico dell'acqua, Hoepli, 2019",
+   "url": "https://hoeplieditore.it/foreign-rights/articolo/atlante-geopolitico-dellacqua-emanuele-bompan/9788820390433/1560",
+   "relacion": "Inspirado en",
+   "fichas": [
+    "campanas",
+    "petalos"
+   ],
+   "miniatura": "inspiracion/miniaturas/atlante-p46.jpg",
+   "usada": true,
+   "origen": "atlante",
+   "fecha": "pág. 46 del escaneo",
+   "tecnica": "Pétalos en campana alrededor de un polígono con íconos",
+   "ancho": 320,
+   "alto": 352
+  },
+  {
+   "id": "atlante-p47",
+   "titulo": "Huella hídrica del consumidor italiano",
+   "fuente": "Atlante geopolitico dell'acqua, Hoepli, 2019",
+   "url": "https://hoeplieditore.it/foreign-rights/articolo/atlante-geopolitico-dellacqua-emanuele-bompan/9788820390433/1560",
+   "relacion": "Inspirado en",
+   "fichas": [
+    "petalos",
+    "rosa-radial"
+   ],
+   "miniatura": "inspiracion/miniaturas/atlante-p47.jpg",
+   "usada": true,
+   "origen": "atlante",
+   "fecha": "pág. 47 del escaneo",
+   "tecnica": "Rosa polar al 100 %, el largo es el porcentaje de cada categoría",
+   "ancho": 320,
+   "alto": 327
+  },
+  {
+   "id": "atlante-p48",
+   "titulo": "Huella hídrica de productos por país",
+   "fuente": "Atlante geopolitico dell'acqua, Hoepli, 2019",
+   "url": "https://hoeplieditore.it/foreign-rights/articolo/atlante-geopolitico-dellacqua-emanuele-bompan/9788820390433/1560",
+   "relacion": "Inspirado en",
+   "fichas": [],
+   "miniatura": "inspiracion/miniaturas/atlante-p48.jpg",
+   "usada": false,
+   "origen": "atlante",
+   "fecha": "pág. 48 del escaneo",
+   "tecnica": "Campanas con componentes bajo el eje, círculo y pétalos",
+   "ancho": 320,
+   "alto": 366
+  },
+  {
+   "id": "atlante-p49",
+   "titulo": "Huella hídrica por sector",
+   "fuente": "Atlante geopolitico dell'acqua, Hoepli, 2019",
+   "url": "https://hoeplieditore.it/foreign-rights/articolo/atlante-geopolitico-dellacqua-emanuele-bompan/9788820390433/1560",
+   "relacion": "Inspirado en",
+   "fichas": [],
+   "miniatura": "inspiracion/miniaturas/atlante-p49.jpg",
+   "usada": false,
+   "origen": "atlante",
+   "fecha": "pág. 49 del escaneo",
+   "tecnica": "Tres mapas pequeños con una rampa por sector",
+   "ancho": 202,
+   "alto": 480
+  },
+  {
+   "id": "atlante-p51",
+   "titulo": "Agua por sector manufacturero en Italia",
+   "fuente": "Atlante geopolitico dell'acqua, Hoepli, 2019",
+   "url": "https://hoeplieditore.it/foreign-rights/articolo/atlante-geopolitico-dellacqua-emanuele-bompan/9788820390433/1560",
+   "relacion": "Inspirado en",
+   "fichas": [
+    "campanas",
+    "petalos",
+    "rosa-radial"
+   ],
+   "miniatura": "inspiracion/miniaturas/atlante-p51.jpg",
+   "usada": true,
+   "origen": "atlante",
+   "fecha": "pág. 51 del escaneo",
+   "tecnica": "Rosa polar ordenada de mayor a menor con la cifra en el borde",
+   "ancho": 320,
+   "alto": 333
+  },
+  {
+   "id": "atlante-p52",
+   "titulo": "Agua embotellada en los diez mayores países",
+   "fuente": "Atlante geopolitico dell'acqua, Hoepli, 2019",
+   "url": "https://hoeplieditore.it/foreign-rights/articolo/atlante-geopolitico-dellacqua-emanuele-bompan/9788820390433/1560",
+   "relacion": "Inspirado en",
+   "fichas": [],
+   "miniatura": "inspiracion/miniaturas/atlante-p52.jpg",
+   "usada": false,
+   "origen": "atlante",
+   "fecha": "pág. 52 del escaneo",
+   "tecnica": "Trapecio de inicio a fin con un círculo para la tasa de crecimiento",
+   "ancho": 320,
+   "alto": 327
+  },
+  {
+   "id": "atlante-p53",
+   "titulo": "Agua embotellada por habitante",
+   "fuente": "Atlante geopolitico dell'acqua, Hoepli, 2019",
+   "url": "https://hoeplieditore.it/foreign-rights/articolo/atlante-geopolitico-dellacqua-emanuele-bompan/9788820390433/1560",
+   "relacion": "Inspirado en",
+   "fichas": [
+    "abanico-lineas"
+   ],
+   "miniatura": "inspiracion/miniaturas/atlante-p53.jpg",
+   "usada": true,
+   "origen": "atlante",
+   "fecha": "pág. 53 del escaneo",
+   "tecnica": "Abanico de líneas sobre un círculo de población",
+   "ancho": 320,
+   "alto": 331
+  },
+  {
+   "id": "atlante-p54",
+   "titulo": "Aguas minerales en Italia",
+   "fuente": "Atlante geopolitico dell'acqua, Hoepli, 2019",
+   "url": "https://hoeplieditore.it/foreign-rights/articolo/atlante-geopolitico-dellacqua-emanuele-bompan/9788820390433/1560",
+   "relacion": "Inspirado en",
+   "fichas": [
+    "hoja-espejo"
+   ],
+   "miniatura": "inspiracion/miniaturas/atlante-p54.jpg",
+   "usada": true,
+   "origen": "atlante",
+   "fecha": "pág. 54 del escaneo",
+   "tecnica": "Colinas espejo por año, punto lleno si sube y vacío si baja",
+   "ancho": 320,
+   "alto": 344
+  },
+  {
+   "id": "atlante-p56",
+   "titulo": "Agua embotellada por región de Italia",
+   "fuente": "Atlante geopolitico dell'acqua, Hoepli, 2019",
+   "url": "https://hoeplieditore.it/foreign-rights/articolo/atlante-geopolitico-dellacqua-emanuele-bompan/9788820390433/1560",
+   "relacion": "Inspirado en",
+   "fichas": [
+    "cuadrados-intervalo"
+   ],
+   "miniatura": "inspiracion/miniaturas/atlante-p56.jpg",
+   "usada": true,
+   "origen": "atlante",
+   "fecha": "pág. 56 del escaneo",
+   "tecnica": "Coropleta con círculos y círculo punteado para el dato faltante",
+   "ancho": 320,
+   "alto": 329
+  },
+  {
+   "id": "atlante-p57",
+   "titulo": "Alimentación y obesidad",
+   "fuente": "Atlante geopolitico dell'acqua, Hoepli, 2019",
+   "url": "https://hoeplieditore.it/foreign-rights/articolo/atlante-geopolitico-dellacqua-emanuele-bompan/9788820390433/1560",
+   "relacion": "Inspirado en",
+   "fichas": [],
+   "miniatura": "inspiracion/miniaturas/atlante-p57.jpg",
+   "usada": false,
+   "origen": "atlante",
+   "fecha": "pág. 57 del escaneo",
+   "tecnica": "Mapa esquemático con siluetas simplificadas, color y círculos",
+   "ancho": 209,
+   "alto": 480
+  },
+  {
+   "id": "atlante-p58",
+   "titulo": "Disponibilidad alimentaria, malnutrición y obesidad",
+   "fuente": "Atlante geopolitico dell'acqua, Hoepli, 2019",
+   "url": "https://hoeplieditore.it/foreign-rights/articolo/atlante-geopolitico-dellacqua-emanuele-bompan/9788820390433/1560",
+   "relacion": "Inspirado en",
+   "fichas": [],
+   "miniatura": "inspiracion/miniaturas/atlante-p58.jpg",
+   "usada": false,
+   "origen": "atlante",
+   "fecha": "pág. 58 del escaneo",
+   "tecnica": "Coropleta con círculos y una trama de puntos como tercera capa",
+   "ancho": 320,
+   "alto": 354
+  },
+  {
+   "id": "atlante-p61",
+   "titulo": "Consumo de agua por región y sector",
+   "fuente": "Atlante geopolitico dell'acqua, Hoepli, 2019",
+   "url": "https://hoeplieditore.it/foreign-rights/articolo/atlante-geopolitico-dellacqua-emanuele-bompan/9788820390433/1560",
+   "relacion": "Inspirado en",
+   "fichas": [
+    "torres"
+   ],
+   "miniatura": "inspiracion/miniaturas/atlante-p61.jpg",
+   "usada": true,
+   "origen": "atlante",
+   "fecha": "pág. 61 del escaneo",
+   "tecnica": "Tres pétalos por región con la cifra en la punta",
+   "ancho": 320,
+   "alto": 350
+  },
+  {
+   "id": "atlante-p62",
+   "titulo": "Uso agrícola del agua por país",
+   "fuente": "Atlante geopolitico dell'acqua, Hoepli, 2019",
+   "url": "https://hoeplieditore.it/foreign-rights/articolo/atlante-geopolitico-dellacqua-emanuele-bompan/9788820390433/1560",
+   "relacion": "Inspirado en",
+   "fichas": [
+    "abanico-lineas"
+   ],
+   "miniatura": "inspiracion/miniaturas/atlante-p62.jpg",
+   "usada": true,
+   "origen": "atlante",
+   "fecha": "pág. 62 del escaneo",
+   "tecnica": "Abanicos de líneas ordenados, el número de líneas es el porcentaje",
+   "ancho": 320,
+   "alto": 338
+  },
+  {
+   "id": "atlante-p63",
+   "titulo": "Precipitación y riego por región",
+   "fuente": "Atlante geopolitico dell'acqua, Hoepli, 2019",
+   "url": "https://hoeplieditore.it/foreign-rights/articolo/atlante-geopolitico-dellacqua-emanuele-bompan/9788820390433/1560",
+   "relacion": "Inspirado en",
+   "fichas": [],
+   "miniatura": "inspiracion/miniaturas/atlante-p63.jpg",
+   "usada": false,
+   "origen": "atlante",
+   "fecha": "pág. 63 del escaneo",
+   "tecnica": "Columna de glifos por región con abanicos y círculos por año",
+   "ancho": 320,
+   "alto": 349
+  },
+  {
+   "id": "atlante-p65",
+   "titulo": "Energía producida y usada",
+   "fuente": "Atlante geopolitico dell'acqua, Hoepli, 2019",
+   "url": "https://hoeplieditore.it/foreign-rights/articolo/atlante-geopolitico-dellacqua-emanuele-bompan/9788820390433/1560",
+   "relacion": "Inspirado en",
+   "fichas": [
+    "circulos-anidados"
+   ],
+   "miniatura": "inspiracion/miniaturas/atlante-p65.jpg",
+   "usada": true,
+   "origen": "atlante",
+   "fecha": "pág. 65 del escaneo",
+   "tecnica": "Círculos concéntricos por país, el anillo que asoma es el saldo",
+   "ancho": 320,
+   "alto": 369
+  },
+  {
+   "id": "atlante-p66",
+   "titulo": "Nexo entre agua y energía",
+   "fuente": "Atlante geopolitico dell'acqua, Hoepli, 2019",
+   "url": "https://hoeplieditore.it/foreign-rights/articolo/atlante-geopolitico-dellacqua-emanuele-bompan/9788820390433/1560",
+   "relacion": "Inspirado en",
+   "fichas": [],
+   "miniatura": "inspiracion/miniaturas/atlante-p66.jpg",
+   "usada": false,
+   "origen": "atlante",
+   "fecha": "pág. 66 del escaneo",
+   "tecnica": "Sankey con color por origen",
+   "ancho": 320,
+   "alto": 344
+  },
+  {
+   "id": "atlante-p67",
+   "titulo": "Nexo entre agua y energía, destinos",
+   "fuente": "Atlante geopolitico dell'acqua, Hoepli, 2019",
+   "url": "https://hoeplieditore.it/foreign-rights/articolo/atlante-geopolitico-dellacqua-emanuele-bompan/9788820390433/1560",
+   "relacion": "Inspirado en",
+   "fichas": [],
+   "miniatura": "inspiracion/miniaturas/atlante-p67.jpg",
+   "usada": false,
+   "origen": "atlante",
+   "fecha": "pág. 67 del escaneo",
+   "tecnica": "Sankey con corchetes que agrupan los destinos",
+   "ancho": 320,
+   "alto": 341
+  },
+  {
+   "id": "atlante-p68",
+   "titulo": "Retiro de agua por sector energético",
+   "fuente": "Atlante geopolitico dell'acqua, Hoepli, 2019",
+   "url": "https://hoeplieditore.it/foreign-rights/articolo/atlante-geopolitico-dellacqua-emanuele-bompan/9788820390433/1560",
+   "relacion": "Inspirado en",
+   "fichas": [
+    "abanico-lineas",
+    "arbol-abanicos"
+   ],
+   "miniatura": "inspiracion/miniaturas/atlante-p68.jpg",
+   "usada": true,
+   "origen": "atlante",
+   "fecha": "pág. 68 del escaneo",
+   "tecnica": "Árbol de abanicos con ramas punteadas a los subtipos",
+   "ancho": 320,
+   "alto": 344
+  },
+  {
+   "id": "atlante-p69",
+   "titulo": "Agua en la generación eléctrica por enfriamiento",
+   "fuente": "Atlante geopolitico dell'acqua, Hoepli, 2019",
+   "url": "https://hoeplieditore.it/foreign-rights/articolo/atlante-geopolitico-dellacqua-emanuele-bompan/9788820390433/1560",
+   "relacion": "Inspirado en",
+   "fichas": [
+    "hoja-espejo"
+   ],
+   "miniatura": "inspiracion/miniaturas/atlante-p69.jpg",
+   "usada": true,
+   "origen": "atlante",
+   "fecha": "pág. 69 del escaneo",
+   "tecnica": "Hojas espejo horizontales, retiro arriba y consumo abajo",
+   "ancho": 320,
+   "alto": 335
+  },
+  {
+   "id": "atlante-p70",
+   "titulo": "Retiro y consumo por fuente energética",
+   "fuente": "Atlante geopolitico dell'acqua, Hoepli, 2019",
+   "url": "https://hoeplieditore.it/foreign-rights/articolo/atlante-geopolitico-dellacqua-emanuele-bompan/9788820390433/1560",
+   "relacion": "Inspirado en",
+   "fichas": [
+    "abanico-lineas"
+   ],
+   "miniatura": "inspiracion/miniaturas/atlante-p70.jpg",
+   "usada": true,
+   "origen": "atlante",
+   "fecha": "pág. 70 del escaneo",
+   "tecnica": "Pares de abanicos para el porcentaje y círculo para el total",
+   "ancho": 320,
+   "alto": 341
+  },
+  {
+   "id": "atlante-p72",
+   "titulo": "Agua para energía hidroeléctrica",
+   "fuente": "Atlante geopolitico dell'acqua, Hoepli, 2019",
+   "url": "https://hoeplieditore.it/foreign-rights/articolo/atlante-geopolitico-dellacqua-emanuele-bompan/9788820390433/1560",
+   "relacion": "Inspirado en",
+   "fichas": [
+    "circulos-anidados"
+   ],
+   "miniatura": "inspiracion/miniaturas/atlante-p72.jpg",
+   "usada": true,
+   "origen": "atlante",
+   "fecha": "pág. 72 del escaneo",
+   "tecnica": "Burbuja del total con burbuja interior y porcentaje en rojo",
+   "ancho": 320,
+   "alto": 339
+  },
+  {
+   "id": "atlante-p73",
+   "titulo": "Consumo por país en círculos anidados",
+   "fuente": "Atlante geopolitico dell'acqua, Hoepli, 2019",
+   "url": "https://hoeplieditore.it/foreign-rights/articolo/atlante-geopolitico-dellacqua-emanuele-bompan/9788820390433/1560",
+   "relacion": "Inspirado en",
+   "fichas": [
+    "circulos-anidados"
+   ],
+   "miniatura": "inspiracion/miniaturas/atlante-p73.jpg",
+   "usada": true,
+   "origen": "atlante",
+   "fecha": "pág. 73 del escaneo",
+   "tecnica": "Círculo proporcional con círculo interior y su aumento",
+   "ancho": 320,
+   "alto": 342
+  },
+  {
+   "id": "atlante-p74",
+   "titulo": "Desalinización del agua",
+   "fuente": "Atlante geopolitico dell'acqua, Hoepli, 2019",
+   "url": "https://hoeplieditore.it/foreign-rights/articolo/atlante-geopolitico-dellacqua-emanuele-bompan/9788820390433/1560",
+   "relacion": "Inspirado en",
+   "fichas": [],
+   "miniatura": "inspiracion/miniaturas/atlante-p74.jpg",
+   "usada": false,
+   "origen": "atlante",
+   "fecha": "pág. 74 del escaneo",
+   "tecnica": "Barras en tres dimensiones sobre un mapa en perspectiva",
+   "ancho": 320,
+   "alto": 340
+  },
+  {
+   "id": "atlante-p75",
+   "titulo": "Centrales de carbón, leyenda",
+   "fuente": "Atlante geopolitico dell'acqua, Hoepli, 2019",
+   "url": "https://hoeplieditore.it/foreign-rights/articolo/atlante-geopolitico-dellacqua-emanuele-bompan/9788820390433/1560",
+   "relacion": "Inspirado en",
+   "fichas": [
+    "circulo-barra"
+   ],
+   "miniatura": "inspiracion/miniaturas/atlante-p75.jpg",
+   "usada": true,
+   "origen": "atlante",
+   "fecha": "pág. 75 del escaneo",
+   "tecnica": "Leyenda compuesta de círculo, barra de dos tonos y símbolo",
+   "ancho": 206,
+   "alto": 480
+  },
+  {
+   "id": "atlante-p76",
+   "titulo": "Centrales de carbón y agua",
+   "fuente": "Atlante geopolitico dell'acqua, Hoepli, 2019",
+   "url": "https://hoeplieditore.it/foreign-rights/articolo/atlante-geopolitico-dellacqua-emanuele-bompan/9788820390433/1560",
+   "relacion": "Inspirado en",
+   "fichas": [
+    "circulo-barra"
+   ],
+   "miniatura": "inspiracion/miniaturas/atlante-p76.jpg",
+   "usada": true,
+   "origen": "atlante",
+   "fecha": "pág. 76 del escaneo",
+   "tecnica": "Círculo proporcional y barra vertical en el mismo sitio",
+   "ancho": 320,
+   "alto": 336
+  },
+  {
+   "id": "atlante-p77",
+   "titulo": "Grandes presas, costos e impactos",
+   "fuente": "Atlante geopolitico dell'acqua, Hoepli, 2019",
+   "url": "https://hoeplieditore.it/foreign-rights/articolo/atlante-geopolitico-dellacqua-emanuele-bompan/9788820390433/1560",
+   "relacion": "Inspirado en",
+   "fichas": [
+    "ficha-glifo"
+   ],
+   "miniatura": "inspiracion/miniaturas/atlante-p77.jpg",
+   "usada": true,
+   "origen": "atlante",
+   "fecha": "pág. 77 del escaneo",
+   "tecnica": "Ficha-glifo por caso con los datos faltantes rotulados",
+   "ancho": 320,
+   "alto": 357
+  },
+  {
+   "id": "atlante-p78",
+   "titulo": "Grandes presas, Tres Gargantas",
+   "fuente": "Atlante geopolitico dell'acqua, Hoepli, 2019",
+   "url": "https://hoeplieditore.it/foreign-rights/articolo/atlante-geopolitico-dellacqua-emanuele-bompan/9788820390433/1560",
+   "relacion": "Inspirado en",
+   "fichas": [
+    "ficha-glifo"
+   ],
+   "miniatura": "inspiracion/miniaturas/atlante-p78.jpg",
+   "usada": true,
+   "origen": "atlante",
+   "fecha": "pág. 78 del escaneo",
+   "tecnica": "El mismo glifo con un caso extremo que se desborda",
+   "ancho": 320,
+   "alto": 348
+  },
+  {
+   "id": "atlante-p80",
+   "titulo": "Presas del Mekong",
+   "fuente": "Atlante geopolitico dell'acqua, Hoepli, 2019",
+   "url": "https://hoeplieditore.it/foreign-rights/articolo/atlante-geopolitico-dellacqua-emanuele-bompan/9788820390433/1560",
+   "relacion": "Inspirado en",
+   "fichas": [],
+   "miniatura": "inspiracion/miniaturas/atlante-p80.jpg",
+   "usada": false,
+   "origen": "atlante",
+   "fecha": "pág. 80 del escaneo",
+   "tecnica": "Burbujas a lo largo de un corredor con llamadas y estado por contorno",
+   "ancho": 320,
+   "alto": 351
+  },
+  {
+   "id": "atlante-p81",
+   "titulo": "Presa GERD",
+   "fuente": "Atlante geopolitico dell'acqua, Hoepli, 2019",
+   "url": "https://hoeplieditore.it/foreign-rights/articolo/atlante-geopolitico-dellacqua-emanuele-bompan/9788820390433/1560",
+   "relacion": "Inspirado en",
+   "fichas": [
+    "ficha-glifo"
+   ],
+   "miniatura": "inspiracion/miniaturas/atlante-p81.jpg",
+   "usada": true,
+   "origen": "atlante",
+   "fecha": "pág. 81 del escaneo",
+   "tecnica": "Ficha-glifo por caso",
+   "ancho": 320,
+   "alto": 368
+  },
+  {
+   "id": "atlante-p82",
+   "titulo": "Valle del Omo",
+   "fuente": "Atlante geopolitico dell'acqua, Hoepli, 2019",
+   "url": "https://hoeplieditore.it/foreign-rights/articolo/atlante-geopolitico-dellacqua-emanuele-bompan/9788820390433/1560",
+   "relacion": "Inspirado en",
+   "fichas": [
+    "ficha-glifo"
+   ],
+   "miniatura": "inspiracion/miniaturas/atlante-p82.jpg",
+   "usada": true,
+   "origen": "atlante",
+   "fecha": "pág. 82 del escaneo",
+   "tecnica": "Glifo con pétalos y desplazados como dato no disponible",
+   "ancho": 320,
+   "alto": 337
+  },
+  {
+   "id": "atlante-p83",
+   "titulo": "Agua potable y mortalidad, leyenda",
+   "fuente": "Atlante geopolitico dell'acqua, Hoepli, 2019",
+   "url": "https://hoeplieditore.it/foreign-rights/articolo/atlante-geopolitico-dellacqua-emanuele-bompan/9788820390433/1560",
+   "relacion": "Inspirado en",
+   "fichas": [
+    "abanico-serie"
+   ],
+   "miniatura": "inspiracion/miniaturas/atlante-p83.jpg",
+   "usada": true,
+   "origen": "atlante",
+   "fecha": "pág. 83 del escaneo",
+   "tecnica": "Pétalos por año, arriba rural y abajo urbano",
+   "ancho": 320,
+   "alto": 332
+  },
+  {
+   "id": "atlante-p84",
+   "titulo": "Acceso al agua por país",
+   "fuente": "Atlante geopolitico dell'acqua, Hoepli, 2019",
+   "url": "https://hoeplieditore.it/foreign-rights/articolo/atlante-geopolitico-dellacqua-emanuele-bompan/9788820390433/1560",
+   "relacion": "Inspirado en",
+   "fichas": [
+    "abanico-serie"
+   ],
+   "miniatura": "inspiracion/miniaturas/atlante-p84.jpg",
+   "usada": true,
+   "origen": "atlante",
+   "fecha": "pág. 84 del escaneo",
+   "tecnica": "Pequeños múltiplos de pétalos con la cifra en la punta",
+   "ancho": 320,
+   "alto": 363
+  },
+  {
+   "id": "atlante-p85",
+   "titulo": "Servicios higiénicos en Estados frágiles y no frágiles",
+   "fuente": "Atlante geopolitico dell'acqua, Hoepli, 2019",
+   "url": "https://hoeplieditore.it/foreign-rights/articolo/atlante-geopolitico-dellacqua-emanuele-bompan/9788820390433/1560",
+   "relacion": "Inspirado en",
+   "fichas": [
+    "hoja-espejo"
+   ],
+   "miniatura": "inspiracion/miniaturas/atlante-p85.jpg",
+   "usada": true,
+   "origen": "atlante",
+   "fecha": "pág. 85 del escaneo",
+   "tecnica": "Hoja espejo, arriba un grupo y abajo el otro",
+   "ancho": 320,
+   "alto": 341
+  },
+  {
+   "id": "atlante-p86",
+   "titulo": "Servicios higiénicos por región del mundo",
+   "fuente": "Atlante geopolitico dell'acqua, Hoepli, 2019",
+   "url": "https://hoeplieditore.it/foreign-rights/articolo/atlante-geopolitico-dellacqua-emanuele-bompan/9788820390433/1560",
+   "relacion": "Inspirado en",
+   "fichas": [
+    "hoja-espejo"
+   ],
+   "miniatura": "inspiracion/miniaturas/atlante-p86.jpg",
+   "usada": true,
+   "origen": "atlante",
+   "fecha": "pág. 86 del escaneo",
+   "tecnica": "Hoja espejo por región",
+   "ancho": 320,
+   "alto": 362
+  },
+  {
+   "id": "atlante-p87",
+   "titulo": "Mujeres en la gestión del agua",
+   "fuente": "Atlante geopolitico dell'acqua, Hoepli, 2019",
+   "url": "https://hoeplieditore.it/foreign-rights/articolo/atlante-geopolitico-dellacqua-emanuele-bompan/9788820390433/1560",
+   "relacion": "Inspirado en",
+   "fichas": [
+    "abanico-lineas"
+   ],
+   "miniatura": "inspiracion/miniaturas/atlante-p87.jpg",
+   "usada": true,
+   "origen": "atlante",
+   "fecha": "pág. 87 del escaneo",
+   "tecnica": "Dos abanicos de líneas opuestos, una línea es una unidad",
+   "ancho": 320,
+   "alto": 352
+  },
+  {
+   "id": "atlante-p88",
+   "titulo": "Ghana, financiamiento y acceso",
+   "fuente": "Atlante geopolitico dell'acqua, Hoepli, 2019",
+   "url": "https://hoeplieditore.it/foreign-rights/articolo/atlante-geopolitico-dellacqua-emanuele-bompan/9788820390433/1560",
+   "relacion": "Inspirado en",
+   "fichas": [],
+   "miniatura": "inspiracion/miniaturas/atlante-p88.jpg",
+   "usada": false,
+   "origen": "atlante",
+   "fecha": "pág. 88 del escaneo",
+   "tecnica": "Dos círculos de área, relleno y contorno, para una proporción",
+   "ancho": 320,
+   "alto": 340
+  },
+  {
+   "id": "atlante-p89",
+   "titulo": "Ghana, gasto en agua como parte del PIB",
+   "fuente": "Atlante geopolitico dell'acqua, Hoepli, 2019",
+   "url": "https://hoeplieditore.it/foreign-rights/articolo/atlante-geopolitico-dellacqua-emanuele-bompan/9788820390433/1560",
+   "relacion": "Inspirado en",
+   "fichas": [],
+   "miniatura": "inspiracion/miniaturas/atlante-p89.jpg",
+   "usada": false,
+   "origen": "atlante",
+   "fecha": "pág. 89 del escaneo",
+   "tecnica": "Rombos proporcionales en fila con línea a la cifra",
+   "ancho": 320,
+   "alto": 351
+  },
+  {
+   "id": "atlante-p90",
+   "titulo": "Gestión integrada del agua por región",
+   "fuente": "Atlante geopolitico dell'acqua, Hoepli, 2019",
+   "url": "https://hoeplieditore.it/foreign-rights/articolo/atlante-geopolitico-dellacqua-emanuele-bompan/9788820390433/1560",
+   "relacion": "Inspirado en",
+   "fichas": [],
+   "miniatura": "inspiracion/miniaturas/atlante-p90.jpg",
+   "usada": false,
+   "origen": "atlante",
+   "fecha": "pág. 90 del escaneo",
+   "tecnica": "Campana del promedio con rectángulos de trama por categoría",
+   "ancho": 320,
+   "alto": 331
+  },
+  {
+   "id": "atlante-p92",
+   "titulo": "Adquisiciones de tierra entre países",
+   "fuente": "Atlante geopolitico dell'acqua, Hoepli, 2019",
+   "url": "https://hoeplieditore.it/foreign-rights/articolo/atlante-geopolitico-dellacqua-emanuele-bompan/9788820390433/1560",
+   "relacion": "Inspirado en",
+   "fichas": [],
+   "miniatura": "inspiracion/miniaturas/atlante-p92.jpg",
+   "usada": false,
+   "origen": "atlante",
+   "fecha": "pág. 92 del escaneo",
+   "tecnica": "Nodos por papel con arcos de origen a destino",
+   "ancho": 320,
+   "alto": 322
+  },
+  {
+   "id": "atlante-p93",
+   "titulo": "Los diez principales conflictos del agua",
+   "fuente": "Atlante geopolitico dell'acqua, Hoepli, 2019",
+   "url": "https://hoeplieditore.it/foreign-rights/articolo/atlante-geopolitico-dellacqua-emanuele-bompan/9788820390433/1560",
+   "relacion": "Inspirado en",
+   "fichas": [
+    "ficha-glifo"
+   ],
+   "miniatura": "inspiracion/miniaturas/atlante-p93.jpg",
+   "usada": true,
+   "origen": "atlante",
+   "fecha": "pág. 93 del escaneo",
+   "tecnica": "Lente doble sobre línea de tiempo y árbol con círculo y pétalo",
+   "ancho": 320,
+   "alto": 326
+  },
+  {
+   "id": "atlante-p94",
+   "titulo": "Conflictos, modelos conceptuales",
+   "fuente": "Atlante geopolitico dell'acqua, Hoepli, 2019",
+   "url": "https://hoeplieditore.it/foreign-rights/articolo/atlante-geopolitico-dellacqua-emanuele-bompan/9788820390433/1560",
+   "relacion": "Inspirado en",
+   "fichas": [],
+   "miniatura": "inspiracion/miniaturas/atlante-p94.jpg",
+   "usada": false,
+   "origen": "atlante",
+   "fecha": "pág. 94 del escaneo",
+   "tecnica": "Bandas curvas que se unen por etapas",
+   "ancho": 320,
+   "alto": 328
+  },
+  {
+   "id": "ref-01",
+   "titulo": "Líneas por condado con los condados fronterizos destacados",
+   "fuente": "The New York Times",
+   "url": "https://www.datawrapper.de/blog/data-vis-dispatch-november-10-2026-a-blue-wave-pi-and-the-pancake-index",
+   "relacion": "Inspirado en",
+   "fichas": [
+    "destacadas"
+   ],
+   "miniatura": "inspiracion/miniaturas/ref-01.jpg",
+   "usada": true,
+   "origen": "dispatch",
+   "fecha": "Data Vis Dispatch del 10 de noviembre de 2026",
+   "tecnica": null,
+   "ancho": 320,
+   "alto": 398
+  },
+  {
+   "id": "ref-02",
+   "titulo": "Densidad comercial de París en prismas sobre una rejilla de 400 m",
+   "fuente": "Victor Charbonnier, #30DayMapChallenge",
+   "url": "https://www.datawrapper.de/blog/data-vis-dispatch-november-10-2026-a-blue-wave-pi-and-the-pancake-index",
+   "relacion": "Inspirado en",
+   "fichas": [],
+   "miniatura": "inspiracion/miniaturas/ref-02.jpg",
+   "usada": false,
+   "origen": "dispatch",
+   "fecha": "Data Vis Dispatch del 10 de noviembre de 2026",
+   "tecnica": null,
+   "ancho": 320,
+   "alto": 256
+  },
+  {
+   "id": "ref-03",
+   "titulo": "Pilas de panqueques que comparan 2016 y 2026",
+   "fuente": "CORRECTIV, The Pancake Index",
+   "url": "https://www.datawrapper.de/blog/data-vis-dispatch-november-10-2026-a-blue-wave-pi-and-the-pancake-index",
+   "relacion": "Inspirado en",
+   "fichas": [
+    "pila"
+   ],
+   "miniatura": "inspiracion/miniaturas/ref-03.jpg",
+   "usada": true,
+   "origen": "dispatch",
+   "fecha": "Data Vis Dispatch del 10 de noviembre de 2026",
+   "tecnica": null,
+   "ancho": 320,
+   "alto": 351
+  },
+  {
+   "id": "ref-04",
+   "titulo": "Bases militares de Estados Unidos en Alemania, activas y antiguas",
+   "fuente": "Alicia Madlangbayan, Datawrapper Weekly Chart",
+   "url": "https://www.datawrapper.de/blog/us-bases-germany",
+   "relacion": "Inspirado en",
+   "fichas": [],
+   "miniatura": "inspiracion/miniaturas/ref-04.jpg",
+   "usada": false,
+   "origen": "dispatch",
+   "fecha": "5 de noviembre de 2026",
+   "tecnica": null,
+   "ancho": 314,
+   "alto": 480
+  },
+  {
+   "id": "ref-05",
+   "titulo": "Flechas anchas y curvas con íconos que convergen en un punto",
+   "fuente": "Origen no determinado, mapa localizador de Datawrapper",
+   "url": "https://www.datawrapper.de/blog/fifa-world-cup-locator-map-arrows",
+   "relacion": "Inspirado en",
+   "fichas": [
+    "flechas"
+   ],
+   "miniatura": "inspiracion/miniaturas/ref-05.jpg",
+   "usada": true,
+   "origen": "dispatch",
+   "fecha": "Noviembre de 2026",
+   "tecnica": null,
+   "ancho": 320,
+   "alto": 320
+  },
+  {
+   "id": "ref-06",
+   "titulo": "Gasto semanal en anuncios por estado, republicanos y demócratas",
+   "fuente": "Bloomberg",
+   "url": "https://www.datawrapper.de/blog/data-vis-dispatch-november-3-2026-midterm-elections-halloween-candies-and-the-30daymapchallenge",
+   "relacion": "Inspirado en",
+   "fichas": [
+    "areas-superpuestas"
+   ],
+   "miniatura": "inspiracion/miniaturas/ref-06.jpg",
+   "usada": true,
+   "origen": "dispatch",
+   "fecha": "Data Vis Dispatch del 3 de noviembre de 2026",
+   "tecnica": null,
+   "ancho": 320,
+   "alto": 344
+  },
+  {
+   "id": "ref-07",
+   "titulo": "Burbujas por contienda ordenadas según la razón de gasto entre partidos",
+   "fuente": "The New York Times",
+   "url": "https://www.datawrapper.de/blog/data-vis-dispatch-november-3-2026-midterm-elections-halloween-candies-and-the-30daymapchallenge",
+   "relacion": "Inspirado en",
+   "fichas": [
+    "enjambre-burbujas"
+   ],
+   "miniatura": "inspiracion/miniaturas/ref-07.jpg",
+   "usada": true,
+   "origen": "dispatch",
+   "fecha": "Data Vis Dispatch del 3 de noviembre de 2026",
+   "tecnica": null,
+   "ancho": 320,
+   "alto": 368
+  },
+  {
+   "id": "ref-08",
+   "titulo": "Tazas apiladas por precio con la mediana marcada",
+   "fuente": "Domestic Data Streamers y Cedra, El cens del tallat",
+   "url": "https://www.datawrapper.de/blog/data-vis-dispatch-october-27-2026-brazil-elections-apple-s-iphone-duo-and-coffee-prices",
+   "relacion": "Inspirado en",
+   "fichas": [
+    "histograma-unidades"
+   ],
+   "miniatura": "inspiracion/miniaturas/ref-08.jpg",
+   "usada": true,
+   "origen": "dispatch",
+   "fecha": "Data Vis Dispatch del 27 de octubre de 2026",
+   "tecnica": null,
+   "ancho": 320,
+   "alto": 175
+  },
+  {
+   "id": "ref-09",
+   "titulo": "Percentil de un patrimonio dado en cada grupo de edad",
+   "fuente": "FlowingData, Rising to top net worth, by age",
+   "url": "https://www.datawrapper.de/blog/data-vis-dispatch-october-27-2026-brazil-elections-apple-s-iphone-duo-and-coffee-prices",
+   "relacion": "Inspirado en",
+   "fichas": [
+    "escalones"
+   ],
+   "miniatura": "inspiracion/miniaturas/ref-09.jpg",
+   "usada": true,
+   "origen": "dispatch",
+   "fecha": "Data Vis Dispatch del 27 de octubre de 2026",
+   "tecnica": null,
+   "ancho": 320,
+   "alto": 230
+  },
+  {
+   "id": "ref-10",
+   "titulo": "Cobertura del suelo en 1990 y 2018 con las transiciones entre categorías",
+   "fuente": "Reuters",
+   "url": "https://www.datawrapper.de/blog/data-vis-dispatch-october-27-2026-brazil-elections-apple-s-iphone-duo-and-coffee-prices",
+   "relacion": "Inspirado en",
+   "fichas": [
+    "aluvial"
+   ],
+   "miniatura": "inspiracion/miniaturas/ref-10.jpg",
+   "usada": true,
+   "origen": "dispatch",
+   "fecha": "Data Vis Dispatch del 27 de octubre de 2026",
+   "tecnica": null,
+   "ancho": 320,
+   "alto": 287
+  },
+  {
+   "id": "ref-11",
+   "titulo": "Anomalías de precipitación por país con los años extremos resaltados",
+   "fuente": "Polina Korneeva",
+   "url": "https://www.datawrapper.de/blog/data-vis-dispatch-october-20-2026-work-friendships-heat-storms-and-expensive-stamps",
+   "relacion": "Inspirado en",
+   "fichas": [],
+   "miniatura": "inspiracion/miniaturas/ref-11.jpg",
+   "usada": false,
+   "origen": "dispatch",
+   "fecha": "Data Vis Dispatch del 20 de octubre de 2026",
+   "tecnica": null,
+   "ancho": 320,
+   "alto": 169
+  },
+  {
+   "id": "ref-12",
+   "titulo": "Multitud de policías donde el 71 por ciento aparece en tinta plena",
+   "fuente": "Reuters",
+   "url": "https://www.datawrapper.de/blog/data-vis-dispatch-october-20-2026-work-friendships-heat-storms-and-expensive-stamps",
+   "relacion": "Inspirado en",
+   "fichas": [
+    "fraccion"
+   ],
+   "miniatura": "inspiracion/miniaturas/ref-12.jpg",
+   "usada": true,
+   "origen": "dispatch",
+   "fecha": "Data Vis Dispatch del 20 de octubre de 2026",
+   "tecnica": null,
+   "ancho": 320,
+   "alto": 167
+  },
+  {
+   "id": "ref-13",
+   "titulo": "Relieve de Japón con sombras proyectadas",
+   "fuente": "Markku Ylisirniö",
+   "url": "https://www.datawrapper.de/blog/data-vis-dispatch-october-20-2026-work-friendships-heat-storms-and-expensive-stamps",
+   "relacion": "Inspirado en",
+   "fichas": [],
+   "miniatura": "inspiracion/miniaturas/ref-13.jpg",
+   "usada": false,
+   "origen": "dispatch",
+   "fecha": "Data Vis Dispatch del 20 de octubre de 2026",
+   "tecnica": null,
+   "ancho": 320,
+   "alto": 320
+  },
+  {
+   "id": "ref-14",
+   "titulo": "Superficie en tres dimensiones de la población por edad y año en Brasil",
+   "fuente": "Pyramid Scheme, reseñada por FlowingData",
+   "url": "https://www.datawrapper.de/blog/data-vis-dispatch-october-13-2026-false-election-claims-a-total-blackout-and-bananas",
+   "relacion": "Inspirado en",
+   "fichas": [],
+   "miniatura": "inspiracion/miniaturas/ref-14.jpg",
+   "usada": false,
+   "origen": "dispatch",
+   "fecha": "Data Vis Dispatch del 13 de octubre de 2026",
+   "tecnica": null,
+   "ancho": 320,
+   "alto": 191
+  },
+  {
+   "id": "ref-15",
+   "titulo": "Escena en tres dimensiones donde cada figura es una persona encuestada",
+   "fuente": "The Pudding",
+   "url": "https://www.datawrapper.de/blog/data-vis-dispatch-october-6-2026-brazil-elections-flydubai-plane-ice-melting",
+   "relacion": "Inspirado en",
+   "fichas": [],
+   "miniatura": "inspiracion/miniaturas/ref-15.jpg",
+   "usada": false,
+   "origen": "dispatch",
+   "fecha": "Data Vis Dispatch del 6 de octubre de 2026",
+   "tecnica": null,
+   "ancho": 320,
+   "alto": 208
+  },
+  {
+   "id": "ref-16",
+   "titulo": "Escaños por partido en ocho elecciones, unidos por cintas",
+   "fuente": "The Economist",
+   "url": "https://www.datawrapper.de/blog/data-vis-dispatch-october-6-2026-brazil-elections-flydubai-plane-ice-melting",
+   "relacion": "Inspirado en",
+   "fichas": [
+    "apiladas-flujo"
+   ],
+   "miniatura": "inspiracion/miniaturas/ref-16.jpg",
+   "usada": true,
+   "origen": "dispatch",
+   "fecha": "Data Vis Dispatch del 6 de octubre de 2026",
+   "tecnica": null,
+   "ancho": 320,
+   "alto": 319
+  },
+  {
+   "id": "ref-17",
+   "titulo": "1,453 figuras humanas con 112 resaltadas en tinta oscura",
+   "fuente": "Reuters, Finding closure",
+   "url": "https://www.datawrapper.de/blog/data-vis-dispatch-september-29-2026-marine-heatwaves-interactive-maps-and-the-wnba",
+   "relacion": "Inspirado en",
+   "fichas": [
+    "multitud"
+   ],
+   "miniatura": "inspiracion/miniaturas/ref-17.jpg",
+   "usada": true,
+   "origen": "dispatch",
+   "fecha": "Data Vis Dispatch del 29 de septiembre de 2026",
+   "tecnica": null,
+   "ancho": 320,
+   "alto": 403
+  },
+  {
+   "id": "ref-18",
+   "titulo": "Europa extruida según la anomalía diaria de temperatura",
+   "fuente": "Milos Popovic",
+   "url": "https://www.datawrapper.de/blog/data-vis-dispatch-september-29-2026-marine-heatwaves-interactive-maps-and-the-wnba",
+   "relacion": "Ejemplo",
+   "fichas": [
+    "agujas"
+   ],
+   "miniatura": "inspiracion/miniaturas/ref-18.jpg",
+   "usada": true,
+   "origen": "dispatch",
+   "fecha": "Data Vis Dispatch del 29 de septiembre de 2026",
+   "tecnica": null,
+   "ancho": 320,
+   "alto": 180
+  },
+  {
+   "id": "dispatch-2026-11-10-08",
+   "titulo": "Flechas por condado inclinadas hacia el partido que ganó terreno",
+   "fuente": "The Washington Post",
+   "url": "https://www.datawrapper.de/blog/data-vis-dispatch-november-10-2026-a-blue-wave-pi-and-the-pancake-index",
+   "relacion": "Inspirado en",
+   "fichas": [
+    "flechas-cambio"
+   ],
+   "miniatura": "inspiracion/miniaturas/dispatch-2026-11-10-08.jpg",
+   "usada": true,
+   "origen": "dispatch",
+   "fecha": "Data Vis Dispatch del 10 de noviembre de 2026",
+   "tecnica": null,
+   "ancho": 320,
+   "alto": 245
+  },
+  {
+   "id": "dispatch-2026-11-10-19",
+   "titulo": "Triángulos por condado con la base proporcional a los votos contados",
+   "fuente": "The Economist",
+   "url": "https://www.datawrapper.de/blog/data-vis-dispatch-november-10-2026-a-blue-wave-pi-and-the-pancake-index",
+   "relacion": "Ejemplo",
+   "fichas": [
+    "flechas-cambio"
+   ],
+   "miniatura": "inspiracion/miniaturas/dispatch-2026-11-10-19.jpg",
+   "usada": true,
+   "origen": "dispatch",
+   "fecha": "Data Vis Dispatch del 10 de noviembre de 2026",
+   "tecnica": null,
+   "ancho": 320,
+   "alto": 262
+  },
+  {
+   "id": "dispatch-2026-10-27-05",
+   "titulo": "Flechas de cambio por municipio en la elección de Brasil",
+   "fuente": "The New York Times",
+   "url": "https://www.datawrapper.de/blog/data-vis-dispatch-october-27-2026-brazil-elections-apple-s-iphone-duo-and-coffee-prices",
+   "relacion": "Ejemplo",
+   "fichas": [
+    "flechas-cambio"
+   ],
+   "miniatura": "inspiracion/miniaturas/dispatch-2026-10-27-05.jpg",
+   "usada": true,
+   "origen": "dispatch",
+   "fecha": "Data Vis Dispatch del 27 de octubre de 2026",
+   "tecnica": null,
+   "ancho": 320,
+   "alto": 324
+  },
+  {
+   "id": "dispatch-2026-10-20-08",
+   "titulo": "Flechas verticales anchas por región con el porcentaje de cambio",
+   "fuente": "The New York Times, Legal Immigration Fell Sharply",
+   "url": "https://www.datawrapper.de/blog/data-vis-dispatch-october-20-2026-work-friendships-heat-storms-and-expensive-stamps",
+   "relacion": "Inspirado en",
+   "fichas": [],
+   "miniatura": "inspiracion/miniaturas/dispatch-2026-10-20-08.jpg",
+   "usada": false,
+   "origen": "dispatch",
+   "fecha": "Data Vis Dispatch del 20 de octubre de 2026",
+   "tecnica": null,
+   "ancho": 320,
+   "alto": 226
+  },
+  {
+   "id": "dispatch-2026-10-27-13",
+   "titulo": "Riel por grupo con los cortes anteriores como puntos y una flecha al más reciente",
+   "fuente": "The New York Times",
+   "url": "https://www.datawrapper.de/blog/data-vis-dispatch-october-27-2026-brazil-elections-apple-s-iphone-duo-and-coffee-prices",
+   "relacion": "Inspirado en",
+   "fichas": [
+    "riel"
+   ],
+   "miniatura": "inspiracion/miniaturas/dispatch-2026-10-27-13.jpg",
+   "usada": true,
+   "origen": "dispatch",
+   "fecha": "Data Vis Dispatch del 27 de octubre de 2026",
+   "tecnica": null,
+   "ancho": 320,
+   "alto": 244
+  },
+  {
+   "id": "dispatch-2026-11-10-25",
+   "titulo": "Trayectorias por grupo dobladas en gancho",
+   "fuente": "The New York Times, Every Major Demographic Group Swung Left",
+   "url": "https://www.datawrapper.de/blog/data-vis-dispatch-november-10-2026-a-blue-wave-pi-and-the-pancake-index",
+   "relacion": "Ejemplo",
+   "fichas": [
+    "riel"
+   ],
+   "miniatura": "inspiracion/miniaturas/dispatch-2026-11-10-25.jpg",
+   "usada": true,
+   "origen": "dispatch",
+   "fecha": "Data Vis Dispatch del 10 de noviembre de 2026",
+   "tecnica": null,
+   "ancho": 320,
+   "alto": 187
+  },
+  {
+   "id": "dispatch-2026-10-20-03",
+   "titulo": "Rejilla de estados con cada cuadro partido en dos triángulos de color",
+   "fuente": "The Wall Street Journal",
+   "url": "https://www.datawrapper.de/blog/data-vis-dispatch-october-20-2026-work-friendships-heat-storms-and-expensive-stamps",
+   "relacion": "Inspirado en",
+   "fichas": [
+    "mosaico-triangulos"
+   ],
+   "miniatura": "inspiracion/miniaturas/dispatch-2026-10-20-03.jpg",
+   "usada": true,
+   "origen": "dispatch",
+   "fecha": "Data Vis Dispatch del 20 de octubre de 2026",
+   "tecnica": null,
+   "ancho": 320,
+   "alto": 324
+  },
+  {
+   "id": "dispatch-2026-10-27-17",
+   "titulo": "Rejilla de países con un pastel parcial en cada casilla",
+   "fuente": "The European Correspondent, Priced out of Netflix",
+   "url": "https://www.datawrapper.de/blog/data-vis-dispatch-october-27-2026-brazil-elections-apple-s-iphone-duo-and-coffee-prices",
+   "relacion": "Inspirado en",
+   "fichas": [
+    "mosaico-fracciones"
+   ],
+   "miniatura": "inspiracion/miniaturas/dispatch-2026-10-27-17.jpg",
+   "usada": true,
+   "origen": "dispatch",
+   "fecha": "Data Vis Dispatch del 27 de octubre de 2026",
+   "tecnica": null,
+   "ancho": 320,
+   "alto": 412
+  },
+  {
+   "id": "dispatch-2026-11-03-06",
+   "titulo": "Barra de donantes que se divide en cintas que aterrizan en los estados",
+   "fuente": "The Guardian",
+   "url": "https://www.datawrapper.de/blog/data-vis-dispatch-november-3-2026-midterm-elections-halloween-candies-and-the-30daymapchallenge",
+   "relacion": "Inspirado en",
+   "fichas": [
+    "barra-mapa"
+   ],
+   "miniatura": "inspiracion/miniaturas/dispatch-2026-11-03-06.jpg",
+   "usada": true,
+   "origen": "dispatch",
+   "fecha": "Data Vis Dispatch del 3 de noviembre de 2026",
+   "tecnica": null,
+   "ancho": 320,
+   "alto": 471
+  },
+  {
+   "id": "dispatch-2026-11-03-24",
+   "titulo": "Isla dibujada con puntos de distinto tamaño sobre una rejilla hexagonal",
+   "fuente": "IGN de Francia, Les reliefs de Mayotte",
+   "url": "https://www.datawrapper.de/blog/data-vis-dispatch-november-3-2026-midterm-elections-halloween-candies-and-the-30daymapchallenge",
+   "relacion": "Inspirado en",
+   "fichas": [
+    "semitonos"
+   ],
+   "miniatura": "inspiracion/miniaturas/dispatch-2026-11-03-24.jpg",
+   "usada": true,
+   "origen": "dispatch",
+   "fecha": "Data Vis Dispatch del 3 de noviembre de 2026",
+   "tecnica": null,
+   "ancho": 320,
+   "alto": 398
+  },
+  {
+   "id": "dispatch-2026-11-10-12",
+   "titulo": "Cuadros por año apilados hacia arriba para un partido y hacia abajo para el otro",
+   "fuente": "The New York Times",
+   "url": "https://www.datawrapper.de/blog/data-vis-dispatch-november-10-2026-a-blue-wave-pi-and-the-pancake-index",
+   "relacion": "Inspirado en",
+   "fichas": [
+    "unidades-espejo"
+   ],
+   "miniatura": "inspiracion/miniaturas/dispatch-2026-11-10-12.jpg",
+   "usada": true,
+   "origen": "dispatch",
+   "fecha": "Data Vis Dispatch del 10 de noviembre de 2026",
+   "tecnica": null,
+   "ancho": 320,
+   "alto": 251
+  },
+  {
+   "id": "dispatch-2026-11-03-03",
+   "titulo": "Hemiciclo de puntos por partido con el número de escaños al centro",
+   "fuente": "NBC News, Javier Zarracina",
+   "url": "https://www.datawrapper.de/blog/data-vis-dispatch-november-3-2026-midterm-elections-halloween-candies-and-the-30daymapchallenge",
+   "relacion": "Inspirado en",
+   "fichas": [],
+   "miniatura": "inspiracion/miniaturas/dispatch-2026-11-03-03.jpg",
+   "usada": false,
+   "origen": "dispatch",
+   "fecha": "Data Vis Dispatch del 3 de noviembre de 2026",
+   "tecnica": null,
+   "ancho": 320,
+   "alto": 275
+  },
+  {
+   "id": "dispatch-2026-10-27-07",
+   "titulo": "Hemiciclo de unidades del parlamento",
+   "fuente": "Anadolu Agency",
+   "url": "https://www.datawrapper.de/blog/data-vis-dispatch-october-27-2026-brazil-elections-apple-s-iphone-duo-and-coffee-prices",
+   "relacion": "Inspirado en",
+   "fichas": [],
+   "miniatura": "inspiracion/miniaturas/dispatch-2026-10-27-07.jpg",
+   "usada": false,
+   "origen": "dispatch",
+   "fecha": "Data Vis Dispatch del 27 de octubre de 2026",
+   "tecnica": null,
+   "ancho": 320,
+   "alto": 402
+  },
+  {
+   "id": "dispatch-2026-11-10-03",
+   "titulo": "Insignias hexagonales con siglas acomodadas en renglones por categoría",
+   "fuente": "The Guardian",
+   "url": "https://www.datawrapper.de/blog/data-vis-dispatch-november-10-2026-a-blue-wave-pi-and-the-pancake-index",
+   "relacion": "Inspirado en",
+   "fichas": [
+    "fichas-rango"
+   ],
+   "miniatura": "inspiracion/miniaturas/dispatch-2026-11-10-03.jpg",
+   "usada": true,
+   "origen": "dispatch",
+   "fecha": "Data Vis Dispatch del 10 de noviembre de 2026",
+   "tecnica": null,
+   "ancho": 320,
+   "alto": 361
+  },
+  {
+   "id": "dispatch-2026-10-27-16",
+   "titulo": "Dos curvas en S con flechas que miden el cambio en varios umbrales",
+   "fuente": "Our World in Data",
+   "url": "https://www.datawrapper.de/blog/data-vis-dispatch-october-27-2026-brazil-elections-apple-s-iphone-duo-and-coffee-prices",
+   "relacion": "Inspirado en",
+   "fichas": [
+    "curvas-acumuladas"
+   ],
+   "miniatura": "inspiracion/miniaturas/dispatch-2026-10-27-16.jpg",
+   "usada": true,
+   "origen": "dispatch",
+   "fecha": "Data Vis Dispatch del 27 de octubre de 2026",
+   "tecnica": null,
+   "ancho": 320,
+   "alto": 320
+  },
+  {
+   "id": "dispatch-2026-10-27-02",
+   "titulo": "Círculos por municipio del tamaño del margen y del color del candidato ganador",
+   "fuente": "Arthur Welle",
+   "url": "https://www.datawrapper.de/blog/data-vis-dispatch-october-27-2026-brazil-elections-apple-s-iphone-duo-and-coffee-prices",
+   "relacion": "Inspirado en",
+   "fichas": [
+    "mosaico-burbujas"
+   ],
+   "miniatura": "inspiracion/miniaturas/dispatch-2026-10-27-02.jpg",
+   "usada": true,
+   "origen": "dispatch",
+   "fecha": "Data Vis Dispatch del 27 de octubre de 2026",
+   "tecnica": null,
+   "ancho": 320,
+   "alto": 340
+  },
+  {
+   "id": "dispatch-2026-07-07-06",
+   "titulo": "Jugadores mundialistas por provincia en círculos con color secuencial",
+   "fuente": "SUR",
+   "url": "https://www.datawrapper.de/blog/data-vis-dispatch-october-27-2026-brazil-elections-apple-s-iphone-duo-and-coffee-prices",
+   "relacion": "Ejemplo",
+   "fichas": [
+    "mosaico-burbujas"
+   ],
+   "miniatura": "inspiracion/miniaturas/dispatch-2026-07-07-06.jpg",
+   "usada": true,
+   "origen": "dispatch",
+   "fecha": "Julio de 2026, citado en el Data Vis Dispatch del 27 de octubre de 2026",
+   "tecnica": null,
+   "ancho": 320,
+   "alto": 466
+  },
+  {
+   "id": "dispatch-2026-11-10-32",
+   "titulo": "Pequeños múltiplos con la silueta de cada cuenca coloreada por dentro",
+   "fuente": "Terence, States of water",
+   "url": "https://www.datawrapper.de/blog/data-vis-dispatch-november-10-2026-a-blue-wave-pi-and-the-pancake-index",
+   "relacion": "Inspirado en",
+   "fichas": [],
+   "miniatura": "inspiracion/miniaturas/dispatch-2026-11-10-32.jpg",
+   "usada": false,
+   "origen": "dispatch",
+   "fecha": "Data Vis Dispatch del 10 de noviembre de 2026",
+   "tecnica": null,
+   "ancho": 320,
+   "alto": 472
+  },
+  {
+   "id": "dispatch-2026-06-02-04",
+   "titulo": "Triángulo de composición en tres partes con la trayectoria de cada condado",
+   "fuente": "USAFacts, reseñado por FlowingData",
+   "url": "https://www.datawrapper.de/blog/data-vis-dispatch-june-2-2026-extreme-weather-gambling-and-the-swiss-alps",
+   "relacion": "Inspirado en",
+   "fichas": [
+    "ternario"
+   ],
+   "miniatura": "inspiracion/miniaturas/dispatch-2026-06-02-04.jpg",
+   "usada": true,
+   "origen": "dispatch",
+   "fecha": "Data Vis Dispatch del 2 de junio de 2026",
+   "tecnica": null,
+   "ancho": 320,
+   "alto": 319
+  },
+  {
+   "id": "dispatch-2026-06-02-07",
+   "titulo": "Pares de círculos por país, 2019 en gris detrás y 2025 encima en color",
+   "fuente": "The European Correspondent",
+   "url": "https://www.datawrapper.de/blog/data-vis-dispatch-june-2-2026-extreme-weather-gambling-and-the-swiss-alps",
+   "relacion": "Inspirado en",
+   "fichas": [],
+   "miniatura": "inspiracion/miniaturas/dispatch-2026-06-02-07.jpg",
+   "usada": false,
+   "origen": "dispatch",
+   "fecha": "Data Vis Dispatch del 2 de junio de 2026",
+   "tecnica": null,
+   "ancho": 222,
+   "alto": 480
+  },
+  {
+   "id": "dispatch-2026-06-16-04",
+   "titulo": "Burbujas de banderas agrupadas por liga según el número de jugadores",
+   "fuente": "The European Correspondent, A very European cup",
+   "url": "https://www.datawrapper.de/blog/data-vis-dispatch-june-16-2026-the-swiss-population-cap-1-77-trillion-and-el-nino",
+   "relacion": "Inspirado en",
+   "fichas": [],
+   "miniatura": "inspiracion/miniaturas/dispatch-2026-06-16-04.jpg",
+   "usada": false,
+   "origen": "dispatch",
+   "fecha": "Data Vis Dispatch del 16 de junio de 2026",
+   "tecnica": null,
+   "ancho": 224,
+   "alto": 480
+  },
+  {
+   "id": "dispatch-2026-10-06-20",
+   "titulo": "Mapa de cuadrados por distrito con columnas apiladas por región",
+   "fuente": "The Guardian",
+   "url": "https://www.datawrapper.de/blog/data-vis-dispatch-october-6-2026-brazil-elections-flydubai-plane-ice-melting",
+   "relacion": "Inspirado en",
+   "fichas": [],
+   "miniatura": "inspiracion/miniaturas/dispatch-2026-10-06-20.jpg",
+   "usada": false,
+   "origen": "dispatch",
+   "fecha": "Data Vis Dispatch del 6 de octubre de 2026",
+   "tecnica": null,
+   "ancho": 320,
+   "alto": 168
+  },
+  {
+   "id": "dispatch-2026-10-20-28",
+   "titulo": "Silueta de una rana hecha de puntos con franjas de color por familia",
+   "fuente": "Georgios Karamanis, One frog, 8,018 species",
+   "url": "https://www.datawrapper.de/blog/data-vis-dispatch-october-20-2026-work-friendships-heat-storms-and-expensive-stamps",
+   "relacion": "Inspirado en",
+   "fichas": [
+    "silueta-puntos"
+   ],
+   "miniatura": "inspiracion/miniaturas/dispatch-2026-10-20-28.jpg",
+   "usada": true,
+   "origen": "dispatch",
+   "fecha": "Data Vis Dispatch del 20 de octubre de 2026",
+   "tecnica": null,
+   "ancho": 320,
+   "alto": 320
+  },
+  {
+   "id": "dispatch-2026-11-10-04",
+   "titulo": "Antes y después en cuadros de unidades",
+   "fuente": "CNN",
+   "url": "https://www.datawrapper.de/blog/data-vis-dispatch-november-10-2026-a-blue-wave-pi-and-the-pancake-index",
+   "relacion": "Inspirado en",
+   "fichas": [],
+   "miniatura": "inspiracion/miniaturas/dispatch-2026-11-10-04.jpg",
+   "usada": false,
+   "origen": "dispatch",
+   "fecha": "Data Vis Dispatch del 10 de noviembre de 2026",
+   "tecnica": null,
+   "ancho": 320,
+   "alto": 153
+  },
+  {
+   "id": "dispatch-2026-11-03-01",
+   "titulo": "Ladera de unidades con un nivel de agua",
+   "fuente": "The New York Times",
+   "url": "https://www.datawrapper.de/blog/data-vis-dispatch-november-3-2026-midterm-elections-halloween-candies-and-the-30daymapchallenge",
+   "relacion": "Inspirado en",
+   "fichas": [],
+   "miniatura": "inspiracion/miniaturas/dispatch-2026-11-03-01.jpg",
+   "usada": false,
+   "origen": "dispatch",
+   "fecha": "Data Vis Dispatch del 3 de noviembre de 2026",
+   "tecnica": null,
+   "ancho": 320,
+   "alto": 285
+  },
+  {
+   "id": "dispatch-2026-09-29-06",
+   "titulo": "Sankey de hilos con una hebra por unidad",
+   "fuente": "The New York Times",
+   "url": "https://www.datawrapper.de/blog/data-vis-dispatch-september-29-2026-marine-heatwaves-interactive-maps-and-the-wnba",
+   "relacion": "Inspirado en",
+   "fichas": [],
+   "miniatura": "inspiracion/miniaturas/dispatch-2026-09-29-06.jpg",
+   "usada": false,
+   "origen": "dispatch",
+   "fecha": "Data Vis Dispatch del 29 de septiembre de 2026",
+   "tecnica": null,
+   "ancho": 188,
+   "alto": 480
+  },
+  {
+   "id": "dispatch-2026-07-21-12",
+   "titulo": "Renglones de triángulos por año",
+   "fuente": "The European Correspondent",
+   "url": "https://www.datawrapper.de/blog/data-vis-dispatch-july-21-2026-world-cup-champions-wildfire-smoke-and-humanoid-robots",
+   "relacion": "Inspirado en",
+   "fichas": [],
+   "miniatura": "inspiracion/miniaturas/dispatch-2026-07-21-12.jpg",
+   "usada": false,
+   "origen": "dispatch",
+   "fecha": "Data Vis Dispatch del 21 de julio de 2026",
+   "tecnica": null,
+   "ancho": 260,
+   "alto": 480
+  },
+  {
+   "id": "dispatch-2026-08-04-08",
+   "titulo": "Barras isométricas en falsa perspectiva",
+   "fuente": "The European Correspondent",
+   "url": "https://www.datawrapper.de/blog/data-vis-dispatch-august-4-2026-fake-news-summer-and-a-total-solar-eclipse",
+   "relacion": "Inspirado en",
+   "fichas": [],
+   "miniatura": "inspiracion/miniaturas/dispatch-2026-08-04-08.jpg",
+   "usada": false,
+   "origen": "dispatch",
+   "fecha": "Data Vis Dispatch del 4 de agosto de 2026",
+   "tecnica": null,
+   "ancho": 320,
+   "alto": 400
+  },
+  {
+   "id": "dispatch-2026-07-14-36",
+   "titulo": "Treemaps de dos cortes dibujados a escala",
+   "fuente": "Financial Times",
+   "url": "https://www.datawrapper.de/blog/data-vis-dispatch-july-14-2026",
+   "relacion": "Inspirado en",
+   "fichas": [],
+   "miniatura": "inspiracion/miniaturas/dispatch-2026-07-14-36.jpg",
+   "usada": false,
+   "origen": "dispatch",
+   "fecha": "Data Vis Dispatch del 14 de julio de 2026",
+   "tecnica": null,
+   "ancho": 320,
+   "alto": 214
+  },
+  {
+   "id": "dispatch-2026-08-27-dw-XOA9o",
+   "titulo": "Banda de percentiles 50 y 90 con la media",
+   "fuente": "Datawrapper Weekly Chart, peso de los autos eléctricos",
+   "url": "https://www.datawrapper.de/blog/electric-cars-weight",
+   "relacion": "Inspirado en",
+   "fichas": [],
+   "miniatura": "inspiracion/miniaturas/dispatch-2026-08-27-dw-XOA9o.jpg",
+   "usada": false,
+   "origen": "dispatch",
+   "fecha": "27 de agosto de 2026",
+   "tecnica": null,
+   "ancho": 320,
+   "alto": 327
+  },
+  {
+   "id": "dispatch-2026-10-15-dw-kSpYX",
+   "titulo": "Tira de puntos por corte con resalte de los que superan un umbral",
+   "fuente": "Datawrapper Weekly Chart, tiempos de maratón",
+   "url": "https://www.datawrapper.de/blog/marathon-times",
+   "relacion": "Inspirado en",
+   "fichas": [],
+   "miniatura": "inspiracion/miniaturas/dispatch-2026-10-15-dw-kSpYX.jpg",
+   "usada": false,
+   "origen": "dispatch",
+   "fecha": "15 de octubre de 2026",
+   "tecnica": null,
+   "ancho": 320,
+   "alto": 460
+  },
+  {
+   "id": "dispatch-2026-10-15-dw-HzCAq",
+   "titulo": "Distribuciones pequeñas con una banda de umbral",
+   "fuente": "Datawrapper Weekly Chart, tiempos de maratón",
+   "url": "https://www.datawrapper.de/blog/marathon-times",
+   "relacion": "Inspirado en",
+   "fichas": [],
+   "miniatura": "inspiracion/miniaturas/dispatch-2026-10-15-dw-HzCAq.jpg",
+   "usada": false,
+   "origen": "dispatch",
+   "fecha": "15 de octubre de 2026",
+   "tecnica": null,
+   "ancho": 320,
+   "alto": 271
+  },
+  {
+   "id": "dispatch-2026-11-10-26",
+   "titulo": "Trayectorias verticales por grupo de edad",
+   "fuente": "Der Spiegel",
+   "url": "https://www.datawrapper.de/blog/data-vis-dispatch-november-10-2026-a-blue-wave-pi-and-the-pancake-index",
+   "relacion": "Ejemplo",
+   "fichas": [
+    "destacadas"
+   ],
+   "miniatura": "inspiracion/miniaturas/dispatch-2026-11-10-26.jpg",
+   "usada": true,
+   "origen": "dispatch",
+   "fecha": "Data Vis Dispatch del 10 de noviembre de 2026",
+   "tecnica": null,
+   "ancho": 320,
+   "alto": 173
+  },
+  {
+   "id": "dispatch-2026-11-10-37",
+   "titulo": "Flor de unidades con un pétalo por persona",
+   "fuente": "Viviana Graziano",
+   "url": "https://www.datawrapper.de/blog/data-vis-dispatch-november-10-2026-a-blue-wave-pi-and-the-pancake-index",
+   "relacion": "Inspirado en",
+   "fichas": [],
+   "miniatura": "inspiracion/miniaturas/dispatch-2026-11-10-37.jpg",
+   "usada": false,
+   "origen": "dispatch",
+   "fecha": "Data Vis Dispatch del 10 de noviembre de 2026",
+   "tecnica": null,
+   "ancho": 320,
+   "alto": 263
+  },
+  {
+   "id": "dispatch-2026-11-10-38",
+   "titulo": "Rosa polar de un valor a lo largo de los meses",
+   "fuente": "Cabinet of Infographic Curiosities",
+   "url": "https://www.datawrapper.de/blog/data-vis-dispatch-november-10-2026-a-blue-wave-pi-and-the-pancake-index",
+   "relacion": "Ejemplo",
+   "fichas": [
+    "rosa-radial"
+   ],
+   "miniatura": "inspiracion/miniaturas/dispatch-2026-11-10-38.jpg",
+   "usada": true,
+   "origen": "dispatch",
+   "fecha": "Data Vis Dispatch del 10 de noviembre de 2026",
+   "tecnica": null,
+   "ancho": 320,
+   "alto": 280
+  },
+  {
+   "id": "dispatch-2026-11-10-16",
+   "titulo": "Barra serpenteante de una secuencia muy larga",
+   "fuente": "CT Insider",
+   "url": "https://www.datawrapper.de/blog/data-vis-dispatch-november-10-2026-a-blue-wave-pi-and-the-pancake-index",
+   "relacion": "Inspirado en",
+   "fichas": [],
+   "miniatura": "inspiracion/miniaturas/dispatch-2026-11-10-16.jpg",
+   "usada": false,
+   "origen": "dispatch",
+   "fecha": "Data Vis Dispatch del 10 de noviembre de 2026",
+   "tecnica": null,
+   "ancho": 285,
+   "alto": 480
+  },
+  {
+   "id": "dispatch-2026-11-10-11",
+   "titulo": "Columnas de racha por unidad",
+   "fuente": "The New York Times",
+   "url": "https://www.datawrapper.de/blog/data-vis-dispatch-november-10-2026-a-blue-wave-pi-and-the-pancake-index",
+   "relacion": "Inspirado en",
+   "fichas": [],
+   "miniatura": "inspiracion/miniaturas/dispatch-2026-11-10-11.jpg",
+   "usada": false,
+   "origen": "dispatch",
+   "fecha": "Data Vis Dispatch del 10 de noviembre de 2026",
+   "tecnica": null,
+   "ancho": 201,
+   "alto": 480
+  },
+  {
+   "id": "dispatch-2026-10-13-24",
+   "titulo": "Barras radiales en anillo a la manera de W. E. B. Du Bois",
+   "fuente": "Sonja Kuijpers",
+   "url": "https://www.datawrapper.de/blog/data-vis-dispatch-october-13-2026-false-election-claims-a-total-blackout-and-bananas",
+   "relacion": "Inspirado en",
+   "fichas": [],
+   "miniatura": "inspiracion/miniaturas/dispatch-2026-10-13-24.jpg",
+   "usada": false,
+   "origen": "dispatch",
+   "fecha": "Data Vis Dispatch del 13 de octubre de 2026",
+   "tecnica": null,
+   "ancho": 320,
+   "alto": 402
+  },
+  {
+   "id": "dispatch-2026-11-10-02",
+   "titulo": "Cúmulo de círculos sin traslape por condado",
+   "fuente": "The Minnesota Star Tribune",
+   "url": "https://www.datawrapper.de/blog/data-vis-dispatch-november-10-2026-a-blue-wave-pi-and-the-pancake-index",
+   "relacion": "Ejemplo",
+   "fichas": [
+    "dorling"
+   ],
+   "miniatura": "inspiracion/miniaturas/dispatch-2026-11-10-02.jpg",
+   "usada": true,
+   "origen": "dispatch",
+   "fecha": "Data Vis Dispatch del 10 de noviembre de 2026",
+   "tecnica": null,
+   "ancho": 320,
+   "alto": 176
+  },
+  {
+   "id": "dispatch-2026-11-10-36",
+   "titulo": "Tiras de eventos por unidad con una marca de ahora",
+   "fuente": "Flight Atlas",
+   "url": "https://www.datawrapper.de/blog/data-vis-dispatch-november-10-2026-a-blue-wave-pi-and-the-pancake-index",
+   "relacion": "Inspirado en",
+   "fichas": [],
+   "miniatura": "inspiracion/miniaturas/dispatch-2026-11-10-36.jpg",
+   "usada": false,
+   "origen": "dispatch",
+   "fecha": "Data Vis Dispatch del 10 de noviembre de 2026",
+   "tecnica": null,
+   "ancho": 320,
+   "alto": 194
+  },
+  {
+   "id": "dispatch-2026-06-30-29",
+   "titulo": "Reloj radial de estacionalidad",
+   "fuente": "Bloomberg",
+   "url": "https://www.datawrapper.de/blog/data-vis-dispatch-june-30-2026-venezuela-a-heat-dome-and-messi",
+   "relacion": "Inspirado en",
+   "fichas": [],
+   "miniatura": "inspiracion/miniaturas/dispatch-2026-06-30-29.jpg",
+   "usada": false,
+   "origen": "dispatch",
+   "fecha": "Data Vis Dispatch del 30 de junio de 2026",
+   "tecnica": null,
+   "ancho": 257,
+   "alto": 480
+  },
+  {
+   "id": "autor-bremer-baby-spike",
+   "titulo": "Nacimientos por día del año en un área radial contra el promedio",
+   "fuente": "Nadieh Bremer y Zan Armstrong, The Baby Spike, Scientific American",
+   "url": "https://www.visualcinnamon.com/portfolio/baby-spike/",
+   "relacion": "Inspirado en",
+   "fichas": [
+    "area-radial-promedio"
+   ],
+   "miniatura": "inspiracion/miniaturas/autor-bremer-baby-spike.jpg",
+   "usada": true,
+   "origen": "autores",
+   "fecha": "2017",
+   "tecnica": null,
+   "ancho": 320,
+   "alto": 296
+  },
+  {
+   "id": "autor-bremer-expresion",
+   "titulo": "Flores por país con el intervalo de la libertad de expresión",
+   "fuente": "Nadieh Bremer, The Expression Agenda, Article 19",
+   "url": "https://www.visualcinnamon.com/portfolio/the-freedom-of-expression",
+   "relacion": "Inspirado en",
+   "fichas": [
+    "flor-intervalo"
+   ],
+   "miniatura": "inspiracion/miniaturas/autor-bremer-expresion.jpg",
+   "usada": true,
+   "origen": "autores",
+   "fecha": "2017",
+   "tecnica": null,
+   "ancho": 320,
+   "alto": 468
+  },
+  {
+   "id": "autor-bremer-aves",
+   "titulo": "Búsquedas de aves en un Voronoi con la silueta de cada ave",
+   "fuente": "Nadieh Bremer, Searching for Birds, Google Trends y The Data Desk",
+   "url": "https://www.visualcinnamon.com/portfolio/searching-for-birds/",
+   "relacion": "Inspirado en",
+   "fichas": [
+    "voronoi-silueta"
+   ],
+   "miniatura": "inspiracion/miniaturas/autor-bremer-aves.jpg",
+   "usada": true,
+   "origen": "autores",
+   "fecha": "2018",
+   "tecnica": null,
+   "ancho": 320,
+   "alto": 213
+  },
+  {
+   "id": "autor-bremer-pesticidas",
+   "titulo": "Ventas de pesticidas peligrosos en celdas de Voronoi",
+   "fuente": "Nadieh Bremer, Highly Hazardous Pesticides, Unearthed",
+   "url": "https://www.visualcinnamon.com/portfolio/highly-hazardous-pesticides/",
+   "relacion": "Inspirado en",
+   "fichas": [
+    "voronoi-silueta"
+   ],
+   "miniatura": "inspiracion/miniaturas/autor-bremer-pesticidas.jpg",
+   "usada": true,
+   "origen": "autores",
+   "fecha": "2020",
+   "tecnica": null,
+   "ancho": 320,
+   "alto": 360
+  },
+  {
+   "id": "autor-bremer-motivemix",
+   "titulo": "Violines radiales de doce dimensiones de actitud por estado",
+   "fuente": "Nadieh Bremer, MotiveMix, Kantar Consulting",
+   "url": "https://www.visualcinnamon.com/portfolio/kantar-motivemix/",
+   "relacion": "Inspirado en",
+   "fichas": [
+    "violines-radiales"
+   ],
+   "miniatura": "inspiracion/miniaturas/autor-bremer-motivemix.jpg",
+   "usada": true,
+   "origen": "autores",
+   "fecha": "2018",
+   "tecnica": null,
+   "ancho": 320,
+   "alto": 320
+  },
+  {
+   "id": "autor-hernandez-giro",
+   "titulo": "Grupos de votantes que giraron a la derecha en serpientes de cambio",
+   "fuente": "Marco Hernández, The New York Times",
+   "url": "https://www.nytimes.com/interactive/2024/11/06/us/elections/trump-america-red-shift-victory.html",
+   "relacion": "Inspirado en",
+   "fichas": [
+    "serpiente"
+   ],
+   "miniatura": null,
+   "usada": true,
+   "origen": "autores",
+   "fecha": "2024",
+   "tecnica": null,
+   "ancho": null,
+   "alto": null
+  },
+  {
+   "id": "autor-hernandez-corea",
+   "titulo": "Contagios en Corea del Sur en carriles por grupo",
+   "fuente": "Marco Hernández, The Korean clusters, Reuters",
+   "url": "https://www.informationisbeautifulawards.com/showcase/4853-the-korean-clusters",
+   "relacion": "Inspirado en",
+   "fichas": [
+    "carriles"
+   ],
+   "miniatura": "inspiracion/miniaturas/autor-hernandez-corea.jpg",
+   "usada": true,
+   "origen": "autores",
+   "fecha": "2020",
+   "tecnica": null,
+   "ancho": 320,
+   "alto": 341
+  },
+  {
+   "id": "autor-hernandez-australia",
+   "titulo": "Especies afectadas por los incendios de Australia en capas translúcidas",
+   "fuente": "Marco Hernández, Assessing Australia's ecological disaster, Reuters",
+   "url": null,
+   "relacion": "Inspirado en",
+   "fichas": [
+    "capas-translucidas"
+   ],
+   "miniatura": null,
+   "usada": true,
+   "origen": "autores",
+   "fecha": "2020",
+   "tecnica": null,
+   "ancho": null,
+   "alto": null
+  },
+  {
+   "id": "autor-wu-flores",
+   "titulo": "Una flor por película con pétalos según su calificación y taquilla",
+   "fuente": "Shirley Wu, Film Flowers, Data Sketches",
+   "url": "https://sxywu.github.io/filmflowers/",
+   "relacion": "Inspirado en",
+   "fichas": [
+    "flor-parametrica"
+   ],
+   "miniatura": "inspiracion/miniaturas/autor-wu-flores.jpg",
+   "usada": true,
+   "origen": "autores",
+   "fecha": "2016",
+   "tecnica": null,
+   "ancho": 320,
+   "alto": 211
+  },
+  {
+   "id": "autor-wu-revoluciones",
+   "titulo": "Espiral de puntos de Data Driven Revolutions",
+   "fuente": "Shirley Wu, Data Sketches",
+   "url": null,
+   "relacion": "Inspirado en",
+   "fichas": [
+    "espiral-puntos"
+   ],
+   "miniatura": null,
+   "usada": true,
+   "origen": "autores",
+   "fecha": "2016",
+   "tecnica": null,
+   "ancho": null,
+   "alto": null
+  },
+  {
+   "id": "autor-fragapane-marx-engels",
+   "titulo": "Cartas entre Marx y Engels en hilos en espejo",
+   "fuente": "Federica Fragapane, The Epistolary Relationship Between Marx and Engels, La Lettura",
+   "url": "https://dribbble.com/shots/5629488-The-Epistolary-Relationship-Between-Marx-and-Engels",
+   "relacion": "Inspirado en",
+   "fichas": [
+    "hilos-espejo"
+   ],
+   "miniatura": "inspiracion/miniaturas/autor-fragapane-marx-engels.jpg",
+   "usada": true,
+   "origen": "autores",
+   "fecha": "2018",
+   "tecnica": null,
+   "ancho": 320,
+   "alto": 240
+  },
+  {
+   "id": "autor-fragapane-drogas",
+   "titulo": "Polígonos con bultos por droga y región",
+   "fuente": "Federica Fragapane, A World of Drugs",
+   "url": "https://dribbble.com/shots/4507841-A-World-of-Drugs-Detail-1",
+   "relacion": "Inspirado en",
+   "fichas": [
+    "poligono-bultos"
+   ],
+   "miniatura": "inspiracion/miniaturas/autor-fragapane-drogas.jpg",
+   "usada": true,
+   "origen": "autores",
+   "fecha": "2018",
+   "tecnica": null,
+   "ancho": 320,
+   "alto": 240
+  },
+  {
+   "id": "autor-fragapane-circle",
+   "titulo": "Visualizaciones de la exposición The Circle sobre economía circular",
+   "fuente": "Federica Fragapane, The Circle, Gallerie d'Italia, Turín",
+   "url": "https://www.behance.net/gallery/192546709/The-Circle-Data-visualizations",
+   "relacion": "Inspirado en",
+   "fichas": [
+    "arbol-radial",
+    "columna-rombos"
+   ],
+   "miniatura": null,
+   "usada": true,
+   "origen": "autores",
+   "fecha": "2023 y 2024",
+   "tecnica": null,
+   "ancho": null,
+   "alto": null
+  },
+  {
+   "id": "autor-fragapane-lettura",
+   "titulo": "Un año de narraciones visuales para La Lettura, con el vocabulario de Fabrizio De André",
+   "fuente": "Federica Fragapane, One Year of Visual Narratives, La Lettura",
+   "url": "https://www.behance.net/gallery/69907239/One-Year-of-Visual-Narratives",
+   "relacion": "Inspirado en",
+   "fichas": [
+    "espiral-ranking"
+   ],
+   "miniatura": null,
+   "usada": true,
+   "origen": "autores",
+   "fecha": "2018",
+   "tecnica": null,
+   "ancho": null,
+   "alto": null
+  },
+  {
+   "id": "autor-fragapane-turismo",
+   "titulo": "Turismo y costos en frondas en semicírculo",
+   "fuente": "Federica Fragapane, Map of Tourism and Costs, La Lettura",
+   "url": null,
+   "relacion": "Inspirado en",
+   "fichas": [
+    "frondas"
+   ],
+   "miniatura": null,
+   "usada": true,
+   "origen": "autores",
+   "fecha": "Sin fecha",
+   "tecnica": null,
+   "ancho": null,
+   "alto": null
+  },
+  {
+   "id": "autor-baptista-pulpo",
+   "titulo": "Infografía de la anatomía del pulpo en National Geographic",
+   "fuente": "Fernando G. Baptista y Lawson Parker, National Geographic",
+   "url": "https://www.nationalgeographic.com/magazine/article/octopus-anatomy-cephalopod-disguise-evolution",
+   "relacion": "Inspirado en",
+   "fichas": [
+    "arbol-grosor"
+   ],
+   "miniatura": "inspiracion/miniaturas/autor-baptista-pulpo.jpg",
+   "usada": true,
+   "origen": "autores",
+   "fecha": "2024",
+   "tecnica": null,
+   "ancho": 320,
+   "alto": 433
+  },
+  {
+   "id": "autor-baptista-rios",
+   "titulo": "Ríos dibujados como mosaico de cuencas",
+   "fuente": "Fernando G. Baptista, Streams of Life, National Geographic",
+   "url": null,
+   "relacion": "Inspirado en",
+   "fichas": [
+    "casas-mosaico"
+   ],
+   "miniatura": null,
+   "usada": true,
+   "origen": "autores",
+   "fecha": "Sin fecha",
+   "tecnica": null,
+   "ancho": null,
+   "alto": null
+  },
+  {
+   "id": "autor-gamio-tiroteos",
+   "titulo": "Víctimas de tiroteos masivos escritas como unidades de texto",
+   "fuente": "Lázaro Gamio, Mass killings 2017, Axios, reseñado en Source",
+   "url": "https://source.opennews.org/articles/visualizing-mass-shootings/",
+   "relacion": "Inspirado en",
+   "fichas": [
+    "texto-unidades"
+   ],
+   "miniatura": "inspiracion/miniaturas/autor-gamio-tiroteos.jpg",
+   "usada": true,
+   "origen": "autores",
+   "fecha": "2017",
+   "tecnica": null,
+   "ancho": 320,
+   "alto": 123
+  },
+  {
+   "id": "autor-gamio-emoji",
+   "titulo": "Estados de Estados Unidos dibujados como caras de emoji",
+   "fuente": "Axios, The Emoji States of America",
+   "url": "https://informationisbeautifulawards.com/showcase/2387-the-emoji-states-of-america",
+   "relacion": "Inspirado en",
+   "fichas": [
+    "casas-mosaico"
+   ],
+   "miniatura": "inspiracion/miniaturas/autor-gamio-emoji.jpg",
+   "usada": true,
+   "origen": "autores",
+   "fecha": "2017",
+   "tecnica": null,
+   "ancho": 320,
+   "alto": 211
+  },
+  {
+   "id": "autor-gamio-cadena",
+   "titulo": "Diagrama de causas de la crisis de la cadena de suministro",
+   "fuente": "Lázaro Gamio y Peter S. Goodman, The New York Times, reseñado por FlowingData",
+   "url": "https://flowingdata.com/2021/12/14/flowchart-for-pandemic-supply-chain-issues",
+   "relacion": "Inspirado en",
+   "fichas": [
+    "diagrama-causal"
+   ],
+   "miniatura": null,
+   "usada": true,
+   "origen": "autores",
+   "fecha": "2021",
+   "tecnica": null,
+   "ancho": null,
+   "alto": null
+  },
+  {
+   "id": "autor-gamio-covid",
+   "titulo": "Muertes por coronavirus en una franja de puntos por densidad",
+   "fuente": "Lázaro Gamio y Lauren Leatherby, How 450,000 Coronavirus Deaths Added Up, The New York Times",
+   "url": null,
+   "relacion": "Inspirado en",
+   "fichas": [
+    "franja-densidad"
+   ],
+   "miniatura": null,
+   "usada": true,
+   "origen": "autores",
+   "fecha": "2021",
+   "tecnica": null,
+   "ancho": null,
+   "alto": null
+  },
+  {
+   "id": "obs-d3-enjambre",
+   "titulo": "Enjambre en espejo de la galería de D3",
+   "fuente": "Mike Bostock, Observable",
+   "url": "https://observablehq.com/@d3/beeswarm-mirrored/2",
+   "relacion": "Inspirado en",
+   "fichas": [
+    "enjambre"
+   ],
+   "miniatura": "inspiracion/miniaturas/obs-d3-enjambre.jpg",
+   "usada": true,
+   "origen": "referencias",
+   "fecha": "Galería de D3",
+   "tecnica": null,
+   "ancho": 320,
+   "alto": 56
+  },
+  {
+   "id": "obs-d3-crestas",
+   "titulo": "Crestas de la galería de D3",
+   "fuente": "Claus Wilke, galería de D3",
+   "url": "https://observablehq.com/@d3/ridgeline-plot",
+   "relacion": "Inspirado en",
+   "fichas": [
+    "crestas"
+   ],
+   "miniatura": "inspiracion/miniaturas/obs-d3-crestas.jpg",
+   "usada": true,
+   "origen": "referencias",
+   "fecha": "Galería de D3",
+   "tecnica": null,
+   "ancho": 320,
+   "alto": 223
+  },
+  {
+   "id": "obs-d3-horizonte",
+   "titulo": "Gráfica de horizonte de la galería de D3",
+   "fuente": "Heer, Kong y Agrawala, Mike Bostock",
+   "url": "https://observablehq.com/@d3/horizon-chart/2",
+   "relacion": "Inspirado en",
+   "fichas": [
+    "horizonte"
+   ],
+   "miniatura": "inspiracion/miniaturas/obs-d3-horizonte.jpg",
+   "usada": true,
+   "origen": "referencias",
+   "fecha": "Galería de D3",
+   "tecnica": null,
+   "ancho": 320,
+   "alto": 338
+  },
+  {
+   "id": "web-franjas",
+   "titulo": "Franjas de temperatura del planeta, un año por franja",
+   "fuente": "Ed Hawkins, Show Your Stripes",
+   "url": "https://showyourstripes.info/",
+   "relacion": "Inspirado en",
+   "fichas": [
+    "franjas"
+   ],
+   "miniatura": "inspiracion/miniaturas/web-franjas.jpg",
+   "usada": true,
+   "origen": "referencias",
+   "fecha": "2018",
+   "tecnica": null,
+   "ancho": 320,
+   "alto": 180
+  },
+  {
+   "id": "obs-d3-conectada",
+   "titulo": "Dispersión conectada de la galería de D3",
+   "fuente": "Hannah Fairfield, The New York Times, galería de D3",
+   "url": "https://observablehq.com/@d3/connected-scatterplot/2",
+   "relacion": "Inspirado en",
+   "fichas": [
+    "conectada"
+   ],
+   "miniatura": "inspiracion/miniaturas/obs-d3-conectada.jpg",
+   "usada": true,
+   "origen": "referencias",
+   "fecha": "Galería de D3",
+   "tecnica": null,
+   "ancho": 320,
+   "alto": 249
+  },
+  {
+   "id": "obs-d3-marimekko",
+   "titulo": "Marimekko de la galería de D3",
+   "fuente": "Galería de D3",
+   "url": "https://observablehq.com/@d3/marimekko-chart",
+   "relacion": "Inspirado en",
+   "fichas": [
+    "marimekko"
+   ],
+   "miniatura": "inspiracion/miniaturas/obs-d3-marimekko.jpg",
+   "usada": true,
+   "origen": "referencias",
+   "fecha": "Galería de D3",
+   "tecnica": null,
+   "ancho": 320,
+   "alto": 310
+  },
+  {
+   "id": "web-bivariado",
+   "titulo": "Coropleta bivariada de tres por tres",
+   "fuente": "Joshua Stevens",
+   "url": "https://www.joshuastevens.net/cartography/make-a-bivariate-choropleth-map/",
+   "relacion": "Inspirado en",
+   "fichas": [
+    "bivariado"
+   ],
+   "miniatura": "inspiracion/miniaturas/web-bivariado.jpg",
+   "usada": true,
+   "origen": "referencias",
+   "fecha": "2015",
+   "tecnica": null,
+   "ancho": 320,
+   "alto": 204
+  },
+  {
+   "id": "web-teselas",
+   "titulo": "Mapa de teselas hexagonales de Estados Unidos",
+   "fuente": "NPR, Danny DeBelius",
+   "url": "https://blog.apps.npr.org/2015/05/11/hex-tile-maps.html",
+   "relacion": "Inspirado en",
+   "fichas": [
+    "teselas"
+   ],
+   "miniatura": "inspiracion/miniaturas/web-teselas.jpg",
+   "usada": true,
+   "origen": "referencias",
+   "fecha": "2015",
+   "tecnica": null,
+   "ancho": 320,
+   "alto": 217
+  },
+  {
+   "id": "obs-d3-agujas",
+   "titulo": "Mapa de agujas de población de la galería de D3",
+   "fuente": "Mike Bostock, Observable",
+   "url": "https://observablehq.com/@d3/spike-map/2",
+   "relacion": "Inspirado en",
+   "fichas": [
+    "agujas"
+   ],
+   "miniatura": "inspiracion/miniaturas/obs-d3-agujas.jpg",
+   "usada": true,
+   "origen": "referencias",
+   "fecha": "Galería de D3",
+   "tecnica": null,
+   "ancho": 320,
+   "alto": 200
+  },
+  {
+   "id": "obs-dorling",
+   "titulo": "Cartograma de Dorling de la población de Europa",
+   "fuente": "Julien Gaffuri, Observable",
+   "url": "https://observablehq.com/@jgaffuri/dorling-cartogram-population",
+   "relacion": "Inspirado en",
+   "fichas": [
+    "dorling"
+   ],
+   "miniatura": null,
+   "usada": true,
+   "origen": "referencias",
+   "fecha": "Observable",
+   "tecnica": null,
+   "ancho": null,
+   "alto": null
+  },
+  {
+   "id": "obs-densidad",
+   "titulo": "Mapa de densidad de puntos por grupo racial",
+   "fuente": "Aaron Williams, a partir del Racial Dot Map de Dustin Cable",
+   "url": "https://observablehq.com/@aboutaaron/racial-demographic-dot-density-map",
+   "relacion": "Inspirado en",
+   "fichas": [
+    "densidad"
+   ],
+   "miniatura": "inspiracion/miniaturas/obs-densidad.jpg",
+   "usada": true,
+   "origen": "referencias",
+   "fecha": "Observable",
+   "tecnica": null,
+   "ancho": 320,
+   "alto": 290
+  },
+  {
+   "id": "obs-d3-sankey",
+   "titulo": "Sankey de flujos de energía de la galería de D3",
+   "fuente": "Mike Bostock, d3-sankey",
+   "url": "https://observablehq.com/@d3/sankey/2",
+   "relacion": "Inspirado en",
+   "fichas": [
+    "sankey"
+   ],
+   "miniatura": "inspiracion/miniaturas/obs-d3-sankey.jpg",
+   "usada": true,
+   "origen": "referencias",
+   "fecha": "Galería de D3",
+   "tecnica": null,
+   "ancho": 320,
+   "alto": 207
+  },
+  {
+   "id": "obs-d3-conjuntos",
+   "titulo": "Conjuntos paralelos de los pasajeros del Titanic",
+   "fuente": "Kosara y Bendix, Jason Davies, galería de D3",
+   "url": "https://observablehq.com/@d3/parallel-sets",
+   "relacion": "Inspirado en",
+   "fichas": [
+    "conjuntos"
+   ],
+   "miniatura": "inspiracion/miniaturas/obs-d3-conjuntos.jpg",
+   "usada": true,
+   "origen": "referencias",
+   "fecha": "Galería de D3",
+   "tecnica": null,
+   "ancho": 320,
+   "alto": 249
+  },
+  {
+   "id": "web-miserables",
+   "titulo": "Matriz de coocurrencia de los personajes de Los miserables",
+   "fuente": "Mike Bostock",
+   "url": "https://bost.ocks.org/mike/miserables/",
+   "relacion": "Inspirado en",
+   "fichas": [
+    "matriz"
+   ],
+   "miniatura": "inspiracion/miniaturas/web-miserables.jpg",
+   "usada": true,
+   "origen": "referencias",
+   "fecha": "2012",
+   "tecnica": null,
+   "ancho": 320,
+   "alto": 324
+  },
+  {
+   "id": "obs-plot-arcos",
+   "titulo": "Diagrama de arcos hecho con Observable Plot",
+   "fuente": "Martin Wattenberg, Observable Plot",
+   "url": "https://observablehq.com/@observablehq/plot-arc-diagram",
+   "relacion": "Inspirado en",
+   "fichas": [
+    "arcos"
+   ],
+   "miniatura": "inspiracion/miniaturas/obs-plot-arcos.jpg",
+   "usada": true,
+   "origen": "referencias",
+   "fecha": "Observable",
+   "tecnica": null,
+   "ancho": 320,
+   "alto": 450
+  },
+  {
+   "id": "obs-d3-treemap",
+   "titulo": "Treemap de la galería de D3",
+   "fuente": "Ben Shneiderman, galería de D3",
+   "url": "https://observablehq.com/@d3/treemap/2",
+   "relacion": "Inspirado en",
+   "fichas": [
+    "treemap"
+   ],
+   "miniatura": "inspiracion/miniaturas/obs-d3-treemap.jpg",
+   "usada": true,
+   "origen": "referencias",
+   "fecha": "Galería de D3",
+   "tecnica": null,
+   "ancho": 320,
+   "alto": 250
+  },
+  {
+   "id": "obs-d3-icicle",
+   "titulo": "Icicle de la galería de D3",
+   "fuente": "Kruskal y Landwehr, galería de D3",
+   "url": "https://observablehq.com/@d3/icicle/2",
+   "relacion": "Inspirado en",
+   "fichas": [
+    "icicle"
+   ],
+   "miniatura": "inspiracion/miniaturas/obs-d3-icicle.jpg",
+   "usada": true,
+   "origen": "referencias",
+   "fecha": "Galería de D3",
+   "tecnica": null,
+   "ancho": 320,
+   "alto": 310
+  },
+  {
+   "id": "web-upset",
+   "titulo": "Gráfica UpSet de intersecciones entre conjuntos",
+   "fuente": "Lex, Gehlenborg, Strobelt, Vuillemot y Pfister",
+   "url": "https://upset.app/",
+   "relacion": "Inspirado en",
+   "fichas": [
+    "combinaciones"
+   ],
+   "miniatura": "inspiracion/miniaturas/web-upset.jpg",
+   "usada": true,
+   "origen": "referencias",
+   "fecha": "2014",
+   "tecnica": null,
+   "ancho": 320,
+   "alto": 222
+  },
+  {
+   "id": "web-geofacet",
+   "titulo": "Mini-series acomodadas como el mapa de los estados",
+   "fuente": "Ryan Hafen, geofacet",
+   "url": "https://hafen.github.io/geofacet/",
+   "relacion": "Inspirado en",
+   "fichas": [
+    "mosaico-series"
+   ],
+   "miniatura": "inspiracion/miniaturas/web-geofacet.jpg",
+   "usada": true,
+   "origen": "referencias",
+   "fecha": "2016",
+   "tecnica": null,
+   "ancho": 320,
+   "alto": 231
+  },
+  {
+   "id": "web-plot-arbol",
+   "titulo": "Marca de árbol de Observable Plot",
+   "fuente": "Observable Plot, documentación",
+   "url": "https://observablehq.github.io/plot/marks/tree",
+   "relacion": "Ejemplo",
+   "fichas": [
+    "arbol-clasificacion"
+   ],
+   "miniatura": "inspiracion/miniaturas/web-plot-arbol.jpg",
+   "usada": true,
+   "origen": "referencias",
+   "fecha": "Documentación",
+   "tecnica": null,
+   "ancho": 183,
+   "alto": 480
+  },
+  {
+   "id": "dw-flechas",
+   "titulo": "Flechas en los mapas localizadores de Datawrapper",
+   "fuente": "Datawrapper, blog",
+   "url": "https://www.datawrapper.de/blog/fifa-world-cup-locator-map-arrows",
+   "relacion": "Ejemplo",
+   "fichas": [
+    "flechas"
+   ],
+   "miniatura": "inspiracion/miniaturas/dw-flechas.jpg",
+   "usada": true,
+   "origen": "referencias",
+   "fecha": "11 de junio de 2026",
+   "tecnica": null,
+   "ancho": 320,
+   "alto": 240
+  },
+  {
+   "id": "dw-tablas",
+   "titulo": "Tablas de Datawrapper con barras, mapa de calor y minigráficas",
+   "fuente": "Datawrapper",
+   "url": "https://www.datawrapper.de/tables",
+   "relacion": "Ejemplo",
+   "fichas": [
+    "tabla-barras",
+    "tabla-calor",
+    "tabla-minigraficas",
+    "tabla-od"
+   ],
+   "miniatura": "inspiracion/miniaturas/dw-tablas.jpg",
+   "usada": true,
+   "origen": "referencias",
+   "fecha": "Página del producto",
+   "tecnica": null,
+   "ancho": 320,
+   "alto": 170
+  },
+  {
+   "id": "dvp-table-chart",
+   "titulo": "Tabla con gráficas en la celda, ficha de Data Viz Project",
+   "fuente": "Data Viz Project, Ferdio",
+   "url": "https://datavizproject.com/data-type/table-chart/",
+   "relacion": "Ejemplo",
+   "fichas": [
+    "tabla-barras"
+   ],
+   "miniatura": "inspiracion/miniaturas/dvp-table-chart.jpg",
+   "usada": true,
+   "origen": "referencias",
+   "fecha": "Índice de tipos de gráfica",
+   "tecnica": null,
+   "ancho": 320,
+   "alto": 321
+  },
+  {
+   "id": "dvp-heat-map",
+   "titulo": "Mapa de calor, ficha de Data Viz Project",
+   "fuente": "Data Viz Project, Ferdio",
+   "url": "https://datavizproject.com/data-type/heat-map/",
+   "relacion": "Ejemplo",
+   "fichas": [
+    "tabla-calor"
+   ],
+   "miniatura": "inspiracion/miniaturas/dvp-heat-map.jpg",
+   "usada": true,
+   "origen": "referencias",
+   "fecha": "Índice de tipos de gráfica",
+   "tecnica": null,
+   "ancho": 320,
+   "alto": 321
+  },
+  {
+   "id": "dvp-sparkline",
+   "titulo": "Minigráficas de Edward Tufte, ficha de Data Viz Project",
+   "fuente": "Data Viz Project, Ferdio",
+   "url": "https://datavizproject.com/data-type/sparkline/",
+   "relacion": "Ejemplo",
+   "fichas": [
+    "tabla-minigraficas"
+   ],
+   "miniatura": "inspiracion/miniaturas/dvp-sparkline.jpg",
+   "usada": true,
+   "origen": "referencias",
+   "fecha": "Índice de tipos de gráfica",
+   "tecnica": null,
+   "ancho": 320,
+   "alto": 321
+  },
+  {
+   "id": "dvp-error-bars",
+   "titulo": "Barras de error, ficha de Data Viz Project",
+   "fuente": "Data Viz Project, Ferdio",
+   "url": "https://datavizproject.com/data-type/error-bars/",
+   "relacion": "Ejemplo",
+   "fichas": [
+    "tabla-precision",
+    "diferencia-margen"
+   ],
+   "miniatura": "inspiracion/miniaturas/dvp-error-bars.jpg",
+   "usada": true,
+   "origen": "referencias",
+   "fecha": "Índice de tipos de gráfica",
+   "tecnica": null,
+   "ancho": 320,
+   "alto": 321
+  },
+  {
+   "id": "dvp-dot-plot",
+   "titulo": "Gráfica de puntos, ficha de Data Viz Project",
+   "fuente": "Data Viz Project, Ferdio",
+   "url": "https://datavizproject.com/data-type/dot-plot/",
+   "relacion": "Ejemplo",
+   "fichas": [
+    "puntos-intervalo"
+   ],
+   "miniatura": "inspiracion/miniaturas/dvp-dot-plot.jpg",
+   "usada": true,
+   "origen": "referencias",
+   "fecha": "Índice de tipos de gráfica",
+   "tecnica": null,
+   "ancho": 320,
+   "alto": 321
+  },
+  {
+   "id": "dvp-span-chart",
+   "titulo": "Gráfica de rango, ficha de Data Viz Project",
+   "fuente": "Data Viz Project, Ferdio",
+   "url": "https://datavizproject.com/data-type/span-chart/",
+   "relacion": "Ejemplo",
+   "fichas": [
+    "rango"
+   ],
+   "miniatura": "inspiracion/miniaturas/dvp-span-chart.jpg",
+   "usada": true,
+   "origen": "referencias",
+   "fecha": "Índice de tipos de gráfica",
+   "tecnica": null,
+   "ancho": 320,
+   "alto": 321
+  },
+  {
+   "id": "dvp-dot-chart",
+   "titulo": "Gráfica de puntos de William Cleveland, ficha de Data Viz Project",
+   "fuente": "Data Viz Project, Ferdio",
+   "url": "https://datavizproject.com/data-type/dot-chart/",
+   "relacion": "Ejemplo",
+   "fichas": [
+    "puntos-series"
+   ],
+   "miniatura": "inspiracion/miniaturas/dvp-dot-chart.jpg",
+   "usada": true,
+   "origen": "referencias",
+   "fecha": "Índice de tipos de gráfica",
+   "tecnica": null,
+   "ancho": 320,
+   "alto": 320
+  },
+  {
+   "id": "dvp-butterfly-chart",
+   "titulo": "Gráfica de mariposa, ficha de Data Viz Project",
+   "fuente": "Data Viz Project, Ferdio",
+   "url": "https://datavizproject.com/data-type/butterfly-chart/",
+   "relacion": "Ejemplo",
+   "fichas": [
+    "saldo"
+   ],
+   "miniatura": "inspiracion/miniaturas/dvp-butterfly-chart.jpg",
+   "usada": true,
+   "origen": "referencias",
+   "fecha": "Índice de tipos de gráfica",
+   "tecnica": null,
+   "ancho": 320,
+   "alto": 321
+  },
+  {
+   "id": "dvp-range-area-chart",
+   "titulo": "Área de rango, ficha de Data Viz Project",
+   "fuente": "Data Viz Project, Ferdio",
+   "url": "https://datavizproject.com/data-type/range-area-chart/",
+   "relacion": "Ejemplo",
+   "fichas": [
+    "linea-banda"
+   ],
+   "miniatura": "inspiracion/miniaturas/dvp-range-area-chart.jpg",
+   "usada": true,
+   "origen": "referencias",
+   "fecha": "Índice de tipos de gráfica",
+   "tecnica": null,
+   "ancho": 320,
+   "alto": 321
+  },
+  {
+   "id": "dvp-fan-chart-time-series",
+   "titulo": "Abanico de una serie de tiempo, ficha de Data Viz Project",
+   "fuente": "Data Viz Project, Ferdio",
+   "url": "https://datavizproject.com/data-type/fan-chart-time-series/",
+   "relacion": "Ejemplo",
+   "fichas": [
+    "linea-banda"
+   ],
+   "miniatura": "inspiracion/miniaturas/dvp-fan-chart-time-series.jpg",
+   "usada": true,
+   "origen": "referencias",
+   "fecha": "Índice de tipos de gráfica",
+   "tecnica": null,
+   "ancho": 320,
+   "alto": 321
+  },
+  {
+   "id": "dvp-gannt-chart",
+   "titulo": "Diagrama de Gantt, ficha de Data Viz Project",
+   "fuente": "Data Viz Project, Ferdio",
+   "url": "https://datavizproject.com/data-type/gannt-chart/",
+   "relacion": "Ejemplo",
+   "fichas": [
+    "cortes-comparables"
+   ],
+   "miniatura": "inspiracion/miniaturas/dvp-gannt-chart.jpg",
+   "usada": true,
+   "origen": "referencias",
+   "fecha": "Índice de tipos de gráfica",
+   "tecnica": null,
+   "ancho": 320,
+   "alto": 321
+  },
+  {
+   "id": "dvp-timeline",
+   "titulo": "Línea de tiempo, ficha de Data Viz Project",
+   "fuente": "Data Viz Project, Ferdio",
+   "url": "https://datavizproject.com/data-type/timeline/",
+   "relacion": "Ejemplo",
+   "fichas": [
+    "cortes-comparables"
+   ],
+   "miniatura": "inspiracion/miniaturas/dvp-timeline.jpg",
+   "usada": true,
+   "origen": "referencias",
+   "fecha": "Índice de tipos de gráfica",
+   "tecnica": null,
+   "ancho": 320,
+   "alto": 321
+  },
+  {
+   "id": "dvp-euler-diagram",
+   "titulo": "Diagrama de Euler, ficha de Data Viz Project",
+   "fuente": "Data Viz Project, Ferdio",
+   "url": "https://datavizproject.com/data-type/euler-diagram/",
+   "relacion": "Ejemplo",
+   "fichas": [
+    "euler"
+   ],
+   "miniatura": "inspiracion/miniaturas/dvp-euler-diagram.jpg",
+   "usada": true,
+   "origen": "referencias",
+   "fecha": "Índice de tipos de gráfica",
+   "tecnica": null,
+   "ancho": 320,
+   "alto": 321
+  },
+  {
+   "id": "dvp-venn-diagram",
+   "titulo": "Diagrama de Venn, ficha de Data Viz Project",
+   "fuente": "Data Viz Project, Ferdio",
+   "url": "https://datavizproject.com/data-type/venn-diagram/",
+   "relacion": "Ejemplo",
+   "fichas": [
+    "euler"
+   ],
+   "miniatura": "inspiracion/miniaturas/dvp-venn-diagram.jpg",
+   "usada": true,
+   "origen": "referencias",
+   "fecha": "Índice de tipos de gráfica",
+   "tecnica": null,
+   "ancho": 320,
+   "alto": 321
+  },
+  {
+   "id": "dvp-flow-chart",
+   "titulo": "Diagrama de flujo, ficha de Data Viz Project",
+   "fuente": "Data Viz Project, Ferdio",
+   "url": "https://datavizproject.com/data-type/flow-chart/",
+   "relacion": "Ejemplo",
+   "fichas": [
+    "arbol-pregunta"
+   ],
+   "miniatura": "inspiracion/miniaturas/dvp-flow-chart.jpg",
+   "usada": true,
+   "origen": "referencias",
+   "fecha": "Índice de tipos de gráfica",
+   "tecnica": null,
+   "ancho": 320,
+   "alto": 321
+  },
+  {
+   "id": "dvp-funnel-chart",
+   "titulo": "Embudo, ficha de Data Viz Project",
+   "fuente": "Data Viz Project, Ferdio",
+   "url": "https://datavizproject.com/data-type/funnel-chart/",
+   "relacion": "Ejemplo",
+   "fichas": [
+    "embudo"
+   ],
+   "miniatura": "inspiracion/miniaturas/dvp-funnel-chart.jpg",
+   "usada": true,
+   "origen": "referencias",
+   "fecha": "Índice de tipos de gráfica",
+   "tecnica": null,
+   "ancho": 320,
+   "alto": 321
+  },
+  {
+   "id": "dvp-dendrogram",
+   "titulo": "Dendrograma, ficha de Data Viz Project",
+   "fuente": "Data Viz Project, Ferdio",
+   "url": "https://datavizproject.com/data-type/dendrogram/",
+   "relacion": "Ejemplo",
+   "fichas": [
+    "arbol-clasificacion"
+   ],
+   "miniatura": "inspiracion/miniaturas/dvp-dendrogram.jpg",
+   "usada": true,
+   "origen": "referencias",
+   "fecha": "Índice de tipos de gráfica",
+   "tecnica": null,
+   "ancho": 320,
+   "alto": 321
+  },
+  {
+   "id": "dvp-cartogram",
+   "titulo": "Cartograma, ficha de Data Viz Project",
+   "fuente": "Data Viz Project, Ferdio",
+   "url": "https://datavizproject.com/data-type/cartogram/",
+   "relacion": "Ejemplo",
+   "fichas": [
+    "mosaico-series"
+   ],
+   "miniatura": "inspiracion/miniaturas/dvp-cartogram.jpg",
+   "usada": true,
+   "origen": "referencias",
+   "fecha": "Índice de tipos de gráfica",
+   "tecnica": null,
+   "ancho": 320,
+   "alto": 321
+  },
+  {
+   "id": "dvp-bubble-map-chart",
+   "titulo": "Mapa de burbujas, ficha de Data Viz Project",
+   "fuente": "Data Viz Project, Ferdio",
+   "url": "https://datavizproject.com/data-type/bubble-map-chart/",
+   "relacion": "Ejemplo",
+   "fichas": [
+    "mosaico-burbujas"
+   ],
+   "miniatura": "inspiracion/miniaturas/dvp-bubble-map-chart.jpg",
+   "usada": true,
+   "origen": "referencias",
+   "fecha": "Índice de tipos de gráfica",
+   "tecnica": null,
+   "ancho": 320,
+   "alto": 321
+  }
+ ],
+ "porFicha": {
+  "acercamiento": [
+   "atlante-p02",
+   "atlante-p07"
+  ],
+  "arbol-abanicos": [
+   "atlante-p02",
+   "atlante-p68"
+  ],
+  "escala-nombrada": [
+   "atlante-p03"
+  ],
+  "petalos": [
+   "atlante-p04",
+   "atlante-p16",
+   "atlante-p46",
+   "atlante-p47",
+   "atlante-p51"
+  ],
+  "rosa-radial": [
+   "atlante-p04",
+   "atlante-p47",
+   "atlante-p51",
+   "dispatch-2026-11-10-38"
+  ],
+  "cuencos": [
+   "atlante-p07",
+   "atlante-p08"
+  ],
+  "torres": [
+   "atlante-p11",
+   "atlante-p61"
+  ],
+  "abanico-serie": [
+   "atlante-p21",
+   "atlante-p83",
+   "atlante-p84"
+  ],
+  "globo-terraqueo": [
+   "atlante-p24",
+   "atlante-p37",
+   "atlante-p38"
+  ],
+  "rayos-circulo": [
+   "atlante-p28",
+   "atlante-p36"
+  ],
+  "cuadrados-intervalo": [
+   "atlante-p35",
+   "atlante-p56"
+  ],
+  "minimapa": [
+   "atlante-p39"
+  ],
+  "rueda-isotipos": [
+   "atlante-p43"
+  ],
+  "campanas": [
+   "atlante-p46",
+   "atlante-p51"
+  ],
+  "abanico-lineas": [
+   "atlante-p53",
+   "atlante-p62",
+   "atlante-p68",
+   "atlante-p70",
+   "atlante-p87"
+  ],
+  "hoja-espejo": [
+   "atlante-p54",
+   "atlante-p69",
+   "atlante-p85",
+   "atlante-p86"
+  ],
+  "circulos-anidados": [
+   "atlante-p65",
+   "atlante-p72",
+   "atlante-p73"
+  ],
+  "circulo-barra": [
+   "atlante-p75",
+   "atlante-p76"
+  ],
+  "ficha-glifo": [
+   "atlante-p77",
+   "atlante-p78",
+   "atlante-p81",
+   "atlante-p82",
+   "atlante-p93"
+  ],
+  "destacadas": [
+   "ref-01",
+   "dispatch-2026-11-10-26"
+  ],
+  "pila": [
+   "ref-03"
+  ],
+  "flechas": [
+   "ref-05",
+   "dw-flechas"
+  ],
+  "areas-superpuestas": [
+   "ref-06"
+  ],
+  "enjambre-burbujas": [
+   "ref-07"
+  ],
+  "histograma-unidades": [
+   "ref-08"
+  ],
+  "escalones": [
+   "ref-09"
+  ],
+  "aluvial": [
+   "ref-10"
+  ],
+  "fraccion": [
+   "ref-12"
+  ],
+  "apiladas-flujo": [
+   "ref-16"
+  ],
+  "multitud": [
+   "ref-17"
+  ],
+  "flechas-cambio": [
+   "dispatch-2026-11-10-08",
+   "dispatch-2026-11-10-19",
+   "dispatch-2026-10-27-05"
+  ],
+  "riel": [
+   "dispatch-2026-10-27-13",
+   "dispatch-2026-11-10-25"
+  ],
+  "mosaico-triangulos": [
+   "dispatch-2026-10-20-03"
+  ],
+  "mosaico-fracciones": [
+   "dispatch-2026-10-27-17"
+  ],
+  "barra-mapa": [
+   "dispatch-2026-11-03-06"
+  ],
+  "semitonos": [
+   "dispatch-2026-11-03-24"
+  ],
+  "unidades-espejo": [
+   "dispatch-2026-11-10-12"
+  ],
+  "fichas-rango": [
+   "dispatch-2026-11-10-03"
+  ],
+  "curvas-acumuladas": [
+   "dispatch-2026-10-27-16"
+  ],
+  "mosaico-burbujas": [
+   "dispatch-2026-10-27-02",
+   "dispatch-2026-07-07-06",
+   "dvp-bubble-map-chart"
+  ],
+  "ternario": [
+   "dispatch-2026-06-02-04"
+  ],
+  "silueta-puntos": [
+   "dispatch-2026-10-20-28"
+  ],
+  "area-radial-promedio": [
+   "autor-bremer-baby-spike"
+  ],
+  "flor-intervalo": [
+   "autor-bremer-expresion"
+  ],
+  "voronoi-silueta": [
+   "autor-bremer-aves",
+   "autor-bremer-pesticidas"
+  ],
+  "violines-radiales": [
+   "autor-bremer-motivemix"
+  ],
+  "serpiente": [
+   "autor-hernandez-giro"
+  ],
+  "carriles": [
+   "autor-hernandez-corea"
+  ],
+  "capas-translucidas": [
+   "autor-hernandez-australia"
+  ],
+  "flor-parametrica": [
+   "autor-wu-flores"
+  ],
+  "espiral-puntos": [
+   "autor-wu-revoluciones"
+  ],
+  "hilos-espejo": [
+   "autor-fragapane-marx-engels"
+  ],
+  "poligono-bultos": [
+   "autor-fragapane-drogas"
+  ],
+  "arbol-radial": [
+   "autor-fragapane-circle"
+  ],
+  "columna-rombos": [
+   "autor-fragapane-circle"
+  ],
+  "espiral-ranking": [
+   "autor-fragapane-lettura"
+  ],
+  "frondas": [
+   "autor-fragapane-turismo"
+  ],
+  "arbol-grosor": [
+   "autor-baptista-pulpo"
+  ],
+  "casas-mosaico": [
+   "autor-baptista-rios",
+   "autor-gamio-emoji"
+  ],
+  "texto-unidades": [
+   "autor-gamio-tiroteos"
+  ],
+  "diagrama-causal": [
+   "autor-gamio-cadena"
+  ],
+  "franja-densidad": [
+   "autor-gamio-covid"
+  ],
+  "enjambre": [
+   "obs-d3-enjambre"
+  ],
+  "crestas": [
+   "obs-d3-crestas"
+  ],
+  "horizonte": [
+   "obs-d3-horizonte"
+  ],
+  "franjas": [
+   "web-franjas"
+  ],
+  "conectada": [
+   "obs-d3-conectada"
+  ],
+  "marimekko": [
+   "obs-d3-marimekko"
+  ],
+  "bivariado": [
+   "web-bivariado"
+  ],
+  "teselas": [
+   "web-teselas"
+  ],
+  "agujas": [
+   "obs-d3-agujas",
+   "ref-18"
+  ],
+  "dorling": [
+   "obs-dorling",
+   "dispatch-2026-11-10-02"
+  ],
+  "densidad": [
+   "obs-densidad"
+  ],
+  "sankey": [
+   "obs-d3-sankey"
+  ],
+  "conjuntos": [
+   "obs-d3-conjuntos"
+  ],
+  "matriz": [
+   "web-miserables"
+  ],
+  "arcos": [
+   "obs-plot-arcos"
+  ],
+  "treemap": [
+   "obs-d3-treemap"
+  ],
+  "icicle": [
+   "obs-d3-icicle"
+  ],
+  "combinaciones": [
+   "web-upset"
+  ],
+  "mosaico-series": [
+   "web-geofacet",
+   "dvp-cartogram"
+  ],
+  "arbol-clasificacion": [
+   "web-plot-arbol",
+   "dvp-dendrogram"
+  ],
+  "tabla-barras": [
+   "dw-tablas",
+   "dvp-table-chart"
+  ],
+  "tabla-calor": [
+   "dw-tablas",
+   "dvp-heat-map"
+  ],
+  "tabla-minigraficas": [
+   "dw-tablas",
+   "dvp-sparkline"
+  ],
+  "tabla-od": [
+   "dw-tablas"
+  ],
+  "tabla-precision": [
+   "dvp-error-bars"
+  ],
+  "diferencia-margen": [
+   "dvp-error-bars"
+  ],
+  "puntos-intervalo": [
+   "dvp-dot-plot"
+  ],
+  "rango": [
+   "dvp-span-chart"
+  ],
+  "puntos-series": [
+   "dvp-dot-chart"
+  ],
+  "saldo": [
+   "dvp-butterfly-chart"
+  ],
+  "linea-banda": [
+   "dvp-range-area-chart",
+   "dvp-fan-chart-time-series"
+  ],
+  "cortes-comparables": [
+   "dvp-gannt-chart",
+   "dvp-timeline"
+  ],
+  "euler": [
+   "dvp-euler-diagram",
+   "dvp-venn-diagram"
+  ],
+  "arbol-pregunta": [
+   "dvp-flow-chart"
+  ],
+  "embudo": [
+   "dvp-funnel-chart"
+  ]
+ },
+ "formas": {
+  "abanico-lineas": {
+   "nombre": "Abanico de líneas",
+   "familia": [
+    "grafica"
+   ],
+   "funcion": [
+    "unidades",
+    "comparacion"
+   ],
+   "destino": "galeria/unidades#abanico-lineas",
+   "paginaNombre": "Unidades"
+  },
+  "abanico-serie": {
+   "nombre": "Abanico de años por unidad",
+   "familia": [
+    "grafica"
+   ],
+   "funcion": [
+    "tiempo",
+    "comparacion"
+   ],
+   "destino": "galeria/tiempo#abanico-serie",
+   "paginaNombre": "Tiempo"
+  },
+  "acercamiento": {
+   "nombre": "Banda con acercamiento",
+   "familia": [
+    "grafica"
+   ],
+   "funcion": [
+    "parte-todo",
+    "jerarquia"
+   ],
+   "destino": "galeria/parte-todo#acercamiento",
+   "paginaNombre": "Parte de un todo"
+  },
+  "agujas": {
+   "nombre": "Mapa de agujas",
+   "familia": [
+    "mapa"
+   ],
+   "funcion": [
+    "geolocalizacion"
+   ],
+   "destino": "galeria/mapas#picos",
+   "paginaNombre": "Mapas"
+  },
+  "aluvial": {
+   "nombre": "Aluvial entre dos lados",
+   "familia": [
+    "diagrama"
+   ],
+   "funcion": [
+    "flujo"
+   ],
+   "destino": "galeria/flujo#aluvial",
+   "paginaNombre": "Flujo"
+  },
+  "apiladas-flujo": {
+   "nombre": "Barras apiladas unidas por flujos",
+   "familia": [
+    "grafica"
+   ],
+   "funcion": [
+    "parte-todo",
+    "tiempo"
+   ],
+   "destino": "galeria/flujo#cortes",
+   "paginaNombre": "Flujo"
+  },
+  "arbol-abanicos": {
+   "nombre": "Árbol de abanicos",
+   "familia": [
+    "diagrama"
+   ],
+   "funcion": [
+    "jerarquia",
+    "parte-todo"
+   ],
+   "destino": "galeria/flujo#arbol-abanicos",
+   "paginaNombre": "Flujo"
+  },
+  "arbol-clasificacion": {
+   "nombre": "Árbol de clasificación",
+   "familia": [
+    "diagrama"
+   ],
+   "funcion": [
+    "jerarquia",
+    "concepto"
+   ],
+   "destino": "galeria/parte-todo#arbol-clasificacion",
+   "paginaNombre": "Parte de un todo"
+  },
+  "arbol-grosor": {
+   "nombre": "Árbol con grosor",
+   "familia": [
+    "diagrama"
+   ],
+   "funcion": [
+    "jerarquia",
+    "parte-todo"
+   ],
+   "destino": "galeria/flujo#arbol-grosor",
+   "paginaNombre": "Flujo"
+  },
+  "arbol-pregunta": {
+   "nombre": "Árbol de la pregunta",
+   "familia": [
+    "diagrama"
+   ],
+   "funcion": [
+    "concepto",
+    "parte-todo"
+   ],
+   "destino": "galeria/conceptos#arbol-pregunta",
+   "paginaNombre": "Conceptos y diagramas"
+  },
+  "arbol-radial": {
+   "nombre": "Árbol radial de dos escenarios",
+   "familia": [
+    "diagrama"
+   ],
+   "funcion": [
+    "comparacion",
+    "jerarquia"
+   ],
+   "destino": "galeria/parte-todo#arbol-radial",
+   "paginaNombre": "Parte de un todo"
+  },
+  "arcos": {
+   "nombre": "Diagrama de arcos",
+   "familia": [
+    "diagrama"
+   ],
+   "funcion": [
+    "flujo"
+   ],
+   "destino": "galeria/flujo#arcos",
+   "paginaNombre": "Flujo"
+  },
+  "area-radial-promedio": {
+   "nombre": "Área radial contra el promedio",
+   "familia": [
+    "grafica"
+   ],
+   "funcion": [
+    "tiempo"
+   ],
+   "destino": "galeria/tiempo#area-radial-promedio",
+   "paginaNombre": "Tiempo"
+  },
+  "areas-superpuestas": {
+   "nombre": "Áreas superpuestas en paneles",
+   "familia": [
+    "grafica"
+   ],
+   "funcion": [
+    "comparacion",
+    "tiempo"
+   ],
+   "destino": "galeria/tiempo#areas",
+   "paginaNombre": "Tiempo"
+  },
+  "barra-mapa": {
+   "nombre": "Flujos de una barra al mapa",
+   "familia": [
+    "mapa"
+   ],
+   "funcion": [
+    "flujo",
+    "geolocalizacion",
+    "parte-todo"
+   ],
+   "destino": "galeria/flujo#barra-mapa",
+   "paginaNombre": "Flujo"
+  },
+  "bivariado": {
+   "nombre": "Mapa bivariado",
+   "familia": [
+    "mapa"
+   ],
+   "funcion": [
+    "geolocalizacion",
+    "correlacion"
+   ],
+   "destino": "galeria/mapas#bivariado",
+   "paginaNombre": "Mapas"
+  },
+  "campanas": {
+   "nombre": "Campanas en fila",
+   "familia": [
+    "grafica"
+   ],
+   "funcion": [
+    "comparacion",
+    "parte-todo"
+   ],
+   "destino": "galeria/parte-todo#campanas",
+   "paginaNombre": "Parte de un todo"
+  },
+  "capas-translucidas": {
+   "nombre": "Capas translúcidas",
+   "familia": [
+    "mapa"
+   ],
+   "funcion": [
+    "geolocalizacion"
+   ],
+   "destino": "galeria/mapas#capas-translucidas",
+   "paginaNombre": "Mapas"
+  },
+  "carriles": {
+   "nombre": "Carriles de estado",
+   "familia": [
+    "grafica"
+   ],
+   "funcion": [
+    "tiempo",
+    "comparacion"
+   ],
+   "destino": "galeria/flujo#carriles",
+   "paginaNombre": "Flujo"
+  },
+  "casas-mosaico": {
+   "nombre": "Mosaico de casas",
+   "familia": [
+    "mapa"
+   ],
+   "funcion": [
+    "geolocalizacion",
+    "tiempo"
+   ],
+   "destino": "galeria/mapas#casas-mosaico",
+   "paginaNombre": "Mapas"
+  },
+  "circulo-barra": {
+   "nombre": "Círculo con barra en el mapa",
+   "familia": [
+    "mapa"
+   ],
+   "funcion": [
+    "geolocalizacion",
+    "correlacion"
+   ],
+   "destino": "galeria/mapas#circulo-barra",
+   "paginaNombre": "Mapas"
+  },
+  "circulos-anidados": {
+   "nombre": "Círculos anidados en el mapa",
+   "familia": [
+    "mapa"
+   ],
+   "funcion": [
+    "geolocalizacion",
+    "parte-todo"
+   ],
+   "destino": "galeria/mapas#circulos-anidados",
+   "paginaNombre": "Mapas"
+  },
+  "columna-rombos": {
+   "nombre": "Columna de rombos",
+   "familia": [
+    "grafica"
+   ],
+   "funcion": [
+    "tiempo"
+   ],
+   "destino": "galeria/tiempo#columna-rombos",
+   "paginaNombre": "Tiempo"
+  },
+  "combinaciones": {
+   "nombre": "Combinaciones de condiciones (UpSet)",
+   "familia": [
+    "grafica"
+   ],
+   "funcion": [
+    "parte-todo",
+    "comparacion"
+   ],
+   "destino": "galeria/parte-todo#combinaciones",
+   "paginaNombre": "Parte de un todo"
+  },
+  "conectada": {
+   "nombre": "Dispersión conectada",
+   "familia": [
+    "trazado"
+   ],
+   "funcion": [
+    "correlacion",
+    "tiempo"
+   ],
+   "destino": "galeria/correlacion#conectada",
+   "paginaNombre": "Correlación"
+  },
+  "conjuntos": {
+   "nombre": "Conjuntos paralelos",
+   "familia": [
+    "diagrama"
+   ],
+   "funcion": [
+    "flujo",
+    "parte-todo"
+   ],
+   "destino": "galeria/flujo#conjuntos",
+   "paginaNombre": "Flujo"
+  },
+  "cortes-comparables": {
+   "nombre": "Línea de vida de cortes comparables",
+   "familia": [
+    "grafica"
+   ],
+   "funcion": [
+    "tiempo",
+    "concepto"
+   ],
+   "destino": "galeria/tiempo#cortes-comparables",
+   "paginaNombre": "Tiempo"
+  },
+  "crestas": {
+   "nombre": "Crestas (ridgeline)",
+   "familia": [
+    "trazado"
+   ],
+   "funcion": [
+    "distribucion"
+   ],
+   "destino": "galeria/distribucion#crestas",
+   "paginaNombre": "Distribución"
+  },
+  "cuadrados-intervalo": {
+   "nombre": "Cuadrados de intervalo",
+   "familia": [
+    "mapa"
+   ],
+   "funcion": [
+    "geolocalizacion",
+    "distribucion"
+   ],
+   "destino": "galeria/precision#cuadrados-intervalo",
+   "paginaNombre": "Precisión e incertidumbre"
+  },
+  "cuencos": {
+   "nombre": "Cuencos",
+   "familia": [
+    "grafica"
+   ],
+   "funcion": [
+    "comparacion",
+    "parte-todo"
+   ],
+   "destino": "galeria/distribucion#cuencos",
+   "paginaNombre": "Distribución"
+  },
+  "curvas-acumuladas": {
+   "nombre": "Curvas acumuladas de dos grupos con flechas",
+   "familia": [
+    "grafica"
+   ],
+   "funcion": [
+    "distribucion",
+    "comparacion"
+   ],
+   "destino": "galeria/distribucion#curvas-acumuladas",
+   "paginaNombre": "Distribución"
+  },
+  "densidad": {
+   "nombre": "Mapa de densidad de puntos",
+   "familia": [
+    "mapa"
+   ],
+   "funcion": [
+    "geolocalizacion",
+    "unidades"
+   ],
+   "destino": "galeria/mapas#densidad",
+   "paginaNombre": "Mapas"
+  },
+  "destacadas": {
+   "nombre": "Líneas con grupo destacado",
+   "familia": [
+    "grafica"
+   ],
+   "funcion": [
+    "tiempo",
+    "comparacion"
+   ],
+   "destino": "galeria/tiempo#destacadas",
+   "paginaNombre": "Tiempo"
+  },
+  "diagrama-causal": {
+   "nombre": "Diagrama de causas",
+   "familia": [
+    "diagrama"
+   ],
+   "funcion": [
+    "concepto",
+    "flujo"
+   ],
+   "destino": "galeria/conceptos#diagrama-causal",
+   "paginaNombre": "Conceptos y diagramas"
+  },
+  "diferencia-margen": {
+   "nombre": "Diferencia con su margen de error",
+   "familia": [
+    "trazado"
+   ],
+   "funcion": [
+    "comparacion"
+   ],
+   "destino": "galeria/precision#diferencia-margen",
+   "paginaNombre": "Precisión e incertidumbre"
+  },
+  "dorling": {
+   "nombre": "Cartograma de Dorling",
+   "familia": [
+    "mapa"
+   ],
+   "funcion": [
+    "geolocalizacion"
+   ],
+   "destino": "galeria/mapas#dorling",
+   "paginaNombre": "Mapas"
+  },
+  "embudo": {
+   "nombre": "Embudo de universos",
+   "familia": [
+    "diagrama"
+   ],
+   "funcion": [
+    "parte-todo",
+    "concepto"
+   ],
+   "destino": "galeria/conceptos#embudo",
+   "paginaNombre": "Conceptos y diagramas"
+  },
+  "enjambre": {
+   "nombre": "Enjambre (beeswarm)",
+   "familia": [
+    "trazado"
+   ],
+   "funcion": [
+    "distribucion"
+   ],
+   "destino": "galeria/distribucion#enjambre-puntos",
+   "paginaNombre": "Distribución"
+  },
+  "enjambre-burbujas": {
+   "nombre": "Enjambre de burbujas",
+   "familia": [
+    "trazado"
+   ],
+   "funcion": [
+    "distribucion"
+   ],
+   "destino": "galeria/distribucion#enjambre",
+   "paginaNombre": "Distribución"
+  },
+  "escala-nombrada": {
+   "nombre": "Escala nombrada",
+   "familia": [
+    "trazado"
+   ],
+   "funcion": [
+    "distribucion"
+   ],
+   "destino": "galeria/distribucion#escala-nombrada",
+   "paginaNombre": "Distribución"
+  },
+  "escalones": {
+   "nombre": "Escalones con umbral",
+   "familia": [
+    "grafica"
+   ],
+   "funcion": [
+    "distribucion",
+    "comparacion"
+   ],
+   "destino": "galeria/unidades#escalones",
+   "paginaNombre": "Unidades"
+  },
+  "espiral-puntos": {
+   "nombre": "Espiral de puntos",
+   "familia": [
+    "trazado"
+   ],
+   "funcion": [
+    "distribucion"
+   ],
+   "destino": "galeria/distribucion#espiral-puntos",
+   "paginaNombre": "Distribución"
+  },
+  "espiral-ranking": {
+   "nombre": "Espiral de ranking",
+   "familia": [
+    "grafica"
+   ],
+   "funcion": [
+    "comparacion",
+    "distribucion"
+   ],
+   "destino": "galeria/comparacion#espiral-lenguas",
+   "paginaNombre": "Comparación"
+  },
+  "euler": {
+   "nombre": "Diagrama de Euler de dos conjuntos",
+   "familia": [
+    "diagrama"
+   ],
+   "funcion": [
+    "parte-todo",
+    "concepto"
+   ],
+   "destino": "galeria/conceptos#euler",
+   "paginaNombre": "Conceptos y diagramas"
+  },
+  "ficha-glifo": {
+   "nombre": "Ficha-glifo de cuatro medidas",
+   "familia": [
+    "tabla"
+   ],
+   "funcion": [
+    "comparacion"
+   ],
+   "destino": "galeria/tablas#ficha-glifo",
+   "paginaNombre": "Tablas"
+  },
+  "fichas-rango": {
+   "nombre": "Fichas por rango con marca de cambio",
+   "familia": [
+    "grafica"
+   ],
+   "funcion": [
+    "unidades",
+    "comparacion"
+   ],
+   "destino": "galeria/unidades#fichas-rango",
+   "paginaNombre": "Unidades"
+  },
+  "flechas": {
+   "nombre": "Mapa de flujos con flechas anchas",
+   "familia": [
+    "mapa"
+   ],
+   "funcion": [
+    "flujo",
+    "geolocalizacion"
+   ],
+   "destino": "galeria/flujo#flechas",
+   "paginaNombre": "Flujo"
+  },
+  "flechas-cambio": {
+   "nombre": "Mapa de flechas inclinadas",
+   "familia": [
+    "mapa"
+   ],
+   "funcion": [
+    "geolocalizacion",
+    "tiempo"
+   ],
+   "destino": "galeria/mapas#flechas-cambio",
+   "paginaNombre": "Mapas"
+  },
+  "flor-intervalo": {
+   "nombre": "Flores con intervalo",
+   "familia": [
+    "grafica"
+   ],
+   "funcion": [
+    "comparacion",
+    "distribucion"
+   ],
+   "destino": "galeria/precision#flor-intervalo",
+   "paginaNombre": "Precisión e incertidumbre"
+  },
+  "flor-parametrica": {
+   "nombre": "Flor paramétrica",
+   "familia": [
+    "diagrama"
+   ],
+   "funcion": [
+    "comparacion"
+   ],
+   "destino": "galeria/comparacion#flores",
+   "paginaNombre": "Comparación"
+  },
+  "fraccion": {
+   "nombre": "Fracción de figuras",
+   "familia": [
+    "grafica"
+   ],
+   "funcion": [
+    "unidades",
+    "parte-todo"
+   ],
+   "destino": "galeria/unidades#fraccion",
+   "paginaNombre": "Unidades"
+  },
+  "franja-densidad": {
+   "nombre": "Franja de puntos por densidad",
+   "familia": [
+    "trazado"
+   ],
+   "funcion": [
+    "distribucion",
+    "unidades"
+   ],
+   "destino": "galeria/distribucion#franja-densidad",
+   "paginaNombre": "Distribución"
+  },
+  "franjas": {
+   "nombre": "Franjas",
+   "familia": [
+    "grafica"
+   ],
+   "funcion": [
+    "tiempo"
+   ],
+   "destino": "galeria/tiempo#franjas",
+   "paginaNombre": "Tiempo"
+  },
+  "frondas": {
+   "nombre": "Frondas en semicírculo",
+   "familia": [
+    "grafica"
+   ],
+   "funcion": [
+    "comparacion",
+    "parte-todo"
+   ],
+   "destino": "galeria/comparacion#frondas",
+   "paginaNombre": "Comparación"
+  },
+  "globo-terraqueo": {
+   "nombre": "Globo terráqueo",
+   "familia": [
+    "mapa"
+   ],
+   "funcion": [
+    "geolocalizacion",
+    "comparacion"
+   ],
+   "destino": "galeria/mapas#globo-terraqueo",
+   "paginaNombre": "Mapas"
+  },
+  "hilos-espejo": {
+   "nombre": "Hilos en espejo",
+   "familia": [
+    "diagrama"
+   ],
+   "funcion": [
+    "flujo",
+    "unidades"
+   ],
+   "destino": "galeria/flujo#hilos-espejo",
+   "paginaNombre": "Flujo"
+  },
+  "histograma-unidades": {
+   "nombre": "Histograma de unidades",
+   "familia": [
+    "grafica"
+   ],
+   "funcion": [
+    "distribucion",
+    "unidades"
+   ],
+   "destino": "galeria/unidades#histograma-unidades",
+   "paginaNombre": "Unidades"
+  },
+  "hoja-espejo": {
+   "nombre": "Hojas espejo de dos grupos",
+   "familia": [
+    "grafica"
+   ],
+   "funcion": [
+    "comparacion"
+   ],
+   "destino": "galeria/comparacion#hoja-espejo",
+   "paginaNombre": "Comparación"
+  },
+  "horizonte": {
+   "nombre": "Horizonte",
+   "familia": [
+    "grafica"
+   ],
+   "funcion": [
+    "tiempo"
+   ],
+   "destino": "galeria/tiempo#horizonte",
+   "paginaNombre": "Tiempo"
+  },
+  "icicle": {
+   "nombre": "Icicle",
+   "familia": [
+    "diagrama"
+   ],
+   "funcion": [
+    "jerarquia"
+   ],
+   "destino": "galeria/parte-todo#icicle",
+   "paginaNombre": "Parte de un todo"
+  },
+  "linea-banda": {
+   "nombre": "Línea con banda de confianza",
+   "familia": [
+    "grafica"
+   ],
+   "funcion": [
+    "tiempo",
+    "distribucion"
+   ],
+   "destino": "galeria/precision#linea-banda",
+   "paginaNombre": "Precisión e incertidumbre"
+  },
+  "marimekko": {
+   "nombre": "Marimekko",
+   "familia": [
+    "grafica"
+   ],
+   "funcion": [
+    "parte-todo"
+   ],
+   "destino": "galeria/parte-todo#marimekko",
+   "paginaNombre": "Parte de un todo"
+  },
+  "matriz": {
+   "nombre": "Matriz de adyacencia",
+   "familia": [
+    "tabla"
+   ],
+   "funcion": [
+    "flujo"
+   ],
+   "destino": "galeria/flujo#matriz",
+   "paginaNombre": "Flujo"
+  },
+  "minimapa": {
+   "nombre": "Minimapa de ubicación",
+   "familia": [
+    "mapa"
+   ],
+   "funcion": [
+    "geolocalizacion"
+   ],
+   "destino": "galeria/mapas#circulos-anidados",
+   "paginaNombre": "Mapas"
+  },
+  "mosaico-burbujas": {
+   "nombre": "Mosaico de burbujas con dos medidas",
+   "familia": [
+    "mapa"
+   ],
+   "funcion": [
+    "geolocalizacion",
+    "comparacion"
+   ],
+   "destino": "galeria/mapas#mosaico-burbujas",
+   "paginaNombre": "Mapas"
+  },
+  "mosaico-fracciones": {
+   "nombre": "Mosaico de fracciones",
+   "familia": [
+    "mapa"
+   ],
+   "funcion": [
+    "geolocalizacion",
+    "parte-todo"
+   ],
+   "destino": "galeria/parte-todo#fracciones",
+   "paginaNombre": "Parte de un todo"
+  },
+  "mosaico-series": {
+   "nombre": "Mosaico de mini-series",
+   "familia": [
+    "mapa"
+   ],
+   "funcion": [
+    "tiempo",
+    "geolocalizacion"
+   ],
+   "destino": "galeria/tiempo#mosaico-series",
+   "paginaNombre": "Tiempo"
+  },
+  "mosaico-triangulos": {
+   "nombre": "Mosaico de triángulos partidos",
+   "familia": [
+    "mapa"
+   ],
+   "funcion": [
+    "geolocalizacion",
+    "comparacion",
+    "tiempo"
+   ],
+   "destino": "galeria/comparacion#mosaico-sexo",
+   "paginaNombre": "Comparación"
+  },
+  "multitud": {
+   "nombre": "Multitud con subgrupos",
+   "familia": [
+    "grafica"
+   ],
+   "funcion": [
+    "unidades",
+    "parte-todo"
+   ],
+   "destino": "galeria/unidades#multitud",
+   "paginaNombre": "Unidades"
+  },
+  "petalos": {
+   "nombre": "Pétalos alrededor de un círculo",
+   "familia": [
+    "grafica"
+   ],
+   "funcion": [
+    "comparacion",
+    "parte-todo"
+   ],
+   "destino": "galeria/comparacion#petalos",
+   "paginaNombre": "Comparación"
+  },
+  "pila": {
+   "nombre": "Pila de figuras",
+   "familia": [
+    "grafica"
+   ],
+   "funcion": [
+    "unidades",
+    "comparacion",
+    "tiempo"
+   ],
+   "destino": "galeria/unidades#pila",
+   "paginaNombre": "Unidades"
+  },
+  "poligono-bultos": {
+   "nombre": "Polígonos con bultos",
+   "familia": [
+    "tabla"
+   ],
+   "funcion": [
+    "comparacion"
+   ],
+   "destino": "galeria/tablas#poligono-bultos",
+   "paginaNombre": "Tablas"
+  },
+  "puntos-intervalo": {
+   "nombre": "Puntos con intervalo de confianza",
+   "familia": [
+    "trazado"
+   ],
+   "funcion": [
+    "comparacion",
+    "distribucion"
+   ],
+   "destino": "galeria/precision#puntos-intervalo",
+   "paginaNombre": "Precisión e incertidumbre"
+  },
+  "puntos-series": {
+   "nombre": "Puntos de tres series por fila",
+   "familia": [
+    "trazado"
+   ],
+   "funcion": [
+    "comparacion"
+   ],
+   "destino": "galeria/comparacion#puntos-series",
+   "paginaNombre": "Comparación"
+  },
+  "rango": {
+   "nombre": "Gráfico de rango",
+   "familia": [
+    "trazado"
+   ],
+   "funcion": [
+    "distribucion",
+    "comparacion"
+   ],
+   "destino": "galeria/precision#rango",
+   "paginaNombre": "Precisión e incertidumbre"
+  },
+  "rayos-circulo": {
+   "nombre": "Rayos con círculo",
+   "familia": [
+    "trazado"
+   ],
+   "funcion": [
+    "correlacion",
+    "comparacion"
+   ],
+   "destino": "galeria/correlacion#rayos-circulo",
+   "paginaNombre": "Correlación"
+  },
+  "riel": {
+   "nombre": "Riel de trayectoria con flecha final",
+   "familia": [
+    "grafica"
+   ],
+   "funcion": [
+    "tiempo"
+   ],
+   "destino": "galeria/tiempo#riel",
+   "paginaNombre": "Tiempo"
+  },
+  "rosa-radial": {
+   "nombre": "Rosa radial",
+   "familia": [
+    "grafica"
+   ],
+   "funcion": [
+    "distribucion",
+    "comparacion"
+   ],
+   "destino": "galeria/distribucion#rosa-radial",
+   "paginaNombre": "Distribución"
+  },
+  "rueda-isotipos": {
+   "nombre": "Rueda de isotipos",
+   "familia": [
+    "grafica"
+   ],
+   "funcion": [
+    "unidades",
+    "parte-todo"
+   ],
+   "destino": "galeria/unidades#rueda-isotipos",
+   "paginaNombre": "Unidades"
+  },
+  "saldo": {
+   "nombre": "Entradas y salidas con saldo",
+   "familia": [
+    "grafica"
+   ],
+   "funcion": [
+    "flujo",
+    "comparacion"
+   ],
+   "destino": "galeria/flujo#saldo",
+   "paginaNombre": "Flujo"
+  },
+  "sankey": {
+   "nombre": "Sankey",
+   "familia": [
+    "diagrama"
+   ],
+   "funcion": [
+    "flujo"
+   ],
+   "destino": "galeria/flujo#sankey",
+   "paginaNombre": "Flujo"
+  },
+  "semitonos": {
+   "nombre": "Mapa de semitonos",
+   "familia": [
+    "mapa"
+   ],
+   "funcion": [
+    "geolocalizacion",
+    "distribucion"
+   ],
+   "destino": "galeria/mapas#semitonos",
+   "paginaNombre": "Mapas"
+  },
+  "serpiente": {
+   "nombre": "Serpiente de cambio",
+   "familia": [
+    "grafica"
+   ],
+   "funcion": [
+    "tiempo",
+    "comparacion"
+   ],
+   "destino": "galeria/tiempo#serpiente",
+   "paginaNombre": "Tiempo"
+  },
+  "silueta-puntos": {
+   "nombre": "Silueta rellena de puntos",
+   "familia": [
+    "grafica"
+   ],
+   "funcion": [
+    "unidades",
+    "parte-todo"
+   ],
+   "destino": "galeria/mapas#silueta",
+   "paginaNombre": "Mapas"
+  },
+  "tabla-barras": {
+   "nombre": "Tabla con barras en la celda",
+   "familia": [
+    "tabla"
+   ],
+   "funcion": [
+    "comparacion"
+   ],
+   "destino": "galeria/tablas#tabla-barras",
+   "paginaNombre": "Tablas"
+  },
+  "tabla-calor": {
+   "nombre": "Tabla de calor",
+   "familia": [
+    "tabla"
+   ],
+   "funcion": [
+    "comparacion",
+    "distribucion"
+   ],
+   "destino": "galeria/tablas#tabla-calor",
+   "paginaNombre": "Tablas"
+  },
+  "tabla-minigraficas": {
+   "nombre": "Tabla con minigráficas",
+   "familia": [
+    "tabla"
+   ],
+   "funcion": [
+    "tiempo",
+    "comparacion"
+   ],
+   "destino": "galeria/tablas#tabla-minigraficas",
+   "paginaNombre": "Tablas"
+  },
+  "tabla-od": {
+   "nombre": "Tabla origen-destino con totales",
+   "familia": [
+    "tabla"
+   ],
+   "funcion": [
+    "flujo",
+    "comparacion"
+   ],
+   "destino": "galeria/flujo#tabla-od",
+   "paginaNombre": "Flujo"
+  },
+  "tabla-precision": {
+   "nombre": "Tabla de estimaciones con su precisión",
+   "familia": [
+    "tabla"
+   ],
+   "funcion": [
+    "comparacion",
+    "distribucion"
+   ],
+   "destino": "galeria/precision#tabla-precision",
+   "paginaNombre": "Precisión e incertidumbre"
+  },
+  "ternario": {
+   "nombre": "Triángulo ternario con estelas",
+   "familia": [
+    "trazado"
+   ],
+   "funcion": [
+    "parte-todo",
+    "tiempo"
+   ],
+   "destino": "galeria/parte-todo#ternario",
+   "paginaNombre": "Parte de un todo"
+  },
+  "teselas": {
+   "nombre": "Mosaico de entidades",
+   "familia": [
+    "mapa"
+   ],
+   "funcion": [
+    "geolocalizacion",
+    "comparacion"
+   ],
+   "destino": "galeria/mapas#mosaico",
+   "paginaNombre": "Mapas"
+  },
+  "texto-unidades": {
+   "nombre": "Texto de unidades",
+   "familia": [
+    "grafica"
+   ],
+   "funcion": [
+    "unidades",
+    "comparacion"
+   ],
+   "destino": "galeria/unidades#texto-unidades",
+   "paginaNombre": "Unidades"
+  },
+  "torres": {
+   "nombre": "Torres de gotas",
+   "familia": [
+    "grafica"
+   ],
+   "funcion": [
+    "parte-todo",
+    "comparacion"
+   ],
+   "destino": "galeria/parte-todo#torres",
+   "paginaNombre": "Parte de un todo"
+  },
+  "treemap": {
+   "nombre": "Treemap",
+   "familia": [
+    "diagrama"
+   ],
+   "funcion": [
+    "jerarquia",
+    "parte-todo"
+   ],
+   "destino": "galeria/parte-todo#reparto",
+   "paginaNombre": "Parte de un todo"
+  },
+  "unidades-espejo": {
+   "nombre": "Unidades a ambos lados del eje",
+   "familia": [
+    "grafica"
+   ],
+   "funcion": [
+    "unidades",
+    "comparacion",
+    "distribucion"
+   ],
+   "destino": "galeria/unidades#espejo",
+   "paginaNombre": "Unidades"
+  },
+  "violines-radiales": {
+   "nombre": "Violines radiales",
+   "familia": [
+    "trazado"
+   ],
+   "funcion": [
+    "distribucion",
+    "comparacion"
+   ],
+   "destino": "galeria/distribucion#violines-radiales",
+   "paginaNombre": "Distribución"
+  },
+  "voronoi-silueta": {
+   "nombre": "Voronoi en silueta",
+   "familia": [
+    "diagrama"
+   ],
+   "funcion": [
+    "jerarquia",
+    "parte-todo"
+   ],
+   "destino": "galeria/parte-todo#voronoi-silueta",
+   "paginaNombre": "Parte de un todo"
+  }
+ }
+}

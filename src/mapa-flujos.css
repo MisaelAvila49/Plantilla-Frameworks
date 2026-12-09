@@ -124,8 +124,8 @@ body:has(.mapa-pantalla) #observablehq-main > * { max-width: none; margin-top: 0
 .mt-cifras div { display: flex; flex-direction: column; }
 .mt-cifras dt { font-size: 0.72rem; color: var(--tinta-2); }
 .mt-cifras dd { margin: 0; font: 700 1rem var(--sans-serif); color: var(--tinta); }
-.mt-cifras .mt-rojo { color: var(--rojo); }
-.mt-cifras .mt-azul { color: var(--azul); }
+.mt-cifras .mt-baja { color: var(--baja); }
+.mt-cifras .mt-sube { color: var(--sube); }
 .mt-lista-titulo { font-weight: 600; font-size: 0.78rem; color: var(--tinta-2); }
 .mt-lista { list-style: none; margin: 0.15rem 0 0; padding: 0; }
 .mt-lista li { margin: 0; max-width: none; }

@@ -87,7 +87,7 @@ export function flechas(geo, flujos, {
   alto = null, anchoTope = 980, marco = null, anchoMaximo = null, evitar = [], soloLienzo = false, alElegirFlujo = null, fijado = null, etiquetaLugar = null,
 }) {
   const angosto = ancho < 520;
-  const tinta = color ?? (foco == null ? P.serie : sentido === "llegan" ? P.azul : P.rojo);
+  const tinta = color ?? (foco == null ? P.serie : sentido === "llegan" ? P.sube : P.baja);
   const mapa = mapaBase(geo, {
     ancho, alto, anchoTope, marco, margen: angosto ? 4 : 10,
     relleno: (f) => (clave(f) === foco ? P.apagado : P.fondo2), borde: (f) => (clave(f) === foco ? P.tinta : P.bordeFuerte), grosor: (f) => (clave(f) === foco ? 1.4 : 0.5),

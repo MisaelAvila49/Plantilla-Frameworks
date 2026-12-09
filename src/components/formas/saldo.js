@@ -1,7 +1,7 @@
 // formas/saldo.js
 // ¿Cuántas personas salen y cuántas llegan a cada lugar, y cuál es su saldo?
 // Entradas y salidas con saldo: una fila por lugar, las salidas hacia la
-// izquierda (rojo, «salen») y las llegadas hacia la derecha (azul, «llegan»)
+// izquierda (P.baja, «salen») y las llegadas hacia la derecha (P.sube, «llegan»)
 // desde un mismo cero, y un punto con el saldo (llegan menos salen) con su
 // cifra escrita al final de la fila. Las filas van ordenadas por saldo.
 // Muestra los dos sentidos: un saldo cercano a cero puede esconder dos flujos
@@ -16,8 +16,8 @@ import {base, viva, vacio, leyendaItems, conLeyenda, TIPO} from "./comun.js";
 // filas: una por lugar. salen(d), llegan(d): la cantidad de cada sentido.
 // tope: extremo FIJO del eje (la misma escala con cualquier filtro).
 // formato(v): cifra escrita del saldo. corto(d): rótulo de la fila en
-// pantallas angostas. color: {salen, llegan} (por omisión, rojo y azul del
-// capítulo). rotulos: {salen, llegan, saldo, eje} textos de la leyenda.
+// pantallas angostas. color: {salen, llegan} (por omisión, P.baja y
+// P.sube). rotulos: {salen, llegan, saldo, eje} textos de la leyenda.
 // globo: de cada barra, con el dato {...d, sentido, v, saldo}. globoSaldo:
 // del punto del saldo.
 export function saldo(filas, {
@@ -29,7 +29,7 @@ export function saldo(filas, {
   if (!datos.length) return vacio("Sin entradas ni salidas para esta selección.");
   datos.sort((a, b) => b.saldo - a.saldo);
   const angosto = ancho < 520;
-  const tinta = {salen: color?.salen ?? P.rojo, llegan: color?.llegan ?? P.azul};
+  const tinta = {salen: color?.salen ?? P.baja, llegan: color?.llegan ?? P.sube};
   const rotulo = angosto ? corto : nombre;
   const orden = datos.map(rotulo);
   const barras = datos.flatMap((d) => [

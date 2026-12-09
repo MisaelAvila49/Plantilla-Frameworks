@@ -9,7 +9,8 @@
 //                 filtros, leyenda, gráfica, pie de una frase, notas y descarga
 //   desplegables  siempre tres, idénticos cerrados y en este orden:
 //                 «Fuentes y verificación», «¿Qué quiere decir este
-//                 análisis?» y «Ver los datos»
+//                 análisis?» y «Ver los datos»; en la galería de la
+//                 Plantilla, uno más y PRIMERO: «Ver el código» (opción `codigo`)
 //
 // Sin párrafo de introducción. Cada sección se dibuja al acercarse a la
 // pantalla y se vuelve a dibujar al cambiar un filtro, el tema o el ancho.
@@ -17,8 +18,13 @@
 import {html} from "npm:htl";
 import {conDescarga} from "./descargar.js";
 import {alAcercarse} from "./diferido.js";
+import {anclaFirme} from "./ancla.js";
 import {alCambiarModo} from "./paleta.js";
 import {formatear, entero, SIN_DATO} from "./formato.js";
+
+// Una página abierta con #seccion se queda en ella mientras las gráficas se
+// dibujan (ancla.js).
+anclaFirme();
 
 const RAIZ = () => globalThis.__RAIZ ?? "./";
 const ANCHO_MAXIMO = 1320;
@@ -132,6 +138,46 @@ export function tablaDatos(filas, columnas, {titulo = "Ver los datos", nombre = 
   </details>`;
 }
 
+// «Ver el código»: SOLO en la galería de la Plantilla. Un ejemplo mínimo y
+// limpio de cómo se arma la gráfica (imports, datos inventados, globo y la
+// llamada), para copiarlo a un libro nuevo. No es el código de la galería.
+// Se activa con la opción `codigo` de `analisis()`; sin ella no aparece, así
+// que un libro que copia este archivo no cambia. `inspiracion` (optativa):
+// enlace a las capturas de donde salió la forma, en el mismo renglón; puede
+// ser el href o una promesa del href (o de null: sin enlace).
+export function verCodigo(codigo, {titulo = "", inspiracion = null} = {}) {
+  const aviso = html`<span class="codigo-aviso" aria-live="polite"></span>`;
+  const boton = html`<button type="button" class="tabla-csv codigo-copiar">Copiar el código</button>`;
+  boton.addEventListener("click", async () => {
+    let ok = false;
+    try { await navigator.clipboard.writeText(codigo); ok = true; } catch {
+      // Sin permiso de portapapeles: se copia desde un área de texto oculta.
+      const t = html`<textarea class="solo-lector" aria-hidden="true" tabindex="-1"></textarea>`;
+      t.value = codigo; document.body.appendChild(t); t.select();
+      try { ok = document.execCommand("copy"); } catch { ok = false; }
+      t.remove();
+    }
+    aviso.textContent = ok ? "Código copiado." : "No se pudo copiar. Selecciona el texto y cópialo a mano.";
+    setTimeout(() => { aviso.textContent = ""; }, 4000);
+  });
+  const detalles = html`<details class="desplegable ver-codigo">
+    <summary>Ver el código</summary>
+    <div class="desplegable-cuerpo">
+      <p class="codigo-pie">Ejemplo mínimo para una página dentro de src/. Los datos son inventados. ${boton} ${aviso}</p>
+      <pre class="codigo-marco" tabindex="0" role="region" aria-label=${`Código de ejemplo de: ${titulo}`}><code>${codigo}</code></pre>
+    </div>
+  </details>`;
+  const hueco = html`<div class="hueco-codigo">${detalles}</div>`;
+  // El enlace va en posición absoluta sobre el renglón del resumen: si llega
+  // tarde (una promesa) no mueve nada de la página.
+  const poner = (href) => {
+    if (href) hueco.append(html`<a class="enlace-inspiracion" href=${href} aria-label=${`Ver inspiración: capturas de donde salió la forma de ${titulo}`}>Ver inspiración <span aria-hidden="true">→</span></a>`);
+  };
+  if (typeof inspiracion?.then === "function") inspiracion.then(poner, () => {});
+  else poner(inspiracion);
+  return hueco;
+}
+
 // --------------------------------------------------------- ancho medido
 // Un solo ResizeObserver por página: avisa a cada sección cuando cambia el
 // ancho de su cuerpo. El ancho se mide en el DOM, no se calcula.
@@ -155,8 +201,9 @@ function alCambiarAncho(el, fn) {
 //    tabla: {filas, columnas}}
 // o `figuras: [...]` para dos gráficas en rejilla. `v` es la selección del
 // panel. `explica`: texto o párrafos; `metodo`: ancla `m-…` de Metodología;
-// `verifica`: argumentos de `verificado()`.
-export function analisis({id, numero = null, titulo, entrada = null, panel = null, dibujar, explica, metodo = null, verifica = {}, alto = 520, altoMovil = null}) {
+// `verifica`: argumentos de `verificado()`. `codigo` e `inspiracion`: solo en
+// la galería de la Plantilla (ver `verCodigo()`); un libro no los pasa.
+export function analisis({id, numero = null, titulo, entrada = null, panel = null, dibujar, explica, metodo = null, verifica = {}, alto = 520, altoMovil = null, codigo = null, inspiracion = null}) {
   const cuerpo = html`<div class="seccion-cuerpo"></div>`;
   const huecoTabla = html`<div class="hueco-tabla"></div>`;
   const nodo = html`<section class="analisis" data-analisis=${id} aria-labelledby=${id}>
@@ -164,6 +211,7 @@ export function analisis({id, numero = null, titulo, entrada = null, panel = nul
     ${panel ?? ""}
     ${cuerpo}
     <div class="desplegables">
+      ${codigo ? verCodigo(codigo, {titulo, inspiracion}) : ""}
       ${verificado(verifica)}
       ${explicacion(explica, metodo)}
       ${huecoTabla}

@@ -9,7 +9,8 @@
 | [`README.md`](README.md) | Árbol de decisión, tabla maestra de formas, correcciones a los catálogos copiados y canteras | Punto de entrada |
 | [`colores.md`](colores.md) | Papeles de color, declaración del significado por capítulo y prohibiciones | Se copia al libro nuevo y se llena la declaración |
 | [`formas-novedosas.md`](formas-novedosas.md) | 18 fichas de formas poco habituales con receta en Plot o D3, dificultad y encaje. Los 166 tipos de Data Viz Project por función. Convenciones de Datawrapper. Canteras con el estado de cada enlace | Primera consulta cuando se busca una forma llamativa |
-| [`referencias/`](referencias/) | Las 18 capturas que respaldan las fichas | Se miran junto con la ficha |
+| [`referencias/`](referencias/) | Las 18 capturas que respaldan las fichas, las 41 del Data Vis Dispatch, las páginas del Atlante y las capturas web de autores y galerías. Ignorada por git: son de sus autores | Se miran junto con la ficha. Las miniaturas publicables salen de aquí (sección 6) |
+| [`inspiracion/capturas.mjs`](inspiracion/capturas.mjs) | Tabla curada de la página «Inspiración de las formas»: qué es cada captura, de dónde se tomó, su enlace, su relación y las fichas a las que llevó | Se edita a mano y se corre `npm run inspiracion` (sección 6) |
 | [`GuiaVisualizacion.md`](GuiaVisualizacion.md) | Versión operativa para escribir una gráfica: bloque base que se pega, tamaños, etiquetas, tabla de elección por pregunta (sección 9) y 25 recetas completas (secciones 10 y 11) | Recetas de las formas base |
 | [`CatalogoVisualizacion.md`](CatalogoVisualizacion.md) | Especificación de la biblioteca: 75 fichas en nueve categorías, cada una con marcas, transformaciones, condición de uso y papel del color, más las reglas transversales y la accesibilidad medida | Consulta cuando la Guía no trae la receta |
 | [`CatalogoGraficas.html`](CatalogoGraficas.html) | Catálogo navegable al estilo de Data Viz Project: pestañas por familia, entrada (forma de los datos), función y forma, más nivel y búsqueda. Cada ficha dice la pregunta, cuándo sí y cuándo no, la forma de los datos, y trae la receta viva o la miniatura con la llamada al componente de la Plantilla | Se abre con doble clic (funciona por `file://`) para ver la forma antes de elegirla. Uso en 1.1 |
@@ -316,3 +317,32 @@ La vista previa puede ser una receta viva o una miniatura. Se escribe receta viv
 Las miniaturas se regeneran desde la carpeta `Plantilla`, con `dist/` construido y sin un build ni un verificador corriendo, con `node catalogo/herramientas/miniaturas.mjs` (todas) o `node catalogo/herramientas/miniaturas.mjs <id>` (una), seguido de `python catalogo/herramientas/reducir_miniaturas.py`. El script lee las fichas que tienen `imagen` y `plantilla.galeria`, abre esa sección de la galería en una ventana de 760 px a 2x, espera a que la figura se dibuje y recorta su cuerpo con 10 px de margen, en claro y en oscuro; la reducción a 256 colores baja el peso cerca de 60 por ciento sin cambio visible, porque las figuras son tintas planas. Una forma que no está en la galería no tiene miniatura automática, y lo correcto es añadirle su sección a la galería antes que capturarla de otra página.
 
 Antes de dar la ficha por buena se corre `node catalogo/herramientas/verificar_catalogo.mjs`, que abre el catálogo por `file://` y por http y comprueba que no haya errores de consola, que cada receta dibuje, que cada miniatura cargue, que cada opción de cada pestaña devuelva al menos una ficha y quede en la dirección, que la combinación y «Quitar filtros» funcionen, que las pestañas respondan al teclado y que axe no encuentre fallas graves en claro ni en oscuro, a 1366 y a 390 px, sin desplazamiento horizontal de la página. Después se mira la ficha en los dos temas: una prueba que pasa no dice si la miniatura se lee o si el ejemplo tiene sentido.
+
+---
+
+## 6. Inspiración de las formas (`/inspiracion`)
+
+La página `src/inspiracion.md` reúne las capturas de las gráficas de referencia de donde salieron las formas del catálogo. Cada tarjeta dice qué muestra la captura, quién la hizo, dónde y cuándo se publicó, el enlace a la pieza original y su relación con la forma: **Inspirado en** cuando la forma se construyó a partir de esa pieza (la página del Atlante que cita la ficha, la captura del Dispatch que describe `formas-novedosas.md`, la pieza del autor o la libreta de Observable de donde salió la receta) y **Ejemplo** cuando la pieza muestra la misma forma hecha por otros o es una ficha de tipos que la describe (Data Viz Project, documentación de Datawrapper o de Plot, variantes de otro medio). Las capturas se agrupan por función y por forma, y cada forma tiene el ancla `inspiracion#ficha-<id>`, a la que enlaza su sección de la galería; cada captura tiene `#captura-<id>`. Al llegar con un ancla, la página quita los filtros que la ocultarían, se desplaza hasta ella y la resalta. El menú de búsqueda y filtros es el del catálogo (mismas clases de `catalogo.css`), con pestañas de origen, familia, función y relación, y la selección queda en la dirección. Al final va «Otras gráficas que no se usaron»: capturas del Dispatch y páginas del Atlante que no se convirtieron en forma.
+
+### 6.1 De dónde sale cada grupo
+
+| Origen | Material completo (fuera del repositorio) | Qué fichas relaciona |
+| --- | --- | --- |
+| Atlante del agua | `referencias/atlante/pNN.jpg`, copia de `Pruebas Diseño/libro-visualizaciones/miniaturas/` (escaneo de *Atlante geopolitico dell'acqua*, Hoepli, 2019, de Emanuele Bompan y Marirosa Iannelli, con visualizaciones de Federica Fragapane y cartografía de Riccardo Pravettoni) | Las toma el script de las citas «Atlante geopolitico dell'acqua, págs. …» de cada ficha. Las no usadas son variantes U o V del inventario `datos.js` sin forma, sin las continuaciones ni las hojas de leyenda |
+| Data Vis Dispatch | `referencias/NN-*.png` (las 18 de `formas-novedosas.md`) y `referencias/dispatch/*` (las 41 de la sección 8) | A mano en la tabla, según `formas-novedosas.md` y las fuentes de cada ficha |
+| Autores | `referencias/web/autor-*.png`, capturadas con `scripts/inspiracion_capturar.mjs` | A mano, desde las `fuentes` de las fichas de autores |
+| Galerías y documentación | `referencias/web/{obs,web,dw,dvp}-*.png`, capturadas igual | A mano, desde las `fuentes` con enlace. Las fuentes que no son una gráfica (documentación del INEGI, artículos, repositorios de datos) van en `SIN_CAPTURA` con su motivo |
+
+### 6.2 Derechos
+
+El repositorio es público y las capturas son de sus autores. Solo se publica una **miniatura de 320 px de ancho como máximo** (480 de alto, JPG de calidad 72) con su crédito y el **enlace a la pieza original**; el diálogo que amplía una captura muestra esa misma miniatura. Las capturas completas se quedan en `catalogo/referencias/`, que `.gitignore` excluye. Si una página no carga, pide iniciar sesión, muestra un muro de pago o una comprobación anti robots, el capturador no intenta saltarla: la tarjeta queda con el enlace y sin imagen, y el intento queda en `referencias/web/_registro.json`.
+
+### 6.3 Cómo se regenera
+
+```sh
+node scripts/inspiracion_capturar.mjs     # capturas web que falten (Edge o Chrome, sin saltar bloqueos)
+npm run inspiracion                       # miniaturas, src/data/inspiracion.json y src/inspiracion/miniaturas.js
+```
+
+`scripts/inspiracion.mjs` lee `inspiracion/capturas.mjs` y `src/data/catalogo.json`, llama a `scripts/inspiracion_miniaturas.py` (Pillow) para las miniaturas nuevas o desactualizadas (`--rehacer` las rehace todas), borra las huérfanas y escribe el JSON. Aborta si una captura cita una ficha que no existe o si una ficha cita una página del Atlante que no está en la tabla, y avisa de las fuentes con enlace que no tienen captura ni motivo. Quien clona el repositorio no tiene las capturas completas: el script conserva las miniaturas que ya existen. Para añadir una captura se guarda el archivo completo en `referencias/`, se agrega su renglón a la tabla (con `web: {}` si se toma de una página) y se corre el script. El contrato de `src/data/inspiracion.json` (`capturas`, `porFicha`, `formas`) está al inicio del script; la galería lo lee para enlazar cada sección con sus capturas.
+

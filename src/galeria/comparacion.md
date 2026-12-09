@@ -17,9 +17,12 @@ toc: true
 
 ```js
 import {analisis} from "../components/seccion.js";
+import {deGaleria} from "../components/ejemplos-codigo/index.js";
+import EJEMPLOS from "../components/ejemplos-codigo/comparacion.js";
+const extrasGaleria = deGaleria(EJEMPLOS);
 import {panel, campo, conDato} from "../components/filtros.js";
 import {globo} from "../components/globo.js";
-import {significado, sentido, categorias, rampaTema, P} from "../components/paleta.js";
+import {significado, sentido, categorias, sexos, rampaTema, P, NOMBRE_COLOR} from "../components/paleta.js";
 import {pct, puntos, margen} from "../components/formato.js";
 import {dumbbell, lollipop, heatmap, mosaicoTriangulos} from "../components/formas/index.js";
 import {REGIONES, ENTIDADES} from "../components/geografia.js";
@@ -30,7 +33,7 @@ const indicador = leerIndicador(await FileAttachment("../data/muestra/indicador.
 const ANIOS = [...new Set(indicador.map((r) => r.anio))].sort((a, b) => a - b);
 
 // Significado del color en este capítulo.
-const SIG = significado({rojo: "baja el porcentaje", azul: "sube el porcentaje", gris: "sin cambio claro", desfavorable: "baja"});
+const SIG = significado({baja: "baja el porcentaje", sube: "sube el porcentaje", gris: "sin cambio claro"});
 // Dominios FIJOS, medidos sobre toda la muestra y no sobre la vista: el
 // porcentaje más alto de una región es 39.7 % y el cambio más grande de una
 // entidad entre dos años cualesquiera, de 30.3 puntos.
@@ -49,13 +52,13 @@ const reservar = ([angosto, medio, ancho]) => (window.innerWidth < 640 ? angosto
 
 ```js
 {
-  const color = categorias(["Mujeres", "Hombres"]);
+  const color = sexos();
   const filtros = panel({grupos: [
     {leyenda: "Dónde", campos: [campo({id: "region", rotulo: "Región", inicial: "todas", opciones: opcionesRegion})]},
     {leyenda: "Cuándo", campos: [campo({id: "anio", rotulo: "Año", inicial: 2020, opciones: (v) => conDato(indicador, "anio", deRegion(v)).sort((a, b) => b - a)})]},
   ]});
   display(analisis({
-    id: "brecha", numero: 1, titulo: "La brecha entre mujeres y hombres", panel: filtros, metodo: "m-indicador", verifica: VERIFICA_MUESTRA,
+    id: "brecha", ...extrasGaleria("brecha"), numero: 1, titulo: "La brecha entre mujeres y hombres", panel: filtros, metodo: "m-indicador", verifica: VERIFICA_MUESTRA,
     explica: "Cada renglón es una entidad. Los dos puntos son el porcentaje de mujeres y el de hombres que cumplen la condición, y el segmento que los une es la brecha. Si las mujeres tienen 42 % y los hombres 37 %, la brecha es de 5.0 puntos. Las entidades van de la brecha más grande a la más chica.",
     dibujar: ({v, ancho}) => {
       const base = indicador.filter((r) => r.anio === v.anio && deRegion(v)(r));
@@ -109,8 +112,8 @@ const reservar = ([angosto, medio, ancho]) => (window.innerWidth < 640 ? angosto
     ]},
   ]});
   display(analisis({
-    id: "cambio", numero: 2, titulo: "Cuánto cambió cada entidad", panel: filtros, metodo: "m-cambio", verifica: VERIFICA_MUESTRA,
-    explica: "Cada renglón es una entidad y el punto marca cuántos puntos cambió su porcentaje entre los dos años elegidos. Si pasó de 30 % a 25 %, el cambio es de −5.0 puntos. En rojo van las entidades donde el porcentaje baja, en azul donde sube y en gris donde el cambio no supera el margen de error.",
+    id: "cambio", ...extrasGaleria("cambio"), numero: 2, titulo: "Cuánto cambió cada entidad", panel: filtros, metodo: "m-cambio", verifica: VERIFICA_MUESTRA,
+    explica: `Cada renglón es una entidad y el punto marca cuántos puntos cambió su porcentaje entre los dos años elegidos. Si pasó de 30 % a 25 %, el cambio es de −5.0 puntos. En ${NOMBRE_COLOR.baja} van las entidades donde el porcentaje baja, en ${NOMBRE_COLOR.sube} donde sube y en gris donde el cambio no supera el margen de error.`,
     dibujar: ({v, ancho}) => {
       const total = indicador.filter((r) => r.sexo === "Total" && deRegion(v)(r));
       const filas = [...new Set(total.map((r) => r.cve))].map((cve) => {
@@ -128,7 +131,7 @@ const reservar = ([angosto, medio, ancho]) => (window.innerWidth < 640 ? angosto
           titulo: "Cambio del porcentaje que cumple la condición, por entidad",
           subtitulo: `Población ${UNIVERSO} · ${v.region === "todas" ? "Todas las entidades" : `Región ${v.region}`} · ${v.desde} a ${v.hasta}`,
           sello: MUESTRA,
-          pie: "Datos de muestra de la Plantilla · cada punto es el cambio en puntos del porcentaje de una entidad entre los dos años, en rojo si baja, azul si sube y gris si no cambia.",
+          pie: `Datos de muestra de la Plantilla · cada punto es el cambio en puntos del porcentaje de una entidad entre los dos años, en ${NOMBRE_COLOR.baja} si baja, ${NOMBRE_COLOR.sube} si sube y gris si no cambia.`,
           notas: [sinPar > 0 ? `${sinPar} ${sinPar === 1 ? "entidad no tiene" : "entidades no tienen"} dato en alguno de los dos años y no se ${sinPar === 1 ? "dibuja" : "dibujan"}.` : null],
           cuerpo: lollipop(filas, {ancho, etiqueta: (d) => d.entidad, valor: (d) => d.cambio, color: (d) => SIG.color(d.s), formato: puntos, formatoEje: (x) => (x > 0 ? "+" : x < 0 ? "−" : "") + Math.abs(x), dominioX: [-LIMITE_CAMBIO, LIMITE_CAMBIO], rotuloX: "Cambio, en puntos", globo: g}),
         },
@@ -157,7 +160,7 @@ const reservar = ([angosto, medio, ancho]) => (window.innerWidth < 640 ? angosto
     {leyenda: "Entre quiénes", campos: [campo({id: "sexo", rotulo: "Sexo", inicial: "Total", opciones: [{valor: "Total", texto: "Mujeres y hombres"}, "Mujeres", "Hombres"]})]},
   ]});
   display(analisis({
-    id: "cruce", numero: 3, titulo: "Regiones y años, en un solo cuadro", panel: filtros, metodo: "m-indicador", verifica: VERIFICA_MUESTRA,
+    id: "cruce", ...extrasGaleria("cruce"), numero: 3, titulo: "Regiones y años, en un solo cuadro", panel: filtros, metodo: "m-indicador", verifica: VERIFICA_MUESTRA,
     explica: "Cada celda cruza una región con un año y dice qué parte de su población cumple la condición. El color es la misma cifra que la celda imprime: más oscuro, porcentaje más alto. La escala va de 0 a 50 % y es la misma con cualquier filtro.",
     dibujar: ({v, ancho}) => {
       const filas = REGIONES.flatMap((region) => ANIOS.map((anio) => ({region, anio, ...tasa(indicador.filter((r) => r.region === region && r.anio === anio && r.sexo === v.sexo))})));
@@ -195,9 +198,9 @@ const reservar = ([angosto, medio, ancho]) => (window.innerWidth < 640 ? angosto
 
 ```js
 {
-  // Mismo color de identidad que la brecha de la sección 1: el rojo y el azul
-  // de este capítulo hablan de cambio, no de sexo, así que aquí no se usan.
-  const color = categorias(["Mujeres", "Hombres"]);
+  // Mismo par de sexos que la brecha de la sección 1 (P.sexo): los colores
+  // del signo hablan de cambio, no de sexo, así que aquí no se usan.
+  const color = sexos();
   // Dominio FIJO de la rampa: el porcentaje más alto de una entidad por sexo es 71.1 %.
   const DOMINIO_SEXO = [0, 75];
   const filtros = panel({grupos: [
@@ -205,7 +208,7 @@ const reservar = ([angosto, medio, ancho]) => (window.innerWidth < 640 ? angosto
     {leyenda: "Cuándo", campos: [campo({id: "anio", rotulo: "Año", inicial: 2020, opciones: conDato(indicador, "anio").sort((a, b) => b - a)})]},
   ]});
   display(analisis({
-    id: "mosaico-sexo", numero: 4, titulo: "Mujeres y hombres en el mapa, entidad por entidad", panel: filtros, metodo: "m-mapas", verifica: VERIFICA_MUESTRA, alto: reservar([1143, 781, 857]),
+    id: "mosaico-sexo", ...extrasGaleria("mosaico-sexo"), numero: 4, titulo: "Mujeres y hombres en el mapa, entidad por entidad", panel: filtros, metodo: "m-mapas", verifica: VERIFICA_MUESTRA, alto: reservar([1143, 781, 857]),
     explica: ["Cada cuadro es una entidad, acomodada como en el mapa del país, y va partido en dos: el triángulo de arriba a la izquierda tiene el color del porcentaje de mujeres que cumplen la condición y el de abajo a la derecha, el de los hombres. Los dos usan la misma escala, así que un cuadro de un solo tono quiere decir que mujeres y hombres están parejos.",
       "La pastilla de la esquina dice la brecha, el porcentaje de mujeres menos el de hombres, en puntos: si las mujeres tienen 42 % y los hombres 37 %, dice +5.0 y su punto lleva el color de las mujeres. El punto va en gris cuando la diferencia no supera el margen de error, que con pocos casos en la muestra puede ser de varios puntos."],
     dibujar: ({v, ancho}) => {
@@ -310,7 +313,7 @@ const enMinuscula = (t) => t.charAt(0).toLowerCase() + t.slice(1);
     {leyenda: "Cuándo", campos: [campo({id: "anio", rotulo: "Año", inicial: 2024, opciones: conDato(asistenciaEdad, "anio").sort((a, b) => b - a)})]},
   ]});
   display(analisis({
-    id: "barras", numero: 5, titulo: "Asistencia escolar por grupo de edad", entrada: "Forma base de respaldo: barras verticales para grupos que tienen un orden propio.",
+    id: "barras", ...extrasGaleria("barras"), numero: 5, titulo: "Asistencia escolar por grupo de edad", entrada: "Forma base de respaldo: barras verticales para grupos que tienen un orden propio.",
     panel: filtros, metodo: "m-indicador", verifica: VERIFICA_MUESTRA, alto: reservar([482, 435, 456]),
     explica: "Cada barra es un grupo de edad y su altura es la parte de ese grupo que asiste a la escuela. Si de cada 100 jóvenes de 15 a 17 años asisten 76, la barra llega a 76.0 %. Los grupos van en el orden de la edad y no por su valor. Esta forma es el respaldo de las variantes llamativas de la galería: se usa cuando ninguna cabe.",
     dibujar: ({v, ancho}) => {
@@ -355,7 +358,7 @@ const enMinuscula = (t) => t.charAt(0).toLowerCase() + t.slice(1);
     {leyenda: "En qué orden", campos: [campo({id: "orden", rotulo: "Renglones, por", inicial: GRUPOS_INDIGENA[0], opciones: GRUPOS_INDIGENA})]},
   ]});
   display(analisis({
-    id: "puntos-series", numero: 6, titulo: "Internet en el hogar según la condición indígena", panel: filtros, metodo: "m-indicador", verifica: VERIFICA_MUESTRA, alto: reservar([698, 565, 546]),
+    id: "puntos-series", ...extrasGaleria("puntos-series"), numero: 6, titulo: "Internet en el hogar según la condición indígena", panel: filtros, metodo: "m-indicador", verifica: VERIFICA_MUESTRA, alto: reservar([698, 565, 546]),
     explica: "Cada renglón es una entidad y los tres símbolos son la parte de los hogares con internet en tres grupos, según la persona de referencia del hogar: si habla una lengua indígena, si se considera indígena sin hablarla, o el resto. La raya gris va del grupo más bajo al más alto. Si en una entidad los hogares hablantes tienen 31 % y el resto 74 %, la raya mide 43 puntos. El color y la forma del símbolo dicen el grupo.",
     dibujar: ({v, ancho}) => {
       const sel = internetIndigena.filter((d) => d.anio === v.anio);
@@ -395,13 +398,13 @@ const enMinuscula = (t) => t.charAt(0).toLowerCase() + t.slice(1);
 
 ```js
 {
-  const color = categorias(["Mujeres", "Hombres"]);
+  const color = sexos();
   const filtros = panel({grupos: [
     {leyenda: "Dónde", campos: [campo({id: "ambito", rotulo: "Ámbito", inicial: "Total", opciones: AMBITOS})]},
     {leyenda: "Cuándo", campos: [campo({id: "anio", rotulo: "Año", inicial: 2024, opciones: conDato(participacion, "anio").sort((a, b) => b - a)})]},
   ]});
   display(analisis({
-    id: "agrupadas", numero: 7, titulo: "Participación laboral por escolaridad", entrada: "Forma base de respaldo: barras agrupadas en facetas, para dos o tres series dentro de cada categoría.",
+    id: "agrupadas", ...extrasGaleria("agrupadas"), numero: 7, titulo: "Participación laboral por escolaridad", entrada: "Forma base de respaldo: barras agrupadas en facetas, para dos o tres series dentro de cada categoría.",
     panel: filtros, metodo: "m-indicador", verifica: VERIFICA_MUESTRA, alto: reservar([666, 481, 489]),
     explica: "Cada bloque es un nivel de escolaridad y dentro van dos barras, mujeres y hombres. La altura es la parte de ese grupo, de 25 a 64 años, que trabaja o busca trabajo. Si de cada 100 mujeres con primaria 41 trabajan o buscan trabajo, su barra llega a 41.0 %. Esta forma es respaldo: cuando la brecha es la pregunta, la galería usa el dumbbell de la sección 1.",
     dibujar: ({v, ancho}) => {
@@ -447,7 +450,7 @@ const enMinuscula = (t) => t.charAt(0).toLowerCase() + t.slice(1);
     {leyenda: "Cuándo", campos: [campo({id: "anio", rotulo: "Año de la cifra", inicial: 2024, opciones: conDato(usuarios, "anio").sort((a, b) => b - a)})]},
   ]});
   display(analisis({
-    id: "cifra", numero: 8, titulo: "Quiénes usan internet, la cifra y su tendencia", panel: filtros, metodo: "m-cambio", verifica: VERIFICA_MUESTRA, alto: reservar([838, 356, 338]),
+    id: "cifra", ...extrasGaleria("cifra"), numero: 8, titulo: "Quiénes usan internet, la cifra y su tendencia", panel: filtros, metodo: "m-cambio", verifica: VERIFICA_MUESTRA, alto: reservar([838, 356, 338]),
     explica: "Cada bloque es un ámbito: todo el país, las localidades urbanas y las rurales. La cifra grande es la parte de la población de 6 años y más que usa internet en el año elegido, y debajo va el cambio desde el año anterior. Si pasó de 81.2 % a 83.1 %, el cambio es de +1.9 puntos. La línea muestra toda la serie en la misma escala para los tres bloques, y el punto marca el año elegido. El triángulo lleva el color del sentido del cambio, y va en gris cuando el cambio no supera el margen de error.",
     dibujar: ({v, ancho}) => {
       const sel = usuarios.filter((d) => d.sexo === v.sexo);
@@ -495,7 +498,7 @@ const enMinuscula = (t) => t.charAt(0).toLowerCase() + t.slice(1);
       ...tic.filter((r) => deIndicador(v)(r) && r.anio === v.anio && r.pct != null).map((r) => ({valor: r.entidad, texto: r.entidad})).sort((a, b) => a.texto.localeCompare(b.texto))]})]},
   ]});
   display(analisis({
-    id: "ranking", numero: 9, titulo: "Hogares con cada servicio, de la entidad más alta a la más baja", entrada: "Forma base de respaldo: barras horizontales ordenadas, para nombres largos o muchas filas.",
+    id: "ranking", ...extrasGaleria("ranking"), numero: 9, titulo: "Hogares con cada servicio, de la entidad más alta a la más baja", entrada: "Forma base de respaldo: barras horizontales ordenadas, para nombres largos o muchas filas.",
     panel: filtros, metodo: "m-indicador", verifica: VERIFICA_MUESTRA, alto: reservar([990, 925, 905]),
     explica: "Cada barra es una entidad y su largo es la parte de sus hogares que tiene el bien o servicio elegido. Las entidades van de la más alta a la más baja, y la raya punteada es el valor de todo el país. Si una entidad tiene 80.4 % y el país 73.8 %, su barra pasa la raya por 6.6 puntos. Al elegir una entidad, esa barra queda en el tono del libro y las demás en gris.",
     dibujar: ({v, ancho}) => {
@@ -569,7 +572,7 @@ const heUnidades = (servicio, nivel) => {
     ]},
   ]});
   display(analisis({
-    id: "hoja-espejo", numero: 10, titulo: "Dos grupos, lado a lado, en cada región", panel: filtros, metodo: "m-indicador", verifica: VERIFICA_MUESTRA, alto: reservar([896, 390, 416]),
+    id: "hoja-espejo", ...extrasGaleria("hoja-espejo"), numero: 10, titulo: "Dos grupos, lado a lado, en cada región", panel: filtros, metodo: "m-indicador", verifica: VERIFICA_MUESTRA, alto: reservar([896, 390, 416]),
     explica: [
       "Cada hoja es un lugar. La mitad de arriba es la parte de las viviendas con al menos una persona hablante de lengua indígena que tiene el servicio elegido, y la mitad de abajo, la de las viviendas sin hablantes. La cifra va escrita en la punta de cada mitad.",
       "Lo que cuenta es la altura de cada mitad, no su área: todas las hojas usan la misma escala y el contorno punteado marca el 100 %. El ancho es igual en todas, y la forma de hoja y sus vetas son de adorno: no codifican nada. Si arriba dice 82.6 % y abajo 97.0 %, la brecha es de 14.4 puntos.",
@@ -655,7 +658,7 @@ const ptGasto = (await FileAttachment("../data/muestra/atlas_a_gasto.csv").csv()
     ]},
   ]});
   display(analisis({
-    id: "petalos", numero: 11, titulo: "En qué gasta cada hogar, alrededor de un círculo", panel: filtros, metodo: "m-indicador", verifica: VERIFICA_MUESTRA, alto: reservar([708, 780, 761]),
+    id: "petalos", ...extrasGaleria("petalos"), numero: 11, titulo: "En qué gasta cada hogar, alrededor de un círculo", panel: filtros, metodo: "m-indicador", verifica: VERIFICA_MUESTRA, alto: reservar([708, 780, 761]),
     explica: [
       "Cada pétalo es un rubro de gasto. Su largo, medido desde el borde del círculo hacia afuera, es la parte del gasto del hogar que se va en ese rubro o, con la otra medida, los pesos que gasta en promedio cada hogar al trimestre. Los arcos punteados son la regla: están rotulados arriba y no cambian con los filtros. La cifra de la punta dice el valor exacto.",
       "El pétalo relleno es el primer grupo de hogares. El contorno punteado es el grupo con que se compara: si sobresale del pétalo, ese grupo dedica más a ese rubro; si queda adentro, menos. La tabla trae los dos valores con su margen de error.",
@@ -721,7 +724,7 @@ const fpFilas = (await FileAttachment("../data/muestra/autores_l_flores.csv").cs
 })).map((r) => ({...r, cambio: r.hablantes == null || r.hablantes_2010 == null ? null : (100 * (r.hablantes - r.hablantes_2010)) / r.hablantes_2010}));
 {
   // Significado del color de la hoja en esta sección.
-  const SIGH = significado({rojo: "perdió hablantes", azul: "ganó hablantes", gris: "casi sin cambio (menos de 1 %)", desfavorable: "baja"});
+  const SIGH = significado({baja: "perdió hablantes", sube: "ganó hablantes", gris: "casi sin cambio (menos de 1 %)"});
   const signo = (d) => (d.cambio == null ? null : Math.abs(d.cambio) < 1 ? "igual" : d.cambio < 0 ? "baja" : "sube");
   const NIVELES = ["Bajo", "Medio", "Alto", "Muy alto"];
   const FAMILIAS = ["Oto-mangue", "Maya", "Yuto-nahua"];
@@ -748,11 +751,11 @@ const fpFilas = (await FileAttachment("../data/muestra/autores_l_flores.csv").cs
     ]},
   ]});
   display(analisis({
-    id: "flores", numero: 12, titulo: "Cada entidad, una flor: lenguas, hablantes y marginación", panel: filtros, metodo: "m-indicador", verifica: VERIFICA_MUESTRA, alto: reservar([2413, 1513, 954]),
+    id: "flores", ...extrasGaleria("flores"), numero: 12, titulo: "Cada entidad, una flor: lenguas, hablantes y marginación", panel: filtros, metodo: "m-indicador", verifica: VERIFICA_MUESTRA, alto: reservar([2413, 1513, 954]),
     explica: [
       "Cada flor es una entidad y junta cinco datos. Los pétalos se cuentan: cada uno es una lengua indígena con al menos 1,000 hablantes en la entidad. El tamaño de la flor es el porcentaje de habitantes de 3 años y más que hablan una lengua indígena: el área crece al mismo paso que el porcentaje (el largo del pétalo, con su raíz cuadrada) y la escala es la misma en todas las flores y con cualquier filtro. Debajo de cada flor van escritos el porcentaje y el número de lenguas.",
       "La forma del pétalo es el grado de marginación de la entidad, en cuatro niveles: pétalo redondo es bajo, con una punta es medio, con dos es alto y con tres es muy alto. Las manchas de color detrás dicen de qué familias lingüísticas son esas lenguas; cada familia cae siempre del mismo lado de la flor y el gris junta a todas las demás familias. Las manchas no miden cuántas lenguas hay de cada familia: eso está en la tabla.",
-      "La hoja del tallo es el cambio en el número de hablantes de 2010 a 2020: azul si ganó, roja si perdió y gris si se movió menos de 1 %. Una hoja punteada es una entidad sin dato publicable en 2010, no una entidad sin cambio. El tamaño de una flor no se lee con precisión; para comparar dos entidades, la cifra escrita, el globo y la tabla.",
+      `La hoja del tallo es el cambio en el número de hablantes de 2010 a 2020: en ${NOMBRE_COLOR.sube} si ganó, en ${NOMBRE_COLOR.baja} si perdió y en gris si se movió menos de 1 %. Una hoja punteada es una entidad sin dato publicable en 2010, no una entidad sin cambio. El tamaño de una flor no se lee con precisión; para comparar dos entidades, la cifra escrita, el globo y la tabla.`,
     ],
     dibujar: ({v, ancho}) => {
       const filas = fpFilas.filter(deRegion(v)).sort(ordenar[v.orden]);
@@ -824,7 +827,7 @@ const fdFilas = (await FileAttachment("../data/muestra/autores_l_tiempo.csv").cs
   const ACTIVIDADES = ["Trabajo pagado", "Trabajo doméstico", "Cuidados", "Estudio", "Convivencia y ocio", "Traslados"];
   const CORTO = {"Trabajo pagado": "Pagado", "Trabajo doméstico": "Doméstico", "Cuidados": "Cuidados", "Estudio": "Estudio", "Convivencia y ocio": "Ocio", "Traslados": "Traslados"};
   const CARGA = ["Trabajo pagado", "Trabajo doméstico", "Cuidados"];
-  const colorSexo = categorias(["Mujeres", "Hombres"]);
+  const colorSexo = sexos();
   // Dominios FIJOS, medidos sobre las tres ediciones: la actividad con más
   // horas llega a 35.3 y la carga total de trabajo, a 55.4.
   const DOMINIO = 40, DOMINIO_TOTAL = 60;
@@ -850,7 +853,7 @@ const fdFilas = (await FileAttachment("../data/muestra/autores_l_tiempo.csv").cs
     {leyenda: "Entre quiénes", campos: [campo({id: "grupo", rotulo: "Grupo", inicial: "ambos", opciones: GRUPOS})]},
   ]});
   display(analisis({
-    id: "frondas", numero: 13, titulo: "En qué se van las horas de la semana, fronda por fronda", panel: filtros, metodo: "m-indicador", verifica: VERIFICA_MUESTRA, alto: reservar([963, 1092, 591]),
+    id: "frondas", ...extrasGaleria("frondas"), numero: 13, titulo: "En qué se van las horas de la semana, fronda por fronda", panel: filtros, metodo: "m-indicador", verifica: VERIFICA_MUESTRA, alto: reservar([963, 1092, 591]),
     explica: [
       "Cada abanico es un grupo de personas de 12 años y más. Sus seis frondas son seis actividades, siempre en el mismo lugar: de izquierda a derecha, trabajo pagado, trabajo doméstico, cuidados, estudio, convivencia y ocio, y traslados. El largo de cada fronda, desde el centro, son las horas promedio a la semana que el grupo dedica a esa actividad; los arcos punteados marcan 10, 20, 30 y 40 horas y no cambian con los filtros, y la cifra de la punta dice el valor exacto.",
       "El promedio cuenta a todas las personas del grupo, también a quienes no hicieron la actividad, así que las horas se pueden sumar. Bajo cada abanico, el círculo es la carga total de trabajo (pagado, doméstico y cuidados): su área crece con las horas y la cifra va adentro. El tallo punteado es el lugar del grupo entre los cuatro grupos del país en esa carga: el más alto es el primero. El lugar no cambia si se muestran solo dos grupos.",
@@ -928,7 +931,7 @@ const erFilas = (await FileAttachment("../data/muestra/atlas_b_lenguas.csv").csv
     {leyenda: "Entre quiénes", campos: [campo({id: "familia", rotulo: "Familia resaltada", inicial: "todas", opciones: FAMILIAS})]},
   ]});
   display(analisis({
-    id: "espiral-lenguas", numero: 14, titulo: "De la lengua con más hablantes a la que tiene menos, en espiral", panel: filtros, metodo: "m-indicador", verifica: VERIFICA_MUESTRA, alto: reservar([1677, 1354, 1005]),
+    id: "espiral-lenguas", ...extrasGaleria("espiral-lenguas"), numero: 14, titulo: "De la lengua con más hablantes a la que tiene menos, en espiral", panel: filtros, metodo: "m-indicador", verifica: VERIFICA_MUESTRA, alto: reservar([1677, 1354, 1005]),
     explica: [
       "Cada rayo es una de las 68 lenguas indígenas. El ángulo solo ordena: la lengua con más hablantes va arriba y las demás siguen en el sentido de las manecillas del reloj, de más a menos. El largo del rayo es el número de hablantes (o la medida que se elija), y la línea que une las puntas forma la espiral: si baja rápido, unas cuantas lenguas concentran a casi todos los hablantes.",
       "El largo crece con la raíz cuadrada del valor, para que las lenguas con pocos hablantes no desaparezcan junto al centro: un rayo dos veces más largo es cuatro veces más hablantes. Los anillos punteados, rotulados en el hueco de arriba, son la regla y no cambian con los filtros. Las diez primeras llevan la cifra escrita junto al nombre; las demás, en el globo y en la tabla.",

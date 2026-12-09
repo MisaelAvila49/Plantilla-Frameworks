@@ -11,8 +11,8 @@
 //                 residentes, llegadas frente a salidas) como círculos
 //                 concéntricos: el mayor va afuera y el anillo que sobresale
 //                 es el saldo, pintado en el color del signo que declara la
-//                 página con `significado()` (rojo lo desfavorable, azul lo
-//                 favorable). Los saldos mayores llevan la cifra escrita.
+//                 página con `significado()` (P.baja si el saldo baja, P.sube
+//                 si sube). Los saldos mayores llevan la cifra escrita.
 // Las ÁREAS son proporcionales al valor (el radio, a su raíz cuadrada), con
 // una escala FIJA y un tope declarado en la página: el mismo número mide lo
 // mismo con cualquier filtro o encuadre, y lo que pasa del tope se dibuja del
@@ -171,8 +171,8 @@ export function circulosAnidados(geo, valores, {
   const sinDato = haySin ? item(svg`<svg width="14" height="14" aria-hidden="true"><circle cx="7" cy="7" r="5" fill=${P.sinDato} stroke=${P.bordeFuerte} stroke-dasharray="2 1.5" /></svg>`, "Sin dato") : "";
   const colores = esSaldo
     ? html`<div class="leyenda-items ca-colores">
-        ${item(muestraAnidada(colorSigno?.("sube") ?? P.azul, P.apagado, {anillo: true}), textoSigno?.("sube") ?? "Sube")}
-        ${item(muestraAnidada(colorSigno?.("baja") ?? P.rojo, P.apagado, {anillo: true}), textoSigno?.("baja") ?? "Baja")}
+        ${item(muestraAnidada(colorSigno?.("sube") ?? P.sube, P.apagado, {anillo: true}), textoSigno?.("sube") ?? "Sube")}
+        ${item(muestraAnidada(colorSigno?.("baja") ?? P.baja, P.apagado, {anillo: true}), textoSigno?.("baja") ?? "Baja")}
         ${item(svg`<svg width="20" height="20" aria-hidden="true"><circle cx="10" cy="10" r="6" fill=${P.apagado} stroke=${P.bordeFuerte} stroke-width="0.8" /></svg>`, "Círculo gris: el menor de los dos totales")}
         ${sinDato}</div>`
     : html`<div class="leyenda-items ca-colores">

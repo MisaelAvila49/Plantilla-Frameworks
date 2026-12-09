@@ -4,8 +4,8 @@
 // medida: cada punto dice qué parte del grupo tiene MENOS de x. En los
 // umbrales reconocidos (primaria, secundaria…) una flecha une las dos curvas
 // y las dos cifras van escritas. El primer grupo va en el tono de tema y el
-// segundo en el gris de comparación; ninguno es rojo ni azul porque la forma
-// no mide un sentido.
+// segundo en el gris de comparación; ninguno usa los colores del signo porque
+// la forma no mide un sentido.
 // No: un solo umbral reconocido (basta una barra), ni más de dos grupos.
 import * as Plot from "npm:@observablehq/plot";
 import {P} from "../paleta.js";

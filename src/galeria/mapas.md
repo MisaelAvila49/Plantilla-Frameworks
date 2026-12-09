@@ -19,9 +19,12 @@ toc: true
 ```js
 import * as d3 from "npm:d3";
 import {analisis} from "../components/seccion.js";
+import {deGaleria} from "../components/ejemplos-codigo/index.js";
+import EJEMPLOS from "../components/ejemplos-codigo/mapas.js";
+const extrasGaleria = deGaleria(EJEMPLOS);
 import {panel, campo, conDato} from "../components/filtros.js";
 import {globo} from "../components/globo.js";
-import {significado, sentido, rampaTema, rampaCambio, P} from "../components/paleta.js";
+import {significado, sentido, rampaTema, rampaCambio, P, NOMBRE_COLOR} from "../components/paleta.js";
 import {pct, margen, entero, numero} from "../components/formato.js";
 import {coropleta, mosaico, picos, flechasCambio, semitonos, siluetaPuntos} from "../components/formas/index.js";
 import {REGIONES, ENTIDADES, ISO_A_CVE, POR_CVE, nombreEntidad} from "../components/geografia.js";
@@ -33,7 +36,7 @@ import {leerCambioMunicipios, leerCeldas, GRUPOS_EDAD, leerSituacion, SITUACIONE
 const indicador = leerIndicador(await FileAttachment("../data/muestra/indicador.csv").csv());
 const geo = await FileAttachment("../data/muestra/entidades.geojson").json();
 
-const SIG = significado({rojo: "baja el porcentaje", azul: "sube el porcentaje", gris: "sin cambio claro", desfavorable: "baja"});
+const SIG = significado({baja: "baja el porcentaje", sube: "sube el porcentaje", gris: "sin cambio claro"});
 // Dominios FIJOS de las rampas, medidos sobre toda la muestra: el nivel más
 // alto de una entidad es 71.1 % y el cambio más grande entre dos años
 // cualesquiera, de 30.3 puntos.
@@ -95,7 +98,7 @@ const textoSexo = (s) => (s === "Total" ? "Mujeres y hombres" : s);
     ]},
   ]});
   display(analisis({
-    id: "nivel", numero: 1, titulo: "Dónde es más alto el indicador", panel: filtros, metodo: "m-mapas", verifica: VERIFICA_MUESTRA,
+    id: "nivel", ...extrasGaleria("nivel"), numero: 1, titulo: "Dónde es más alto el indicador", panel: filtros, metodo: "m-mapas", verifica: VERIFICA_MUESTRA,
     explica: "Cada entidad se pinta según qué parte de su población cumple la condición: más oscuro, porcentaje más alto. La escala va de 0 a 80 % y no cambia con los filtros, así que el mismo tono quiere decir lo mismo en cualquier año. Las entidades en gris no tienen dato en el año elegido. Al elegir una región, el mapa se acerca a ella.",
     dibujar: ({v, ancho}) => {
       const filas = indicador.filter((r) => r.anio === v.anio && r.sexo === v.sexo);
@@ -132,8 +135,8 @@ const textoSexo = (s) => (s === "Total" ? "Mujeres y hombres" : s);
     ]},
   ]});
   display(analisis({
-    id: "cambio-mapa", numero: 2, titulo: "Dónde cambia el indicador", panel: filtros, metodo: "m-cambio", verifica: VERIFICA_MUESTRA,
-    explica: "Cada entidad se pinta según cuántos puntos cambió su porcentaje entre los dos años. Si pasó de 30 % a 25 %, el cambio es de −5.0 puntos y va en rojo; si subió, en azul. El gris claro del centro es un cambio cercano a cero. La escala va de −35 a +35 puntos con cualquier filtro. Las entidades sin dato en alguno de los dos años van en gris.",
+    id: "cambio-mapa", ...extrasGaleria("cambio-mapa"), numero: 2, titulo: "Dónde cambia el indicador", panel: filtros, metodo: "m-cambio", verifica: VERIFICA_MUESTRA,
+    explica: `Cada entidad se pinta según cuántos puntos cambió su porcentaje entre los dos años. Si pasó de 30 % a 25 %, el cambio es de −5.0 puntos y va en ${NOMBRE_COLOR.baja}. Si subió, en ${NOMBRE_COLOR.sube}. El gris claro del centro es un cambio cercano a cero. La escala va de −35 a +35 puntos con cualquier filtro. Las entidades sin dato en alguno de los dos años van en gris.`,
     dibujar: ({v, ancho}) => {
       const total = indicador.filter((r) => r.sexo === "Total");
       const filas = ENTIDADES.map((e) => {
@@ -150,8 +153,8 @@ const textoSexo = (s) => (s === "Total" ? "Mujeres y hombres" : s);
           titulo: "Cambio del porcentaje que cumple la condición, por entidad",
           subtitulo: `Población ${UNIVERSO} · ${v.region === "todas" ? "Todo el país" : `Región ${v.region}`} · ${v.desde} a ${v.hasta}`,
           sello: MUESTRA,
-          pie: "Datos de muestra de la Plantilla · cada entidad se pinta con el cambio en puntos de su porcentaje entre los dos años: rojo si baja, azul si sube.",
-          cuerpo: coropleta(geo, new Map(filas.map((d) => [d.cve, d])), {ancho, valor: (d) => d.cambio, escala: rampaCambio(LIMITE_CAMBIO, {desfavorable: SIG.desfavorable}), encuadre: dentro,
+          pie: `Datos de muestra de la Plantilla · cada entidad se pinta con el cambio en puntos de su porcentaje entre los dos años: ${NOMBRE_COLOR.baja} si baja, ${NOMBRE_COLOR.sube} si sube.`,
+          cuerpo: coropleta(geo, new Map(filas.map((d) => [d.cve, d])), {ancho, valor: (d) => d.cambio, escala: rampaCambio(LIMITE_CAMBIO), encuadre: dentro,
             tituloLeyenda: "Cambio, en puntos", marcasLeyenda: [-30, -15, 0, 15, 30], formatoLeyenda: (x) => (x > 0 ? `+${x}` : x < 0 ? `−${Math.abs(x)}` : "0"), rotuloSinDato: "Sin dato en alguno de los dos años", globo: g}),
         },
         tabla: {filas: filas.filter((d) => !dentro || dentro.includes(d.cve)).sort((p, q) => p.cambio - q.cambio), columnas: [
@@ -182,7 +185,7 @@ const textoSexo = (s) => (s === "Total" ? "Mujeres y hombres" : s);
     ]},
   ]});
   display(analisis({
-    id: "burbujas", numero: 3, titulo: "Cuántas personas cumplen la condición en cada entidad", panel: filtros, metodo: "m-mapas", verifica: VERIFICA_MUESTRA, alto: reservar([574, 774, 870]),
+    id: "burbujas", ...extrasGaleria("burbujas"), numero: 3, titulo: "Cuántas personas cumplen la condición en cada entidad", panel: filtros, metodo: "m-mapas", verifica: VERIFICA_MUESTRA, alto: reservar([574, 774, 870]),
     explica: ["Cada círculo está en el centro de una entidad y su área es el número de personas que cumplen la condición. Un círculo con el doble de área tiene el doble de personas, y la escala no cambia con el año, el sexo ni al acercar el mapa: el círculo mayor quiere decir 3,500,000 personas o más.",
       "Aquí se cuentan personas, no porcentajes: una entidad muy poblada tiene un círculo grande aunque su porcentaje sea bajo. El porcentaje está en el globo y en la tabla. Una entidad en gris no tiene dato en el año elegido."],
     dibujar: ({v, ancho}) => {
@@ -222,7 +225,7 @@ const textoSexo = (s) => (s === "Total" ? "Mujeres y hombres" : s);
     ]},
   ]});
   display(analisis({
-    id: "mosaico", numero: 4, titulo: "Las entidades con el mismo peso", panel: filtros, metodo: "m-mapas", verifica: VERIFICA_MUESTRA,
+    id: "mosaico", ...extrasGaleria("mosaico"), numero: 4, titulo: "Las entidades con el mismo peso", panel: filtros, metodo: "m-mapas", verifica: VERIFICA_MUESTRA,
     explica: "Cada cuadro es una entidad, acomodada más o menos donde está en el país, y todas miden lo mismo: una entidad chica se ve igual que una grande. El color es el porcentaje de su población que cumple la condición, con la misma escala del mapa. Un cuadro gris no tiene dato en el año elegido.",
     dibujar: ({v, ancho}) => {
       const filas = indicador.filter((r) => r.anio === v.anio && r.sexo === v.sexo);
@@ -258,7 +261,7 @@ const textoSexo = (s) => (s === "Total" ? "Mujeres y hombres" : s);
     {leyenda: "Cuándo", campos: [campo({id: "anio", rotulo: "Año", inicial: 2025, opciones: conDato(municipios, "anio").sort((a, b) => b - a)})]},
   ]});
   display(analisis({
-    id: "picos", numero: 5, titulo: "Cuántas personas cumplen la condición en cada municipio", panel: filtros, metodo: "m-mapas", verifica: VERIFICA_MUESTRA,
+    id: "picos", ...extrasGaleria("picos"), numero: 5, titulo: "Cuántas personas cumplen la condición en cada municipio", panel: filtros, metodo: "m-mapas", verifica: VERIFICA_MUESTRA,
     explica: ["Cada pico está en un municipio y su altura es el número de personas que cumplen la condición. El color repite la altura: más oscuro, más personas. Un pico de 100,000 personas mide el doble que uno de 50,000, y la escala no cambia con el año ni al acercar el mapa a una región.",
       "Los picos más altos llevan su nombre y su cifra. Aquí se cuentan personas, no porcentajes: un municipio muy poblado puede tener un pico alto aunque el porcentaje de su población sea bajo. El porcentaje está en el globo y en la tabla."],
     dibujar: ({v, ancho}) => {
@@ -307,8 +310,8 @@ const textoSexo = (s) => (s === "Total" ? "Mujeres y hombres" : s);
     ]},
   ]});
   display(analisis({
-    id: "mapa-categorias", numero: 6, titulo: "En qué entidades el cambio supera el margen de error", panel: filtros, metodo: "m-precision", verifica: VERIFICA_MUESTRA, alto: reservar([593, 707, 776]),
-    explica: ["Cada entidad cae en una de tres clases según cómo cambió su porcentaje entre los dos años: en rojo si bajó, en azul si subió y en gris si el cambio no supera el margen de error de la encuesta. Si una entidad pasó de 30 % a 27 % y su margen combinado es de ±4 puntos, el cambio de −3.0 puntos no se distingue del azar y la entidad va en gris.",
+    id: "mapa-categorias", ...extrasGaleria("mapa-categorias"), numero: 6, titulo: "En qué entidades el cambio supera el margen de error", panel: filtros, metodo: "m-precision", verifica: VERIFICA_MUESTRA, alto: reservar([593, 707, 776]),
+    explica: [`Cada entidad cae en una de tres clases según cómo cambió su porcentaje entre los dos años: en ${NOMBRE_COLOR.baja} si bajó, en ${NOMBRE_COLOR.sube} si subió y en gris si el cambio no supera el margen de error de la encuesta. Si una entidad pasó de 30 % a 27 % y su margen combinado es de ±4 puntos, el cambio de −3.0 puntos no se distingue del azar y la entidad va en gris.`,
       "El mapa no dice cuánto cambió cada entidad, solo si el cambio se distingue del error: la magnitud está en el mapa de cambio de esta página, en el globo y en la tabla. Una entidad sin dato en alguno de los dos años va en el gris claro de “Sin dato”."],
     dibujar: ({v, ancho}) => {
       const [a, b] = v.par.split("-").map(Number);
@@ -369,7 +372,7 @@ const textoSexo = (s) => (s === "Total" ? "Mujeres y hombres" : s);
     {leyenda: "Qué se destaca", campos: [campo({id: "destacar", rotulo: "Región destacada", inicial: "ninguna", opciones: opcionesDestacar})]},
   ]});
   display(analisis({
-    id: "dorling", numero: 7, titulo: "Cuánta población tiene cada entidad y qué parte cumple la condición", panel: filtros, metodo: "m-mapas", verifica: VERIFICA_MUESTRA, alto: reservar([639, 798, 902]),
+    id: "dorling", ...extrasGaleria("dorling"), numero: 7, titulo: "Cuánta población tiene cada entidad y qué parte cumple la condición", panel: filtros, metodo: "m-mapas", verifica: VERIFICA_MUESTRA, alto: reservar([639, 798, 902]),
     explica: ["Cada círculo es una entidad, acomodado cerca de su lugar en el mapa. Su área es su población: una entidad con el doble de habitantes tiene un círculo con el doble de área, y la escala no cambia con los filtros. El color es el porcentaje de su población que cumple la condición, con la misma escala de 0 a 80 % del mapa de esta página.",
       "Los círculos se separan para no encimarse, así que su posición es aproximada. Así se ve el país pesado por personas: una entidad grande y poco poblada ocupa poco. Al destacar una región, las demás entidades se atenúan."],
     dibujar: ({v, ancho}) => {
@@ -422,8 +425,8 @@ const textoSexo = (s) => (s === "Total" ? "Mujeres y hombres" : s);
     ]},
   ]});
   display(analisis({
-    id: "flechas-cambio", numero: 8, titulo: "En qué municipios sube y en cuáles baja", panel: filtros, metodo: "m-cambio", verifica: VERIFICA_MUESTRA,
-    explica: ["Cada flecha nace en un municipio. Si el porcentaje que cumple la condición subió entre los dos cortes, la flecha se inclina a la derecha y va en azul; si bajó, se inclina a la izquierda y va en rojo. Mientras más grande el cambio, más larga e inclinada la flecha: un municipio que pasó de 20 % a 24 % (+4.0 puntos) tiene una flecha más larga y más inclinada que uno que subió 1 punto, y desde 8 puntos todas miden lo mismo.",
+    id: "flechas-cambio", ...extrasGaleria("flechas-cambio"), numero: 8, titulo: "En qué municipios sube y en cuáles baja", panel: filtros, metodo: "m-cambio", verifica: VERIFICA_MUESTRA,
+    explica: [`Cada flecha nace en un municipio. Si el porcentaje que cumple la condición subió entre los dos cortes, la flecha se inclina a la derecha y va en ${NOMBRE_COLOR.sube}. Si bajó, se inclina a la izquierda y va en ${NOMBRE_COLOR.baja}. Mientras más grande el cambio, más larga e inclinada la flecha: un municipio que pasó de 20 % a 24 % (+4.0 puntos) tiene una flecha más larga y más inclinada que uno que subió 1 punto, y desde 8 puntos todas miden lo mismo.`,
       `La escala no cambia con los filtros, así que la misma flecha quiere decir lo mismo con cualquier sexo o par de cortes. Los puntos grises son municipios con menos de ${MIN_CASOS} casos en la muestra en alguno de los dos años: su cifra es poco precisa y no llevan flecha, pero están en el globo y en la tabla. Al elegir una región, el mapa se acerca a ella y los municipios vecinos quedan en gris.`],
     dibujar: ({v, ancho}) => {
       const [a, b] = v.par.split("-").map(Number);
@@ -486,7 +489,7 @@ const textoSexo = (s) => (s === "Total" ? "Mujeres y hombres" : s);
     ]},
   ]});
   display(analisis({
-    id: "densidad", numero: 9, titulo: "Dónde vive la población que cumple la condición", panel: filtros, metodo: "m-unidades", verifica: VERIFICA_MUESTRA, alto: reservar([568, 683, 777]),
+    id: "densidad", ...extrasGaleria("densidad"), numero: 9, titulo: "Dónde vive la población que cumple la condición", panel: filtros, metodo: "m-unidades", verifica: VERIFICA_MUESTRA, alto: reservar([568, 683, 777]),
     explica: ["Cada punto vale el número de personas que dice la leyenda y va en un lugar al azar dentro de su entidad: los puntos no son domicilios. En el tono de tema están quienes cumplen la condición y en gris quienes no. Donde se juntan muchos puntos vive mucha gente, y donde dominan los de color, la condición es frecuente. Si una entidad tiene 20 puntos y 5 son de color, una de cada cuatro personas cumple la condición.",
       "El valor de cada punto se elige para que haya entre 600 y 1,500 en el mapa (menos en un teléfono). Al acercar el mapa a una región cada punto vale menos personas y se dibujan más. Al pasar el puntero sobre una entidad, el globo da su porcentaje."],
     dibujar: ({v, ancho}) => {
@@ -524,7 +527,7 @@ const textoSexo = (s) => (s === "Total" ? "Mujeres y hombres" : s);
     {leyenda: "Qué se destaca", campos: [campo({id: "destacar", rotulo: "Región destacada", inicial: "ninguna", opciones: opcionesDestacar})]},
   ]});
   display(analisis({
-    id: "mosaico-burbujas", numero: 10, titulo: "Dónde hay más personas que cumplen la condición y dónde pesa más", panel: filtros, metodo: "m-mapas", verifica: VERIFICA_MUESTRA, alto: reservar([528, 671, 694]),
+    id: "mosaico-burbujas", ...extrasGaleria("mosaico-burbujas"), numero: 10, titulo: "Dónde hay más personas que cumplen la condición y dónde pesa más", panel: filtros, metodo: "m-mapas", verifica: VERIFICA_MUESTRA, alto: reservar([528, 671, 694]),
     explica: ["Cada casilla es una entidad, acomodada más o menos donde está en el país, y todas miden lo mismo. Dentro va un círculo con dos medidas: su área es el número de personas que cumplen la condición y su color, el porcentaje de su población que la cumple. Un círculo grande y claro son muchas personas en una entidad donde la condición es poco frecuente.",
       "Las dos escalas son fijas: el círculo mayor quiere decir 3,500,000 personas o más y el color va de 0 a 80 %, como en el mapa de esta página. Al destacar una región, las demás casillas se atenúan."],
     dibujar: ({v, ancho}) => {
@@ -572,7 +575,7 @@ const textoSexo = (s) => (s === "Total" ? "Mujeres y hombres" : s);
     ]},
   ]});
   display(analisis({
-    id: "semitonos", numero: 11, titulo: "Dónde se concentra la población", panel: filtros, metodo: "m-mapas", verifica: VERIFICA_MUESTRA,
+    id: "semitonos", ...extrasGaleria("semitonos"), numero: 11, titulo: "Dónde se concentra la población", panel: filtros, metodo: "m-mapas", verifica: VERIFICA_MUESTRA,
     explica: ["El territorio se cubre con una rejilla de hexágonos y en cada uno va un punto. El área del punto es cuántas personas viven, en promedio, en cada kilómetro cuadrado de ese hexágono: un punto con el doble de área tiene el doble de densidad. Donde se juntan puntos grandes hay una ciudad; donde solo se ve la trama clara, casi no vive nadie.",
       "La escala es la misma con cualquier filtro, y el punto más grande quiere decir 300 personas por km² o más. Como se mide densidad y no un conteo, al acercar el mapa a una región los hexágonos cubren menos superficie y la trama se hace más fina, pero el mismo tamaño de punto sigue queriendo decir lo mismo. Los hexágonos que no contienen el centro de ninguna celda de datos toman la densidad de las celdas vecinas."],
     dibujar: ({v, ancho}) => {
@@ -622,10 +625,11 @@ const textoSexo = (s) => (s === "Total" ? "Mujeres y hombres" : s);
 {
   const situacion = leerSituacion(await FileAttachment("../data/muestra/silueta_situacion.csv").csv());
   const PERIODOS = [...new Set(situacion.map((r) => r.periodo))];
-  // Rojo y azul con el significado del capítulo: quien dejó de cumplir la
-  // condición hace bajar el porcentaje y quien empezó a cumplirla lo hace
-  // subir. Lo demás no es un cambio: tono de tema y gris.
-  const colorSit = (s) => (s === "Dejó de cumplir" ? SIG.color("baja") : s === "Empezó a cumplir" ? SIG.color("sube") : s === "Cumple en los dos años" ? P.serie : P.contexto);
+  // Colores del signo con el significado del capítulo: quien dejó de cumplir
+  // la condición hace bajar el porcentaje y quien empezó a cumplirla lo hace
+  // subir. Lo demás no es un cambio: dos grises de distinta luz. No va en el
+  // tono de tema porque la serie azul se confunde con el azul de lo que sube.
+  const colorSit = (s) => (s === "Dejó de cumplir" ? SIG.color("baja") : s === "Empezó a cumplir" ? SIG.color("sube") : s === "Cumple en los dos años" ? P.tinta3 : P.contexto);
   const filtros = panel({grupos: [
     {leyenda: "Dónde", campos: [campo({id: "region", rotulo: "Región", inicial: "todas", opciones: opcionesRegion})]},
     {leyenda: "Entre quiénes y cuándo", campos: [
@@ -634,8 +638,8 @@ const textoSexo = (s) => (s === "Total" ? "Mujeres y hombres" : s);
     ]},
   ]});
   display(analisis({
-    id: "silueta", numero: 12, titulo: "Cómo se reparte la población según su situación entre dos años", panel: filtros, metodo: "m-unidades", verifica: VERIFICA_MUESTRA,
-    explica: ["La silueta del territorio está llena de puntos y cada punto vale el número de personas que dice la leyenda. Los puntos se ordenan de izquierda a derecha en franjas, una por situación: en rojo, quienes dejaron de cumplir la condición entre los dos años; en azul, quienes empezaron a cumplirla. El largo de cada tramo de la regla de abajo sigue a su franja y la cifra dice cuántas personas son: si 5 de cada 100 personas dejaron de cumplirla, su franja tiene 5 de cada 100 puntos.",
+    id: "silueta", ...extrasGaleria("silueta"), numero: 12, titulo: "Cómo se reparte la población según su situación entre dos años", panel: filtros, metodo: "m-unidades", verifica: VERIFICA_MUESTRA,
+    explica: [`La silueta del territorio está llena de puntos y cada punto vale el número de personas que dice la leyenda. Los puntos se ordenan de izquierda a derecha en franjas, una por situación: en ${NOMBRE_COLOR.baja}, quienes dejaron de cumplir la condición entre los dos años, y en ${NOMBRE_COLOR.sube}, quienes empezaron a cumplirla. El largo de cada tramo de la regla de abajo sigue a su franja y la cifra dice cuántas personas son: si 5 de cada 100 personas dejaron de cumplirla, su franja tiene 5 de cada 100 puntos.`,
       "La posición de una franja dentro de la silueta no dice dónde vive esa gente: solo sigue el orden de las situaciones. Al elegir una región, la silueta pasa a ser la de esa región y el valor de cada punto se ajusta para que haya entre 400 y 2,500 puntos."],
     dibujar: ({v, ancho}) => {
       const filas = situacion.filter((r) => r.periodo === v.periodo && (v.sexo === "Total" || r.sexo === v.sexo) && (v.region === "todas" || r.region === v.region));
@@ -729,10 +733,10 @@ const crudoSubgrupos = await FileAttachment("../data/muestra/subgrupos.csv").csv
     {leyenda: "Mapa", campos: [campoVista({entidad: true}), campoPinta()]},
   ]});
   display(analisis({
-    id: "subgrupo-mapa", numero: 13, titulo: "El indicador por subgrupo, en gráfica o en mapa", panel: filtros, metodo: "m-mapas", verifica: VERIFICA_MUESTRA,
+    id: "subgrupo-mapa", ...extrasGaleria("subgrupo-mapa"), numero: 13, titulo: "El indicador por subgrupo, en gráfica o en mapa", panel: filtros, metodo: "m-mapas", verifica: VERIFICA_MUESTRA,
     explica: [
       "Con «Todos los subgrupos», cada bloque reúne a cien personas: a la izquierda las que tienen la condición y a la derecha las que no, y las figuras en color cumplen el indicador. Al elegir un subgrupo y su grado, el bloque de la izquierda son las personas de ese subgrupo con ese grado y el de la derecha, las que no están en ningún subgrupo. Una persona puede estar en dos subgrupos, así que los subgrupos no se suman.",
-      "El mapa pinta cada entidad en uno de cinco rangos fijos, los mismos con cualquier filtro, o la diferencia en puntos entre los dos grupos, en rojo donde el grupo elegido queda abajo. El subgrupo «Cuida a alguien» lleva rangos propios porque casi todas sus entidades caían en el primer tono. Las entidades con menos de 30 casos en la muestra van con trama.",
+      `El mapa pinta cada entidad en uno de cinco rangos fijos, los mismos con cualquier filtro, o la diferencia en puntos entre los dos grupos, en ${NOMBRE_COLOR.baja} donde el grupo elegido queda abajo y en ${NOMBRE_COLOR.sube} donde queda arriba. El subgrupo «Cuida a alguien» lleva rangos propios porque casi todas sus entidades caían en el primer tono. Las entidades con menos de 30 casos en la muestra van con trama.`,
     ],
     dibujar: ({v, ancho}) => {
       const s = seleccionarSubgrupo({cat: CAT, base, porSubgrupo, v, grupoBase: (r) => (r.grupo === "Con la condición" ? FOCO : r.grupo === "Sin la condición" ? REFERENCIA : null)});
@@ -748,7 +752,7 @@ const crudoSubgrupos = await FileAttachment("../data/muestra/subgrupos.csv").csv
             titulo: brecha ? "Diferencia en el indicador entre los dos grupos, por entidad" : "Personas que cumplen el indicador, por entidad",
             subtitulo: `${r.descripcion} · ${textoSexo(v.sexo)} · ${v.entidad} · ${v.anio} · ${entero(r.conDato.length)} entidades con dato`,
             sello: MUESTRA,
-            pie: `Datos de muestra de la Plantilla · cada entidad va en el tono de ${brecha ? "la diferencia en puntos, en rojo donde el grupo elegido queda abajo" : "su rango fijo de porcentaje, que se lee en la tira de rangos"}.`,
+            pie: `Datos de muestra de la Plantilla · cada entidad va en el tono de ${brecha ? `la diferencia en puntos, en ${NOMBRE_COLOR.baja} donde el grupo elegido queda abajo` : "su rango fijo de porcentaje, que se lee en la tira de rangos"}.`,
             notas: notasMapa(r, {nivel: ENTIDAD, anio: v.anio}),
             cuerpo: r.cuerpo,
           },
@@ -804,7 +808,7 @@ const crudoSubgrupos = await FileAttachment("../data/muestra/subgrupos.csv").csv
     ]},
   ]});
   display(analisis({
-    id: "bivariado", numero: 14, titulo: "Dónde coinciden internet en el hogar y escolaridad", panel: filtros, metodo: "m-mapas", verifica: VERIFICA_MUESTRA, alto: reservar([640, 790, 880]),
+    id: "bivariado", ...extrasGaleria("bivariado"), numero: 14, titulo: "Dónde coinciden internet en el hogar y escolaridad", panel: filtros, metodo: "m-mapas", verifica: VERIFICA_MUESTRA, alto: reservar([640, 790, 880]),
     explica: ["Cada entidad se pinta con dos medidas a la vez: la parte de sus hogares con internet y los años de escuela de su población, en promedio. Cada medida se parte en tres niveles (bajo, medio y alto) y la combinación da uno de nueve colores. Hacia la derecha de la leyenda crece el internet; hacia arriba, la escolaridad. La esquina de arriba a la derecha son las entidades altas en las dos.",
       "Los cortes entre niveles son los mismos en los tres años, así que un color quiere decir lo mismo en cualquier año. El mapa dice dónde coinciden las dos medidas, no que una cause la otra. Para la cifra exacta de cada entidad, la tabla."],
     dibujar: ({v, ancho}) => {
@@ -876,19 +880,19 @@ const signoConteo = (v) => `${v > 0 ? "+" : v < 0 ? "−" : ""}${entero(Math.abs
     discapacidad: {texto: "Con discapacidad", parte: "personas con discapacidad"},
     hli: {texto: "Hablantes de lengua indígena", parte: "hablantes de lengua indígena"},
   };
-  // Rojo y azul con el significado de esta sección: la entidad que pierde
-  // población (más nacidas que residentes, más salidas que llegadas) va en
-  // rojo; la que gana, en azul.
+  // Colores del signo con el significado de esta sección: la entidad que
+  // pierde población (más nacidas que residentes, más salidas que llegadas)
+  // va del lado que baja (P.baja); la que gana, del que sube (P.sube).
   const MEDIDAS_C = {
     nacidos: {
       texto: "Nacidas en la entidad y residentes", a: (d) => d.nacidos, b: (d) => d.poblacion,
       nombreA: "personas nacidas en la entidad", nombreB: "residentes", tope: TOPE_POBLACION_C, anclas: ANCLAS_POBLACION_C,
-      sig: significado({rojo: "Pierde: más nacidas que residentes", azul: "Gana: más residentes que nacidas", gris: "Igual", desfavorable: "baja"}),
+      sig: significado({baja: "Pierde: más nacidas que residentes", sube: "Gana: más residentes que nacidas", gris: "Igual"}),
     },
     movimiento: {
       texto: "Llegaron y se fueron en cinco años", a: (d) => d.salen, b: (d) => d.llegan,
       nombreA: "personas que se fueron", nombreB: "personas que llegaron", tope: TOPE_MOVIMIENTO_C, anclas: ANCLAS_MOVIMIENTO_C,
-      sig: significado({rojo: "Pierde: se fueron más de las que llegaron", azul: "Gana: llegaron más de las que se fueron", gris: "Igual", desfavorable: "baja"}),
+      sig: significado({baja: "Pierde: se fueron más de las que llegaron", sube: "Gana: llegaron más de las que se fueron", gris: "Igual"}),
     },
   };
   const filtros = panel({grupos: [
@@ -901,10 +905,10 @@ const signoConteo = (v) => `${v > 0 ? "+" : v < 0 ? "−" : ""}${entero(Math.abs
     {leyenda: "Dónde", campos: [campo({id: "region", rotulo: "Acercar a la región", inicial: "todas", opciones: opcionesRegion})]},
   ]});
   display(analisis({
-    id: "circulos-anidados", numero: 15, titulo: "Cada entidad en dos círculos: una parte de su población o el saldo entre dos totales", panel: filtros, metodo: "m-mapas", verifica: VERIFICA_MUESTRA, alto: reservar([690, 830, 930]),
+    id: "circulos-anidados", ...extrasGaleria("circulos-anidados"), numero: 15, titulo: "Cada entidad en dos círculos: una parte de su población o el saldo entre dos totales", panel: filtros, metodo: "m-mapas", verifica: VERIFICA_MUESTRA, alto: reservar([690, 830, 930]),
     explica: [
       "Con «Una parte de la población», cada entidad lleva dos círculos. El de afuera, en gris, es toda su población de 5 años y más; el de adentro, en color, es la parte que pertenece al grupo elegido. Las áreas son proporcionales a las personas: un círculo con el doble de área tiene el doble de personas, y la escala no cambia con el año ni al acercar el mapa. Las cinco entidades más pobladas llevan escrito qué porcentaje de su población es del grupo.",
-      "Con «Dos totales frente a frente», los dos círculos son dos cuentas del mismo lugar: las personas nacidas en la entidad (vivan donde vivan) y quienes viven en ella, o las personas que llegaron y las que se fueron en cinco años. El menor va en gris, encima del mayor, y el anillo que sobresale es la diferencia: azul si la entidad gana población, rojo si pierde. Las cinco diferencias más grandes llevan la cifra escrita; un anillo muy delgado quiere decir que los dos totales son casi iguales.",
+      `Con «Dos totales frente a frente», los dos círculos son dos cuentas del mismo lugar: las personas nacidas en la entidad (vivan donde vivan) y quienes viven en ella, o las personas que llegaron y las que se fueron en cinco años. El menor va en gris, encima del mayor, y el anillo que sobresale es la diferencia: ${NOMBRE_COLOR.sube} si la entidad gana población, ${NOMBRE_COLOR.baja} si pierde. Las cinco diferencias más grandes llevan la cifra escrita; un anillo muy delgado quiere decir que los dos totales son casi iguales.`,
       "El tamaño de un círculo dice cuántas personas hay, no qué tan alto es el porcentaje: para comparar porcentajes entre entidades sirven mejor el globo y la tabla. Al elegir una región, el mapa se acerca a ella y un mapa pequeño en una esquina muestra dónde queda en el país.",
     ],
     dibujar: ({v, ancho}) => {
@@ -925,7 +929,7 @@ const signoConteo = (v) => `${v > 0 ? "+" : v < 0 ? "−" : ""}${entero(Math.abs
             titulo: `${m.texto}, por entidad`,
             subtitulo: `Población de 5 años y más · ${m.nombreA} frente a ${m.nombreB} · ${lugar} · ${v.anio}`,
             sello: MUESTRA,
-            pie: "Datos de muestra de la Plantilla · en cada entidad, el anillo que sobresale del círculo gris es la diferencia entre los dos totales: azul si gana población, rojo si pierde.",
+            pie: `Datos de muestra de la Plantilla · en cada entidad, el anillo que sobresale del círculo gris es la diferencia entre los dos totales: ${NOMBRE_COLOR.sube} si gana población, ${NOMBRE_COLOR.baja} si pierde.`,
             cuerpo: circulosAnidados(geo, valores, {
               ancho, modo: "saldo", a: m.a, b: m.b, nombres: {a: m.nombreA, b: m.nombreB}, colorSigno: m.sig.color, textoSigno: m.sig.etiqueta,
               tope: m.tope, anclas: m.anclas, encuadre: dentro, textoRegion: `la región ${v.region}`, globo: g,
@@ -994,7 +998,7 @@ const signoConteo = (v) => `${v > 0 ? "+" : v < 0 ? "−" : ""}${entero(Math.abs
     ]},
   ]});
   display(analisis({
-    id: "circulo-barra", numero: 16, titulo: "Dónde viven más personas con discapacidad y dónde son una parte mayor de la población", panel: filtros, metodo: "m-mapas", verifica: VERIFICA_MUESTRA, alto: reservar([790, 870, 910]),
+    id: "circulo-barra", ...extrasGaleria("circulo-barra"), numero: 16, titulo: "Dónde viven más personas con discapacidad y dónde son una parte mayor de la población", panel: filtros, metodo: "m-mapas", verifica: VERIFICA_MUESTRA, alto: reservar([790, 870, 910]),
     explica: [
       "Cada entidad detallada lleva dos símbolos. El círculo gris dice cuántas personas con discapacidad viven en ella: su área es proporcional a las personas. La barra que sale de su centro dice qué porcentaje de la población de la entidad tiene discapacidad: más alta, porcentaje mayor, y la cifra va escrita en la punta cuando cabe. Las dos escalas, a la izquierda de la leyenda, no cambian con el año ni con la región.",
       "Para que el mapa se lea, solo las entidades con más personas con discapacidad llevan círculo y barra (5, 10 o 15, según el filtro); las demás van como un punto, y todas tienen su cifra en el globo y en la tabla. Una entidad grande puede tener un círculo grande y una barra baja: tiene muchas personas, pero son una parte chica de su población. La región sombreada solo marca dónde queda; al acercar el mapa a ella, un mapa pequeño en una esquina muestra su ubicación en el país.",
@@ -1090,7 +1094,7 @@ const signoPuntosH = (x) => `${x > 0 ? "+" : x < 0 ? "−" : ""}${entero(Math.ab
     cambio: "Datos de muestra con la forma de PISA; mapa de world-atlas 110m (licencia ISC) · cada país se pinta por el sentido de su cambio en matemáticas de 2012 a 2022.",
     contornos: "Datos de muestra con la forma de PISA; mapa de world-atlas 110m (licencia ISC) · cada línea rodea a los países arriba del promedio de la OCDE en un ciclo.",
   };
-  const SIG_H = significado({rojo: "Bajó el puntaje", azul: "Subió el puntaje", gris: "Sin cambio claro", desfavorable: "baja"});
+  const SIG_H = significado({baja: "Bajó el puntaje", sube: "Subió el puntaje", gris: "Sin cambio claro"});
   const eeCambioH = (d) => (d.ee2012 == null || d.ee2022 == null ? null : Math.hypot(d.ee2012, d.ee2022, ENLACE_H));
   const sentidoH = (d) => sentido(d.p2012, d.p2022, {eeA: d.ee2012, eeB: d.ee2022 == null ? null : Math.hypot(d.ee2022, ENLACE_H)});
   const filtros = panel({grupos: [
@@ -1102,11 +1106,11 @@ const signoPuntosH = (x) => `${x > 0 ? "+" : x < 0 ? "−" : ""}${entero(Math.ab
     ]},
   ]});
   display(analisis({
-    id: "globo-terraqueo", numero: 17, titulo: "El mundo en un globo: puntaje PISA en matemáticas", panel: filtros, metodo: "m-mapas", alto: reservar([737, 834, 813]),
+    id: "globo-terraqueo", ...extrasGaleria("globo-terraqueo"), numero: 17, titulo: "El mundo en un globo: puntaje PISA en matemáticas", panel: filtros, metodo: "m-mapas", alto: reservar([737, 834, 813]),
     verifica: {fuentes: [...VERIFICA_MUESTRA.fuentes, {id: "world-atlas", texto: "world-atlas 110m (licencia ISC)"}], pendiente: VERIFICA_MUESTRA.pendiente},
     explica: [
       "El globo muestra la Tierra vista desde lejos: solo se ve una cara a la vez, y el filtro «Centro del globo» elige cuál (América, Europa y África, o Asia y Oceanía). Los países de la otra cara no desaparecen: están en la tabla. Cerca del borde del globo los países se ven aplastados, así que su tamaño en el dibujo no dice nada; lo que se lee es el color.",
-      "Con «Puntaje del ciclo», cada país se pinta según el puntaje promedio de sus estudiantes de 15 años en matemáticas: más oscuro, puntaje más alto, con la misma escala en los dos ciclos. Con «Cambio de 2012 a 2022», el azul es un país que subió, el rojo uno que bajó y el gris uno cuyo cambio no supera el margen de error. Con «Arriba del promedio OCDE», la línea punteada rodea a los países que superaban el promedio de los países de la OCDE en 2012 y la línea continua, con relleno, a los que lo superan en 2022: donde las dos líneas no coinciden, un país entró o salió del grupo.",
+      `Con «Puntaje del ciclo», cada país se pinta según el puntaje promedio de sus estudiantes de 15 años en matemáticas: más oscuro, puntaje más alto, con la misma escala en los dos ciclos. Con «Cambio de 2012 a 2022», el ${NOMBRE_COLOR.sube} es un país que subió, el ${NOMBRE_COLOR.baja} uno que bajó y el gris uno cuyo cambio no supera el margen de error. Con «Arriba del promedio OCDE», la línea punteada rodea a los países que superaban el promedio de los países de la OCDE en 2012 y la línea continua, con relleno, a los que lo superan en 2022: donde las dos líneas no coinciden, un país entró o salió del grupo.`,
       "Los países destacados llevan contorno y su cifra escrita; los demás, si caben, solo su nombre en gris. Singapur, Hong Kong, Macao y Malta son demasiado chicos para el mapa y van como un punto. Un país con trama participó en el estudio pero no tiene dato en ese ciclo, y uno en gris claro no participa. La cifra exacta de cada país está en su globo y en la tabla.",
     ],
     dibujar: ({v, ancho}) => {
@@ -1233,7 +1237,7 @@ const poblacionO = new Map((await FileAttachment("../data/muestra/autores_o_pobl
     {leyenda: "Entre quiénes", campos: [campo({id: "grupo", rotulo: "Viviendas", inicial: "todas", opciones: Object.entries(GRUPOS_O).map(([valor, texto]) => ({valor, texto}))})]},
   ]});
   display(analisis({
-    id: "casas-mosaico", numero: 18, titulo: "Los servicios de la vivienda en una casa por entidad", panel: filtros, metodo: "m-mapas", verifica: VERIFICA_MUESTRA, alto: reservar([1960, 1270, 1320]),
+    id: "casas-mosaico", ...extrasGaleria("casas-mosaico"), numero: 18, titulo: "Los servicios de la vivienda en una casa por entidad", panel: filtros, metodo: "m-mapas", verifica: VERIFICA_MUESTRA, alto: reservar([1960, 1270, 1320]),
     explica: [
       "Cada casa es una entidad, puesta en el lugar que ocupa en el mapa del país. Cada parte de la casa es un porcentaje de las viviendas: el techo, las que tienen drenaje; las ventanas, las que tienen internet, y la puerta, las que tienen agua entubada. Cada parte se llena desde abajo en esa proporción: vacía es 0 % y llena es 100 %, con la misma escala en todas las casas. En el techo cuenta el área pintada, no su altura. El piso se llena de izquierda a derecha con las viviendas que tienen piso de tierra, así que ahí lo pintado es la carencia.",
       "El fondo de cada casilla dice qué parte de las viviendas tiene hacinamiento (más de dos personas y media por cuarto), en cuatro rangos fijos: más oscuro, más hacinamiento. Un borde punteado es una parte sin dato: el censo de 2000 no preguntó por internet. La forma de la casa y su lugar en el mosaico no miden nada; la cifra exacta de cada parte está en su globo y en la tabla.",
@@ -1313,7 +1317,7 @@ const poblacionO = new Map((await FileAttachment("../data/muestra/autores_o_pobl
     {leyenda: "Mapa", campos: [campo({id: "encima", rotulo: "Contorno encima", inicial: "veinte", opciones: Object.entries(ENCIMA_O).map(([valor, texto]) => ({valor, texto}))})]},
   ]});
   display(analisis({
-    id: "capas-translucidas", numero: 19, titulo: "Dónde se enciman los territorios de las lenguas indígenas", panel: filtros, metodo: "m-mapas", verifica: VERIFICA_MUESTRA, alto: reservar([1390, 1320, 1320]),
+    id: "capas-translucidas", ...extrasGaleria("capas-translucidas"), numero: 19, titulo: "Dónde se enciman los territorios de las lenguas indígenas", panel: filtros, metodo: "m-mapas", verifica: VERIFICA_MUESTRA, alto: reservar([1390, 1320, 1320]),
     explica: [
       "Cada lengua se dibuja como una capa translúcida que cubre su territorio: las entidades donde vive al menos el 5 % (o el 1 %) de todos sus hablantes del país. Todas las capas tienen la misma transparencia, así que donde se enciman muchas el mapa se ve más oscuro. La leyenda apila de verdad 1, 5, 10 y más capas para leer cuántas hay en cada tono, y el número escrito en cada entidad es cuántas lenguas la cubren.",
       "El tono no mide cuántas personas hablan una lengua ni qué tan grande es la entidad: cuenta cuántos territorios coinciden ahí. Una lengua con pocos hablantes pesa lo mismo que una con más de un millón. Con el 1 %, las capas llegan también a las entidades a donde migraron sus hablantes; con el 5 %, se quedan cerca de donde la lengua es de origen. Al pasar el puntero o enfocar una entidad, se marcan los contornos completos de sus lenguas, el globo dice cuántas son y el renglón bajo el mapa dice cuáles.",

@@ -6,7 +6,8 @@
    genera src/components/paleta.js (tokensCss) y que la configuración inyecta
    en la cabecera, en claro y en oscuro: --fondo, --fondo-2, --fondo-3,
    --tinta, --tinta-2, --tinta-3, --borde, --borde-fuerte, --rojo,
-   --rojo-fuerte, --azul, --tono, --tono-texto, --tono-suave, --sin-dato,
+   --rojo-fuerte (rojo de la marca, solo interfaz), --baja, --sube (signo
+   del cambio), --tono, --tono-texto, --tono-suave, --sin-dato,
    --apagado, --blanco, --tapa-* y --placa-logo.
 
    El libro es CLARO por omisión; el modo oscuro lo elige el lector con el
@@ -70,8 +71,8 @@ body {
 #observablehq-sidebar ol:not(:first-child) .observablehq-link-active::before { display: none; }
 #observablehq-sidebar ol:not(:first-child) .observablehq-link-active > a[href],
 #observablehq-sidebar ol:not(:first-child) .observablehq-link-active > a[href]:hover { background: var(--tapa-rojo); color: #fff; font-weight: 700; border-radius: 0 5px 5px 0; text-decoration: none; }
-/* Al pasar el puntero por los demás: el tono suave del rojo del tema (rosa en
-   claro, vino oscuro en oscuro) y la letra roja, con la misma forma que el
+/* Al pasar el puntero por los demás: el tono suave del tema (azul muy claro
+   en claro, azul noche en oscuro) y la letra roja, con la misma forma que el
    activo; el blanco de Framework se veía como un hueco. */
 #observablehq-sidebar ol:not(:first-child) .observablehq-link:not(.observablehq-link-active) > a[href]:hover,
 #observablehq-sidebar details summary:hover { background: var(--tono-suave); color: var(--rojo); border-radius: 0 5px 5px 0; text-decoration: none; }
@@ -365,6 +366,30 @@ dl.ficha dd { margin: 0; color: var(--tinta); }
 .tabla-marco td { padding: 0.35rem 0.7rem; border-bottom: 1px solid var(--borde); }
 .tabla-marco .num { text-align: right; }
 .desplegable-cuerpo .tabla-pie { font: 0.8rem var(--sans-serif); color: var(--tinta-2); margin: 0.5rem 0 0; display: flex; align-items: center; gap: 0.8rem; max-width: none; }
+
+/* «Ver el código»: desplegable extra, solo en la galería de la Plantilla
+   (verCodigo() de seccion.js). Va PRIMERO, antes de fuentes, explicación y
+   datos, con la misma línea inferior que los demás. El botón «Ver inspiración»
+   (capturas de donde salió la forma) vive en el mismo renglón del resumen, a
+   la derecha: no añade renglón ni mueve la página. Como enlace gris no se
+   notaba (diciembre 2026): va como píldora roja. */
+.hueco-codigo { position: relative; }
+#observablehq-main a.enlace-inspiracion {
+  position: absolute; top: 0.5rem; right: 0.1rem;
+  display: inline-flex; align-items: center; gap: 0.35rem;
+  font: 600 0.8rem var(--sans-serif); color: var(--rojo); text-decoration: none;
+  border: 1px solid currentColor; border-radius: 999px; padding: 0.25rem 0.8rem;
+}
+#observablehq-main a.enlace-inspiracion:hover { background: var(--rojo); color: #fff; }
+#observablehq-main a.enlace-inspiracion:focus-visible { outline: 2px solid var(--rojo); outline-offset: 2px; }
+.desplegable-cuerpo .codigo-pie { font: 0.8rem var(--sans-serif); color: var(--tinta-2); margin: 0 0 0.6rem; display: flex; flex-wrap: wrap; align-items: center; gap: 0.5rem 0.8rem; max-width: none; }
+.codigo-aviso { font-weight: 600; color: var(--tinta); }
+#observablehq-main pre.codigo-marco {
+  margin: 0; max-width: 100%; max-height: 30rem; overflow: auto; box-sizing: border-box;
+  padding: 0.8rem 0.95rem; background: var(--fondo-2); color: var(--tinta); border-radius: var(--radio);
+  font: 0.8rem/1.55 var(--monospace); white-space: pre; tab-size: 2;
+}
+#observablehq-main pre.codigo-marco code { font: inherit; color: inherit; background: none; padding: 0; white-space: inherit; }
 
 /* ------------------------------------------------------------------ 8. globo */
 /* Una sola tarjeta para todos los globos del libro (src/components/globo.js).

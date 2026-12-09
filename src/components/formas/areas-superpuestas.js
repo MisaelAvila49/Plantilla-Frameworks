@@ -21,8 +21,8 @@ import {lienzo, rotulo, separar, partir, anchoTexto} from "./anotaciones.js";
 
 // datos: filas largas. tiempo(d), valor(d), serie(d), panel(d). `series`: las
 // dos series, en el orden en que se pintan. `paneles`: orden de arriba a
-// abajo (por omisión, del valor más alto al más bajo). color(serie): rojo y
-// azul semánticos, según lo declare el capítulo. `tope`: valor al que
+// abajo (por omisión, del valor más alto al más bajo). color(serie): el
+// color del signo (P.baja, P.sube) o la identidad, según lo declare el capítulo. `tope`: valor al que
 // corresponde el alto máximo de un área. Es fijo para la vista, común a todos
 // los paneles. `exceso`: cuántas bandas puede medir el área más alta.
 // `anotaciones`: [{panel, tiempo, serie, texto}], con línea guía al punto.

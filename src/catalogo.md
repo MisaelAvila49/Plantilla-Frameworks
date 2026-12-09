@@ -16,7 +16,8 @@ import {catalogo, enlaceRecetas} from "./components/catalogo.js";
 import {MINIATURAS} from "./catalogo/miniaturas.js";
 
 const datos = await FileAttachment("data/catalogo.json").json();
-display(catalogo(datos, {miniaturas: MINIATURAS}));
+const inspiracion = await FileAttachment("data/inspiracion.json").json();
+display(catalogo(datos, {miniaturas: MINIATURAS, inspiracion: inspiracion.porFicha}));
 ```
 
 <section class="cat-descartes" aria-labelledby="descartadas">
@@ -45,3 +46,5 @@ display(catalogo(datos, {miniaturas: MINIATURAS}));
 ```js
 display(enlaceRecetas());
 ```
+
+<p class="cat-recetas">Las gráficas de referencia de donde salió cada forma, con su autor y su enlace, están en <a href="./inspiracion">Inspiración de las formas</a>.</p>

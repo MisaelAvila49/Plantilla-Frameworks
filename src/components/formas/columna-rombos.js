@@ -7,7 +7,7 @@
 // cae con el tiempo. Los rombos se enciman un poco, como escamas, y cada uno
 // deja ver sus dos puntas laterales, que son las que miden. El color dice el
 // sentido del cambio frente al corte anterior con el `significado()` de la
-// página (rojo lo desfavorable, azul lo favorable, gris sin cambio claro), y
+// página (P.baja si baja, P.sube si sube, gris sin cambio claro), y
 // un tono claro con borde el corte que no tiene uno anterior con dato.
 // Arriba de cada columna va la cifra del último corte; abajo, la del
 // primero. Una línea vertical fina marca el eje de cada columna, para que un
@@ -137,10 +137,10 @@ export function columnaRombos(filas, {
     </g>`;
     const divisor = aparte.includes(u) && cc < porRenglon - 1 && i < unidades.length - 1
       ? svg`<line x1=${r1(cx + colW / 2)} x2=${r1(cx + colW / 2)} y1=${y0 - arriba + 6} y2=${r1(y0 + pila + abajo - 2)} stroke=${P.bordeFuerte} stroke-width="1" aria-hidden="true" />` : "";
-    const sube = datos.filter((x) => x.s === sig.favorable).length, baja = datos.filter((x) => x.s === sig.desfavorable).length;
+    const sube = datos.filter((x) => x.s === "sube").length, baja = datos.filter((x) => x.s === "baja").length;
     const faltan = datos.filter((x) => x.v == null).map((x) => x.c);
     const resumen = `${nom}: ${primero.c} ${primero.v == null ? SIN_DATO.toLowerCase() : formato(primero.v)}, ${ultimo.c} ${ultimo.v == null ? SIN_DATO.toLowerCase() : formato(ultimo.v)}; ` +
-      `${baja} ${baja === 1 ? "corte" : "cortes"} hacia ${sig.rojo} y ${sube} hacia ${sig.azul}${faltan.length ? `; ${SIN_DATO.toLowerCase()} en ${faltan.join(", ")}` : ""}.`;
+      `${baja} ${baja === 1 ? "corte" : "cortes"} hacia ${sig.baja} y ${sube} hacia ${sig.sube}${faltan.length ? `; ${SIN_DATO.toLowerCase()} en ${faltan.join(", ")}` : ""}.`;
     resumenes.push(resumen);
     columnas.push(svg`<g class="cr-columna" role="group" aria-label=${resumen}>${eje}${marcas}${rotulos}${divisor}</g>`);
   });
@@ -167,7 +167,7 @@ export function columnaRombos(filas, {
     </svg>`;
   })();
   const items = [
-    {color: sig.color(sig.desfavorable), texto: mayus(sig.rojo)}, {color: sig.color(sig.favorable), texto: mayus(sig.azul)}, {color: sig.color("igual"), texto: mayus(sig.gris)},
+    {color: sig.color("baja"), texto: mayus(sig.baja)}, {color: sig.color("sube"), texto: mayus(sig.sube)}, {color: sig.color("igual"), texto: mayus(sig.gris)},
   ];
   const extra = html`<div class="leyenda-items">
     <span class="leyenda-item"><svg width="14" height="14" aria-hidden="true"><path d=${rombo(7, 1, 12, 12)} fill=${P.sinDato} stroke=${P.bordeFuerte} stroke-width="0.9" /></svg><span>${textoPrimero}</span></span>

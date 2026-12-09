@@ -10,7 +10,7 @@ import {base, rotulosFila, vacio, leyendaItems, conLeyenda} from "./comun.js";
 
 // datos: una fila por unidad. a(d) y b(d) son los dos valores; el dato que
 // recibe el globo es {...d, lado: "a" | "b", v}. `colorSegmento(d)` permite
-// pintar el segmento por sentido (rojo, azul o gris).
+// pintar el segmento por sentido (baja, sube o gris).
 export function dumbbell(datos, {ancho, etiqueta, a, b, nombreA, nombreB, colorA = null, colorB = null, colorSegmento = null, orden = null, formatoEje = pctMarca, rotuloX = null, dominioX = null, globo: g}) {
   const filas = datos.filter((d) => a(d) != null && b(d) != null).sort(orden ?? ((p, q) => b(q) - b(p)));
   if (!filas.length) return vacio();

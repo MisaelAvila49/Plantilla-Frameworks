@@ -4,7 +4,7 @@
 //
 // Por página: sin errores de JavaScript; el número de secciones declarado en
 // paginas.mjs; cada sección pintada y sin error; cada figura con marcas, con
-// su título, su pie y su sello; los tres desplegables en su orden; ningún
+// su título, su pie y su sello; los tres desplegables en su orden (en la galería, «Ver el código» primero); ningún
 // <title> nativo como globo; el globo normado abre con grupo, cifra y
 // población, en ese orden y sin otros renglones (R116);
 // los colores cambian entre temas; sin desborde horizontal.
@@ -117,6 +117,9 @@ function defectosGlobo(g) {
   return d;
 }
 const ORDEN_DESPLEGABLES = ["Fuentes y verificación", "¿Qué quiere decir este análisis?", "Ver los datos"];
+// Solo en la galería de la Plantilla: un desplegable más, PRIMERO,
+// «Ver el código» (opción `codigo` de analisis()). Fuera de ahí no se acepta.
+const ORDEN_GALERIA = ["Ver el código", ...ORDEN_DESPLEGABLES];
 
 // Página de mapa a pantalla completa (`mapa: true`): flechas reales en el
 // SVG, tarjeta con cifra, leyenda con la escala, panel visible, sin desborde
@@ -238,7 +241,8 @@ for (const [nombreVentana, ventana] of [["escritorio", VENTANAS.escritorio], ["m
         const palabras = s.pie.split(/\s+/).filter(Boolean).length;
         if (palabras < 12 || palabras > 35) falla(`sección ${s.id}: el pie tiene ${palabras} palabras (de 12 a 35)`);
         if (!s.sello) falla(`sección ${s.id}: figura sin el sello de datos de muestra`);
-        if (s.desplegables.join("|") !== ORDEN_DESPLEGABLES.join("|")) falla(`sección ${s.id}: desplegables ${JSON.stringify(s.desplegables)}`);
+        const orden = p.ruta.startsWith("/galeria/") ? ORDEN_GALERIA : ORDEN_DESPLEGABLES;
+        if (s.desplegables.join("|") !== orden.join("|")) falla(`sección ${s.id}: desplegables ${JSON.stringify(s.desplegables)}`);
         if (!s.filasTabla) falla(`sección ${s.id}: sin tabla de respaldo`);
         if (s.titulosNativos) falla(`sección ${s.id}: ${s.titulosNativos} <title> nativos dentro de la gráfica`);
         if (!s.ancla) falla(`sección ${s.id}: falta su ancla h2.toc-anchor en el .md`);

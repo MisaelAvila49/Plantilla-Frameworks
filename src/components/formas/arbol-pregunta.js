@@ -17,7 +17,9 @@ import {partir} from "./anotaciones.js";
 const r1 = (v) => Math.round(v * 10) / 10;
 
 // cajas: [{id, texto, n, parte, tipo, fila, lado, sinCifra}] con tipo: universo |
-// pregunta | rojo | azul | gris, fila (0, 1, 2…) y lado (0 camino, 1 salida).
+// pregunta | cuenta | otra | gris (cuenta: la respuesta que entra al
+// indicador; otra: la otra respuesta), fila (0, 1, 2…) y lado (0 camino, 1
+// salida).
 // parte: qué parte (0 a 100) es la caja de la caja de la que sale; se
 // escribe junto a las personas y se dibuja como una barra al pie de la caja.
 // enlaces: [[de, a, rotulo]]. universo: n de la primera caja (denominador
@@ -54,7 +56,7 @@ export function arbolPregunta(cajas, {ancho, enlaces, universo, color, rotulosLe
     const tono = color(c.tipo), pregunta = c.tipo === "pregunta", universoC = c.tipo === "universo";
     const nodo = svg`<g class="marca-viva gE-caja" tabindex="0" style=${`--i:${i}`}>
       <rect x=${r1(c.x + 1)} y=${r1(c.y)} width=${r1(c.w - 2)} height=${r1(c.h)} rx="7" fill=${pregunta || universoC ? P.fondo : tono} fill-opacity=${pregunta || universoC ? 1 : 0.13}
-        stroke=${tono} stroke-width=${c.tipo === "rojo" ? 2.2 : 1.3} stroke-dasharray=${pregunta ? "5 4" : null} />
+        stroke=${tono} stroke-width=${c.tipo === "cuenta" ? 2.2 : 1.3} stroke-dasharray=${pregunta ? "5 4" : null} />
       <text x=${r1(c.x + pad)} y=${r1(c.y + pad + tam * 0.85)} font-size=${tam} fill=${P.tinta} pointer-events="none">
         ${c.renglones.map((t, k) => svg`<tspan x=${r1(c.x + pad)} dy=${k ? interlinea : 0} font-weight=${pregunta ? 500 : 650}>${t}</tspan>`)}
         ${c.cifra.map((t, k) => svg`<tspan x=${r1(c.x + pad)} dy=${k ? interlinea : interlinea + 2} font-weight="400" fill=${P.tinta2}>${t}</tspan>`)}
@@ -81,7 +83,7 @@ export function arbolPregunta(cajas, {ancho, enlaces, universo, color, rotulosLe
       ${rot ? svg`<text x=${r1(rx)} y=${r1(ry)} text-anchor=${ancla} font-size=${tam} font-weight="700" fill=${P.tinta} stroke=${P.fondo} stroke-width="3" paint-order="stroke">${rot}</text>` : ""}
     </g>`;
   });
-  const cuenta = cajas.find((c) => c.tipo === "rojo");
+  const cuenta = cajas.find((c) => c.tipo === "cuenta");
   const etiqueta = `Árbol de la pregunta: de ${entero(universo)} personas, ${cuenta ? `${entero(cuenta.n)} cuentan en el indicador` : "ninguna cuenta"}.`;
   const dibujo = svg`<svg class="gE-arbol" width=${W} height=${r1(H)} viewBox="0 0 ${W} ${r1(H)}" role="group" aria-label=${etiqueta} style="max-width:100%;height:auto;font-family:var(--sans-serif)">
     <g>${flechas}</g><g>${nodos}</g>

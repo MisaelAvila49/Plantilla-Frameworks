@@ -18,9 +18,12 @@ toc: true
 ```js
 import * as d3 from "npm:d3";
 import {analisis} from "../components/seccion.js";
+import {deGaleria} from "../components/ejemplos-codigo/index.js";
+import EJEMPLOS from "../components/ejemplos-codigo/distribucion.js";
+const extrasGaleria = deGaleria(EJEMPLOS);
 import {panel, campo, campoUmbral, conDato} from "../components/filtros.js";
 import {globo} from "../components/globo.js";
-import {significado, sentido, P} from "../components/paleta.js";
+import {significado, sentido, sexos, P} from "../components/paleta.js";
 import {pct, entero, numero, pesos, horas, margen, pctEje, pctMarca} from "../components/formato.js";
 import {histograma} from "../components/formas/histograma.js";
 import {caja} from "../components/formas/caja.js";
@@ -40,7 +43,7 @@ const edades = leerEdades(await FileAttachment("../data/muestra/edades.csv").csv
 const regionDe = new Map(ENTIDADES.map((e) => [e.cve, e.region]));
 const EDADES = [...new Set(edades.map((r) => r.edad))];
 
-const SIG = significado({rojo: "baja el porcentaje", azul: "sube el porcentaje", gris: "sin cambio claro", desfavorable: "baja"});
+const SIG = significado({baja: "baja el porcentaje", sube: "sube el porcentaje", gris: "sin cambio claro"});
 // Primer año de cada unidad, para comparar contra él.
 const base2000 = new Map(unidades.filter((r) => r.anio === 2000).map((r) => [r.unidad, r]));
 const conCambio = (r) => { const a = base2000.get(r.unidad); return {...r, a, cambio: a ? r.pct - a.pct : null, s: a ? sentido(a.pct, r.pct) : null}; };
@@ -62,7 +65,7 @@ const anios = (v) => `${numero(v, 1)} años`;
     {leyenda: "Cuándo", campos: [campo({id: "anio", rotulo: "Año", inicial: 2020, opciones: [2020, 2010]})]},
   ]});
   display(analisis({
-    id: "franjas", numero: 1, titulo: "Las unidades dentro de cada entidad", panel: filtros, metodo: "m-distribucion", verifica: VERIFICA_MUESTRA,
+    id: "franjas", ...extrasGaleria("franjas"), numero: 1, titulo: "Las unidades dentro de cada entidad", panel: filtros, metodo: "m-distribucion", verifica: VERIFICA_MUESTRA,
     explica: "Cada renglón es una entidad y cada punto, una de sus unidades, colocada según su porcentaje. La franja gris cubre la mitad central de las unidades y la raya punteada es la mediana, la unidad de en medio. El color dice si el porcentaje de la unidad bajó, subió o no cambió desde 2000. La altura de un punto dentro del renglón no significa nada: solo separa los puntos.",
     dibujar: ({v, ancho}) => {
       const filas = unidades.filter((r) => r.anio === v.anio && regionDe.get(r.cve) === v.region).map(conCambio);
@@ -104,7 +107,7 @@ const anios = (v) => `${numero(v, 1)} años`;
     {leyenda: "Qué unidades", campos: [campoUmbral({id: "umbral", rotulo: "Porcentaje mínimo en 2000", antes: "Unidades con", despues: "% o más en 2000", min: 0, max: 80, paso: 5, inicial: 0})]},
   ]});
   display(analisis({
-    id: "crestas", numero: 2, titulo: "Cómo se mueven las unidades de una edición a otra", panel: filtros, metodo: "m-distribucion", verifica: VERIFICA_MUESTRA, alto: 420,
+    id: "crestas", ...extrasGaleria("crestas"), numero: 2, titulo: "Cómo se mueven las unidades de una edición a otra", panel: filtros, metodo: "m-distribucion", verifica: VERIFICA_MUESTRA, alto: 420,
     explica: "Hay una cresta por año. Cada punto es una unidad, colocada según su porcentaje, y la curva resume dónde se juntan más unidades. Si la cresta de 2020 queda más a la izquierda que la de 2000, las unidades tienen porcentajes más bajos. La curva es un suavizado: cada unidad aporta un poco a los valores vecinos, unos 4 puntos hacia cada lado. La altura de un punto no significa nada.",
     dibujar: ({v, ancho}) => {
       const elegidas = new Set(unidades.filter((r) => r.anio === 2000 && r.pct >= v.umbral && (v.region === "todas" || regionDe.get(r.cve) === v.region)).map((r) => r.unidad));
@@ -158,12 +161,12 @@ const anios = (v) => `${numero(v, 1)} años`;
     ]},
   ]});
   display(analisis({
-    id: "piramide", numero: 3, titulo: "Quienes cumplen la condición, por edad y sexo", panel: filtros, metodo: "m-indicador", verifica: VERIFICA_MUESTRA,
+    id: "piramide", ...extrasGaleria("piramide"), numero: 3, titulo: "Quienes cumplen la condición, por edad y sexo", panel: filtros, metodo: "m-indicador", verifica: VERIFICA_MUESTRA,
     explica: "Cada barra es un grupo de edad: a la izquierda los hombres y a la derecha las mujeres. Su largo dice qué parte de todas las personas que cumplen la condición tiene esa edad y ese sexo. Si la barra de mujeres de 20 a 24 años mide 4 %, de cada 100 personas que cumplen, 4 son mujeres de esa edad. Las rayas marcan el valor del año con que se compara.",
     dibujar: ({v, ancho}) => {
       const filas = reparto(v.anio), otro = reparto(v.comparar);
       const g = globo({
-        marca: (d) => `${d.edad} años`, grupo: (d) => d.sexo, color: () => P.tonoTexto,
+        marca: (d) => `${d.edad} años`, grupo: (d) => d.sexo, color: (d) => sexos()(d.sexo),
         valor: (d) => d.parte, formato: "pct",
         personas: (d) => d.num, universo: (d) => d.total, unidad: "personas que cumplen la condición",
       });
@@ -173,7 +176,7 @@ const anios = (v) => `${numero(v, 1)} años`;
           subtitulo: `Todo el país · barras de ${v.anio}, rayas de ${v.comparar}`,
           sello: MUESTRA,
           pie: "Datos de muestra de la Plantilla · cada barra es la parte de quienes cumplen la condición que tiene esa edad y ese sexo; la raya es el valor del año de comparación.",
-          cuerpo: piramide(filas, {ancho, edad: (d) => d.edad, lado: (d) => d.sexo, valor: (d) => d.parte, izquierda: "Hombres", derecha: "Mujeres", edades: EDADES, tope: TOPE,
+          cuerpo: piramide(filas, {ancho, edad: (d) => d.edad, lado: (d) => d.sexo, valor: (d) => d.parte, izquierda: "Hombres", derecha: "Mujeres", edades: EDADES, tope: TOPE, color: sexos(),
             comparar: otro, nombreBarras: String(v.anio), nombreComparar: String(v.comparar), rotuloX: "Porcentaje de quienes cumplen", globo: g}),
         },
         tabla: {filas: [...filas].sort((p, q) => q.orden - p.orden || p.sexo.localeCompare(q.sexo)), columnas: [
@@ -206,7 +209,7 @@ const anios = (v) => `${numero(v, 1)} años`;
     {leyenda: "Cuándo", campos: [campo({id: "anio", rotulo: "Año", inicial: 2025, opciones: conDato(municipios, "anio").sort((a, b) => b - a)})]},
   ]});
   display(analisis({
-    id: "enjambre", numero: 4, titulo: "Dónde cae cada municipio y cuánto pesa", panel: filtros, metodo: "m-distribucion", verifica: VERIFICA_MUESTRA,
+    id: "enjambre", ...extrasGaleria("enjambre"), numero: 4, titulo: "Dónde cae cada municipio y cuánto pesa", panel: filtros, metodo: "m-distribucion", verifica: VERIFICA_MUESTRA,
     explica: ["Cada burbuja es un municipio. Su lugar sobre el eje es el porcentaje de su población que cumple la condición y su tamaño, cuántas personas viven ahí. Los municipios de la región elegida van en color y los demás en gris. Una burbuja en 30 quiere decir que 30 de cada 100 personas de ese municipio cumplen la condición.",
       "La línea punteada es el promedio nacional: todas las personas que cumplen entre toda la población. La distancia de una burbuja al centro del enjambre no significa nada, solo evita que se encimen. Los municipios con 60 % o más se juntan en el extremo del eje."],
     dibujar: ({v, ancho}) => {
@@ -274,7 +277,7 @@ const unidadSexo = (s) => (s === "Hombres" ? "hombres" : s === "Mujeres" ? "muje
     ]},
   ]});
   display(analisis({
-    id: "histograma", numero: 5, titulo: "Cuánto ganan al mes las personas ocupadas", panel: filtros, metodo: "m-distribucion", verifica: VERIFICA_MUESTRA, alto: reservar([560, 500, 550]),
+    id: "histograma", ...extrasGaleria("histograma"), numero: 5, titulo: "Cuánto ganan al mes las personas ocupadas", panel: filtros, metodo: "m-distribucion", verifica: VERIFICA_MUESTRA, alto: reservar([560, 500, 550]),
     explica: "Cada barra es un tramo de 2,000 pesos de ingreso al mes y su alto dice qué parte de las personas ocupadas gana en ese tramo. Si la barra de 6,000 a 8,000 pesos mide 15 %, 15 de cada 100 personas ocupadas ganan eso. La línea punteada es la mediana: la mitad gana menos y la otra mitad, más. Los montos de 2022 están en pesos de 2024 para que los dos años se comparen, y la última barra junta a quienes ganan 40,000 pesos o más.",
     dibujar: ({v, ancho}) => {
       const sel = (anio) => ocupados.filter((r) => r.anio === anio && (v.sexo === "Total" || r.sexo === v.sexo));
@@ -326,7 +329,7 @@ const unidadSexo = (s) => (s === "Hombres" ? "hombres" : s === "Mujeres" ? "muje
     {leyenda: "Cuándo", campos: [campo({id: "anio", rotulo: "Año", inicial: 2020, opciones: conDato(municipiosEsc, "anio").sort((a, b) => b - a)})]},
   ]});
   display(analisis({
-    id: "enjambre-puntos", numero: 6, titulo: "Escolaridad promedio de cada municipio", panel: filtros, metodo: "m-distribucion", verifica: VERIFICA_MUESTRA, alto: reservar([545, 430, 330]),
+    id: "enjambre-puntos", ...extrasGaleria("enjambre-puntos"), numero: 6, titulo: "Escolaridad promedio de cada municipio", panel: filtros, metodo: "m-distribucion", verifica: VERIFICA_MUESTRA, alto: reservar([545, 430, 330]),
     explica: "Cada punto es un municipio, colocado según los años de escuela que en promedio tiene su población de 15 años y más. Los puntos se apilan para no encimarse, así que donde el enjambre es más grueso hay más municipios. Un punto en 9 quiere decir que, en promedio, sus habitantes estudiaron hasta terminar la secundaria. Los municipios de la región elegida van en color y la línea punteada es el promedio nacional. La distancia de un punto a la línea central no significa nada.",
     dibujar: ({v, ancho}) => {
       const filas = municipiosEsc.filter((r) => r.anio === v.anio);
@@ -381,7 +384,7 @@ const unidadSexo = (s) => (s === "Hombres" ? "hombres" : s === "Mujeres" ? "muje
     ]},
   ]});
   display(analisis({
-    id: "caja", numero: 7, titulo: "Horas que trabajan a la semana, por sector", panel: filtros, metodo: "m-distribucion", verifica: VERIFICA_MUESTRA, alto: reservar([715, 525, 505]),
+    id: "caja", ...extrasGaleria("caja"), numero: 7, titulo: "Horas que trabajan a la semana, por sector", panel: filtros, metodo: "m-distribucion", verifica: VERIFICA_MUESTRA, alto: reservar([715, 525, 505]),
     explica: "Cada renglón es un sector. La caja cubre a la mitad central de las personas que trabajan en él: una cuarta parte trabaja menos horas que el borde izquierdo y otra cuarta parte, más que el derecho. La raya gruesa es la mediana, la persona de en medio, y su cifra va escrita arriba. La línea delgada llega hasta donde quedan 9 de cada 10 personas. Si la caja del comercio va de 36 a 48 horas, la mitad de quienes trabajan en el comercio trabaja entre 36 y 48 horas a la semana.",
     dibujar: ({v, ancho}) => {
       const resumen = resumenDe(ocupados.filter((r) => r.anio === v.anio && (v.sexo === "Total" || r.sexo === v.sexo)));
@@ -431,7 +434,7 @@ const unidadSexo = (s) => (s === "Hombres" ? "hombres" : s === "Mujeres" ? "muje
     ]},
   ]});
   display(analisis({
-    id: "curvas-acumuladas", numero: 8, titulo: "Qué parte de cada grupo tiene menos años de escuela", panel: filtros, metodo: "m-distribucion", verifica: VERIFICA_MUESTRA, alto: reservar([685, 590, 590]),
+    id: "curvas-acumuladas", ...extrasGaleria("curvas-acumuladas"), numero: 8, titulo: "Qué parte de cada grupo tiene menos años de escuela", panel: filtros, metodo: "m-distribucion", verifica: VERIFICA_MUESTRA, alto: reservar([685, 590, 590]),
     explica: "Cada curva es un grupo y cada punto dice qué parte de ese grupo tiene menos años de escuela que el número del eje. Si en el 9 la curva marca 40 %, 40 de cada 100 personas del grupo no terminaron la secundaria. En los años que completan la primaria (6), la secundaria (9) y la media superior (12) una flecha une las dos curvas y las dos cifras van escritas. Cuanto más larga la flecha, más separa ese umbral a los dos grupos.",
     dibujar: ({v, ancho}) => {
       const grupos = COMPARACIONES[v.comparacion].grupos;
@@ -487,7 +490,7 @@ const unidadSexo = (s) => (s === "Hombres" ? "hombres" : s === "Mujeres" ? "muje
     ]},
   ]});
   display(analisis({
-    id: "lluvia", numero: 9, titulo: "Horas a la semana que dedican a cuidar, por edad", panel: filtros, metodo: "m-distribucion", verifica: VERIFICA_MUESTRA, alto: reservar([790, 715, 695]),
+    id: "lluvia", ...extrasGaleria("lluvia"), numero: 9, titulo: "Horas a la semana que dedican a cuidar, por edad", panel: filtros, metodo: "m-distribucion", verifica: VERIFICA_MUESTRA, alto: reservar([790, 715, 695]),
     explica: ["Cada renglón es un grupo de edad de quienes cuidan a otras personas. La nube de arriba muestra la forma de la distribución: donde sube, hay más personas con esas horas. Es un suavizado en que cada persona aporta un poco a las horas vecinas, unas 3 hacia cada lado. Abajo, cada punto es una persona de la muestra, y la franja con la raya punteada marca la mitad central y la mediana.",
       "Si la mediana de un grupo es 20 horas, la mitad de ese grupo cuida menos de 20 horas a la semana y la otra mitad, más. Una nube con dos jorobas quiere decir que dentro del grupo hay dos situaciones distintas."],
     dibujar: ({v, ancho}) => {
@@ -550,7 +553,7 @@ const unidadSexo = (s) => (s === "Hombres" ? "hombres" : s === "Mujeres" ? "muje
     {leyenda: "Qué se marca", campos: [campo({id: "corte", rotulo: "Puntos, primeros municipios", inicial: 10, opciones: [10, 25, 50].map((c) => ({valor: c, texto: `El ${c} % de los municipios`}))})]},
   ]});
   display(analisis({
-    id: "concentracion", numero: 10, titulo: "Qué tan concentradas están en pocos municipios las personas que cumplen la condición", panel: filtros, metodo: "m-distribucion", verifica: VERIFICA_MUESTRA, alto: reservar([690, 630, 590]),
+    id: "concentracion", ...extrasGaleria("concentracion"), numero: 10, titulo: "Qué tan concentradas están en pocos municipios las personas que cumplen la condición", panel: filtros, metodo: "m-distribucion", verifica: VERIFICA_MUESTRA, alto: reservar([690, 630, 590]),
     explica: "Los municipios se ordenan del que tiene más personas que cumplen la condición al que tiene menos, y la curva va sumando qué parte del total reúnen. Si la curva pasa por 62 % en el 10 % de los municipios, la décima parte de los municipios concentra a 62 de cada 100 personas que cumplen. La otra curva hace lo mismo con la población: si las dos van juntas, quienes cumplen están tan concentrados como la gente. La diagonal es el reparto parejo, en que cada municipio tendría la misma parte.",
     dibujar: ({v, ancho}) => {
       const filas = municipios.filter((r) => r.anio === v.anio && (v.region === "todas" || r.region === v.region));
@@ -623,7 +626,7 @@ const EN_LOCALIDADES = 16000;
     {leyenda: "Dónde", campos: [campo({id: "region", rotulo: "Región", inicial: "Todo el país", opciones: ["Todo el país", ...REGIONES]})]},
   ]});
   display(analisis({
-    id: "escala-nombrada", numero: 11, titulo: "Las lenguas indígenas por porcentaje de sus hablantes", panel: filtros, metodo: "m-distribucion", verifica: VERIFICA_MUESTRA, alto: reservar([823, 692, 844]),
+    id: "escala-nombrada", ...extrasGaleria("escala-nombrada"), numero: 11, titulo: "Las lenguas indígenas por porcentaje de sus hablantes", panel: filtros, metodo: "m-distribucion", verifica: VERIFICA_MUESTRA, alto: reservar([823, 692, 844]),
     explica: [
       "Cada banda es una lengua indígena. Su altura sobre el eje es el porcentaje de sus hablantes que cumple la condición elegida: más arriba, mayor porcentaje. El eje no empieza en cero cuando todos los valores son altos; las cifras del eje dicen dónde empieza.",
       "El ancho de la banda es el número de localidades donde se habla la lengua, en escala lineal: una banda del doble de ancho son el doble de localidades. Las lenguas que se hablan en pocas localidades se ven como un punto. La posición de izquierda a derecha no significa nada: solo reparte las bandas para que no se encimen.",
@@ -700,7 +703,7 @@ const RR_INDICADORES = {
     {leyenda: "Cuándo", campos: [campo({id: "anio", rotulo: "Año", inicial: 2020, opciones: [2020, 2010]})]},
   ]});
   display(analisis({
-    id: "rosa-radial", numero: 12, titulo: "Las 32 entidades alrededor de un círculo", panel: filtros, metodo: "m-indicador", verifica: VERIFICA_MUESTRA, alto: reservar([700, 955, 960]),
+    id: "rosa-radial", ...extrasGaleria("rosa-radial"), numero: 12, titulo: "Las 32 entidades alrededor de un círculo", panel: filtros, metodo: "m-indicador", verifica: VERIFICA_MUESTRA, alto: reservar([700, 955, 960]),
     explica: [
       "Cada pétalo es una entidad. Su largo, contado desde el círculo interior, es el porcentaje de su población de 5 años y más que cumple la condición elegida. La escala es fija: el círculo interior vale 0 % y cada anillo punteado lleva su valor escrito arriba, en el hueco del círculo. Un pétalo del doble de largo, contado desde el círculo interior, es el doble del porcentaje.",
       "El ángulo no mide nada: solo reparte las entidades alrededor del círculo, de la de mayor porcentaje (a la derecha del hueco) a la de menor, en el sentido de las manecillas del reloj. La cifra y el nombre de cada entidad van en el borde, unidos a la punta de su pétalo con una línea punteada; en pantallas angostas solo los llevan las 10 mayores y las demás tienen su globo.",
@@ -815,7 +818,7 @@ const CU_EDADES = ["Todas las edades", "0 a 14 años", "15 a 29 años", "30 a 59
     ]},
   ]});
   display(analisis({
-    id: "cuencos", numero: 13, titulo: "Qué parte de cada grupo", panel: filtros, metodo: "m-indicador", verifica: VERIFICA_MUESTRA, alto: reservar([911, 405, 387]),
+    id: "cuencos", ...extrasGaleria("cuencos"), numero: 13, titulo: "Qué parte de cada grupo", panel: filtros, metodo: "m-indicador", verifica: VERIFICA_MUESTRA, alto: reservar([911, 405, 387]),
     explica: [
       "Cada cuenco es una categoría. Su área es el porcentaje: un cuenco del doble de área es el doble del porcentaje, así que el radio crece con la raíz de la cifra. La escala es la misma con cualquier filtro y la cifra escrita debajo de cada cuenco es el valor exacto. Los arcos finos dentro del cuenco y el dibujo de arriba solo ayudan a reconocerlo: no miden nada.",
       "En las dos medidas de dificultades, cada cuenco es el porcentaje de las personas con esa condición que tiene ese tipo de dificultad. Una persona puede tener varias dificultades a la vez, así que los porcentajes se traslapan y no suman 100. La condición mental solo se capta entre las personas con discapacidad: entre las personas con limitación su cuenco va punteado y en gris, como «Sin dato».",
@@ -910,7 +913,7 @@ const fdMinuscula = (t) => t.toLowerCase();
     {leyenda: "Entre quiénes", campos: [campo({id: "sexo", rotulo: "Sexo", inicial: "Total", opciones: OPCIONES_SEXO})]},
   ]});
   display(analisis({
-    id: "franja-densidad", numero: 14, titulo: "A qué edades se concentra cada grupo", panel: filtros, metodo: "m-distribucion", verifica: VERIFICA_MUESTRA, alto: reservar([731, 512, 486]),
+    id: "franja-densidad", ...extrasGaleria("franja-densidad"), numero: 14, titulo: "A qué edades se concentra cada grupo", panel: filtros, metodo: "m-distribucion", verifica: VERIFICA_MUESTRA, alto: reservar([731, 512, 486]),
     explica: [
       "Cada franja es un grupo de personas y cada punto vale un número fijo de ellas, escrito junto al nombre de la franja. Los puntos se colocan según la edad de las personas que representan, de izquierda a derecha, y al azar dentro de su año de edad y a lo alto de la franja: la altura de un punto no significa nada. Donde la franja se ve más oscura hay más personas de esa edad.",
       "Las rayas verticales marcan la edad bajo la que queda una cuarta parte del grupo, la mitad y tres cuartas partes, y su rótulo da la cifra. Una raya de la mitad más a la derecha quiere decir un grupo de más edad.",
@@ -983,7 +986,7 @@ const akConPct = (medida) => akMunicipios.map((r) => ({...r, num: r[medida], pct
     ]},
   ]});
   display(analisis({
-    id: "violines-radiales", numero: 15, titulo: "Cómo se reparten los municipios dentro de cada entidad", panel: filtros, metodo: "m-distribucion", verifica: VERIFICA_MUESTRA, alto: reservar([1206, 1095, 1117]),
+    id: "violines-radiales", ...extrasGaleria("violines-radiales"), numero: 15, titulo: "Cómo se reparten los municipios dentro de cada entidad", panel: filtros, metodo: "m-distribucion", verifica: VERIFICA_MUESTRA, alto: reservar([1206, 1095, 1117]),
     explica: [
       "Cada rayo es una entidad y cada punto, uno de sus municipios. La distancia del punto al círculo interior es el porcentaje de la población del municipio que cumple la condición, en una escala fija: el círculo interior vale 0 y cada anillo punteado lleva su valor escrito arriba. El área del punto es la población del municipio.",
       "La hoja translúcida detrás de los puntos cuenta municipios: es ancha donde se juntan muchos y delgada donde hay pocos. Una hoja corta y gorda es una entidad cuyos municipios se parecen entre sí; una larga y delgada, una entidad con municipios muy distintos. La raya que atraviesa la hoja es la mediana: la mitad de los municipios de la entidad queda abajo y la otra mitad arriba. Su cifra va escrita junto al nombre de la entidad.",
@@ -1049,7 +1052,7 @@ const EP_COLOR = {
     {leyenda: "Dónde", campos: [campo({id: "entidad", rotulo: "Entidad que se destaca", inicial: "Todas", opciones: [{valor: "Todas", texto: "Ninguna: todas igual"}, ...ENTIDADES.map((e) => ({valor: e.cve, texto: e.nombre}))]})]},
   ]});
   display(analisis({
-    id: "espiral-puntos", numero: 16, titulo: "Todos los municipios en una espiral, de menor a mayor", panel: filtros, metodo: "m-distribucion", verifica: VERIFICA_MUESTRA, alto: reservar([730, 1079, 1059]),
+    id: "espiral-puntos", ...extrasGaleria("espiral-puntos"), numero: 16, titulo: "Todos los municipios en una espiral, de menor a mayor", panel: filtros, metodo: "m-distribucion", verifica: VERIFICA_MUESTRA, alto: reservar([730, 1079, 1059]),
     explica: [
       "Cada punto es un municipio. Están ordenados de menor a mayor porcentaje y ensartados en una espiral que empieza en el centro: el municipio con el porcentaje más bajo queda en el centro y el más alto, al final de la vuelta de afuera. Cada punto queda a la misma distancia del anterior a lo largo del hilo, así que la posición dice el lugar en el orden, no el porcentaje: la distancia al centro no es el valor.",
       "Las rayas salen de la espiral donde empieza cada porcentaje de referencia: el punto con el anillo es el primer municipio que llega a esa cifra, y el rótulo de afuera dice cuántos municipios la alcanzan o la pasan. El inicio y el final llevan escrito su porcentaje.",

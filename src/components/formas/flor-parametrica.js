@@ -11,7 +11,7 @@
 //   - manchas de color detrás: qué categorías de identidad están presentes
 //     (hasta tres tonos de la paleta y gris para «Otras»), cada una en un
 //     lugar fijo alrededor del centro;
-//   - hoja en el tallo: el sentido de un cambio (azul gana, rojo pierde,
+//   - hoja en el tallo: el sentido de un cambio (P.sube si sube, P.baja si baja,
 //     punteada sin dato), con su propio globo.
 // Técnica de Shirley Wu, «Film Flowers» (Data Sketches, julio de 2016,
 // https://sxywu.github.io/filmflowers/): pétalos por cantidad, forma del
@@ -150,7 +150,7 @@ export function florParametrica(datos, {ancho, nombre, tamano, petalos, forma, n
       fill=${P.fondo} fill-opacity="0.45" stroke=${P.tinta2} stroke-width=${L < 14 ? 0.9 : 1.15} stroke-linejoin="round" />`);
     return svg`<g aria-hidden="true">${ms}</g><g class="fp-petalos">${ps}</g>`;
   };
-  const colorHoja = (s) => (s === "sube" ? P.azul : s === "baja" ? P.rojo : s === "igual" ? P.gris : "none");
+  const colorHoja = (s) => (s === "sube" ? P.sube : s === "baja" ? P.baja : s === "igual" ? P.gris : "none");
   const dibujoHoja = (x, y, s, escala = 1) => svg`<path d=${HOJA} transform=${`translate(${x},${y}) scale(${escala})`} fill=${colorHoja(s)}
     stroke=${s == null ? P.bordeFuerte : P.fondo} stroke-width=${s == null ? 1.1 : 0.8} stroke-dasharray=${s == null ? "2.5 2" : "none"} vector-effect="non-scaling-stroke" />`;
 

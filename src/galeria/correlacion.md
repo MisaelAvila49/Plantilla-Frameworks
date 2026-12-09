@@ -19,6 +19,9 @@ toc: true
 ```js
 import * as d3 from "npm:d3";
 import {analisis} from "../components/seccion.js";
+import {deGaleria} from "../components/ejemplos-codigo/index.js";
+import EJEMPLOS from "../components/ejemplos-codigo/correlacion.js";
+const extrasGaleria = deGaleria(EJEMPLOS);
 import {panel, campo, conDato} from "../components/filtros.js";
 import {globo} from "../components/globo.js";
 import {P, rampaTema} from "../components/paleta.js";
@@ -32,8 +35,8 @@ import {MUESTRA} from "../components/libro.js";
 import {VERIFICA_MUESTRA} from "../components/muestra.js";
 import {leerEntidades, leerOcupados, leerTrayectorias} from "../components/muestra-gC.js";
 
-// Esta página mide niveles y relaciones entre dos medidas. No usa rojo ni
-// azul: la serie va en el tono de tema, lo que queda fuera de la selección en
+// Esta página mide niveles y relaciones entre dos medidas. No usa los
+// colores del signo (baja y sube): la serie va en el tono de tema, lo que queda fuera de la selección en
 // gris de fondo y los resúmenes (medianas) en el gris de resumen.
 const COLOR_CAPITULO = null;
 
@@ -66,7 +69,7 @@ const anios = (v) => `${numero(v, 1)} años`;
     ]},
   ]});
   display(analisis({
-    id: "dispersion", numero: 1, titulo: "Internet en el hogar frente a otra medida, por entidad", panel: filtros, metodo: "m-correlacion", verifica: VERIFICA_MUESTRA, alto: reservar([690, 610, 630]),
+    id: "dispersion", ...extrasGaleria("dispersion"), numero: 1, titulo: "Internet en el hogar frente a otra medida, por entidad", panel: filtros, metodo: "m-correlacion", verifica: VERIFICA_MUESTRA, alto: reservar([690, 610, 630]),
     explica: ["Cada punto es una entidad. Su lugar a lo ancho es la parte de sus hogares que tiene internet y su altura, la otra medida elegida. Si los puntos suben de izquierda a derecha, las entidades con más internet suelen tener también más escolaridad o más ingreso, lo que no dice que una cosa cause la otra.",
       "Las rayas punteadas son las medianas, la entidad de en medio en cada medida: una entidad arriba y a la derecha de las dos rayas está por encima de la mitad de las entidades en ambas. Si una entidad está en 85 % y 10.5 años, 85 de cada 100 de sus hogares tienen internet y su población de 15 años y más estudió 10.5 años en promedio."],
     dibujar: ({v, ancho}) => {
@@ -134,7 +137,7 @@ const ocupados = leerOcupados(await FileAttachment("../data/muestra/gC_ocupados.
     ]},
   ]});
   display(analisis({
-    id: "hexbin", numero: 2, titulo: "Edad y horas trabajadas de las personas ocupadas", panel: filtros, metodo: "m-correlacion", verifica: VERIFICA_MUESTRA, alto: reservar([575, 720, 830]),
+    id: "hexbin", ...extrasGaleria("hexbin"), numero: 2, titulo: "Edad y horas trabajadas de las personas ocupadas", panel: filtros, metodo: "m-correlacion", verifica: VERIFICA_MUESTRA, alto: reservar([575, 720, 830]),
     explica: "Cada hexágono junta a las personas ocupadas que tienen una edad y unas horas de trabajo parecidas: abarca unos 4 años de edad y unas 10 horas a la semana. Cuanto más oscuro, más personas caen ahí. Si un hexágono cerca de 35 años y 48 horas tiene 3 %, 3 de cada 100 personas ocupadas tienen esa edad y trabajan esas horas. Los hexágonos con trama tienen menos de 30 casos en la muestra y su cifra es poco precisa.",
     dibujar: ({v, ancho}) => {
       const filas = ocupados.filter((r) => r.anio === v.anio && (v.sexo === "Total" || r.sexo === v.sexo));
@@ -187,7 +190,7 @@ const ocupados = leerOcupados(await FileAttachment("../data/muestra/gC_ocupados.
     ]},
   ]});
   display(analisis({
-    id: "conectada", numero: 3, titulo: "Escolaridad e ingreso de las personas ocupadas, 2008 - 2024", panel: filtros, metodo: "m-correlacion", verifica: VERIFICA_MUESTRA, alto: reservar([645, 675, 630]),
+    id: "conectada", ...extrasGaleria("conectada"), numero: 3, titulo: "Escolaridad e ingreso de las personas ocupadas, 2008 - 2024", panel: filtros, metodo: "m-correlacion", verifica: VERIFICA_MUESTRA, alto: reservar([645, 675, 630]),
     explica: ["Cada punto es una edición de la encuesta. Su lugar a lo ancho es la escolaridad promedio de las personas ocupadas y su altura, el ingreso promedio al mes en pesos de 2024. La línea une los años en orden y la flecha marca el último. Un tramo que va a la derecha y hacia abajo quiere decir que la escolaridad subió y el ingreso bajó.",
       "Si de 2018 a 2020 la línea baja de 10,000 a 9,000 pesos, el ingreso promedio cayó 1,000 pesos en esos dos años. Al fondo van las trayectorias de los otros lugares, para comparar."],
     dibujar: ({v, ancho}) => {
@@ -251,7 +254,7 @@ const rcCorto = (v) => (v >= 1e6 ? `${numero(v / 1e6, 2)}\nmillones` : v >= 1e4 
     {leyenda: "Dónde", campos: [campo({id: "region", rotulo: "Región", inicial: "Todo el país", opciones: ["Todo el país", ...REGIONES]})]},
   ]});
   display(analisis({
-    id: "rayos-circulo", numero: 4, titulo: "Lenguas indígenas: dónde se hablan y cuántos las hablan", panel: filtros, metodo: "m-correlacion", verifica: VERIFICA_MUESTRA, alto: reservar([1592, 1171, 1137]),
+    id: "rayos-circulo", ...extrasGaleria("rayos-circulo"), numero: 4, titulo: "Lenguas indígenas: dónde se hablan y cuántos las hablan", panel: filtros, metodo: "m-correlacion", verifica: VERIFICA_MUESTRA, alto: reservar([1592, 1171, 1137]),
     explica: [
       "Cada rayo es una lengua indígena. Su largo, medido desde el círculo pequeño del centro, es el número de localidades donde se habla: los anillos punteados marcan 2,000, 4,000, 8,000, 12,000 y 16,000 localidades, y la cifra va escrita bajo el nombre. El círculo en la misma dirección, sobre el anillo de afuera, tiene un área proporcional a sus hablantes: un círculo con el doble de área son el doble de hablantes. Las dos escalas son las mismas en todas las regiones, así que en una región con pocas localidades los rayos se ven cortos.",
       "El ángulo no mide nada. Solo reparte las lenguas alrededor del centro, de mayor a menor según el orden elegido, en el sentido de las manecillas del reloj desde arriba; con 15 lenguas van en medio círculo, de izquierda a derecha. Que dos lenguas queden juntas o separadas no dice nada de ellas. En una pantalla angosta las lenguas se acomodan en filas, con las mismas escalas. El globo de cada lengua dice qué parte de los hablantes de lengua indígena del lugar la habla.",

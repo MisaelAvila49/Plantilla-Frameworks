@@ -21,7 +21,7 @@ export {treemap} from "./treemap.js";
 export {barrasApiladas} from "./barras-apiladas.js";
 // Unidades
 export {waffle} from "./waffle.js";
-export {multitud} from "./multitud.js";
+export {multitud, multitudFilas} from "./multitud.js";
 export {fraccion, baseFraccion} from "./fraccion.js";
 export {histogramaUnidades} from "./histograma-unidades.js";
 export {pila} from "./pila.js";
@@ -155,3 +155,4 @@ export {arbolRadial} from "./arbol-radial.js";
 export {franjaDensidad} from "./franja-densidad.js";
 export {violinesRadiales} from "./violines-radiales.js";
 export {espiralPuntos} from "./espiral-puntos.js";
+export {relojes, leyendaRelojes, cifraReloj, textoDiasHoras} from "./relojes.js";

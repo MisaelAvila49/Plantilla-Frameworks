@@ -3,8 +3,8 @@
 // la vez? Globo ortográfico: la Tierra vista desde lejos, recortada en el
 // horizonte, con el contorno de la esfera y una retícula tenue de meridianos
 // y paralelos. Los países con dato se pintan con el color que decide la
-// página (una rampa de una tinta con dominio fijo, o el rojo, azul y gris de
-// `significado()` para un cambio), y sobre ellos pueden ir CONTORNOS
+// página (una rampa de una tinta con dominio fijo, o los colores de baja, sube y
+// sin cambio de `significado()` para un cambio), y sobre ellos pueden ir CONTORNOS
 // comparados: el borde de un conjunto de países en un momento contra el del
 // mismo conjunto en otro (punteado y continuo), como la extensión del hielo
 // de un año contra el promedio. Los países de interés llevan su rótulo en

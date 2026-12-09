@@ -16,9 +16,12 @@ toc: true
 ```js
 import * as d3 from "npm:d3";
 import {analisis} from "../components/seccion.js";
+import {deGaleria} from "../components/ejemplos-codigo/index.js";
+import EJEMPLOS from "../components/ejemplos-codigo/tiempo.js";
+const extrasGaleria = deGaleria(EJEMPLOS);
 import {panel, campo, conDato} from "../components/filtros.js";
 import {globo} from "../components/globo.js";
-import {significado, sentido, rampaTema, rampaCambio, categorias, P} from "../components/paleta.js";
+import {significado, sentido, rampaTema, rampaCambio, categorias, sexos, NOMBRE_COLOR, P} from "../components/paleta.js";
 import {pct, pctEje, pctMarca, puntos, margen, entero, numero, cambioRelativo, SIN_DATO} from "../components/formato.js";
 import {riel, mosaicoTriangulos, destacadas, areasSuperpuestas, leyendaItems} from "../components/formas/index.js";
 import {leyendaContinua} from "../components/formas/comun.js";
@@ -42,9 +45,9 @@ const trayectorias = leerTrayectorias(await FileAttachment("../data/muestra/tray
 const ANIOS = [...new Set(indicador.map((r) => r.anio))].sort((a, b) => a - b);
 const CORTES = [...new Set(trayectorias.map((r) => r.corte))].sort((a, b) => a - b);
 // Significado del color en las secciones del porcentaje que cumple la
-// condición (pendiente, riel y mosaico partido): rojo, baja el porcentaje;
-// azul, sube; gris, el cambio no supera el margen de error.
-const SIG = significado({rojo: "baja el porcentaje", azul: "sube el porcentaje", gris: "sin cambio claro", desfavorable: "baja"});
+// condición (pendiente, riel y mosaico partido): café (P.baja), baja el porcentaje;
+// azul (P.sube), sube; gris, el cambio no supera el margen de error.
+const SIG = significado({baja: "baja el porcentaje", sube: "sube el porcentaje", gris: "sin cambio claro"});
 // Dominios FIJOS, medidos sobre toda la muestra: los grupos del riel van de
 // 7.6 % a 53.8 % y las entidades del indicador, de 2.3 % a 71.1 %.
 const DOMINIO_RIEL = [0, 60];
@@ -82,7 +85,7 @@ const MARCAS_ANIOS = [2005, 2010, 2015, 2020, 2025];
 
 ```js
 {
-  const colorSexo = categorias(["Mujeres", "Hombres"]);
+  const colorSexo = sexos();
   const filtros = panel({grupos: [
     {leyenda: "Dónde y entre quiénes", campos: [
       campo({id: "ambito", rotulo: "Región", inicial: "Todo el país", opciones: opcionesAmbito}),
@@ -90,14 +93,14 @@ const MARCAS_ANIOS = [2005, 2010, 2015, 2020, 2025];
     ]},
   ]});
   display(analisis({
-    id: "lineas", numero: 1, titulo: "Desocupación de mujeres y hombres, 2005 - 2025", panel: filtros, metodo: "m-indicador", verifica: VERIFICA_MUESTRA, alto: reservar([504, 464, 532]),
+    id: "lineas", ...extrasGaleria("lineas"), numero: 1, titulo: "Desocupación de mujeres y hombres, 2005 - 2025", panel: filtros, metodo: "m-indicador", verifica: VERIFICA_MUESTRA, alto: reservar([504, 464, 532]),
     entrada: "Forma base de respaldo: las mismas series sin contexto ni resalte, para cuando una variante más elaborada no cabe.",
     explica: "Cada línea sigue la tasa de desocupación del primer trimestre de cada año: de cada 100 personas que trabajan o buscan trabajo, cuántas lo buscaban sin tenerlo. Si en un año hay 3.5 personas desocupadas de cada 100 económicamente activas, la tasa es de 3.5 %. Se toma siempre el mismo trimestre para que la temporada no mueva la línea. El nombre de cada serie va al final de su línea.",
     dibujar: ({v, ancho}) => {
       const sexos = v.series === "sexo" ? ["Mujeres", "Hombres"] : ["Total"];
       const filas = desocupacion.filter((r) => r.ambito === v.ambito && r.trimestre === 1 && sexos.includes(r.sexo) && r.tipo !== "entidad");
       const nombre = (s) => (s === "Total" ? "Mujeres y hombres" : s);
-      const color = (s) => (s === "Total" ? P.serie : colorSexo(s));
+      const color = (s) => (s === "Total" ? P.comparacion : colorSexo(s));
       const g = globo({
         marca: (d) => d.periodo, grupo: (d) => nombre(d.sexo), color: (d) => color(d.sexo),
         valor: (d) => d.pct, formato: "pct",
@@ -145,9 +148,9 @@ const MARCAS_ANIOS = [2005, 2010, 2015, 2020, 2025];
     ]},
   ]});
   display(analisis({
-    id: "pendiente", numero: 2, titulo: "Cambio de cada entidad entre dos años", panel: filtros, metodo: "m-cambio", verifica: VERIFICA_MUESTRA, alto: reservar([686, 657, 688]),
+    id: "pendiente", ...extrasGaleria("pendiente"), numero: 2, titulo: "Cambio de cada entidad entre dos años", panel: filtros, metodo: "m-cambio", verifica: VERIFICA_MUESTRA, alto: reservar([686, 657, 688]),
     entrada: "Forma base de respaldo: dos años y una línea por entidad, sin los cortes intermedios.",
-    explica: "Cada línea es una entidad de la región. Empieza en su porcentaje del primer año, a la izquierda, y termina en el del último, a la derecha. Si una entidad pasó de 30 % a 25 %, su línea baja y el cambio es de −5.0 puntos. La línea es roja cuando el porcentaje bajó, azul cuando subió y gris cuando el cambio no supera el margen de error.",
+    explica: `Cada línea es una entidad de la región. Empieza en su porcentaje del primer año, a la izquierda, y termina en el del último, a la derecha. Si una entidad pasó de 30 % a 25 %, su línea baja y el cambio es de −5.0 puntos. La línea es ${NOMBRE_COLOR.baja} cuando el porcentaje bajó, ${NOMBRE_COLOR.sube} cuando subió y ${NOMBRE_COLOR.gris} cuando el cambio no supera el margen de error.`,
     dibujar: ({v, ancho}) => {
       const filas = total.filter((r) => r.region === v.region && (r.anio === v.desde || r.anio === v.hasta));
       const par = d3.group(filas, (r) => r.entidad);
@@ -169,7 +172,7 @@ const MARCAS_ANIOS = [2005, 2010, 2015, 2020, 2025];
           titulo: "Porcentaje que cumple la condición en dos años, por entidad",
           subtitulo: `Población ${UNIVERSO} · región ${v.region} · ${v.desde} a la izquierda y ${v.hasta} a la derecha`,
           sello: MUESTRA,
-          pie: "Datos de muestra de la Plantilla · cada línea es una entidad, del porcentaje del primer año al del último: roja si bajó, azul si subió y gris si no cambió.",
+          pie: `Datos de muestra de la Plantilla · cada línea es una entidad, del porcentaje del primer año al del último: ${NOMBRE_COLOR.baja} si bajó, ${NOMBRE_COLOR.sube} si subió y ${NOMBRE_COLOR.gris} si no cambió.`,
           notas: [faltan.length ? `${faltan.join(", ")} no ${faltan.length === 1 ? "tiene" : "tienen"} dato en alguno de los dos años y no se ${faltan.length === 1 ? "dibuja" : "dibujan"}.` : null],
           cuerpo: [leyendaItems(SIG.leyenda("linea").filter((i) => [...presentes].some((s) => SIG.color(s) === i.color)).map((i) => ({...i, texto: `${mayuscula(i.texto)} de ${v.desde} a ${v.hasta}`}))),
             pendiente(filas.filter((r) => signos.has(r.entidad)), {ancho, edicion: (d) => d.anio, valor: (d) => d.pct, unidad: (d) => d.entidad,
@@ -209,7 +212,7 @@ const MARCAS_ANIOS = [2005, 2010, 2015, 2020, 2025];
     ]},
   ]});
   display(analisis({
-    id: "cortes-comparables", numero: 3, titulo: "Qué ediciones de cada fuente se pueden comparar, 2005 - 2025", panel: filtros, metodo: "m-fuentes", verifica: VERIFICA_MUESTRA, alto: reservar([839, 689, 670]),
+    id: "cortes-comparables", ...extrasGaleria("cortes-comparables"), numero: 3, titulo: "Qué ediciones de cada fuente se pueden comparar, 2005 - 2025", panel: filtros, metodo: "m-fuentes", verifica: VERIFICA_MUESTRA, alto: reservar([839, 689, 670]),
     explica: "Cada renglón es un indicador con su fuente y cada punto, una edición levantada. Las ediciones que se pueden comparar entre sí van unidas por una barra. Donde la fuente cambió su definición o su diseño, la barra se corta y una raya punteada con el signo ≠ marca el quiebre: una serie que cruza ese signo mezcla dos mediciones distintas. Por ejemplo, el ingreso de 2014 y el de 2016 están en tramos distintos, así que no se restan.",
     dibujar: ({v, ancho}) => {
       const filas = ediciones.filter((r) => v.tema === "todos" || r.tema === v.tema);
@@ -259,7 +262,7 @@ const MARCAS_ANIOS = [2005, 2010, 2015, 2020, 2025];
     ]},
   ]});
   display(analisis({
-    id: "contexto", numero: 4, titulo: "Tres entidades frente a las demás, 2000 - 2020", panel: filtros, metodo: "m-indicador", verifica: VERIFICA_MUESTRA, alto: reservar([609, 552, 596]),
+    id: "contexto", ...extrasGaleria("contexto"), numero: 4, titulo: "Tres entidades frente a las demás, 2000 - 2020", panel: filtros, metodo: "m-indicador", verifica: VERIFICA_MUESTRA, alto: reservar([609, 552, 596]),
     explica: "Cada línea es una entidad. Las tres que se eligen van en color y con trazo grueso, con su nombre al final. Las demás quedan en gris, como fondo, para ver si las elegidas van por arriba, por abajo o en medio del país. Si una línea gris llega a 60 % y la entidad elegida a 30 %, la elegida está a 30 puntos de la más alta. El color solo identifica a cada entidad y no dice si subió o bajó.",
     dibujar: ({v, ancho}) => {
       const elegidas = [v.e1, v.e2, v.e3].filter((e) => e && e !== "ninguna");
@@ -302,10 +305,10 @@ const MARCAS_ANIOS = [2005, 2010, 2015, 2020, 2025];
 
 ```js
 {
-  // Significado del color en esta sección: rojo, más desocupación que en el
-  // trimestre de referencia; azul, menos; gris, la diferencia no supera el
+  // Significado del color en esta sección: azul (P.sube), más desocupación que en el
+  // trimestre de referencia; café (P.baja), menos; gris, la diferencia no supera el
   // margen de error. La intensidad crece con la diferencia, hasta 3 puntos.
-  const DES = significado({rojo: "más desocupación que en la referencia", azul: "menos desocupación que en la referencia", gris: "sin diferencia clara", desfavorable: "sube"});
+  const DES = significado({baja: "menos desocupación que en la referencia", sube: "más desocupación que en la referencia", gris: "sin diferencia clara"});
   // Dominio FIJO de la diferencia: en la muestra va de −1.9 a +3.1 puntos.
   const LIMITE = 3;
   const REFERENCIAS = [{valor: "2019-T4", texto: "Cuarto trimestre de 2019"}, {valor: "2005-T1", texto: "Primer trimestre de 2005"}, {valor: "2024-T4", texto: "Cuarto trimestre de 2024"}];
@@ -317,13 +320,13 @@ const MARCAS_ANIOS = [2005, 2010, 2015, 2020, 2025];
     {leyenda: "Contra qué se compara", campos: [campo({id: "ref", rotulo: "Trimestre de referencia", inicial: "2019-T4", opciones: REFERENCIAS})]},
   ]});
   display(analisis({
-    id: "franjas", numero: 5, titulo: "Desocupación de cada trimestre frente a uno de referencia", panel: filtros, metodo: "m-cambio", verifica: VERIFICA_MUESTRA, alto: reservar([669, 552, 512]),
-    explica: ["Cada franja es un trimestre, de 2005 a 2025. Su color compara la tasa de desocupación de ese trimestre con la del trimestre de referencia: roja cuando fue más alta, azul cuando fue más baja y más intensa cuanto mayor es la diferencia. Si la referencia es 3.5 % y un trimestre tuvo 5.0 %, su franja es roja con +1.5 puntos. Desde 3 puntos el tono ya no cambia. Una diferencia que no supera el margen de error va en gris.",
+    id: "franjas", ...extrasGaleria("franjas"), numero: 5, titulo: "Desocupación de cada trimestre frente a uno de referencia", panel: filtros, metodo: "m-cambio", verifica: VERIFICA_MUESTRA, alto: reservar([669, 552, 512]),
+    explica: [`Cada franja es un trimestre, de 2005 a 2025. Su color compara la tasa de desocupación de ese trimestre con la del trimestre de referencia: ${NOMBRE_COLOR.sube} cuando fue más alta, ${NOMBRE_COLOR.baja} cuando fue más baja y más intensa cuanto mayor es la diferencia. Si la referencia es 3.5 % y un trimestre tuvo 5.0 %, su franja es ${NOMBRE_COLOR.sube} con +1.5 puntos. Desde 3 puntos el tono ya no cambia. Una diferencia que no supera el margen de error va en ${NOMBRE_COLOR.gris}.`,
       "La línea de abajo da la tasa de cada trimestre, y la raya punteada, la de la referencia. La franja en gris claro de 2020 es el trimestre sin dato."],
     dibujar: ({v, ancho}) => {
       const filas = desocupacion.filter((r) => r.ambito === v.ambito && r.sexo === v.sexo && r.tipo !== "entidad");
       const ref = filas.find((r) => r.periodo === v.ref);
-      const escala = rampaCambio(LIMITE, {desfavorable: "sube"});
+      const escala = rampaCambio(LIMITE);
       const signo = (d) => (d.pct == null ? null : sentido(ref.pct, d.pct, {eeA: ref.ee, eeB: d.ee}));
       const color = (d) => (signo(d) === "igual" ? escala(0) : escala(d.pct - ref.pct));
       const g = globo({
@@ -348,7 +351,7 @@ const MARCAS_ANIOS = [2005, 2010, 2015, 2020, 2025];
           titulo: "Tasa de desocupación frente a un trimestre de referencia",
           subtitulo: `${quienes(v.sexo)} económicamente activos · ${textoAmbito(v.ambito)} · 2005-T1 a 2025-T2 · referencia ${ref.periodo}`,
           sello: MUESTRA,
-          pie: "Datos de muestra de la Plantilla · cada franja es un trimestre, roja si la desocupación superó la del trimestre de referencia y azul si quedó abajo.",
+          pie: `Datos de muestra de la Plantilla · cada franja es un trimestre, ${NOMBRE_COLOR.sube} si la desocupación superó la del trimestre de referencia y ${NOMBRE_COLOR.baja} si quedó abajo.`,
           cuerpo: franjasTiempo(filas, {ancho, tiempo: (d) => d.t, valor: (d) => d.pct, color, referencia: {valor: ref.pct, tiempo: ref.t}, dominio: DOMINIO_DESOCUPACION,
             marcasTiempo: MARCAS_ANIOS, rotuloValor: "Tasa (%)", leyenda, globo: g}),
         },
@@ -389,7 +392,7 @@ const MARCAS_ANIOS = [2005, 2010, 2015, 2020, 2025];
     {leyenda: "Qué se ordena", campos: [campo({id: "medida", rotulo: "Lugar según", inicial: "pct", opciones: [{valor: "pct", texto: "El porcentaje"}, {valor: "num", texto: "El número de personas"}]})]},
   ]});
   display(analisis({
-    id: "bump", numero: 6, titulo: "Lugar de cada entidad dentro de su región, 2000 - 2020", panel: filtros, metodo: "m-indicador", verifica: VERIFICA_MUESTRA, alto: reservar([609, 506, 465]),
+    id: "bump", ...extrasGaleria("bump"), numero: 6, titulo: "Lugar de cada entidad dentro de su región, 2000 - 2020", panel: filtros, metodo: "m-indicador", verifica: VERIFICA_MUESTRA, alto: reservar([609, 506, 465]),
     explica: "Cada línea es una entidad de la región y une el lugar que ocupó en cada año, del valor más alto (lugar 1, arriba) al más bajo. El valor puede ser el porcentaje de su población que cumple la condición o el número de personas que la cumplen, y el orden cambia porque una entidad grande puede tener muchas personas con un porcentaje bajo. La entidad que se sigue va en color, con su lugar escrito dentro de cada punto. Si pasó del lugar 5 en 2000 al lugar 2 en 2020, su línea sube tres renglones. La forma dice el orden y no la distancia: dos lugares seguidos pueden estar a medio punto o a diez.",
     dibujar: ({v, ancho}) => {
       const filas = indicador.filter(deRegion(v));
@@ -451,7 +454,7 @@ const MARCAS_ANIOS = [2005, 2010, 2015, 2020, 2025];
     ]},
   ]});
   display(analisis({
-    id: "calendario", numero: 7, titulo: "Nacimientos registrados cada día", panel: filtros, metodo: "m-indicador", verifica: VERIFICA_MUESTRA, alto: reservar([833, 823, 598]),
+    id: "calendario", ...extrasGaleria("calendario"), numero: 7, titulo: "Nacimientos registrados cada día", panel: filtros, metodo: "m-indicador", verifica: VERIFICA_MUESTRA, alto: reservar([833, 823, 598]),
     explica: "Cada cuadro es un día del año, acomodado como en un calendario: un bloque por mes, una columna por día de la semana, de lunes a domingo. El color dice cuántos nacimientos se registraron ese día por cada 100 mil habitantes: más oscuro, más registros. Si en un día se registraron 6,500 nacimientos en un país de 130 millones, la cifra es 5.0. Los fines de semana y los días festivos quedan claros porque las oficinas cierran.",
     dibujar: ({v, ancho}) => {
       const filas = registros.filter((r) => r.ambito === v.ambito && r.anio === v.anio);
@@ -503,9 +506,9 @@ const MARCAS_ANIOS = [2005, 2010, 2015, 2020, 2025];
     ]},
   ]});
   display(analisis({
-    id: "riel", numero: 8, titulo: "Hacia dónde se movió cada grupo, 2015 - 2025", panel: filtros, metodo: "m-cambio", verifica: VERIFICA_MUESTRA, alto: reservar([880, 598, 538]),
+    id: "riel", ...extrasGaleria("riel"), numero: 8, titulo: "Hacia dónde se movió cada grupo, 2015 - 2025", panel: filtros, metodo: "m-cambio", verifica: VERIFICA_MUESTRA, alto: reservar([880, 598, 538]),
     explica: ["Cada renglón es un grupo de población. Los puntos marcan el porcentaje que cumple la condición en 2015 y en 2020, y la flecha termina en el de 2025, con su cifra en la punta. El riel claro recorre los tres cortes: cuando el grupo subió y después bajó, el riel se dobla en gancho.",
-      "Si un grupo pasó de 39.6 % a 33.4 % y luego a 30.5 %, la flecha apunta a la izquierda y el cambio total es de −9.1 puntos. La flecha es roja cuando el porcentaje bajó entre 2015 y 2025, azul cuando subió y gris cuando el cambio no supera el margen de error. La altura de los puntos dentro del renglón solo separa los cortes."],
+      `Si un grupo pasó de 39.6 % a 33.4 % y luego a 30.5 %, la flecha apunta a la izquierda y el cambio total es de −9.1 puntos. La flecha es ${NOMBRE_COLOR.baja} cuando el porcentaje bajó entre 2015 y 2025, ${NOMBRE_COLOR.sube} cuando subió y ${NOMBRE_COLOR.gris} cuando el cambio no supera el margen de error. La altura de los puntos dentro del renglón solo separa los cortes.`],
     dibujar: ({v, ancho}) => {
       const filas = trayectorias.filter((r) => r.ambito === v.ambito && r.dimension === v.dimension);
       const signo = (r) => sentido(r.primero.pct, r.ultimo.pct, {eeA: r.primero.ee, eeB: r.ultimo.ee});
@@ -525,7 +528,7 @@ const MARCAS_ANIOS = [2005, 2010, 2015, 2020, 2025];
           titulo: "Porcentaje que cumple la condición en tres cortes, por grupo",
           subtitulo: `Población ${UNIVERSO} · ${lugarDe(v.ambito)} · por ${v.dimension.toLowerCase()} · ${CORTES.join(", ")} · ${v.orden === "cambio" ? "de la mayor baja a la mayor alza" : `del valor más alto al más bajo en ${CORTES.at(-1)}`}`,
           sello: MUESTRA,
-          pie: `Datos de muestra de la Plantilla · cada renglón es un grupo; los puntos marcan ${CORTES[0]} y ${CORTES[1]} y la flecha llega a ${CORTES.at(-1)}: roja si bajó, azul si subió, gris si no cambió.`,
+          pie: `Datos de muestra de la Plantilla · cada renglón es un grupo; los puntos marcan ${CORTES[0]} y ${CORTES[1]} y la flecha llega a ${CORTES.at(-1)}: ${NOMBRE_COLOR.baja} si bajó, ${NOMBRE_COLOR.sube} si subió, ${NOMBRE_COLOR.gris} si no cambió.`,
           cuerpo: [leyendaItems(SIG.leyenda("linea").map((i) => ({...i, texto: `${i.texto.replace(/^./, (c) => c.toUpperCase())} de ${CORTES[0]} a ${CORTES.at(-1)}`}))), dibujo],
         },
         tabla: {filas: tabla, columnas: [
@@ -562,9 +565,9 @@ const MARCAS_ANIOS = [2005, 2010, 2015, 2020, 2025];
     ]},
   ]});
   display(analisis({
-    id: "subio-bajo", numero: 9, titulo: "Quién subió y quién bajó entre dos años", panel: filtros, metodo: "m-cambio", verifica: VERIFICA_MUESTRA, alto: reservar([930, 665, 721]),
+    id: "subio-bajo", ...extrasGaleria("subio-bajo"), numero: 9, titulo: "Quién subió y quién bajó entre dos años", panel: filtros, metodo: "m-cambio", verifica: VERIFICA_MUESTRA, alto: reservar([930, 665, 721]),
     explica: ["Cada cuadro es una entidad, acomodada como en el mapa del país, y va partido en dos: el triángulo de arriba a la izquierda tiene el color del porcentaje del primer año y el de abajo a la derecha, el del último. Los dos usan la misma escala, así que un cuadro de un solo tono casi no cambió y uno con dos tonos cambió mucho.",
-      "La pastilla de la esquina dice hacia dónde fue y cuántos puntos: si una entidad pasó de 30 % a 25 %, la pastilla es roja y dice −5.0. Es azul cuando sube y gris cuando el cambio no supera el margen de error. En un teléfono los cuadros se ordenan de la mayor baja a la mayor alza."],
+      `La pastilla de la esquina dice hacia dónde fue y cuántos puntos: si una entidad pasó de 30 % a 25 %, la pastilla es ${NOMBRE_COLOR.baja} y dice −5.0. Es ${NOMBRE_COLOR.sube} cuando sube y ${NOMBRE_COLOR.gris} cuando el cambio no supera el margen de error. En un teléfono los cuadros se ordenan de la mayor baja a la mayor alza.`],
     dibujar: ({v, ancho}) => {
       const base = indicador.filter(deSexo(v));
       const valores = new Map();
@@ -618,11 +621,11 @@ const MARCAS_ANIOS = [2005, 2010, 2015, 2020, 2025];
 
 ```js
 // Salidas y llegadas anuales por entidad (scripts/muestra_flujos.mjs). En
-// estas dos secciones el rojo y el azul hablan de movimiento de personas:
-// rojo, salen (o salen más de las que llegan). Azul, llegan (o llegan más).
+// estas dos secciones el café (P.baja) y el azul (P.sube) hablan de movimiento de personas:
+// café, salen (o salen más de las que llegan). Azul, llegan (o llegan más).
 const series = leerSeries(await FileAttachment("../data/muestra/series_entidades.csv").csv());
 const ANIOS_SERIE = [...new Set(series.map((r) => r.anio))].sort((a, b) => a - b);
-const MOV = significado({rojo: "salen más personas de las que llegan", azul: "llegan más personas de las que salen", gris: "saldo cero", desfavorable: "baja"});
+const MOV = significado({baja: "salen más personas de las que llegan", sube: "llegan más personas de las que salen", gris: "saldo cero"});
 const regionDeEntidad = new Map(ENTIDADES.map((e) => [e.nombre, e.region]));
 const cortoDeEntidad = new Map(ENTIDADES.map((e) => [e.nombre, e.corto]));
 // Dominio FIJO del saldo: en la muestra va de −3.2 % a +4.2 % de la población.
@@ -643,9 +646,9 @@ const DOMINIO_SALDO = [-4, 5];
     ]},
   ]});
   display(analisis({
-    id: "destacadas", numero: 10, titulo: "El saldo de llegadas y salidas de cada entidad, 2010 - 2025", panel: filtros, metodo: "m-indicador", verifica: VERIFICA_MUESTRA, alto: 560,
+    id: "destacadas", ...extrasGaleria("destacadas"), numero: 10, titulo: "El saldo de llegadas y salidas de cada entidad, 2010 - 2025", panel: filtros, metodo: "m-indicador", verifica: VERIFICA_MUESTRA, alto: 560,
     explica: ["Cada línea es una entidad y sigue su saldo año con año: las personas que llegaron menos las que salieron, como porcentaje de su población. Si a una entidad de 1,000,000 de habitantes llegan 30,000 personas y salen 20,000, su saldo es de +1.0 %.",
-      "Las entidades de la región elegida van en color y con trazo grueso; al elegir una entidad, solo ella. La línea es azul mientras llegan más personas de las que salen y roja cuando salen más. Las demás entidades quedan en gris, como contexto. La raya del centro es el saldo cero. El tiempo corre hacia abajo."],
+      `Las entidades de la región elegida van en color y con trazo grueso; al elegir una entidad, solo ella. La línea es ${NOMBRE_COLOR.sube} mientras llegan más personas de las que salen y ${NOMBRE_COLOR.baja} cuando salen más. Las demás entidades quedan en gris, como contexto. La raya del centro es el saldo cero. El tiempo corre hacia abajo.`],
     dibujar: ({v, ancho}) => {
       const lado = (d) => sentido(0, d.saldo);
       const elegida = (entidad) => (v.entidad !== "todas" && regionDeEntidad.get(v.entidad) === v.region ? entidad === v.entidad : regionDeEntidad.get(entidad) === v.region);
@@ -701,7 +704,7 @@ const DOMINIO_SALDO = [-4, 5];
     ]},
   ]});
   display(analisis({
-    id: "horizonte", numero: 11, titulo: "Desocupación trimestral de cada entidad, 2005 - 2025", panel: filtros, metodo: "m-indicador", verifica: VERIFICA_MUESTRA, alto: reservar([562, 506, 466]),
+    id: "horizonte", ...extrasGaleria("horizonte"), numero: 11, titulo: "Desocupación trimestral de cada entidad, 2005 - 2025", panel: filtros, metodo: "m-indicador", verifica: VERIFICA_MUESTRA, alto: reservar([562, 506, 466]),
     explica: ["Cada renglón es una entidad y sigue su tasa de desocupación trimestre a trimestre, de 2005 a 2025. Para que quepan muchas en poco espacio, el área se corta en bandas de 3 puntos que se enciman: de 0 a 3 % en el tono más claro, de 3 a 6 % encima en un tono medio y de 6 a 9 % encima en el más oscuro. Una entidad con 7 % llena las dos primeras bandas y un tercio de la tercera.",
       "Donde el renglón se ve oscuro, la desocupación fue alta. La cifra a la derecha es la del último trimestre, y la franja gris de 2020 es el trimestre sin dato."],
     dibujar: ({v, ancho}) => {
@@ -755,7 +758,7 @@ const DOMINIO_SALDO = [-4, 5];
     ]},
   ]});
   display(analisis({
-    id: "mosaico-series", numero: 12, titulo: "Cada entidad, todas a la vez, 2000 - 2020", panel: filtros, metodo: "m-mapas", verifica: VERIFICA_MUESTRA, alto: reservar([881, 560, 768]),
+    id: "mosaico-series", ...extrasGaleria("mosaico-series"), numero: 12, titulo: "Cada entidad, todas a la vez, 2000 - 2020", panel: filtros, metodo: "m-mapas", verifica: VERIFICA_MUESTRA, alto: reservar([881, 560, 768]),
     explica: ["Cada casilla es una entidad, acomodada como en el mapa del país, y lleva adentro su serie de 2000 a 2020. Todas las casillas usan la misma escala, de 0 a 75 %, así que una línea más alta es un porcentaje mayor. Los puntos grises son todo el país, para comparar cada entidad con el total. La cifra de la esquina es el porcentaje de 2020: si dice 31, ahí cumple la condición 31 % de la población.",
       "En un teléfono las casillas pasan a cuatro columnas, ordenadas de la cifra más alta a la más baja."],
     dibujar: ({v, ancho}) => {
@@ -812,8 +815,8 @@ const DOMINIO_SALDO = [-4, 5];
     {leyenda: "Cómo se mide", campos: [campo({id: "medida", rotulo: "Medida", inicial: "personas", opciones: [{valor: "personas", texto: "Número de personas"}, {valor: "tasa", texto: "Por cada mil habitantes"}]})]},
   ]});
   display(analisis({
-    id: "areas", numero: 13, titulo: "Quienes salen y quienes llegan a cada entidad, año con año", panel: filtros, metodo: "m-indicador", verifica: VERIFICA_MUESTRA, alto: 620,
-    explica: ["Hay un panel por entidad de la región, del valor más alto al más bajo. En cada uno, el área roja son las personas que salen y la azul, las que llegan. Las dos se enciman y el hueco entre ambas es la diferencia: si en un año salen 40,000 personas y llegan 25,000, el rojo sobresale 15,000 sobre el azul.",
+    id: "areas", ...extrasGaleria("areas"), numero: 13, titulo: "Quienes salen y quienes llegan a cada entidad, año con año", panel: filtros, metodo: "m-indicador", verifica: VERIFICA_MUESTRA, alto: 620,
+    explica: [`Hay un panel por entidad de la región, del valor más alto al más bajo. En cada uno, el área ${NOMBRE_COLOR.baja} son las personas que salen y la ${NOMBRE_COLOR.sube}, las que llegan. Las dos se enciman y el hueco entre ambas es la diferencia: si en un año salen 40,000 personas y llegan 25,000, el ${NOMBRE_COLOR.baja} sobresale 15,000 sobre el ${NOMBRE_COLOR.sube}.`,
       "Todos los paneles usan la misma escala, así que una entidad con más movimiento se ve más alta e invade el panel de arriba. La cifra junto al último punto es el valor de 2025."],
     dibujar: ({v, ancho}) => {
       const filas = largas.filter((r) => r.region === v.region), porMil = v.medida === "tasa";
@@ -838,7 +841,7 @@ const DOMINIO_SALDO = [-4, 5];
           titulo: "Personas que salen y personas que llegan, por entidad",
           subtitulo: `Región ${v.region} · 2010 - 2025 · ${porMil ? "por cada mil habitantes" : "número de personas"}`,
           sello: MUESTRA,
-          pie: "Datos de muestra de la Plantilla · cada panel es una entidad, con las personas que salen en rojo y las que llegan en azul, y todos los paneles comparten la misma escala.",
+          pie: `Datos de muestra de la Plantilla · cada panel es una entidad, con las personas que salen en ${NOMBRE_COLOR.baja} y las que llegan en ${NOMBRE_COLOR.sube}, y todos los paneles comparten la misma escala.`,
           cuerpo: areasSuperpuestas(filas, {ancho, tiempo: (d) => d.anio, valor, serie: (d) => d.serie, panel: (d) => d.entidad, series: ["salen", "llegan"],
             color: tinta, nombreSerie: (s) => NOMBRE_SERIE[s], corto: (p) => (ancho < 400 ? cortoDeEntidad.get(p) ?? p : p), formato: porMil ? (x) => numero(x, 1) : entero,
             anotaciones: mayor ? [{panel: mayor.entidad, tiempo: mayor.anio, serie: mayor.serie, texto: `${mayor.anio}: el mayor salto de un año al siguiente en la región, en las personas que ${mayor.serie}`}] : [], globo: g}),
@@ -881,19 +884,19 @@ const serieF = (await FileAttachment("../data/muestra/atlas_f_serie.csv").csv())
 ```js
 {
   const ANIOS_F = [...new Set(serieF.map((r) => r.anio))].sort((a, b) => a - b);
-  // Cada medida declara su sentido (qué pinta el rojo) y su escala FIJA: el
+  // Cada medida declara su sentido (qué dice cada lado) y su escala FIJA: el
   // cambio que llena el pétalo más largo y los arcos de referencia. Medido
   // sobre toda la muestra (mujeres y hombres juntos, que es lo que dibujan los
   // pétalos de cambio): el mayor cambio de un año al siguiente es de 2.96
   // puntos en la informalidad y de 12.6 % en el ingreso.
   const MEDIDAS = {
     informalidad: {
-      texto: "Informalidad laboral", unidadNivel: "% de la población ocupada", sig: significado({rojo: "sube la informalidad", azul: "baja la informalidad", gris: "sin cambio", desfavorable: "sube"}),
+      texto: "Informalidad laboral", unidadNivel: "% de la población ocupada", sig: significado({baja: "baja la informalidad", sube: "sube la informalidad", gris: "sin cambio"}),
       cambio: (a, b) => b - a, formatoCambio: (v) => puntos(v), formatoGlobo: "puntos", dominio: 3, referencias: [1, 2, 3], formatoReferencia: (v, ultima) => (ultima ? `${v} puntos` : String(v)),
       nivel: {dominio: 100, referencias: [25, 50, 75, 100], formato: (v) => pct(v), formatoReferencia: (v, ultima) => (ultima ? `${v} %` : String(v)), formatoGlobo: "pct"},
     },
     ingreso: {
-      texto: "Ingreso laboral real", unidadNivel: "pesos mensuales de 2024", sig: significado({rojo: "baja el ingreso real", azul: "sube el ingreso real", gris: "sin cambio", desfavorable: "baja"}),
+      texto: "Ingreso laboral real", unidadNivel: "pesos mensuales de 2024", sig: significado({baja: "baja el ingreso real", sube: "sube el ingreso real", gris: "sin cambio"}),
       cambio: (a, b) => 100 * (b / a - 1), formatoCambio: (v) => cambioRelativo(v), formatoGlobo: "relativo", dominio: 15, referencias: [5, 10, 15], formatoReferencia: (v, ultima) => (ultima ? `${v} %` : String(v)),
       nivel: {dominio: 15000, referencias: [5000, 10000, 15000], formato: (v) => pesos(v), formatoReferencia: (v) => pesos(v), formatoGlobo: "pesos"},
     },
@@ -901,7 +904,7 @@ const serieF = (await FileAttachment("../data/muestra/atlas_f_serie.csv").csv())
   // Escala fija del círculo: 18 millones de habitantes llenan el mayor (la
   // entidad más poblada de la muestra tiene 17.2 millones).
   const POBLACION_MAX = 18e6;
-  const colorSexoF = categorias(["Mujeres", "Hombres"]);
+  const colorSexoF = sexos();
   const ORDENES = [{valor: "cambio", texto: "Por cambio total"}, {valor: "poblacion", texto: "Por población"}, {valor: "nombre", texto: "Por nombre"}];
   const filtros = panel({grupos: [
     {leyenda: "Qué se mide y cómo se ordena", campos: [
@@ -912,9 +915,9 @@ const serieF = (await FileAttachment("../data/muestra/atlas_f_serie.csv").csv())
     {leyenda: "Dónde", campos: [campo({id: "region", rotulo: "Región", inicial: "todas", opciones: [{valor: "todas", texto: "Todas las regiones"}, ...REGIONES]})]},
   ]});
   display(analisis({
-    id: "abanico-serie", numero: 14, titulo: "Cómo cambió cada entidad, año con año", panel: filtros, metodo: "m-cambio", verifica: VERIFICA_MUESTRA, alto: reservar([3750, 2484, 1587]),
+    id: "abanico-serie", ...extrasGaleria("abanico-serie"), numero: 14, titulo: "Cómo cambió cada entidad, año con año", panel: filtros, metodo: "m-cambio", verifica: VERIFICA_MUESTRA, alto: reservar([3750, 2484, 1587]),
     entrada: "Forma experimental (P8): pétalos de largo fijo por escala para ver de un vistazo en qué años subió y en cuáles bajó cada entidad.",
-    explica: ["Cada abanico es una entidad, con el país primero. Tiene un pétalo por año, del más antiguo a la izquierda al más reciente a la derecha. El largo del pétalo, medido desde el arco interior, es cuánto cambió la medida frente al año anterior; los arcos punteados marcan la escala, que es la misma en todas las entidades y con cualquier filtro. El rojo es un cambio desfavorable, el azul uno favorable y el gris un cambio menor a 0.05. Si en 2016 la informalidad subió 2.3 puntos, el pétalo de 2016 es rojo y llega más allá del arco de 2 puntos.",
+    explica: [`Cada abanico es una entidad, con el país primero. Tiene un pétalo por año, del más antiguo a la izquierda al más reciente a la derecha. El largo del pétalo, medido desde el arco interior, es cuánto cambió la medida frente al año anterior. Los arcos punteados marcan la escala, que es la misma en todas las entidades y con cualquier filtro. El ${NOMBRE_COLOR.baja} es una baja, el ${NOMBRE_COLOR.sube} una subida y el ${NOMBRE_COLOR.gris} un cambio menor a 0.05. Si en 2016 la informalidad subió 2.3 puntos, el pétalo de 2016 es ${NOMBRE_COLOR.sube} y llega más allá del arco de 2 puntos.`,
       "El ángulo de cada pétalo solo reparte los años: no mide nada. El rombo marca el cambio mayor de la entidad, con su año y su cifra. El círculo gris de fondo tiene un área proporcional a los habitantes de la entidad, que también van escritos debajo del nombre; el país no lleva círculo porque no cabe en la misma escala.",
       "Con «Nivel de mujeres y hombres», los pétalos de arriba son las mujeres y los de abajo los hombres, y el largo es el valor de cada año, no el cambio. La cifra en la punta del último pétalo es la de 2024. El margen de error de cada año está en la tabla."],
     dibujar: ({v, ancho}) => {
@@ -1007,10 +1010,10 @@ const brechaJ = (await FileAttachment("../data/muestra/autores_j_brecha.csv").cs
   tipo: r.tipo, cve: String(r.cve_ent).padStart(2, "0"), entidad: r.entidad, region: r.region, anio: +r.anio,
   con: numJ(r.con), sin: numJ(r.sin), valor: numJ(r.brecha), ee: numJ(r.ee), hogares: numJ(r.hogares_con), casos: numJ(r.casos_con),
 }));
-// Rojo: baja la proporción de hablantes (se pierde la lengua); azul: sube.
-const SIG_HLI = significado({rojo: "baja la proporción de hablantes", azul: "sube la proporción de hablantes", gris: "sin cambio claro", desfavorable: "baja"});
-// Rojo: crece la brecha de ingreso; azul: se cierra.
-const SIG_BRECHA = significado({rojo: "crece la brecha", azul: "se cierra la brecha", gris: "sin cambio claro", desfavorable: "sube"});
+// Café (P.baja): baja la proporción de hablantes. Azul (P.sube): sube.
+const SIG_HLI = significado({baja: "baja la proporción de hablantes", sube: "sube la proporción de hablantes", gris: "sin cambio claro"});
+// Azul (P.sube): crece la brecha de ingreso. Café (P.baja): se cierra.
+const SIG_BRECHA = significado({baja: "se cierra la brecha", sube: "crece la brecha", gris: "sin cambio claro"});
 const CORTES_HLI = [...new Set(hablantesJ.map((r) => r.anio))].sort((a, b) => a - b);
 const FUENTE_HLI = new Map(hablantesJ.map((r) => [r.anio, r.fuente]));
 const cortoJ = (cve) => (cve === "00" ? "País" : ENTIDADES.find((e) => e.cve === cve)?.corto ?? cve);
@@ -1031,9 +1034,9 @@ const textoRegionJ = (r) => (r === "todas" ? "todas las entidades" : `región ${
     {leyenda: "Dónde", campos: [campo({id: "region", rotulo: "Región", inicial: "todas", opciones: opcionesRegionJ})]},
   ]});
   display(analisis({
-    id: "columna-rombos", numero: 15, titulo: "Hablantes de lengua indígena en cada censo, 1990 - 2020", panel: filtros, metodo: "m-cambio", verifica: VERIFICA_MUESTRA, alto: reservar([1790, 855, 635]),
+    id: "columna-rombos", ...extrasGaleria("columna-rombos"), numero: 15, titulo: "Hablantes de lengua indígena en cada censo, 1990 - 2020", panel: filtros, metodo: "m-cambio", verifica: VERIFICA_MUESTRA, alto: reservar([1790, 855, 635]),
     explica: ["Cada columna es una entidad, con el país primero. Tiene un rombo por censo, conteo o encuesta, de 1990 abajo a 2020 arriba. El ancho del rombo es el porcentaje de la población de 5 años o más que habla una lengua indígena, sobre una escala que no cambia con los filtros: un rombo que ocupa toda la columna vale 50 %. Una columna que se angosta hacia arriba es una entidad donde la proporción bajó con el tiempo. Arriba va la cifra de 2020 y abajo la de 1990.",
-      "El color dice qué pasó frente al corte anterior: rojo si bajó la proporción de hablantes, azul si subió y gris si el cambio es menor a 0.05 puntos (o, en la Encuesta Intercensal de 2015, menor que su margen de error). El rombo de 1990 va en un tono claro porque no tiene un corte anterior con el cual compararse. Si en Oaxaca la proporción pasó de 30.7 % en 2015 a 28.1 % en 2020, el rombo de 2020 es rojo y más angosto que el de abajo. La altura de cada rombo no mide nada: solo separa los cortes."],
+      `El color dice qué pasó frente al corte anterior: ${NOMBRE_COLOR.baja} si bajó la proporción de hablantes, ${NOMBRE_COLOR.sube} si subió y ${NOMBRE_COLOR.gris} si el cambio es menor a 0.05 puntos (o, en la Encuesta Intercensal de 2015, menor que su margen de error). El rombo de 1990 va en un tono claro porque no tiene un corte anterior con el cual compararse. Si en Oaxaca la proporción pasó de 30.7 % en 2015 a 28.1 % en 2020, el rombo de 2020 es ${NOMBRE_COLOR.baja} y más angosto que el de abajo. La altura de cada rombo no mide nada: solo separa los cortes.`],
     dibujar: ({v, ancho}) => {
       const enRegion = (r) => r.tipo === "pais" || v.region === "todas" || r.region === v.region;
       const filas = hablantesJ.filter(enRegion);
@@ -1104,7 +1107,7 @@ const textoRegionJ = (r) => (r === "todas" ? "todas las entidades" : `región ${
       opciones: (v) => ambitosCon(v.grupo ?? "Todas").map((a) => ({valor: a, texto: a === "Todo el país" ? a : `Región ${a}`}))})]},
   ]});
   display(analisis({
-    id: "area-radial-promedio", numero: 16, titulo: "Nacimientos de cada mes frente al promedio del año", panel: filtros, metodo: "m-indicador", verifica: VERIFICA_MUESTRA, alto: reservar([710, 860, 810]),
+    id: "area-radial-promedio", ...extrasGaleria("area-radial-promedio"), numero: 16, titulo: "Nacimientos de cada mes frente al promedio del año", panel: filtros, metodo: "m-indicador", verifica: VERIFICA_MUESTRA, alto: reservar([710, 860, 810]),
     explica: ["Los doce meses van alrededor del círculo, de enero, arriba a la derecha, a diciembre, en el sentido del reloj. El círculo de línea continua es el promedio del año: los nacimientos de un día cualquiera si se repartieran parejo. Para cada mes se cuentan los nacimientos por día, para que febrero no salga bajo solo por tener menos días, y se comparan con ese promedio. El área que sale hacia afuera es cuánto más hubo en ese mes y la que entra hacia el centro, cuánto menos. Los anillos punteados marcan +10 % y −10 %, y la escala es la misma con cualquier filtro.",
       "Si en septiembre nacieron en promedio 5,700 bebés por día y el promedio del año fue de 5,270, la diferencia es de +8.2 % y el área de septiembre sale hacia afuera, un poco menos que hasta el anillo de +10 %. El punto de cada mes marca su valor exacto; la curva entre los puntos solo los une. El ángulo reparte los meses y no mide nada. Con dos anillos, cada uno tiene su propio promedio: el de adentro son las madres hablantes y el de afuera las demás, así que se comparan los ciclos, no cuántos nacimientos hay en cada grupo. El margen de error de cada mes va en el globo y en la tabla."],
     dibujar: ({v, ancho}) => {
@@ -1174,9 +1177,9 @@ const textoRegionJ = (r) => (r === "todas" ? "todas las entidades" : `región ${
     {leyenda: "Dónde", campos: [campo({id: "region", rotulo: "Región", inicial: "todas", opciones: opcionesRegionJ})]},
   ]});
   display(analisis({
-    id: "serpiente", numero: 17, titulo: "Hacia dónde se movió cada entidad en tres cortes", panel: filtros, metodo: "m-cambio", verifica: VERIFICA_MUESTRA, alto: reservar([3010, 1770, 1200]),
+    id: "serpiente", ...extrasGaleria("serpiente"), numero: 17, titulo: "Hacia dónde se movió cada entidad en tres cortes", panel: filtros, metodo: "m-cambio", verifica: VERIFICA_MUESTRA, alto: reservar([3010, 1770, 1200]),
     explica: ["Cada recuadro es una entidad, con el país primero. La cinta tiene un tramo por corte: el más antiguo abajo, en gris, y el más reciente arriba, con la flecha. Cada tramo termina en su valor sobre el eje de abajo, así que un tramo que va hacia la derecha es un valor que subió y uno que va hacia la izquierda, uno que bajó. Los tramos se unen con una vuelta en U cuando el sentido se invierte y con un escalón cuando se repite. Encima de la flecha van la cifra del último corte y el cambio frente al anterior.",
-      "Todos los recuadros usan la misma escala: el ancho de cada uno equivale a 20 puntos en la brecha y a 13 en los hablantes, y cada eje se centra en los valores de su entidad. Por eso un tramo del mismo largo es el mismo cambio en cualquier recuadro, pero la posición no sirve para comparar niveles entre entidades: para eso están las cifras y la tabla. El color dice el sentido de cada tramo: rojo si bajó la proporción de hablantes o creció la brecha, azul en el caso contrario y gris si el cambio no supera el margen de error. Si la brecha de una entidad pasó de 29.1 % en 2020 a 25.8 % en 2024, el último tramo es azul, va hacia la izquierda y la flecha dice −3.3 puntos."],
+      `Todos los recuadros usan la misma escala: el ancho de cada uno equivale a 20 puntos en la brecha y a 13 en los hablantes, y cada eje se centra en los valores de su entidad. Por eso un tramo del mismo largo es el mismo cambio en cualquier recuadro, pero la posición no sirve para comparar niveles entre entidades: para eso están las cifras y la tabla. El color dice el sentido de cada tramo: ${NOMBRE_COLOR.baja} si el valor bajó, ${NOMBRE_COLOR.sube} si subió y ${NOMBRE_COLOR.gris} si el cambio no supera el margen de error. Si la brecha de una entidad pasó de 29.1 % en 2020 a 25.8 % en 2024, el último tramo es ${NOMBRE_COLOR.baja}, va hacia la izquierda y la flecha dice −3.3 puntos.`],
     dibujar: ({v, ancho}) => {
       const m = MEDIDAS_J[v.indicador];
       const enRegion = (r) => r.tipo === "pais" || v.region === "todas" || r.region === v.region;
@@ -1223,6 +1226,93 @@ const textoRegionJ = (r) => (r === "todas" ? "todas las entidades" : `región ${
           ] : [
             {titulo: `Hablantes en ${m.cortes.at(-1)}`, valor: (d) => d.serie.get(m.cortes.at(-1))?.num, formato: "conteo"},
           ]),
+        ]},
+      };
+    },
+  }));
+}
+```
+
+---
+
+<link rel="stylesheet" href="../formas-relojes.css">
+
+```js
+import {relojes, leyendaRelojes, cifraReloj, textoDiasHoras} from "../components/formas/relojes.js";
+// Datos ILUSTRATIVOS, inventados para mostrar la forma: días a la semana y
+// horas al día de servicio de agua que declara cada municipio de tres zonas
+// (10, 12 y 8 municipios). Las horas a la semana son días por horas.
+const SERVICIO_K = {
+  "Zona norte": [[7, 24], [7, 24], [7, 18], [6, 12], [7, 12], [5, 10], [7, 24], [4, 8], [7, 20], [6, 24]],
+  "Zona centro": [[7, 6], [3, 8], [3, 18], [3, 2], [7, 24], [5, 12], [2, 6], [4, 10], [7, 24], [6, 8], [3, 12], [7, 16]],
+  "Zona sur": [[4, 12], [3, 6], [7, 10], [2, 4], [5, 8], [7, 24], [3, 10], [6, 6]],
+};
+const ZONAS_K = Object.keys(SERVICIO_K);
+let numeroK = 0;
+const servicioK = ZONAS_K.flatMap((zona) => SERVICIO_K[zona].map(([dias, horas]) => ({zona, municipio: `Municipio ${++numeroK}`, dias, horas, horas_semana: dias * horas})));
+```
+
+<h2 id="relojes" class="toc-anchor">Días y horas de servicio de agua en cada municipio</h2>
+
+```js
+{
+  // Promedio simple de los municipios de una zona: el de los días, el de las
+  // horas al día y, al centro, el de las horas a la semana, que no es el
+  // producto de los dos promedios.
+  const promedioZona = (zona) => {
+    const fs = servicioK.filter((r) => r.zona === zona);
+    return {zona, n: fs.length, menos: fs.filter((r) => r.horas_semana < 168).length,
+      dias: d3.mean(fs, (r) => r.dias), horas: d3.mean(fs, (r) => r.horas), horas_semana: d3.mean(fs, (r) => r.horas_semana)};
+  };
+  const globosReloj = (promedio) => {
+    const base = {marca: (d) => (promedio ? `${d.zona} · promedio de ${d.n} municipios` : `${d.municipio} · ${d.zona}`), color: () => P.serie};
+    return {
+      dias: globo({...base, grupo: "Días a la semana con agua", valor: (d) => d.dias, formato: (x) => `${cifraReloj(x)} de 7 días`}),
+      horas: globo({...base, grupo: "Horas de agua en un día con servicio", valor: (d) => d.horas, formato: (x) => `${cifraReloj(x)} de 24 horas`}),
+      semana: globo({...base, grupo: "Horas de agua a la semana", valor: (d) => d.horas_semana, formato: (x) => `${numero(x, promedio ? 1 : 0)} de 168 horas`}),
+    };
+  };
+  const filtros = panel({grupos: [
+    {leyenda: "Dónde", campos: [
+      campo({id: "zona", rotulo: "Zona", inicial: "todas", opciones: [{valor: "todas", texto: "Las tres zonas"}, ...ZONAS_K]}),
+    ]},
+  ]});
+  display(analisis({
+    id: "relojes", ...extrasGaleria("relojes"), numero: 18, titulo: "Días y horas de servicio de agua en cada municipio", panel: filtros, metodo: "m-indicador", verifica: VERIFICA_MUESTRA, alto: reservar([980, 640, 600]),
+    entrada: "Un reloj por unidad con dos anillos de escala fija. El de afuera son los días de la semana y el de adentro, las horas de un día.",
+    explica: ["El anillo de afuera tiene 7 partes y se llenan tantas como días a la semana con agua. El anillo de adentro es un día de 24 horas, con una marca cada 6 horas, y se llena la parte de las horas con agua. Al centro va la suma de horas a la semana. Un municipio con 3 días a la semana y 8 horas cada día suma 24 horas a la semana.",
+      "El reloj completo es el servicio continuo, 7 días con 24 horas, que suman 168 horas a la semana. Lo gris es lo que falta para llegar a él. Los anillos dicen cuánto tiempo hay agua, no qué días ni a qué hora. Con las tres zonas, cada reloj es una zona con el promedio de sus municipios, todos con el mismo peso. Por eso la cifra del centro no es igual a multiplicar los otros dos promedios. Al elegir una zona, cada reloj es un municipio y van de menos a más horas a la semana. Los datos son inventados y solo muestran cómo se lee la forma."],
+    dibujar: ({v, ancho}) => {
+      const juntas = v.zona === "todas";
+      let dibujo;
+      if (juntas) {
+        dibujo = relojes(ZONAS_K.map(promedioZona), {ancho, lado: ancho < 560 ? 110 : 150, orden: false,
+          dias: (d) => d.dias, horas: (d) => d.horas, semana: (d) => d.horas_semana, nombre: (d) => d.zona,
+          texto: (d) => `Promedio de ${d.n} municipios, ${d.menos === 0 ? "ninguno" : d.menos} con menos de 168 horas`,
+          etiqueta: (d) => `${d.zona}, promedio de ${d.n} municipios: ${textoDiasHoras(d.dias, d.horas)} al día, ${numero(d.horas_semana, 1)} horas a la semana.`,
+          globos: globosReloj(true)});
+        dibujo.classList.add("relojes-pocos");
+      } else {
+        dibujo = relojes(servicioK.filter((r) => r.zona === v.zona), {ancho, dias: (d) => d.dias, horas: (d) => d.horas, semana: (d) => d.horas_semana,
+          nombre: (d) => d.municipio, globos: globosReloj(false)});
+      }
+      const filas = d3.sort(servicioK.filter((r) => juntas || r.zona === v.zona), (r) => ZONAS_K.indexOf(r.zona), (r) => r.horas_semana, (r) => r.municipio);
+      return {
+        figura: {
+          titulo: "Días y horas de servicio de agua que declara cada municipio",
+          subtitulo: `${juntas ? "Las tres zonas, promedio de sus municipios" : `${v.zona}, cada municipio`} · días a la semana y horas al día con agua · datos ilustrativos`,
+          sello: MUESTRA,
+          pie: juntas
+            ? "Datos ilustrativos de la Plantilla · cada reloj es una zona con el promedio de los días y las horas de agua que declaran sus municipios."
+            : "Datos ilustrativos de la Plantilla · cada reloj es un municipio y sus anillos son los días y las horas de agua que declara.",
+          cuerpo: [leyendaRelojes(ancho), html`<div style="margin-top:1rem">${dibujo}</div>`],
+        },
+        tabla: {filas, columnas: [
+          {titulo: "Zona", valor: (d) => d.zona, texto: true},
+          {titulo: "Municipio", valor: (d) => d.municipio, texto: true},
+          {titulo: "Días a la semana", valor: (d) => d.dias, formato: (x) => cifraReloj(x)},
+          {titulo: "Horas al día", valor: (d) => d.horas, formato: (x) => cifraReloj(x)},
+          {titulo: "Horas a la semana", valor: (d) => d.horas_semana, formato: (x) => numero(x, 0)},
         ]},
       };
     },

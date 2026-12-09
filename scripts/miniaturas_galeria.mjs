@@ -1,11 +1,12 @@
 // scripts/miniaturas_galeria.mjs
 // Miniaturas de la página «Catálogo de formas», tomadas de la implementación
 // REAL: abre cada `pagina#ancla` de catalogo/ubicacion.csv en el sitio
-// construido (dist/) y captura como elemento el cuerpo de la figura de esa
-// sección (`section.analisis[aria-labelledby=ancla] .figura-cuerpo`, el
-// contenedor que arma figura() en src/components/seccion.js), en claro y en
-// oscuro, a 2x y con unos 640 px de ancho de figura. Guarda
-// src/catalogo/miniaturas/<id>.png y <id>-oscuro.png.
+// construido (dist/, u OBS_SALIDA) y captura la gráfica completa del cuerpo
+// de la figura de esa sección (`section.analisis[aria-labelledby=ancla]
+// .figura-cuerpo`, el contenedor que arma figura() en
+// src/components/seccion.js), sin sus leyendas, en claro y en oscuro, a 2x y
+// con unos 640 px de ancho de figura. Guarda src/catalogo/miniaturas/<id>.png
+// y <id>-oscuro.png.
 //
 // Formas cuya sección todavía no existe (llevan la marca «En construcción»):
 //   1. la miniatura del catálogo, catalogo/miniaturas/<id>.png, si la hay;
@@ -35,7 +36,8 @@ import {servirEstatico} from "./servidor_estatico.mjs";
 import {navegador} from "./navegador.mjs";
 
 const RAIZ = path.join(import.meta.dirname, "..");
-const DIST = path.join(RAIZ, "dist");
+// OBS_SALIDA: misma variable que observablehq.config.js (build en otra carpeta).
+const DIST = path.join(RAIZ, process.env.OBS_SALIDA || "dist");
 const SALIDA = path.join(RAIZ, "src", "catalogo", "miniaturas");
 const DEL_CATALOGO = path.join(RAIZ, "catalogo", "miniaturas");
 const RECETAS = "/catalogo-recetas/CatalogoGraficas.html";
@@ -43,9 +45,12 @@ const RECETAS = "/catalogo-recetas/CatalogoGraficas.html";
 // mide unos 640 px; con 740 px la ficha del catálogo HTML va a una columna y
 // su lienzo mide lo mismo.
 const VENTANA_GALERIA = 704, VENTANA_RECETAS = 740;
-// La miniatura se recorta a la parte de arriba si la figura es muy alta: la
-// tarjeta la muestra en una caja de 8:5 y una figura larga quedaría diminuta.
-const ALTO_MAXIMO = 0.8;
+// La miniatura es la GRÁFICA COMPLETA, sin la leyenda (diciembre 2026): antes
+// se recortaba la parte de arriba de las figuras altas (80 % del ancho) y en
+// las que abren con leyenda la tarjeta mostraba casi solo la leyenda y un
+// pedazo del dibujo. Ahora se captura la unión de lo que dibuja la figura
+// fuera de sus leyendas, entera aunque sea alta; la tarjeta la encaja con
+// object-fit: contain y reducir_miniaturas.py recorta el fondo sobrante.
 const MARGEN = 10;
 const SOLO = new Set(process.argv.slice(2));
 
@@ -70,61 +75,156 @@ const hechos = new Map(); // id → {claro, oscuro} (true si se capturó)
 
 // Recorte en coordenadas de documento para una captura de página completa:
 // con la página entera no hay panel pegajoso encima ni scroll que mover.
-async function capturar(page, selector, archivo) {
-  const caja = await page.evaluate((s) => {
-    const el = document.querySelector(s);
-    if (!el) return null;
-    const r = el.getBoundingClientRect();
-    return {x: r.left + scrollX, y: r.top + scrollY, w: r.width, h: r.height};
+// La caja es la unión de lo visible dentro del contenedor (svg, canvas, img y
+// texto) FUERA de las leyendas y de los controles; se acota al contenedor, por
+// si una tabla ancha lo desborda. Una leyenda se reconoce por su clase: algún
+// segmento «leyenda(s)» o «clave(s)» (leyenda-items, ar-leyendas, he-clave,
+// reloj-leyenda…). Mientras se toma la foto las leyendas quedan invisibles
+// (sin mover nada): una leyenda pegada arriba del svg asomaba en el margen.
+// Lo que una leyenda dibuja DENTRO del svg de la gráfica no se puede separar
+// y se queda. Si no queda nada, la caja es el contenedor.
+async function medir(page, selector) {
+  return await page.evaluate((s) => {
+    const raiz = document.querySelector(s);
+    if (!raiz) return null;
+    const rc = raiz.getBoundingClientRect();
+    const LEYENDA = /(^|[-_])(leyendas?|claves?)([-_]|$)/;
+    const CONTROL = new Set(["BUTTON", "INPUT", "SELECT", "TEXTAREA", "LABEL", "FORM", "DETAILS"]);
+    const esLeyenda = (el) => [...el.classList].some((c) => LEYENDA.test(c));
+    let x0 = Infinity, y0 = Infinity, x1 = -Infinity, y1 = -Infinity;
+    const sumar = (r) => {
+      if (r.width < 2 || r.height < 2) return;
+      x0 = Math.min(x0, r.left); y0 = Math.min(y0, r.top); x1 = Math.max(x1, r.right); y1 = Math.max(y1, r.bottom);
+    };
+    const ocultar = (el) => { el.dataset.miniVisibilidad = el.style.visibility || "-"; el.style.visibility = "hidden"; };
+    const recorrer = (el) => {
+      if (el !== raiz && (esLeyenda(el) || CONTROL.has(el.tagName))) { ocultar(el); return; }
+      const cs = getComputedStyle(el);
+      if (cs.display === "none" || cs.visibility === "hidden" || Number(cs.opacity) === 0) return;
+      const etiqueta = el.tagName.toLowerCase();
+      if (etiqueta === "svg" || etiqueta === "canvas" || etiqueta === "img") { sumar(el.getBoundingClientRect()); return; }
+      for (const n of el.childNodes) {
+        if (n.nodeType === 3 && n.textContent.trim()) {
+          const rango = document.createRange(); rango.selectNodeContents(n);
+          for (const r of rango.getClientRects()) sumar(r);
+        } else if (n.nodeType === 1) recorrer(n);
+      }
+    };
+    recorrer(raiz);
+    if (!(x1 > x0)) { x0 = rc.left; y0 = rc.top; x1 = rc.right; y1 = rc.bottom; }
+    x0 = Math.max(x0, rc.left); x1 = Math.min(x1, rc.right);
+    y0 = Math.max(y0, rc.top); y1 = Math.min(y1, rc.bottom);
+    return {x: x0 + scrollX, y: y0 + scrollY, w: x1 - x0, h: y1 - y0};
   }, selector);
-  if (!caja || caja.w < 50 || caja.h < 50) return false;
-  const alto = Math.min(caja.h, caja.w * ALTO_MAXIMO);
-  await page.screenshot({path: archivo, fullPage: true, animations: "disabled",
-    clip: {x: Math.max(0, caja.x - MARGEN), y: Math.max(0, caja.y - MARGEN), width: caja.w + 2 * MARGEN, height: alto + 2 * MARGEN}});
-  return true;
+}
+const restaurar = (page) => page.evaluate(() => {
+  for (const el of document.querySelectorAll("[data-mini-visibilidad]")) {
+    el.style.visibility = el.dataset.miniVisibilidad === "-" ? "" : el.dataset.miniVisibilidad;
+    delete el.dataset.miniVisibilidad;
+  }
+});
+// Captura la caja (si `debe(caja)` lo permite) y devuelve la caja, o null.
+async function capturar(page, selector, archivo, debe = () => true) {
+  const caja = await medir(page, selector);
+  const ok = caja && caja.w >= 50 && caja.h >= 50 && debe(caja);
+  if (ok) await page.screenshot({path: archivo, fullPage: true, animations: "disabled",
+    clip: {x: Math.max(0, caja.x - MARGEN), y: Math.max(0, caja.y - MARGEN), width: caja.w + 2 * MARGEN, height: caja.h + 2 * MARGEN}});
+  await restaurar(page);
+  return ok ? caja : null;
 }
 
+// Tamaño al que se verá la gráfica en la caja 8:5 de la tarjeta (interior de
+// unos 312 x 188 px a 1366): px de pantalla por px de la figura. Una figura
+// alta en una caja apaisada queda diminuta; muchas se reacomodan al ancho
+// (facetas, flores, abanicos) y a 1320 px salen apaisadas. Por eso las que
+// quedan limitadas por el alto se vuelven a medir con la figura a 836 px
+// (ventana de 900) y a 1320 px (ventana de 1900), y se toma la que se vea más
+// grande, si mejora al menos 15 %: un ancho mayor achica el texto.
+const CAJA_TARJETA = {w: 312, h: 188};
+const escalaEn = (c) => Math.min(CAJA_TARJETA.w / (c.w + 2 * MARGEN), CAJA_TARJETA.h / (c.h + 2 * MARGEN));
+const VENTANAS_ALTERNAS = [900, 1900];
+const MEJORA = 1.15;
+
+// Abre la sección de la ficha en la página ya cargada y espera su figura.
+// Devuelve el selector del cuerpo o null (con el fallo anotado si aplica).
+async function prepararSeccion(page, f, anotar = true) {
+  const sel = `section.analisis[aria-labelledby="${f.ancla}"] .figura-cuerpo`;
+  // El ancla del índice (h2 estático) dice si la sección existe; la
+  // sección la arma después una celda que espera sus datos.
+  if (!(await page.evaluate((a) => Boolean(document.getElementById(a)), f.ancla))) return null;
+  try { await page.waitForSelector(`section.analisis[aria-labelledby="${f.ancla}"]`, {state: "attached", timeout: 45000}); }
+  catch { if (anotar) fallos.push(`${f.id}: ${f.pagina} tiene el ancla #${f.ancla} pero no su sección`); return null; }
+  await page.evaluate((a) => document.getElementById(a)?.scrollIntoView({block: "start"}), f.ancla);
+  try {
+    await page.waitForFunction((s) => { const c = document.querySelector(s); return c && c.querySelector("svg, canvas, img") && c.getBoundingClientRect().height > 80; }, sel, {timeout: 20000});
+  } catch { if (anotar) fallos.push(`${f.id}: la sección ${f.pagina}#${f.ancla} existe pero su figura no se dibujó`); return null; }
+  await page.waitForTimeout(1200);
+  await page.mouse.move(1, 1);
+  await page.evaluate(() => scrollTo(0, 0));
+  await page.waitForTimeout(250);
+  return sel;
+}
+async function abrirPagina(ctx, pagina) {
+  const page = await ctx.newPage();
+  page.on("pageerror", (e) => console.log(`  error en ${pagina}: ${e.message}`));
+  await page.goto(base + pagina, {waitUntil: "load", timeout: 120000});
+  await page.waitForFunction(() => !document.querySelector("observablehq-loading"), null, {timeout: 90000}).catch(() => {});
+  // Paneles quietos y globo oculto: la captura es solo la figura.
+  await page.addStyleTag({content: ".panel-filtros{position:static!important}.globo-tarjeta{display:none!important}"});
+  return page;
+}
+// Dos formas en la misma ancla (una implementada y otra por hacer): la
+// sección es de la implementada.
+const esDuenia = (f) => { const d = fichas.find((g) => g.pagina === f.pagina && g.ancla === f.ancla && g.enGaleria); return !d || d.id === f.id; };
+
 for (const tema of ["claro", "oscuro"]) {
+  const escalas = new Map(); // id → {escala, alta} de la captura vigente
   // -------------------------------------------------- 1. secciones de la galería
   const ctx = await nav.newContext({viewport: {width: VENTANA_GALERIA, height: 1000}, deviceScaleFactor: 2, reducedMotion: "reduce"});
   await ctx.addInitScript((m) => { try { localStorage.setItem("sdi-tema", m); } catch {} }, tema);
   const porPagina = Map.groupBy(LISTA, (f) => f.pagina);
   for (const [pagina, lista] of porPagina) {
     if (!existsSync(path.join(DIST, pagina.replace(/^\//, "") + ".html"))) continue;
-    const page = await ctx.newPage();
-    page.on("pageerror", (e) => console.log(`  error en ${pagina}: ${e.message}`));
-    await page.goto(base + pagina, {waitUntil: "load", timeout: 120000});
-    await page.waitForFunction(() => !document.querySelector("observablehq-loading"), null, {timeout: 90000}).catch(() => {});
-    // Paneles quietos y globo oculto: la captura es solo la figura.
-    await page.addStyleTag({content: ".panel-filtros{position:static!important}.globo-tarjeta{display:none!important}"});
+    const page = await abrirPagina(ctx, pagina);
     for (const f of lista) {
-      const sel = `section.analisis[aria-labelledby="${f.ancla}"] .figura-cuerpo`;
-      // Dos formas en la misma ancla (una implementada y otra por hacer):
-      // la sección es de la implementada.
-      const duenia = fichas.find((g) => g.pagina === f.pagina && g.ancla === f.ancla && g.enGaleria);
-      if (duenia && duenia.id !== f.id) continue;
-      // El ancla del índice (h2 estático) dice si la sección existe; la
-      // sección la arma después una celda que espera sus datos.
-      if (!(await page.evaluate((a) => Boolean(document.getElementById(a)), f.ancla))) continue;
-      try { await page.waitForSelector(`section.analisis[aria-labelledby="${f.ancla}"]`, {state: "attached", timeout: 45000}); }
-      catch { fallos.push(`${f.id}: ${pagina} tiene el ancla #${f.ancla} pero no su sección`); continue; }
-      await page.evaluate((a) => document.getElementById(a)?.scrollIntoView({block: "start"}), f.ancla);
-      try {
-        await page.waitForFunction((s) => { const c = document.querySelector(s); return c && c.querySelector("svg, canvas, img") && c.getBoundingClientRect().height > 80; }, sel, {timeout: 20000});
-      } catch { fallos.push(`${f.id}: la sección ${pagina}#${f.ancla} existe pero su figura no se dibujó`); continue; }
-      await page.waitForTimeout(1200);
-      await page.mouse.move(1, 1);
-      await page.evaluate(() => scrollTo(0, 0));
-      await page.waitForTimeout(250);
-      if (await capturar(page, sel, rutaPng(f.id, tema))) {
+      if (!esDuenia(f)) continue;
+      const sel = await prepararSeccion(page, f);
+      if (!sel) continue;
+      const caja = await capturar(page, sel, rutaPng(f.id, tema));
+      if (caja) {
         (hechos.get(f.id) ?? hechos.set(f.id, {}).get(f.id))[tema] = true;
+        escalas.set(f.id, {escala: escalaEn(caja), alta: caja.h / caja.w > CAJA_TARJETA.h / CAJA_TARJETA.w});
         origen[f.id] = "galeria";
-        console.log(`${tema.padEnd(6)} ${f.id.padEnd(22)} galería  ${pagina}#${f.ancla}`);
+        console.log(`${tema.padEnd(6)} ${f.id.padEnd(22)} galería  ${pagina}#${f.ancla}  ${Math.round(caja.w)}x${Math.round(caja.h)}`);
       } else fallos.push(`${f.id}: no se pudo recortar ${sel}`);
     }
     await page.close();
   }
   await ctx.close();
+
+  // -------------------------- 1b. las altas, otra vez con la figura más ancha
+  // Limitadas por el alto: la caja de la tarjeta las encoge por su altura.
+  const altas = LISTA.filter((f) => escalas.get(f.id)?.alta);
+  for (const ventana of VENTANAS_ALTERNAS) {
+    if (!altas.length) break;
+    const ctxA = await nav.newContext({viewport: {width: ventana, height: 1000}, deviceScaleFactor: 2, reducedMotion: "reduce"});
+    await ctxA.addInitScript((m) => { try { localStorage.setItem("sdi-tema", m); } catch {} }, tema);
+    for (const [pagina, lista] of Map.groupBy(altas, (f) => f.pagina)) {
+      const page = await abrirPagina(ctxA, pagina);
+      for (const f of lista) {
+        const sel = await prepararSeccion(page, f, false);
+        if (!sel) continue;
+        const antes = escalas.get(f.id);
+        const caja = await capturar(page, sel, rutaPng(f.id, tema), (c) => escalaEn(c) >= antes.escala * MEJORA);
+        if (caja) {
+          escalas.set(f.id, {escala: escalaEn(caja), alta: true});
+          console.log(`${tema.padEnd(6)} ${f.id.padEnd(22)} más ancha (ventana ${ventana})  ${Math.round(caja.w)}x${Math.round(caja.h)}, se ve ${Math.round((escalaEn(caja) / antes.escala - 1) * 100)} % más grande`);
+        }
+      }
+      await page.close();
+    }
+    await ctxA.close();
+  }
 
   // ----------------------------------- 2. respaldo para lo que no tiene sección
   const pendientes = LISTA.filter((f) => !hechos.get(f.id)?.[tema]);
@@ -154,7 +254,7 @@ for (const tema of ["claro", "oscuro"]) {
       for (const f of conReceta) {
         const sel = `#ficha-${f.id} .lienzo`;
         const ok = await page.evaluate((s) => { const c = document.querySelector(s); return Boolean(c?.querySelector("svg, canvas") && !c.querySelector(".error")); }, sel);
-        if (ok && await capturar(page, sel, rutaPng(f.id, tema))) {
+        if (ok && (await capturar(page, sel, rutaPng(f.id, tema)))) {
           origen[f.id] = "receta";
           console.log(`${tema.padEnd(6)} ${f.id.padEnd(22)} catálogo (receta viva)`);
         } else sinCopia.push({...f, receta: false});

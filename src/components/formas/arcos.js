@@ -4,8 +4,9 @@
 // (de norte a sur, de oeste a este), y cada flujo es un arco entre su salida
 // y su llegada, con el grosor de su número de personas (escala FIJA). Un
 // arco largo une lugares lejanos en ese orden.
-// Con un lugar elegido, sus salidas van en rojo y sus llegadas en azul (el
-// significado del capítulo); los demás flujos mayores quedan en gris.
+// Con un lugar elegido, sus salidas van en el color de lo que baja y sus
+// llegadas en el de lo que sube (P.baja y P.sube); los demás flujos mayores
+// quedan en gris.
 // No: con muchos flujos (matriz de adyacencia) ni sin un orden natural.
 import * as d3 from "npm:d3";
 import {html, svg} from "npm:htl";
@@ -42,7 +43,7 @@ export function arcos(lugares, flujos, {ancho, nombre, corto = nombre, foco = nu
   const base = altoMax + gMax + 10;
   const rot = angosto ? 36 : 44;
   const H = base + rot + 10;
-  const tono = (f) => (!foco ? P.serie : f.o === foco ? P.rojo : f.d === foco ? P.azul : P.contexto);
+  const tono = (f) => (!foco ? P.serie : f.o === foco ? P.baja : f.d === foco ? P.sube : P.contexto);
   const camino = (f) => {
     const xa = x.get(f.o), xb = x.get(f.d), alto = Math.abs(xb - xa) * kAlto;
     const [a, b] = xa < xb ? [xa, xb] : [xb, xa];
@@ -80,7 +81,7 @@ export function arcos(lugares, flujos, {ancho, nombre, corto = nombre, foco = nu
   const refs = [tope / 8, tope / 2, tope].map((v) => Math.round(v / 1000) * 1000);
   const grosores = html`<span class="leyenda-item gE-grosor">${refs.map((v) => html`<span class="leyenda-item"><svg width="26" height="18" aria-hidden="true"><line x1="2" x2="24" y1="9" y2="9" stroke=${P.tinta2} stroke-width=${r1(grosor(v))} stroke-linecap="round" /></svg><span>${entero(v)}</span></span>`)}<span>personas${refs.at(-1) >= tope ? " o más" : ""}</span></span>`;
   const leyenda = html`<div class="forma-leyendas">${leyendaItems(foco
-    ? [{tipo: "linea", color: P.rojo, texto: `Salen de ${nombre(foco)}`}, {tipo: "linea", color: P.azul, texto: `Llegan a ${nombre(foco)}`}, ...(contexto.length ? [{tipo: "linea", color: P.contexto, texto: "Otros flujos mayores"}] : [])]
+    ? [{tipo: "linea", color: P.baja, texto: `Salen de ${nombre(foco)}`}, {tipo: "linea", color: P.sube, texto: `Llegan a ${nombre(foco)}`}, ...(contexto.length ? [{tipo: "linea", color: P.contexto, texto: "Otros flujos mayores"}] : [])]
     : [{tipo: "linea", color: P.serie, texto: "Flujo entre dos entidades"}])}${grosores}</div>`;
   const nodo = html`<div class="forma gE-forma-arcos">${leyenda}${dibujo}</div>`;
   nodo.dibujados = seleccion;

@@ -14,7 +14,8 @@
 //
 // Cada tarjeta es UN enlace (miniatura, nombre, nivel, familia, marca,
 // pregunta y «Ver implementada →»; su nombre accesible es ese mismo texto,
-// en ese orden, para que coincida con lo que se ve) y lleva aparte su desplegable con «Úsala
+// en ese orden, para que coincida con lo que se ve) y lleva aparte el enlace
+// «Ver inspiración →» (si la forma tiene capturas) y su desplegable con «Úsala
 // cuando», «Evítala cuando» y «Datos». Una forma en construcción no enlaza.
 
 import {DIMENSIONES, NIVELES, NIVELES_DESC, FORMAS, AGRUPAR_POR_OMISION} from "./catalogo-clasificacion.js";
@@ -36,7 +37,13 @@ function silueta(forma) {
   return `<svg class="cat-silueta" viewBox="0 0 32 32" aria-hidden="true" focusable="false">${f.svg}</svg>`;
 }
 
-export function catalogo({fichas}, {miniaturas = {}} = {}) {
+export function catalogo({fichas}, {miniaturas = {}, inspiracion = {}} = {}) {
+  // «Ver inspiración»: enlace aparte (la tarjeta ya es un enlace y no se
+  // anidan) a las capturas de donde salió la forma, en la página Inspiración.
+  // Solo si la forma tiene capturas (`porFicha` de src/data/inspiracion.json).
+  const inspira = (f) => (inspiracion[f.id]?.length
+    ? `<a class="cat-inspiracion" href="${escapar(RAIZ() + "inspiracion#ficha-" + f.id)}" aria-label="Ver inspiración: capturas de donde salió ${escapar(f.nombre)}">Ver inspiración <span aria-hidden="true">→</span></a>`
+    : "");
   // ---------------------------------------------------------------- fichas
   const LISTA = fichas.map((f) => ({
     ...f,
@@ -213,11 +220,11 @@ export function catalogo({fichas}, {miniaturas = {}} = {}) {
       ? `<article class="cat-tarjeta" id="forma-${f.id}">
           <a class="cat-enlace" href="${escapar(RAIZ() + f.destino)}">${contenido}
             <span class="cat-ir">Ver implementada <span aria-hidden="true">→</span></span></a>
-          ${datos}</article>`
+          ${inspira(f)}${datos}</article>`
       : `<article class="cat-tarjeta cat-en-obra" id="forma-${f.id}">
           <div class="cat-enlace">${contenido}
             <span class="cat-ir cat-ir-pendiente">Llegará a ${escapar(f.paginaNombre)}</span></div>
-          ${datos}</article>`;
+          ${inspira(f)}${datos}</article>`;
     const img = li.querySelector("img");
     if (img) {
       img._mini = m;

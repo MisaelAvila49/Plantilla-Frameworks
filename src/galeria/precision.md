@@ -15,6 +15,9 @@ toc: true
 ```js
 import * as d3 from "npm:d3";
 import {analisis} from "../components/seccion.js";
+import {deGaleria} from "../components/ejemplos-codigo/index.js";
+import EJEMPLOS from "../components/ejemplos-codigo/precision.js";
+const extrasGaleria = deGaleria(EJEMPLOS);
 import {panel, campo, conDato} from "../components/filtros.js";
 import {globo} from "../components/globo.js";
 import {significado, P} from "../components/paleta.js";
@@ -34,10 +37,10 @@ const asistencia = leerAsistenciaEntidad(await FileAttachment("../data/muestra/g
 const municipios = leerMunicipios(await FileAttachment("../data/muestra/gB_asistencia_municipios.csv").csv());
 const trimestral = leerTrimestral(await FileAttachment("../data/muestra/gB_trabajo_trimestral.csv").csv());
 
-// Significado del color en este capítulo: rojo, la entidad queda por debajo
-// de la referencia; azul, por encima; gris, la diferencia no se distingue del
-// margen de error. Las demás secciones miden niveles y van en el tono.
-const SIG = significado({rojo: "por debajo de la referencia", azul: "por encima de la referencia", gris: "no se distingue del margen de error", desfavorable: "baja"});
+// Significado del color en este capítulo: del lado que baja (P.baja), la
+// entidad queda por debajo de la referencia; del que sube (P.sube), por
+// encima; gris, la diferencia no se distingue del margen de error. Las demás secciones miden niveles y van en el tono.
+const SIG = significado({baja: "por debajo de la referencia", sube: "por encima de la referencia", gris: "no se distingue del margen de error"});
 // Dominios FIJOS, medidos sobre toda la muestra y no sobre la vista: la
 // asistencia de 18 a 24 años por entidad va de 13.2 % a 54.2 % y sus
 // intervalos de 95 % llegan a 61.5 %: la tabla y los intervalos van de 0 a
@@ -71,7 +74,7 @@ const reservar = ([angosto, medio, ancho]) => (window.innerWidth < 640 ? angosto
     {leyenda: "Cuándo", campos: [campo({id: "anio", rotulo: "Año", inicial: 2024, opciones: ANIOS})]},
   ]});
   display(analisis({
-    id: "tabla-precision", numero: 1, titulo: "Qué tan precisa es cada estimación", panel: filtros, metodo: "m-precision", verifica: VERIFICA_MUESTRA, alto: reservar([1446, 1297, 1257]),
+    id: "tabla-precision", ...extrasGaleria("tabla-precision"), numero: 1, titulo: "Qué tan precisa es cada estimación", panel: filtros, metodo: "m-precision", verifica: VERIFICA_MUESTRA, alto: reservar([1446, 1297, 1257]),
     explica: "Cada renglón es una entidad. La estimación es la parte de la población de 18 a 24 años que asiste a la escuela, y la raya es su intervalo de 95 %: el tramo donde está el valor real con alta probabilidad. El coeficiente de variación compara el error con la cifra. Si la estimación es 30 % y su error de 3 puntos, el coeficiente es 10 % y la precisión es alta. Con menos de 15 % la precisión es alta, hasta 30 % moderada, y desde 30 % baja, con asterisco.",
     dibujar: ({v, ancho}) => {
       const sel = entidades(v), nac = nacional(v);
@@ -120,7 +123,7 @@ const reservar = ([angosto, medio, ancho]) => (window.innerWidth < 640 ? angosto
     {leyenda: "Cuándo", campos: [campo({id: "anio", rotulo: "Año", inicial: 2024, opciones: ANIOS})]},
   ]});
   display(analisis({
-    id: "puntos-intervalo", numero: 2, titulo: "Cada entidad con su intervalo de confianza", panel: filtros, metodo: "m-precision", verifica: VERIFICA_MUESTRA, alto: reservar([1189, 1079, 1053]),
+    id: "puntos-intervalo", ...extrasGaleria("puntos-intervalo"), numero: 2, titulo: "Cada entidad con su intervalo de confianza", panel: filtros, metodo: "m-precision", verifica: VERIFICA_MUESTRA, alto: reservar([1189, 1079, 1053]),
     explica: "Cada renglón es una entidad. El punto es la parte de la población de 18 a 24 años que asiste a la escuela y la raya ancha es su intervalo de 95 %. Dos entidades cuyas rayas se enciman no se pueden ordenar con seguridad. Si una tiene 36 % con raya de 30 a 42 y otra 33 % con raya de 27 a 39, el orden entre ellas no está claro. El punto hueco con asterisco señala una estimación poco precisa. La línea punteada es el valor de todo el país.",
     dibujar: ({v, ancho}) => {
       const sel = entidades(v), nac = nacional(v);
@@ -167,7 +170,7 @@ const reservar = ([angosto, medio, ancho]) => (window.innerWidth < 640 ? angosto
     {leyenda: "Cuándo", campos: [campo({id: "anio", rotulo: "Año", inicial: 2024, opciones: ANIOS})]},
   ]});
   display(analisis({
-    id: "cuantiles", numero: 3, titulo: "Veinte resultados igual de probables", panel: filtros, metodo: "m-precision", verifica: VERIFICA_MUESTRA, alto: reservar([897, 700, 628]),
+    id: "cuantiles", ...extrasGaleria("cuantiles"), numero: 3, titulo: "Veinte resultados igual de probables", panel: filtros, metodo: "m-precision", verifica: VERIFICA_MUESTRA, alto: reservar([897, 700, 628]),
     explica: ["Cada renglón es una entidad y sus 20 puntos son 20 resultados igual de probables para la parte de la población de 18 a 24 años que asiste a la escuela, según el error de la encuesta. Los puntos se apilan donde caen juntos. Una estimación precisa deja los puntos amontonados y una poco precisa los deja regados.",
       "El color dice de qué lado del valor de todo el país, la línea punteada, cae cada resultado. Si 17 de 20 puntos quedan debajo, la entidad está debajo del país en 17 de cada 20 resultados posibles."],
     dibujar: ({v, ancho}) => {
@@ -220,7 +223,7 @@ const reservar = ([angosto, medio, ancho]) => (window.innerWidth < 640 ? angosto
     {leyenda: "Cuándo", campos: [campo({id: "anio", rotulo: "Año", inicial: 2024, opciones: ANIOS})]},
   ]});
   display(analisis({
-    id: "diferencia-margen", numero: 4, titulo: "Por encima o por debajo de la referencia", panel: filtros, metodo: "m-precision", verifica: VERIFICA_MUESTRA, alto: reservar([1437, 1158, 1158]),
+    id: "diferencia-margen", ...extrasGaleria("diferencia-margen"), numero: 4, titulo: "Por encima o por debajo de la referencia", panel: filtros, metodo: "m-precision", verifica: VERIFICA_MUESTRA, alto: reservar([1437, 1158, 1158]),
     explica: "Cada renglón es una entidad y el punto es la diferencia, en puntos, entre la parte de su población de 18 a 24 años que asiste a la escuela y la de la referencia. La raya es el intervalo de 95 % de esa diferencia. Si una entidad tiene 38 % y el país 34 %, la diferencia es de +4.0 puntos, y si su raya va de −1 a +9 cruza el cero y la entidad no se distingue del país. El color sale de la raya: completa debajo del cero, completa arriba, o cruzándolo.",
     dibujar: ({v, ancho}) => {
       const nac = nacional(v);
@@ -278,7 +281,7 @@ const reservar = ([angosto, medio, ancho]) => (window.innerWidth < 640 ? angosto
     {leyenda: "Banda", campos: [campo({id: "nivel", rotulo: "Nivel de confianza", inicial: "95", opciones: NIVELES.map(({valor, texto}) => ({valor, texto}))})]},
   ]});
   display(analisis({
-    id: "linea-banda", numero: 5, titulo: "La serie trimestral con su banda de confianza", panel: filtros, metodo: "m-precision", verifica: VERIFICA_MUESTRA, alto: reservar([547, 507, 556]),
+    id: "linea-banda", ...extrasGaleria("linea-banda"), numero: 5, titulo: "La serie trimestral con su banda de confianza", panel: filtros, metodo: "m-precision", verifica: VERIFICA_MUESTRA, alto: reservar([547, 507, 556]),
     explica: "La línea es la parte de la población del grupo de edad elegido que trabaja, trimestre por trimestre, y la banda es su intervalo de confianza. Un cambio de un trimestre a otro que queda dentro de la banda puede ser solo error de la encuesta. Si un trimestre marca 16.0 % con banda de 14.5 a 17.5 y el siguiente 16.8 %, la subida cabe dentro de la banda. El segundo trimestre de 2020 no tiene dato y el hueco se une con una raya punteada.",
     dibujar: ({v, ancho}) => {
       const nivel = NIVELES.find((n) => n.valor === v.nivel);
@@ -325,7 +328,7 @@ const reservar = ([angosto, medio, ancho]) => (window.innerWidth < 640 ? angosto
     {leyenda: "Cuándo", campos: [campo({id: "anio", rotulo: "Censo", inicial: 2020, opciones: conDato(municipios, "anio").sort((a, b) => b - a)})]},
   ]});
   display(analisis({
-    id: "rango", numero: 6, titulo: "Del municipio más bajo al más alto", panel: filtros, metodo: "m-distribucion", verifica: VERIFICA_MUESTRA, alto: reservar([1317, 1232, 1162]),
+    id: "rango", ...extrasGaleria("rango"), numero: 6, titulo: "Del municipio más bajo al más alto", panel: filtros, metodo: "m-distribucion", verifica: VERIFICA_MUESTRA, alto: reservar([1317, 1232, 1162]),
     explica: "Cada renglón es una entidad. El punto es la parte de su población del grupo de edad que asiste a la escuela, y la raya gris va del municipio con la parte más baja al de la más alta. Una raya larga quiere decir que el promedio de la entidad esconde municipios muy distintos. Si la entidad tiene 70 % y sus municipios van de 38 % a 91 %, la distancia entre los extremos es de 53 puntos. Es un censo y no tiene error de muestreo.",
     dibujar: ({v, ancho}) => {
       const sel = municipios.filter((d) => d.edad === v.edad && d.anio === v.anio && (v.region === "todas" || d.region === v.region));
@@ -391,7 +394,7 @@ const precisionGrupos = (await FileAttachment("../data/muestra/atlas_d_precision
     {leyenda: "Mapa", campos: [campo({id: "fondo", rotulo: "Fondo de la casilla", inicial: "tono", opciones: [{valor: "tono", texto: "Tono por la estimación"}, {valor: "no", texto: "Sin tono"}]})]},
   ]});
   display(analisis({
-    id: "cuadrados-intervalo", numero: 7, titulo: "Qué tan precisa es la cifra en cada entidad", panel: filtros, metodo: "m-precision", verifica: VERIFICA_MUESTRA, alto: reservar([1217, 986, 975]),
+    id: "cuadrados-intervalo", ...extrasGaleria("cuadrados-intervalo"), numero: 7, titulo: "Qué tan precisa es la cifra en cada entidad", panel: filtros, metodo: "m-precision", verifica: VERIFICA_MUESTRA, alto: reservar([1217, 986, 975]),
     explica: "Cada casilla es una entidad y vale 100 %. El cuadrado macizo es la estimación: su lado, no su área, crece con la cifra. Alrededor, el contorno exterior es el límite superior del intervalo de 95 % y el contorno punteado dentro del macizo es el límite inferior: el valor real está entre los dos con alta probabilidad. Si los tres cuadrados casi se tocan, la cifra se conoce bien; si el contorno exterior forma un marco grueso, la cifra puede estar bastante más arriba o más abajo. Por ejemplo, 40 % con margen de 2 puntos deja un marco delgado; 40 % con margen de 15 puntos, uno ancho. Los grupos chicos, como las personas con discapacidad o las hablantes de una lengua indígena donde son pocas, tienen menos casos en la muestra y por eso intervalos más anchos. La cifra escrita bajo la casilla es la estimación; el tono del fondo repite la estimación y no dice nada de su precisión. La trama con asterisco marca una estimación poco precisa (su error pasa de 30 % de la cifra o tiene menos de 30 casos), y el círculo punteado, una entidad cuya muestra no alcanza para publicar la cifra. La posición de cada casilla imita el mapa y no mide nada.",
     dibujar: ({v, ancho}) => {
       const ind = INDICADORES_CI[v.indicador], grp = ind.grupos[v.grupo];
@@ -471,7 +474,7 @@ const viviendasP = (await FileAttachment("../data/muestra/autores_p_viviendas.cs
     ]},
   ]});
   display(analisis({
-    id: "flor-intervalo", numero: 8, titulo: "Cinco servicios de la vivienda, cada uno con su intervalo", panel: filtros, metodo: "m-precision", verifica: VERIFICA_MUESTRA, alto: reservar([2437, 1505, 1078]),
+    id: "flor-intervalo", ...extrasGaleria("flor-intervalo"), numero: 8, titulo: "Cinco servicios de la vivienda, cada uno con su intervalo", panel: filtros, metodo: "m-precision", verifica: VERIFICA_MUESTRA, alto: reservar([2437, 1505, 1078]),
     entrada: "Forma experimental: una flor por entidad, con un círculo por servicio y el intervalo de 95 % como círculo macizo y anillo claro.",
     explica: ["Cada flor es una entidad y cada uno de sus cinco círculos, un servicio de la vivienda. El servicio siempre ocupa el mismo lugar: agua arriba y luego, en el sentido de las manecillas del reloj, drenaje, electricidad, internet y refrigerador, como en la flor de la leyenda. El círculo gris de atrás es el 100 %: si todas las viviendas tuvieran el servicio, el círculo de color lo llenaría.",
       "El tamaño del círculo es el porcentaje de viviendas con el servicio: crece su área, no su radio, porque el ojo compara círculos por su superficie. El color repite la misma cifra, más intenso cuanto más alta, para distinguir las flores de un vistazo. Como la cifra sale de una muestra, cada círculo tiene dos capas. El círculo macizo llega al límite inferior del intervalo de 95 % y el anillo claro, al límite superior: el valor real está entre los dos con alta probabilidad. Un anillo que casi no se ve dice que la cifra se conoce bien; uno grueso, que puede estar bastante más arriba o más abajo. Las viviendas con hablantes de lengua indígena son pocas en varias entidades, así que sus anillos son más gruesos, y donde la muestra no alcanza el círculo queda punteado y dice «Sin dato».",

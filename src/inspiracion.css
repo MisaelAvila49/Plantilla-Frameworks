@@ -1,0 +1,77 @@
+/* ==========================================================================
+   Inspiración (/inspiracion). El menú de filtros y la rejilla usan las clases
+   de catalogo.css (la página carga las dos hojas): aquí solo va lo propio de
+   las capturas. Como estilo.css, no escribe ningún color: todos salen de los
+   tokens de paleta.js. Estilo limpio: sin borde ni sombra en las tarjetas.
+   ========================================================================== */
+
+.insp-no-usadas, .insp-derechos { max-width: var(--ancho-figura); }
+.insp p, .insp h3 { max-width: none; }
+.insp-tarjeta, .insp-ficha { position: relative; }
+
+/* ------------------------------------------------------- bloque de una forma */
+.insp-ficha { margin: 0 0 2.4rem; padding: 0.6rem 0 0; scroll-margin-top: 1rem; border-radius: var(--radio); transition: background-color 0.6s ease, box-shadow 0.6s ease; }
+.insp-ficha-cabeza { display: flex; flex-wrap: wrap; align-items: baseline; gap: 0.3rem 1.2rem; margin: 0 0 1rem; padding-bottom: 0.45rem; border-bottom: 1px solid var(--borde); }
+#observablehq-main .insp-ficha h3, #observablehq-main .insp-h3 { font: 700 1.12rem/1.25 var(--sans-serif); color: var(--tinta); margin: 0; padding: 0; letter-spacing: -0.005em; }
+.insp-ficha h3:focus { outline: none; }
+.insp-ficha-enlaces { display: inline-flex; flex-wrap: wrap; gap: 0.3rem 1rem; }
+#observablehq-main a.insp-ir[href] { font: 600 0.86rem var(--sans-serif); color: var(--rojo); text-decoration: none; }
+#observablehq-main a.insp-ir[href]:hover { text-decoration: underline; }
+#observablehq-main a.insp-ir-2[href] { color: var(--tinta); text-decoration: underline; text-decoration-color: var(--borde-fuerte); text-underline-offset: 3px; }
+.insp-ir-pendiente { font: 500 0.86rem var(--sans-serif); color: var(--tinta-2); }
+
+/* Llegada desde la galería (#ficha-<id> o #captura-<id>): el bloque se
+   resalta con el fondo gris de los filtros (sin costado de color). */
+.insp-resaltado { background: var(--fondo-2); box-shadow: 0 0 0 0.8rem var(--fondo-2); }
+.insp-tarjeta.insp-resaltado { box-shadow: 0 0 0 0.5rem var(--fondo-2); }
+
+/* ------------------------------------------------------------- tarjetas */
+.insp-rejilla { grid-template-columns: repeat(auto-fill, minmax(min(100%, 14.5rem), 1fr)); gap: 2rem 1.5rem; }
+.insp-tarjeta { display: flex; flex-direction: column; gap: 0.35rem; min-width: 0; scroll-margin-top: 1rem; }
+.insp-mini { display: grid; place-items: center; aspect-ratio: 4 / 3; width: 100%; background: var(--fondo-2); border: 0; border-radius: var(--radio); padding: 0.5rem; overflow: hidden; box-sizing: border-box; cursor: zoom-in; transition: box-shadow 0.15s ease; }
+.insp-mini img { display: block; width: 100%; height: 100%; object-fit: contain; border-radius: 3px; }
+button.insp-mini:hover { box-shadow: inset 0 0 0 2px var(--tinta-3); }
+button.insp-mini:focus-visible { outline: 2px solid var(--rojo); outline-offset: 3px; }
+.insp-mini-vacia { cursor: default; padding: 1rem; text-align: center; font: 0.84rem/1.4 var(--sans-serif); color: var(--tinta-2); border: 1px dashed var(--borde-fuerte); background: none; }
+#observablehq-main .insp-titulo { margin: 0.15rem 0 0; font: 700 1rem/1.3 var(--sans-serif); color: var(--tinta); }
+.insp-fuente, .insp-tecnica, .insp-tambien { margin: 0; font: 0.9rem/1.4 var(--serif); color: var(--tinta-2); }
+.insp-fecha { overflow-wrap: anywhere; }
+.insp-tecnica { font-family: var(--sans-serif); font-size: 0.82rem; }
+.insp-tambien { font: 0.82rem/1.4 var(--sans-serif); }
+#observablehq-main .insp-tambien a[href] { color: var(--tinta); text-decoration: underline; text-decoration-color: var(--borde-fuerte); }
+#observablehq-main a.insp-externo[href] { font: 600 0.84rem var(--sans-serif); color: var(--rojo); text-decoration: underline; text-underline-offset: 3px; margin-top: 0.1rem; align-self: flex-start; }
+.insp-sin-enlace { font: 500 0.84rem var(--sans-serif); color: var(--tinta-2); }
+
+/* ------------------------------------------------- las que no se usaron */
+.insp-no-usadas { margin-top: 3.4rem; padding-top: 2rem; border-top: 1px solid var(--borde); scroll-margin-top: 1rem; }
+#observablehq-main .insp-h2 { font: 600 clamp(1.4rem, 2.4vw, 1.8rem)/1.15 var(--serif); letter-spacing: -0.01em; color: var(--tinta); margin: 0 0 0.25rem; padding: 0; border: 0; }
+.insp-h2:focus { outline: none; }
+#observablehq-main .insp-h3 { margin: 1.8rem 0 1rem; padding-bottom: 0.45rem; border-bottom: 1px solid var(--borde); }
+.insp-aviso-no-usadas { color: var(--tinta-2); font: 0.92rem/1.5 var(--sans-serif); }
+.insp-aviso-no-usadas[hidden] { display: none; }
+#observablehq-main .insp-derechos { margin: 2.4rem 0 0; font: 0.92rem/1.55 var(--sans-serif); color: var(--tinta-2); }
+
+/* ---------------------------------------------------------------- diálogo */
+.insp-dialogo { border: 0; padding: 0; border-radius: var(--radio); background: var(--fondo); color: var(--tinta); max-width: 92vw; max-height: 92vh; }
+.insp-dialogo::backdrop { background: rgb(0 0 0 / 0.6); }
+.insp-dialogo-caja { padding: 1rem 1.2rem 1.1rem; display: grid; gap: 0.6rem; }
+.insp-cerrar { justify-self: end; }
+.insp-dialogo figure { margin: 0; display: grid; gap: 0.7rem; justify-items: center; }
+.insp-dialogo-img { display: block; height: auto; object-fit: contain; background: var(--fondo-2); border-radius: 4px; }
+.insp-dialogo figcaption { max-width: 40rem; justify-self: stretch; }
+#observablehq-main .insp-dialogo p, .insp-dialogo p { margin: 0 0 0.3rem; max-width: none; }
+.insp-dialogo-titulo { font: 700 1rem/1.35 var(--sans-serif); }
+.insp-dialogo-fuente { font: 0.9rem/1.45 var(--serif); color: var(--tinta-2); }
+.insp-dialogo-fuente a[href] { color: var(--rojo); text-decoration: underline; }
+.insp-dialogo-nota { font: 0.8rem/1.4 var(--sans-serif); color: var(--tinta-2); }
+
+/* ----------------------------------------------------------------- angosto */
+@media (max-width: 560px) {
+  /* En el teléfono la tarjeta va de lado: miniatura a la izquierda. */
+  .insp-rejilla { gap: 1.5rem; }
+  .insp-tarjeta { display: grid; grid-template-columns: 7.5rem minmax(0, 1fr); column-gap: 0.8rem; row-gap: 0.25rem; align-content: start; }
+  .insp-tarjeta > * { grid-column: 2; }
+  .insp-tarjeta > .insp-mini { grid-column: 1; grid-row: 1 / span 6; align-self: start; padding: 0.3rem; }
+  .insp-dialogo-caja { padding: 0.8rem; }
+}
+@media (prefers-reduced-motion: reduce) { .insp-ficha, .insp-mini { transition: none; } }

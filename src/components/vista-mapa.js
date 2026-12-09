@@ -21,8 +21,10 @@
 //   - La entidad elegida encuadra el mapa de municipios y lleva contorno en
 //     el de entidades (R61).
 //   - Opción de DIFERENCIA: el grupo elegido menos su referencia, en la
-//     rampa divergente con el gris en el cero y el rojo en lo desfavorable
-//     (R97, R104). El capítulo que la use declara rojo y azul (R95).
+//     rampa divergente con el gris en el cero, el lado que baja cuando el
+//     grupo queda debajo de su referencia y el que sube cuando queda arriba
+//     (R97, R104). El capítulo que la use declara qué quiere decir cada lado
+//     con significado() (R95).
 //   - Mapa por MUNICIPIO solo con una fuente representativa a ese nivel (un
 //     censo o una encuesta intercensal) y su geojson de municipios; las
 //     encuestas por hogares llegan a entidad (R186).
@@ -154,7 +156,7 @@ const tramaCasilla = (id) => html`<span class="leyenda-item"><svg width="14" hei
 // Devuelve {cuerpo, unidades, conDato, fragiles, sinDato, cuenta, R,
 // descripcion, filasTabla}.
 export function mapaIndicador({nivel, geoEnt, geoMun = null, valores, referencia = null, pinta = NIVEL, indicador, ancho,
-  grupo = "Con la condición", referenciaTexto = "Sin la condición", unidad = "personas con la condición", entidad = null, nombres = null, sentido = "baja", subgrupo = null}) {
+  grupo = "Con la condición", referenciaTexto = "Sin la condición", unidad = "personas con la condición", entidad = null, nombres = null, subgrupo = null}) {
   const cfg = rangosDe(indicador, subgrupo);
   const pesos = cfg.unidad === "pesos";
   const brecha = pinta === BRECHA;
@@ -168,7 +170,7 @@ export function mapaIndicador({nivel, geoEnt, geoMun = null, valores, referencia
   const R = rangos(cfg.cortes, cfg.unidad), n = R.length;
   const rampa = rampaTema([0, 1]);
   const tonoK = (k) => rampa.interpolar(0.12 + (0.88 * k) / (n - 1));
-  const div = brecha ? rampaCambio(cfg.brecha, {desfavorable: sentido}) : null;
+  const div = brecha ? rampaCambio(cfg.brecha) : null;
 
   const unidades = feats.map((f) => {
     const k = esMun ? f.properties.cvegeo : claveEnt(f);
@@ -187,7 +189,7 @@ export function mapaIndicador({nivel, geoEnt, geoMun = null, valores, referencia
 
   const g = globo({
     marca: (d) => d._nombre, grupo: () => (brecha ? `${grupo} menos ${referenciaTexto.toLowerCase()}` : grupo),
-    color: (d) => (!brecha ? P.tonoTexto : d._valor == null || d._valor === 0 ? P.gris : (d._valor < 0) === (sentido === "baja") ? P.rojo : P.azul),
+    color: (d) => (!brecha ? P.tonoTexto : d._valor == null || d._valor === 0 ? P.gris : d._valor < 0 ? P.baja : P.sube),
     valor: (d) => d._valor, formato: pesos ? (brecha ? (x) => `${x > 0 ? "+" : x < 0 ? "−" : ""}${formatear(Math.abs(x), "pesos")}` : "pesos") : brecha ? "puntos" : "pct",
     // En pesos, num es masa de dinero: el globo no lleva población.
     personas: brecha || pesos ? null : (d) => d.num, universo: pesos ? null : (d) => d.den, unidad,
